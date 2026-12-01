@@ -1,3 +1,4 @@
+import CityGuide from './CityGuide'
 import ReadingLink from './ReadingLink'
 import { eventUrl, personUrl } from '../lib/record-url'
 import { placeReading } from '../data/place-reading'
@@ -66,6 +67,7 @@ export default function PlacePanel({
         在地图上查看此地
         <ArrowRight size={15} />
       </button>
+      <CityGuide place={place} events={events} onEvent={onEvent} />
       <details className="place-names">
         <summary>本版地图中的地名标签</summary>
         <p>以下是标签在本版地图中的显示区间，不代表建城、改名或城市存续的准确年代。</p>

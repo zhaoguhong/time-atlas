@@ -72,3 +72,24 @@ for (const [width, height] of [
     await expect(page.locator('.journey-toolbar')).toHaveCount(0)
   })
 }
+
+test('person permalink exposes sourced activity records before opening the journey map', async ({
+  page,
+}) => {
+  await page.goto('/people/su-shi/')
+  const entries = page.locator('.reader-body details').filter({ hasText: '38 条已核对行迹' })
+  await entries.locator('summary').click()
+  await expect(entries.locator('ol > li')).toHaveCount(38)
+  const huzhou = entries
+    .locator('ol > li')
+    .filter({ has: page.getByText('1079年 · 到任湖州知州', { exact: true }) })
+  await expect(huzhou.getByRole('link')).toHaveAttribute('href', /fns\.pdsu\.edu\.cn/)
+  await expect(page.locator('canvas')).toHaveCount(0)
+  await page.getByRole('button', { name: '在地图上看人物经历', exact: true }).click()
+  await expect(page.locator('.journey-active-card h4')).toHaveText('出生于眉山')
+  await expect(page.getByRole('button', { name: '公元 1037 年，出生，出生于眉山' })).toBeVisible()
+  await page.getByRole('checkbox', { name: '显示后续记录' }).check()
+  await page.getByRole('button', { name: '查看人物行迹全貌' }).click()
+  await expect(page.locator('.map-canvas')).toHaveAttribute('data-trail-rendered', 'true')
+  await expect(page).toHaveURL('/people/su-shi/')
+})

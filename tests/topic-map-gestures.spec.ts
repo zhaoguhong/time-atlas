@@ -201,8 +201,6 @@ for (const device of [
     const view = overviewView(page)
     const overview = page.locator('.topic-route-overview')
     await overview.scrollIntoViewIfNeeded()
-    await expect(view.map).toHaveCount(0)
-    await overview.getByRole('button', { name: '展开路线总览', exact: true }).click()
     await expect(view.map).toHaveAttribute('data-ready', 'true')
     if (device.touch) await twoFingerZoom(page, session, view)
     else await ctrlWheelZoom(session, view)

@@ -26,14 +26,18 @@ const server = await createServer({
   logLevel: 'error',
 })
 try {
+  const { readerShell } = await server.ssrLoadModule('/src/lib/static-reader-shell.ts')
+  const { archiveIndex } = await server.ssrLoadModule('/src/lib/archive-index.ts')
   const { events, people } = await server.ssrLoadModule('/src/data/content.ts')
   const { formatEventDate, lifeDates, compactYear, MIN_YEAR } =
     await server.ssrLoadModule('/src/lib/history.ts')
   const { dynasties } = await server.ssrLoadModule('/src/data/dynasties.ts')
   const { worldPolities } = await server.ssrLoadModule('/src/data/world-polities.ts')
   const { places, eventAtPlace, namesPlace } = await server.ssrLoadModule('/src/lib/exploration.ts')
+  const { cityGuides, cityStopMapUrl } = await server.ssrLoadModule('/src/data/city-guides.ts')
+  const { personEra, personEraUrl } = await server.ssrLoadModule('/src/lib/person-era.ts')
   const { placeReading } = await server.ssrLoadModule('/src/data/place-reading.ts')
-  const { journeys } = await server.ssrLoadModule('/src/data/journeys.ts')
+  const { journeys, journeyByPerson } = await server.ssrLoadModule('/src/data/journeys.ts')
   const { eventRegion, relatedReading } = await server.ssrLoadModule('/src/lib/time-pillar.ts')
   const { readingDirectories, breadcrumbData } = await server.ssrLoadModule('/src/lib/seo.ts')
   const routes = JSON.parse(
@@ -135,9 +139,11 @@ try {
     const breadcrumbSchema = breadcrumbs
       ? `<script id="breadcrumb-structured-data" type="application/ld+json">${JSON.stringify(breadcrumbs).replace(/</g, '\\u003c')}</script>`
       : ''
-    const navigation = Object.entries(readingDirectories)
-      .map(([folder, name]) => `<a href="${base}${folder}/">${name}</a>`)
-      .join(' · ')
+    const navigation =
+      `<a href="${base}directory/">浏览目录</a> · ` +
+      Object.entries(readingDirectories)
+        .map(([folder, name]) => `<a href="${base}${folder}/">${name}</a>`)
+        .join(' · ')
     const breadcrumbHtml = breadcrumbs
       ? `<nav aria-label="当前位置">${breadcrumbs.itemListElement.map((item, index) => (index === breadcrumbs.itemListElement.length - 1 ? `<span aria-current="page">${escape(item.name)}</span>` : `<a href="${escape(item.item)}">${escape(item.name)}</a>`)).join(' › ')}</nav>`
       : ''
@@ -146,7 +152,13 @@ try {
       .replace(
         '<div id="root"></div>',
         lightReader
-          ? `<div id="root"><div class="static-reader" data-static-reader${entry ? ` data-record-key="${escape(entry.key)}"` : ''}><header class="reader-header"><a class="reader-brand" href="${base}">山河纪<small>TIME ATLAS</small></a><details><summary>浏览目录</summary><nav aria-label="内容目录">${navigation.replaceAll(' · ', '')}</nav></details><button data-reader-theme aria-label="切换日间与夜间模式">日 / 夜</button></header><div class="reader-layout"><main class="reader-main"><div class="reader-breadcrumb">${breadcrumbHtml}</div><div class="reader-actions">${entry ? '<button data-reader-map>在地图中查看</button><button data-reader-bookmark aria-pressed="false">收藏</button>' : ''}<button data-reader-share>分享</button></div><p class="reader-status" data-reader-status role="status"></p>${!entry ? '<form class="reader-filter" data-reader-filter role="search" hidden><label>查找本页记录<input type="search" placeholder="输入名称、年代或关键词" /></label></form>' : ''}<div class="reader-body">${body}</div></main><aside class="reader-sidebar" data-reader-contents hidden><strong>本页目录</strong></aside></div></div></div>`
+          ? readerShell({
+              base,
+              key: entry?.key,
+              breadcrumbHtml,
+              filter: !entry && path !== 'directory/',
+              body,
+            })
           : `<div id="root"><main class="seo-content"><nav aria-label="内容目录"><a href="${base}">山河纪</a> · ${navigation}</nav>${breadcrumbHtml}${body}</main></div>`,
       )
     if (!interactive && !lightReader)
@@ -295,22 +307,20 @@ try {
         true,
       )
     }
-    await page(
-      `${kind}/`,
-      `${readingDirectories[kind]} · 山河纪`,
-      '阅读政权档案、存续纪年、都城、时代背景与参考来源。',
-      `<h1>${readingDirectories[kind]}</h1>${linkList(
-        records,
-        (id) => `${base}${kind}/${routes[kind][id]}/`,
-        (d) => `${d.name} · ${compactYear(d.from)}—${compactYear(d.to)}`,
-      )}`,
-      false,
-      false,
-    )
   }
   for (const place of places) {
     const intro = placeReading[place.id]
     const related = events.filter((e) => eventAtPlace(e, place))
+    const guide = cityGuides[place.id]
+    const guideHtml = guide
+      ? `<section class="city-guide" id="city-guide"><h2>${escape(guide.title)}</h2><ol>${guide.stops
+          .map((stop) => {
+            const e = related.find((e) => e.id === stop.eventId)
+            if (!e) throw new Error('Missing city guide event: ' + stop.eventId)
+            return `<li><small>${escape(formatEventDate(e))}</small><h3>${escape(stop.title)}</h3><p>${escape(stop.text)}</p><div><a href="${eventHref(e.id)}">${escape(e.title)}</a><a href="${escape(cityStopMapUrl(base, e, place.coordinates))}">${compactYear(e.year)}年开封地图</a></div></li>`
+          })
+          .join('')}</ol></section>`
+      : ''
     const peopleIds = new Set(related.flatMap((e) => e.people))
     const visits = journeys.flatMap((journey) =>
       journey.nodes
@@ -327,7 +337,7 @@ try {
       `places/${routes.places[place.id]}/`,
       `${place.name} · 山河纪`,
       intro?.text ?? `${place.name}的历史事件、地名与已核对行迹。`,
-      `<article><h1>${escape(place.name)}</h1><p>${escape(place.modern)}</p>${paragraphsHtml(intro?.text)}<p>不同年代的城址与行政范围有所变化，地图坐标为区域参照。以下汇集本版收录的事件与独立核对的行迹。</p><h2>本版地图中的地名标签</h2><p>以下是标签在本版地图中的显示区间，不代表建城、改名或城市存续的准确年代。</p><ul>${place.labels.map((label) => `<li>${escape(label.name)} · ${escape(compactYear(label.from))}—${escape(compactYear(label.to))}年</li>`).join('')}</ul><h2>相关事件</h2>${related.length ? linkList(related, eventHref, (e) => `${formatEventDate(e)} · ${e.title}`) : '<p>此地暂未收录可关联的事件。地名标签本身不代表完整的地方史。</p>'}${
+      `<article><h1>${escape(place.name)}</h1><p>${escape(place.modern)}</p>${paragraphsHtml(intro?.text)}<p>不同年代的城址与行政范围有所变化，地图坐标为区域参照。以下汇集本版收录的事件与独立核对的行迹。</p>${guideHtml}<h2>本版地图中的地名标签</h2><p>以下是标签在本版地图中的显示区间，不代表建城、改名或城市存续的准确年代。</p><ul>${place.labels.map((label) => `<li>${escape(label.name)} · ${escape(compactYear(label.from))}—${escape(compactYear(label.to))}年</li>`).join('')}</ul><h2>相关事件</h2>${related.length ? linkList(related, eventHref, (e) => `${formatEventDate(e)} · ${e.title}`) : '<p>此地暂未收录可关联的事件。地名标签本身不代表完整的地方史。</p>'}${
         peopleIds.size
           ? `<h2>事件中的关联人物</h2><p>事件参与、决策等关系不证明本人曾到此地。</p>${linkList(
               people.filter((p) => peopleIds.has(p.id)),
@@ -339,43 +349,48 @@ try {
       true,
     )
   }
-  await page(
-    'places/',
-    '历史地点 · 山河纪',
-    '沿地点阅读本版收录的历史事件、地名与已核对行迹。',
-    `<h1>历史地点</h1>${linkList(places, placeHref, (p) => `${p.name} · ${p.modern}`)}`,
-    false,
-    false,
-  )
   for (const person of people) {
     const related = events.filter((event) => event.people.includes(person.id))
+    const journey = journeyByPerson.get(person.id)
+    const era = personEra(person, journey)
+    const eraLink = era
+      ? `<a class="person-era-action" href="${escape(personEraUrl(base, person.id, era))}">看人物生活的时代 · 时空柱</a>`
+      : ''
+    const stops = journey?.nodes.map((node) => {
+      const citations = node.sources
+        .map(
+          (source) =>
+            `<li><a href="${escape(source.url)}">${escape(source.title)}</a>${paragraphsHtml(source.note)}</li>`,
+        )
+        .join('')
+      return [
+        `<li><strong>${escape(compactYear(node.year))}年 · ${escape(node.title)}</strong>`,
+        `<p>${escape(node.location)} · ${escape(node.kind)}</p>`,
+        paragraphsHtml(node.summary),
+        paragraphsHtml(node.dateNote),
+        paragraphsHtml(node.locationNote),
+        `<ul>${citations}</ul></li>`,
+      ].join('')
+    })
+    const itinerary = journey
+      ? `<section><h2>活动年谱</h2>${paragraphsHtml(journey.introduction)}<button data-reader-journey hidden>在地图上看人物经历</button><details><summary>查看 ${stops.length} 条已核对行迹</summary><ol>${stops.join('')}</ol></details></section>`
+      : ''
     await page(
       `people/${routes.people[person.id]}/`,
       `${person.name} · 山河纪`,
       person.summary,
-      `<article><h1>${escape(person.name)}</h1><p>人物档案 · ${escape(lifeDates(person))} · ${escape(person.role)}</p>${person.courtesy ? `<p>字 ${escape(person.courtesy)}</p>` : ''}${paragraphsHtml(person.biography)}${related.length ? `<h2>相关事件</h2><ul>${related.map((event) => `<li><a href="${eventHref(event.id)}">${escape(event.title)}</a></li>`).join('')}</ul>` : ''}${sourcesHtml(person.sources)}</article>`,
+      `<article><h1>${escape(person.name)}</h1><p>人物档案 · ${escape(lifeDates(person))} · ${escape(person.role)}</p>${person.courtesy ? `<p>字 ${escape(person.courtesy)}</p>` : ''}${eraLink}${paragraphsHtml(person.biography)}${itinerary}${related.length ? `<h2>相关事件</h2><ul>${related.map((event) => `<li><a href="${eventHref(event.id)}">${escape(event.title)}</a></li>`).join('')}</ul>` : ''}${sourcesHtml(person.sources)}</article>`,
       true,
     )
   }
-  await page(
-    'people/',
-    '历史人物 · 山河纪',
-    '历史人物档案、来源与相关事件。',
-    `<h1>历史人物</h1><ul>${people.map((person) => `<li><a href="${personHref(person.id)}">${escape(person.name)}</a> · ${escape(lifeDates(person))} · ${escape(person.role)}</li>`).join('')}</ul>`,
-    false,
-    false,
-  )
-  await page(
-    'events/',
-    '历史事件 · 山河纪',
-    '按时间阅读历史事件、背景、影响与来源。',
-    `<h1>历史事件</h1><ul>${events.map((event) => `<li><a href="${eventHref(event.id)}">${escape(event.title)}</a> · ${escape(formatEventDate(event))}</li>`).join('')}</ul>`,
-    false,
-    false,
-  )
+  for (const kind of ['directory', 'people', 'events', 'places', 'dynasties', 'polities']) {
+    const { title, description, body } = archiveIndex(kind, base)
+    await page(`${kind}/`, `${title} · 山河纪`, description, body)
+  }
   // Production reading reuses each page's embedded record; separate development JSON is redundant.
   await rm(resolve(dist, 'data/reading'), { recursive: true, force: true })
   const paths = [
+    'directory/',
     'dynasties/',
     'polities/',
     'places/',

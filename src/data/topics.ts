@@ -8,6 +8,7 @@ import { expandedTopicTours } from './topic-expansion'
 import { connectedTopicTours } from './connected-reading-paths'
 import type { Source, Tour } from '../types'
 import { bookUrl } from './sources'
+import { wuLienTehSources } from './completeness-events'
 type Chapter = [string, string, string]
 const original = (title: string): Source => ({
   title: `《${title}》· 专题相关本纪、列传与制度志`,
@@ -1184,11 +1185,7 @@ const existingTopics: Tour[] = [
         title: '诺贝尔奖机构 · The Nobel Prize and the discovery of vitamins',
         url: 'https://www.nobelprize.org/prizes/themes/the-nobel-prize-and-the-discovery-of-vitamins/',
       },
-      {
-        title:
-          'Singapore Medical Journal · Dr Wu Lien-teh: modernising post-1911 China’s public health service',
-        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4291938/',
-      },
+      ...wuLienTehSources,
       {
         title: 'Science History Institute · Alexander Fleming',
         url: 'https://www.sciencehistory.org/education/scientific-biographies/alexander-fleming/',

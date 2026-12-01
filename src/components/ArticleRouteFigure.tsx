@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Expand, Minus, Plus } from 'lucide-react'
 import type { TopicRoute } from '../data/topic-routes'
+import { silkRoadViews } from '../lib/silk-road-views'
 import CanvasBoundary from './CanvasBoundary'
 
 const RouteOverviewMap = lazy(() => import('./RouteOverviewMap'))
@@ -11,29 +12,36 @@ const routeColors = ['#a94729', '#376f97', '#72558c', '#477162', '#9a742b']
 export default function ArticleRouteFigure({
   routes,
   title,
+  silkRoad,
 }: {
   routes: Pick<TopicRoute, 'id' | 'name' | 'period'>[]
+  silkRoad: boolean
   title: string
 }) {
   const figure = useRef<HTMLElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
   const enlarge = useRef<HTMLButtonElement>(null)
   const returnFocus = useRef<HTMLElement | null>(null)
   const [near, setNear] = useState(false)
-  const [collapsed, setCollapsed] = useState(true)
+  const [collapsed, setCollapsed] = useState(!silkRoad)
+  const [view, setView] = useState(silkRoad ? silkRoadViews[0] : undefined)
   const [opened, setOpened] = useState<{ routeId?: string; selected?: number } | null>(null)
   const routeIds = useMemo(() => routes.map((route) => route.id), [routes])
   useEffect(() => {
-    const element = figure.current
+    const element = silkRoad ? stage.current : figure.current
     if (!element) return
     const observer = new IntersectionObserver(
-      (entries) => {
-        setNear(entries.some((entry) => entry.isIntersecting))
+      ([entry]) => {
+        setNear(
+          (mounted) =>
+            entry.isIntersecting && (!silkRoad || mounted || entry.intersectionRatio >= 0.2),
+        )
       },
-      { rootMargin: '240px' },
+      { rootMargin: silkRoad ? '0px' : '240px', threshold: silkRoad ? [0, 0.2] : 0 },
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [])
+  }, [silkRoad])
   function open(routeId?: string, selected = -1) {
     returnFocus.current = document.activeElement as HTMLElement | null
     setOpened({ routeId, selected })
@@ -46,10 +54,14 @@ export default function ArticleRouteFigure({
     })
   }
   if (!routes.length) return null
+  const visibleIds = collapsed ? undefined : view?.routeIds
+  const visibleRoutes = visibleIds
+    ? routes.filter((route) => visibleIds.includes(route.id))
+    : routes
   const placeholder = (
     <div className="topic-route-placeholder" role="status">
       <strong>{title}</strong>
-      <span>{opened ? '正在大图中阅读' : '展开后查看交互地图'}</span>
+      <span>{opened ? '正在大图中阅读' : '正在载入路线地图…'}</span>
     </div>
   )
   return (
@@ -63,25 +75,43 @@ export default function ArticleRouteFigure({
     >
       <figcaption className="topic-route-overview-heading">
         <strong>{title}</strong>
-        <span>路线总览 · {routes.length} 条路线</span>
+        <span>路线总览 · {visibleRoutes.length} 条路线</span>
       </figcaption>
-      {!collapsed &&
-        (near && !opened ? (
-          <CanvasBoundary onRetry={() => window.location.reload()}>
-            <Suspense fallback={placeholder}>
-              <RouteOverviewMap
-                routeIds={routeIds}
-                onSelect={(routeId, index) => open(routeId, index)}
-              />
-            </Suspense>
-          </CanvasBoundary>
-        ) : (
-          placeholder
-        ))}
+      {silkRoad && !collapsed && (
+        <div className="silk-road-views" role="group" aria-label="选择路线范围">
+          <span>查看</span>
+          {silkRoadViews.map((preset) => (
+            <button
+              key={preset.label}
+              aria-pressed={view?.label === preset.label}
+              onClick={() => setView({ ...preset })}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div ref={stage}>
+        {!collapsed &&
+          (near && !opened ? (
+            <CanvasBoundary onRetry={() => window.location.reload()}>
+              <Suspense fallback={placeholder}>
+                <RouteOverviewMap
+                  silkRoad={silkRoad}
+                  view={view}
+                  routeIds={routeIds}
+                  onSelect={(routeId, index) => open(routeId, index)}
+                />
+              </Suspense>
+            </CanvasBoundary>
+          ) : (
+            placeholder
+          ))}
+      </div>
       <div className="topic-route-legend" aria-label="总览中的路线">
-        {routes.map((route, index) => (
+        {visibleRoutes.map((route) => (
           <button key={route.id} data-route-id={route.id} onClick={() => open(route.id)}>
-            <span style={{ background: routeColors[index % routeColors.length] }} />
+            <span style={{ background: routeColors[routes.indexOf(route) % routeColors.length] }} />
             <span>
               {route.name}
               <small>{route.period}</small>
@@ -90,10 +120,17 @@ export default function ArticleRouteFigure({
         ))}
       </div>
       <p className="topic-route-overview-caption">
-        各条路线的年代见图例，虚线表示主要地点间的示意联系。点地名或选择路线，可放大并逐站阅读。
+        {silkRoad
+          ? '底图呈现现代地形，虚线连接沿途的主要地点。'
+          : '各条路线的年代见图例，虚线表示主要地点间的示意联系。'}
+        点地名或选择路线，可放大并逐站阅读。
       </p>
       <div className="topic-route-overview-actions">
-        <button ref={enlarge} className="topic-route-open" onClick={() => open()}>
+        <button
+          ref={enlarge}
+          className="topic-route-open"
+          onClick={() => open(visibleRoutes[0]?.id)}
+        >
           <Expand size={16} />
           放大查看路线与地点
         </button>
@@ -114,6 +151,7 @@ export default function ArticleRouteFigure({
         <CanvasBoundary onRetry={() => window.location.reload()}>
           <Suspense fallback={<p role="status">正在打开路线…</p>}>
             <TopicRouteReader
+              silkRoad={silkRoad}
               routeIds={routeIds}
               initialRouteId={opened.routeId}
               initialSelected={opened.selected}

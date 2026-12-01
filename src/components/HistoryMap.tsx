@@ -23,6 +23,7 @@ import {
 } from '../data/modern-map-places'
 import ModernMapNote from './ModernMapNote'
 import {
+  type ReferenceCoverage,
   compactEventDate,
   compactYear,
   eventDateRelation,
@@ -94,6 +95,7 @@ interface Props {
   initialCamera: Camera | null
   onSelect: (selection: Selection) => void
   onLoadState?: (state: 'loading' | 'ready' | 'error') => void
+  onReferenceCoverage: (year: number, coverage: ReferenceCoverage) => void
   onPolities: (polities: PolityProperties[]) => void
   onCamera: (camera: Camera) => void
   onBounds: (bounds: MapBounds) => void
@@ -221,6 +223,13 @@ function graticule(): FeatureCollection<LineString> {
 }
 
 export default function HistoryMap(props: Props) {
+  const [generation, setGeneration] = useState(0)
+  return (
+    <MapSurface key={generation} {...props} restartEngine={() => setGeneration((n) => n + 1)} />
+  )
+}
+
+function MapSurface(props: Props & { restartEngine: () => void }) {
   const container = useRef<HTMLDivElement>(null)
   const map = useRef<maplibregl.Map | null>(null)
   const paletteMode = useRef<ColorMode | null>(null)
@@ -238,13 +247,16 @@ export default function HistoryMap(props: Props) {
   const eventPopup = useRef<HTMLDivElement>(null)
   const eventTrigger = useRef<HTMLElement | null>(null)
   const [eventGroup, setEventGroup] = useState<EventGroup | null>(null)
+  const referenceWithFeatures = useRef<number | null>(null)
   const [referenceLoading, setReferenceLoading] = useState(false)
   const [referenceError, setReferenceError] = useState(false)
   const [ready, setReady] = useState(false)
   const [focusRevision, setFocusRevision] = useState(0)
   const pendingFocus = useRef(false)
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [engineError, setEngineError] = useState<string | null>(null)
+  const [sliceError, setSliceError] = useState<string | null>(null)
+  const error = engineError ?? sliceError
   const [reload, setReload] = useState(0)
   const [city, setCity] = useState<City | null>(null)
   const [collection, setCollection] = useState<FeatureCollection | null>(null)
@@ -252,8 +264,14 @@ export default function HistoryMap(props: Props) {
   const slice = mapTerritorySlice(props.year)
   const modern = slice === null
   useEffect(() => {
-    props.onLoadState?.(error ? 'error' : loading || loadedPeriod !== slice ? 'loading' : 'ready')
-  }, [error, loading, loadedPeriod, slice, props.onLoadState])
+    if (!ready && props.compareYear !== null && props.compareYear <= TERRITORY_MAX_YEAR)
+      props.onReferenceCoverage(props.compareYear, engineError ? 'failed' : 'loading')
+  }, [ready, engineError, props.compareYear, props.onReferenceCoverage])
+  useEffect(() => {
+    props.onLoadState?.(
+      error ? 'error' : !ready || loading || loadedPeriod !== slice ? 'loading' : 'ready',
+    )
+  }, [error, ready, loading, loadedPeriod, slice, props.onLoadState])
 
   function closeEventGroup() {
     setEventGroup(null)
@@ -294,7 +312,7 @@ export default function HistoryMap(props: Props) {
         },
       })
     } catch {
-      setError('当前浏览器无法开启地图，请使用支持 WebGL 的浏览器。事件与人物仍可浏览。')
+      setEngineError('当前浏览器无法开启地图，请使用支持 WebGL 的浏览器。事件与人物仍可浏览。')
       setLoading(false)
       return
     }
@@ -516,11 +534,20 @@ export default function HistoryMap(props: Props) {
                   instance.isSourceLoaded('modern-island-land'))) &&
               instance.queryRenderedFeatures({ layers: ['land'] }).length > 0,
           )
-          container.current.dataset.referenceRendered = String(
-            current.current.compareYear !== null &&
-              instance.isSourceLoaded('reference-territories') &&
-              instance.queryRenderedFeatures({ layers: ['reference-borders'] }).length > 0,
-          )
+          const referenceYear = current.current.compareYear
+          const referenceReady =
+            referenceYear !== null &&
+            referenceWithFeatures.current === referenceYear &&
+            instance.isSourceLoaded('reference-territories')
+          const visibleReference =
+            referenceReady &&
+            instance.queryRenderedFeatures({ layers: ['reference-borders'] }).length > 0
+          container.current.dataset.referenceRendered = String(visibleReference)
+          if (referenceReady)
+            current.current.onReferenceCoverage(
+              referenceYear,
+              visibleReference ? 'visible' : 'outside',
+            )
           container.current.dataset.routeRendered = String(
             current.current.showRoutes &&
               instance.queryRenderedFeatures({ layers: ['route'] }).length > 0,
@@ -573,7 +600,7 @@ export default function HistoryMap(props: Props) {
     })
     instance.on('error', (event) => {
       if (/fetch|network|404|worker/i.test(event.error.message))
-        setError('地图文件或引擎加载失败，请检查网络后重试。')
+        setEngineError('地图文件或引擎加载失败，请检查网络后重试。')
     })
     let frame: number | null = null
     const layout = () => {
@@ -825,12 +852,12 @@ export default function HistoryMap(props: Props) {
         window.clearTimeout(loadingNotice)
         setCollection(data)
         setLoadedPeriod(id)
-        setError(null)
+        setSliceError(null)
         setLoading(false)
       } catch {
         if (!cancelled) {
           window.clearTimeout(loadingNotice)
-          setError('新年份疆域尚未加载，当前保留上一幅地图。请重试；事件与人物仍可阅读。')
+          setSliceError('新年份疆域尚未加载，当前保留上一幅地图。请重试；事件与人物仍可阅读。')
           setLoading(false)
         }
       }
@@ -1193,6 +1220,7 @@ export default function HistoryMap(props: Props) {
     if (!ready || !map.current) return
     const instance = map.current
     let cancelled = false
+    referenceWithFeatures.current = null
     setReferenceError(false)
     if (container.current) container.current.dataset.referenceRendered = 'false'
     ;(instance.getSource('reference-territories') as maplibregl.GeoJSONSource).setData(empty)
@@ -1202,10 +1230,13 @@ export default function HistoryMap(props: Props) {
     }
     setReferenceLoading(true)
     const referenceYear = props.compareYear
+    current.current.onReferenceCoverage(referenceYear, 'loading')
     void loadCollection(mapTerritorySlice(referenceYear))
       .then((data) => {
         if (cancelled) return
         const features = activeMapFeatures(data.features as PolityFeature[], referenceYear)
+        if (features.length) referenceWithFeatures.current = referenceYear
+        else current.current.onReferenceCoverage(referenceYear, 'empty')
         ;(instance.getSource('reference-territories') as maplibregl.GeoJSONSource).setData({
           type: 'FeatureCollection',
           features,
@@ -1216,6 +1247,7 @@ export default function HistoryMap(props: Props) {
         if (!cancelled) {
           setReferenceLoading(false)
           setReferenceError(true)
+          current.current.onReferenceCoverage(referenceYear, 'failed')
         }
       })
     return () => {
@@ -1666,7 +1698,9 @@ export default function HistoryMap(props: Props) {
         <div className="map-error">
           <AlertCircle size={18} />
           <p>{error}</p>
-          <button onClick={() => setReload((v) => v + 1)}>重新加载</button>
+          <button onClick={engineError ? props.restartEngine : () => setReload((v) => v + 1)}>
+            重新加载
+          </button>
         </div>
       )}
       {referenceLoading && (

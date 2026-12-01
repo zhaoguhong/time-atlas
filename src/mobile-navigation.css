@@ -97,3 +97,24 @@
     font-size: 16px;
   }
 }
+@media (max-width: 374px) {
+  .atlas-app .topbar .brand > span:last-child {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 344px) {
+  .atlas-app .topbar .brand > span:last-child {
+    display: none;
+  }
+  .atlas-app .topbar .brand .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+  }
+  .atlas-app .topbar .brand {
+    width: 26px;
+    min-height: 44px;
+  }
+}

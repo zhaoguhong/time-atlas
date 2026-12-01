@@ -541,3 +541,100 @@ test('map year comparison includes Chinese and world records despite remembered 
   await expect(reader.locator('.archive-event-list')).toContainText('洋务运动逐步展开')
   await page.screenshot({ path: info.outputPath('global-history-comparison.png') })
 })
+
+test('returning from a map reference restores the modern pillar observation until a new year is chosen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/#visual=pillar&year=1960&span=60&side=world&region=europe&range=1951,1999')
+  await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1960')
+  await switchMode(page, '地图')
+  const mapYear = await page.locator('.map-canvas').getAttribute('data-map-year')
+  expect(['1912', '1950']).toContain(mapYear)
+  await expectExploration(page, { range: null })
+  await switchMode(page, '时空柱')
+  await expectExploration(page, { year: '1960', range: '1951,1999', span: '60', region: 'europe' })
+  await switchMode(page, '地图')
+  await page.getByRole('button', { name: /跳转年份/ }).click()
+  const year = page.getByRole('spinbutton', { name: '输入历史年份' })
+  await year.fill('1869')
+  await year.press('Enter')
+  await mapReady(page, 1869)
+  await switchMode(page, '时空柱')
+  await expectExploration(page, { year: '1869', range: null })
+})
+
+test('searching a person preserves the observed map camera', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/#year=1831&lng=-4&lat=50&zoom=4')
+  await mapReady(page, 1831)
+  await page.getByRole('combobox', { name: '搜索历史事件、人物或地名' }).fill('达尔文')
+  await page.getByRole('option', { name: /^查尔斯·达尔文 人物/ }).click()
+  await expect(page.locator('.person-detail h2')).toContainText('达尔文')
+  await expectExploration(page, { lng: '-4', lat: '50', zoom: '4' })
+  await page.goBack()
+  await mapReady(page, 1831)
+  await expectExploration(page, { lng: '-4', lat: '50', zoom: '4' })
+})
+
+test('comparison distinguishes an empty reference from an unavailable or offscreen outline', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/#year=-1020&compare=-1050&lng=110&lat=34&zoom=3.45')
+  await mapReady(page, -1020)
+  const controls = page.locator('.comparison-controls')
+  const canvas = page.locator('.map-canvas')
+  await expect(canvas).toHaveAttribute('data-reference-rendered', 'true')
+  await expect(controls).toContainText('蓝色虚线')
+  await controls.getByRole('button', { name: '解读这段变化' }).click()
+  const reading = page.locator('.comparison-reading')
+  const emptyPath = '**/data/maps/prehistory/50.geojson'
+  await page.route(emptyPath, (route) => route.fulfill({ status: 503 }))
+  await controls.getByRole('spinbutton').fill('-9000')
+  await controls.getByRole('button', { name: '对照', exact: true }).click()
+  await expect(controls).toContainText('参考图层载入失败')
+  await expect(reading).toContainText('参考图层载入失败')
+  await page.unroute(emptyPath)
+  await page.getByRole('button', { name: '重试', exact: true }).click()
+  await expect(controls).toContainText('暂无可用疆域轮廓')
+  await expect(reading).toContainText('暂无可用疆域轮廓')
+  await expect(canvas).toHaveAttribute('data-reference-rendered', 'false')
+  await page.goto('/#year=-1020&compare=-1050&lng=-135&lat=-38&zoom=5')
+  await expect(controls).toContainText('当前视野内没有可见的参考边线')
+})
+
+test('the Roman source endpoint preserves its raw zero without presenting a year zero', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/#year=-1&events=0&lng=13&lat=40&zoom=2.6')
+  await mapReady(page, -1)
+  await page.getByRole('button', { name: '查看罗马帝国疆域资料', exact: true }).click()
+  await expect(page.locator('.polity-facts')).toContainText('前14 — 年代待核（源值 0）')
+})
+
+test('the comparison stays readable when the browser cannot initialize WebGL', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = new Proxy(HTMLCanvasElement.prototype.getContext, {
+      apply(getContext, canvas, args) {
+        if (
+          String(args[0]).includes('webgl') &&
+          !document.documentElement.hasAttribute('data-allow-webgl')
+        )
+          return null
+        return Reflect.apply(getContext, canvas, args)
+      },
+    })
+  })
+  await page.goto('/#year=-1020&compare=-1050')
+  const controls = page.locator('.comparison-controls')
+  await expect(controls).toContainText('参考图层载入失败')
+  await controls.getByRole('button', { name: '解读这段变化' }).click()
+  await expect(page.locator('.comparison-reading')).toContainText('仍可对照这段时期的史事')
+  await page.evaluate(() => document.documentElement.setAttribute('data-allow-webgl', ''))
+  await page.locator('.map-error').getByRole('button', { name: '重新加载' }).click()
+  await mapReady(page, -1020)
+  await expect(page.locator('.map-canvas')).toHaveAttribute('data-reference-rendered', 'true')
+  await expect(controls).toContainText('蓝色虚线')
+})

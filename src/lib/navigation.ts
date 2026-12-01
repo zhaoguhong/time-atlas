@@ -16,6 +16,9 @@ export interface NavigationView {
   visualization?: 'map' | 'pillar'
   pillarSide?: PillarSide
   pillarRegion?: string
+  lifeOnly?: boolean
+  lifeStop?: string
+  lifeId?: string | null
   pillarSpan?: number
   selection: Selection | null
   mode: PanelMode
@@ -40,6 +43,7 @@ export interface NavigationView {
   peopleQuery: string
   peopleDepth: 'all' | 'reading' | 'journey'
   peopleLimit: number
+  sidebarFirstEvent?: string
   dynastyRange: 'period' | 'all'
   query: string
   playbackMode: 'years' | 'events'
@@ -235,6 +239,9 @@ export function parseViewParams(hash: string) {
       params.get('region') !== 'china' && Object.hasOwn(historyRegions, params.get('region') ?? '')
         ? params.get('region')!
         : 'all',
+    lifeId: params.get('life'),
+    lifeOnly: params.get('lifeView') === 'person',
+    lifeStop: params.get('lifeStop') ?? '',
     pillarSpan: params.has('span') ? clampSpan(Number(params.get('span'))) : 600,
     category: parseEventCategory(category),
     cities: bool('cities'),

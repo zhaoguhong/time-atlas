@@ -9,6 +9,17 @@ import {
 } from './history'
 
 export type PillarSide = 'compare' | 'china' | 'world'
+export type PillarEntry =
+  | HistoryEvent
+  | (Pick<
+      HistoryEvent,
+      'id' | 'year' | 'endYear' | 'dateLabel' | 'importance' | 'title' | 'summary'
+    > & {
+      stop: import('./person-era').LifeStop
+      region?: never
+      category?: never
+    })
+export type PillarLayout = PillarSide | 'person'
 export const pillarDateLabel = compactEventDate
 
 export const historyRegions: Record<HistoryRegion, string> = {
@@ -40,7 +51,7 @@ const existingWorld: Record<string, HistoryRegion> = {
   'djoser-step-pyramid': 'africa',
   'khufu-pyramid': 'africa',
 }
-export const eventRegion = (event: HistoryEvent): HistoryRegion =>
+export const eventRegion = (event: Pick<HistoryEvent, 'id' | 'region'>): HistoryRegion =>
   event.region ?? existingWorld[event.id] ?? 'china'
 export const pillarMatches = (event: HistoryEvent, side: PillarSide, region: string) => {
   const r = eventRegion(event)
@@ -127,11 +138,11 @@ const landmarks = new Set([
   ].map((id) => `world-${id}`),
 ])
 export interface PillarCard {
-  event: HistoryEvent
+  event: PillarEntry
   y: number
   anchorY: number
-  side: 'china' | 'world'
-  hidden: HistoryEvent[]
+  side: 'china' | 'world' | 'person'
+  hidden: PillarEntry[]
 }
 /** Importance-first packing; all omitted records remain reachable in their nearest cluster. */
 export function layoutPillar(
@@ -158,28 +169,28 @@ export function layoutPillar(
 
 /** Pack an explicit time tile without clamping its scale at the history boundaries. */
 export function layoutPillarWindow(
-  events: HistoryEvent[],
+  events: PillarEntry[],
   window: { bottom: number; top: number; span: number },
   height: number,
   cardHeight: number,
-  side: PillarSide,
+  side: PillarLayout,
   selectedId?: string,
   gap = 10,
   year = fromOrdinal((window.bottom + window.top) / 2),
+  featured?: ReadonlySet<string>,
 ): PillarCard[] {
   const { bottom, top } = window
   const visible = events.filter(
     (e) => toOrdinal(e.year) <= top && toOrdinal(e.endYear ?? e.year) >= bottom,
   )
   const result: PillarCard[] = []
-  const lanes =
-    side === 'compare' ? (['world', 'china'] as const) : ([side] as ('world' | 'china')[])
+  const lanes = side === 'compare' ? (['world', 'china'] as const) : ([side] as const)
   for (const lane of lanes) {
     const candidates = visible.filter(
-      (e) => (eventRegion(e) === 'china' ? 'china' : 'world') === lane,
+      (e) => lane === 'person' || (eventRegion(e) === 'china' ? 'china' : 'world') === lane,
     )
     const cards: PillarCard[] = []
-    const anchor = (e: HistoryEvent) =>
+    const anchor = (e: PillarEntry) =>
       Math.max(0, Math.min(height, ((top - toOrdinal(e.year)) / (top - bottom)) * height))
     const ranked = candidates
       .map((event) => ({
@@ -188,6 +199,7 @@ export function layoutPillarWindow(
         minimumDistance: Infinity,
         baseScore:
           Number(event.id === selectedId) * 10000 +
+          Number(featured?.has(event.id) ?? false) * 2000 +
           event.importance * 200 +
           Number(landmarks.has(event.id)) * 20,
       }))

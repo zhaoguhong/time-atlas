@@ -1,0 +1,72 @@
+[
+  {
+    "kind": "person",
+    "id": "completeness-wu-lien-teh",
+    "url": "https://www.hrbmu.edu.cn/info/1041/10751.htm",
+    "reviewedOn": "2026-11-25",
+    "rawPath": "data/raw/research/68edd3329bc22f5a6f5390df.html",
+    "sha256": "94d727b484a557e070a1e79d3a3e533e88cf2c83139e43164b319d4e2a8b7b14",
+    "locator": "以“伍连德（1879—1960）”起首的生平段及1911年4月3日一段。",
+    "claim": "姓名为伍连德，生于槟榔屿；曾任奉天国际鼠疫会议主席。"
+  },
+  {
+    "kind": "event",
+    "id": "completeness-manchurian-plague",
+    "url": "https://www.hrbmu.edu.cn/info/1041/10751.htm",
+    "reviewedOn": "2026-11-25",
+    "rawPath": "data/raw/research/68edd3329bc22f5a6f5390df.html",
+    "sha256": "94d727b484a557e070a1e79d3a3e533e88cf2c83139e43164b319d4e2a8b7b14",
+    "locator": "1910年冬、1911年4月3日两段。",
+    "claim": "伍连德在1910年冬前往哈尔滨组织防疫，次年赴奉天主持会议。"
+  },
+  {
+    "kind": "event",
+    "id": "world-geneva-convention",
+    "url": "https://www.bar.admin.ch/en/geneva-conventions",
+    "reviewedOn": "2026-11-25",
+    "rawPath": "data/raw/research/de8ef9c291008b5a172b90c6.html",
+    "sha256": "5718e0a6c7255dffe6759cd6831ee3235c3ebd2c851a9b99eacbab91273a32ff",
+    "locator": "首段、末部馆藏目录 K1#1777。",
+    "claim": "首部日内瓦公约于1864年8月22日签署。"
+  },
+  {
+    "kind": "event",
+    "id": "world-geneva-convention",
+    "url": "https://avalon.law.yale.edu/20th_century/geneva04.asp",
+    "reviewedOn": "2026-11-25",
+    "rawPath": "data/raw/research/4501b00d798f0098b28cca05.html",
+    "sha256": "73f81ceb3b63b6b76244da0d458a3b4ae2acfe01181d8f6478eae2e5d602c911",
+    "locator": "卷首条约日期与第1、2、6、7条。",
+    "claim": "公约保护战地救护机构和人员，要求救治各国伤员，规定白底红十字标识；生效于1865年6月22日。"
+  },
+  {
+    "kind": "event",
+    "id": "su-wu-returns",
+    "url": "https://zh.wikisource.org/wiki/漢書/卷054",
+    "reviewedOn": "2026-11-25",
+    "rawPath": "data/raw/research/7e4c4cdf04a62af0e10b6840.html",
+    "sha256": "770669f9fce9d3f0f0646a2608ff137a76f55267fd0560499818b0a98c5bf025",
+    "locator": "苏武传“昭帝即位數年”至“武留匈奴凡十九歳”。",
+    "claim": "常惠向汉使透露苏武仍在，始元六年春苏武回到京师，获授典属国。"
+  },
+  {
+    "kind": "topic",
+    "id": "tax-money-markets",
+    "url": "https://zh.wikisource.org/wiki/宋史/卷176",
+    "reviewedOn": "2026-11-25",
+    "rawPath": "data/raw/research/df9d680b8ee6506e6314aa46.html",
+    "sha256": "6dcb9f8613d8895ee6f9dd4942f8e98c59361652a59942bf05a36c2031cb05e1",
+    "locator": "食货志“常平”，熙宁二年制置三司条例司言一段。",
+    "claim": "青苗借贷随夏秋税输纳，灾伤时准许展期，是读变法事件时可核的一项制度。"
+  },
+  {
+    "kind": "event",
+    "id": "kedukan-bukit-inscription",
+    "url": "https://raw.githubusercontent.com/erc-dharma/tfc-nusantara-epigraphy/72454d8c263cc3d9c679f1d316bef3e491d13e02/xml/DHARMA_INSIDENK00159.xml",
+    "reviewedOn": "2026-11-25",
+    "rawPath": "data/raw/research/2191e3f1b757cb3de80c0192.html",
+    "sha256": "fd9555728930fac10a25ef3fafc4d5df4777e832704bf07b2e5481386387b909",
+    "locator": "edition第1—7行、apparatus第7行。",
+    "claim": "碑铭采用塞迦历604年，记载乘舟出行及人员集结；残缺的地名有不同释读。"
+  }
+]

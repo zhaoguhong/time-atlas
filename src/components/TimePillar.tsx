@@ -13,7 +13,11 @@ import {
   Settings,
   X,
 } from 'lucide-react'
-import type { HistoryEvent } from '../types'
+import PersonEraBar from './PersonEraBar'
+import type { LifeStop, PersonEra } from '../lib/person-era'
+import PillarPersonPicker from './PillarPersonPicker'
+import { eventById } from '../data/catalog'
+import type { Person, HistoryEvent } from '../types'
 import {
   compactYear,
   matchesEvent,
@@ -33,6 +37,7 @@ import {
   pillarDateLabel,
   pillarWindow,
   type PillarSide,
+  type PillarEntry,
 } from '../lib/time-pillar'
 import { pillarBrowseStops } from '../lib/pillar-browse'
 import { usePillarBrowse } from '../hooks/use-pillar-browse'
@@ -41,11 +46,23 @@ import { usePillarView } from '../hooks/use-pillar-view'
 import type { PillarView } from '../hooks/use-pillar-view'
 import { createPillarScene, samplePillarScene } from '../lib/pillar-scene'
 import { PillarAppearance, PillarScenery } from './PillarAppearance'
+import PagedEventList from './PagedEventList'
 import '../time-pillar.css'
 import '../pillar-themes.css'
 import '../pillar-modern-themes.css'
+import '../pillar-person.css'
 
 type Props = {
+  lifePerson?: Person
+  era?: PersonEra | null
+  lifeStops: LifeStop[]
+  lifeEvents: ReadonlySet<string>
+  lifeOnly: boolean
+  onLifeOnly: (value: boolean) => void
+  onChoosePerson: (person: Person, era: PersonEra) => void
+  lifeStop: string
+  onLifeFocus: (id: string, year: number, span: number) => void
+  onExitLife: () => void
   focused?: boolean
   year: number
   span: number
@@ -74,6 +91,34 @@ type Props = {
 const niceSpan = (n: number) =>
   n >= 1000 ? `${(n / 1000).toFixed(n % 1000 === 0 ? 0 : 1)} 千年` : `${Math.round(n)} 年`
 export default function TimePillar(p: Props) {
+  const { era, lifeStops, lifeOnly, lifeEvents } = p
+  const entries = useMemo<PillarEntry[]>(
+    () =>
+      lifeOnly
+        ? lifeStops.map((stop) => {
+            const event = stop.group === '关联史事' ? eventById.get(stop.key.slice(6)) : undefined
+            return (
+              event ?? {
+                id: stop.key,
+                year: stop.year,
+                title: stop.title,
+                summary: stop.detail ?? stop.group,
+                importance: 5,
+                stop,
+              }
+            )
+          })
+        : p.events,
+    [lifeOnly, lifeStops, p.events],
+  )
+  const allEntries = lifeOnly ? entries : p.allCategoryEvents
+  const layoutSide = lifeOnly ? 'person' : p.side
+  const range = lifeOnly ? null : p.range
+  function openEntry(entry: PillarEntry) {
+    if ('stop' in entry && era) p.onLifeFocus(entry.stop.key, entry.year, Math.min(era.span, 12))
+    else p.onEvent(entry.id)
+  }
+  const lifeYears = useMemo(() => [...new Set(lifeStops.map((stop) => stop.year))], [lifeStops])
   const [theme, setTheme] = usePillarTheme()
   const stage = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -85,12 +130,13 @@ export default function TimePillar(p: Props) {
   const [precise, setPrecise] = useState<PillarView | null>(null)
   const [modal, setModal] = useState<'settings' | 'cluster' | null>(null)
   const [timeOptionsOpen, setTimeOptionsOpen] = useState(false)
-  const [cluster, setCluster] = useState<HistoryEvent[]>([])
+  const [cluster, setCluster] = useState<PillarEntry[]>([])
   const [jump, setJump] = useState('')
   const [rangeFrom, setRangeFrom] = useState('')
   const [rangeTo, setRangeTo] = useState('')
   const [error, setError] = useState('')
   const [query, setQuery] = useState('')
+  const [directoryFirstEvent, setDirectoryFirstEvent] = useState<string>()
   const [continuingOnly, setContinuingOnly] = useState(false)
   const [dragging, setDragging] = useState(false)
   const [showSummary, setShowSummary] = useState(false)
@@ -129,8 +175,8 @@ export default function TimePillar(p: Props) {
   const target = useRef<PillarView>({ year: p.year, span: p.span, ordinal: targetOrdinal })
   target.current = { year: p.year, span: p.span, ordinal: targetOrdinal }
   const stops = useMemo(
-    () => pillarBrowseStops(p.events, p.span, p.range),
-    [p.events, p.span, p.range],
+    () => pillarBrowseStops(entries, p.span, range ?? (era ? [era.from, era.to] : null)),
+    [entries, p.span, range, era],
   )
   const browse = usePillarBrowse({
     active: p.playing,
@@ -155,15 +201,20 @@ export default function TimePillar(p: Props) {
     ? gesture.current.priorityId
     : p.playing
       ? browse.stop?.event.id
-      : p.selectedId
+      : (p.selectedId ??
+        (p.lifePerson && p.lifeStop.startsWith('event:')
+          ? p.lifeStop.slice(6)
+          : lifeOnly
+            ? p.lifeStop
+            : undefined))
   // Playback owns the reading highlight; travel must not retain an old selection's line.
   const activeEventId = p.playing
     ? browse.travelling
       ? undefined
       : browse.stop?.event.id
-    : p.selectedId
+    : (p.selectedId ?? (lifeOnly ? priorityId : undefined))
   const narrow = size.width < 560
-  const single = p.side !== 'compare'
+  const single = layoutSide !== 'compare'
   const axis = single ? 40 : size.width / 2
   const railGap = narrow ? 29 : 42
   const padding = p.focused ? 78 : 34
@@ -184,12 +235,22 @@ export default function TimePillar(p: Props) {
   const windowRange = windowAt(ordinal, span)
   const scene = useMemo(
     () =>
-      createPillarScene(p.events, { ...windowRange, year }, height, cardHeight, p.side, priorityId),
+      createPillarScene(
+        entries,
+        { ...windowRange, year },
+        height,
+        cardHeight,
+        layoutSide,
+        priorityId,
+        lifeOnly ? undefined : lifeEvents,
+      ),
     // A pan changes only the scene transform, never its packing or identities.
     // New scale/geometry/filter/selection deliberately establishes a new scene.
-    [p.events, span, height, cardHeight, p.side, priorityId],
+    [entries, span, height, cardHeight, layoutSide, priorityId, lifeEvents, lifeOnly],
   )
-  const { cards: bufferedCards, offset } = samplePillarScene(scene, windowRange)
+  // While the scale is changing, the next frame will replace this scene.
+  // Pack the visible tile now; settle or pan fills its offscreen neighbors.
+  const { cards: bufferedCards, offset } = samplePillarScene(scene, windowRange, span !== p.span)
   // CSS geometry rounds subpixels; omit zero-area boundary fragments instead
   // of retaining an effectively offscreen button because of float residue.
   const cards = bufferedCards.filter(
@@ -197,12 +258,12 @@ export default function TimePillar(p: Props) {
   )
   const windowEvents = useMemo(
     () =>
-      p.events.filter(
+      entries.filter(
         (e) =>
           toOrdinal(e.year) <= windowRange.top &&
           toOrdinal(e.endYear ?? e.year) >= windowRange.bottom,
       ),
-    [p.events, windowRange.top, windowRange.bottom],
+    [entries, windowRange.top, windowRange.bottom],
   )
   const ticks = useMemo(
     () => pillarTicks(windowRange.bottom, windowRange.top, height),
@@ -219,7 +280,9 @@ export default function TimePillar(p: Props) {
         (event) =>
           (!continuingOnly || clusterContinuing.includes(event)) &&
           (!query.trim() ||
-            matchesEvent(event, query) ||
+            ('stop' in event
+              ? [event.title, event.stop.group, String(event.year)].join(' ').includes(query.trim())
+              : matchesEvent(event, query)) ||
             event.summary.toLowerCase().includes(query.trim().toLowerCase())),
       ),
     [cluster, query, continuingOnly, windowRange.bottom],
@@ -227,9 +290,9 @@ export default function TimePillar(p: Props) {
   const visibleCount = windowEvents.length
   const nearestEvent = useMemo(() => {
     if (visibleCount) return undefined
-    let nearest: HistoryEvent | undefined
+    let nearest: PillarEntry | undefined
     let distance = Infinity
-    for (const event of p.events) {
+    for (const event of entries) {
       const delta = Math.min(
         Math.abs(toOrdinal(event.year) - ordinal),
         Math.abs(toOrdinal(event.endYear ?? event.year) - ordinal),
@@ -240,7 +303,7 @@ export default function TimePillar(p: Props) {
       }
     }
     return nearest
-  }, [p.events, ordinal, visibleCount])
+  }, [entries, ordinal, visibleCount])
   const yFor = (ordinal: number) =>
     padding + ((windowRange.top - ordinal) / windowRange.span) * height
   const position = (y: number) => Math.max(0, Math.min(1, (y - padding) / height))
@@ -320,7 +383,7 @@ export default function TimePillar(p: Props) {
           ? previous
           : { width: bounds.width, height: bounds.height },
       )
-  })
+  }, [p.focused, p.readerCollapsed, p.selectedId])
   useLayoutEffect(() => {
     const element = stage.current
     if (!element) return
@@ -333,17 +396,19 @@ export default function TimePillar(p: Props) {
   useEffect(() => {
     const element = stage.current
     if (!element) return
+    let wheelTop: number | undefined
     const wheel = (event: WheelEvent) => {
       if ((event.target as HTMLElement).closest('[data-pillar-control]')) return
       event.preventDefault()
       pauseRef.current()
       const state = preview.current ?? rendered.current
       const dy = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1)
+      if (wheelTop === undefined || !timer.current) wheelTop = element.getBoundingClientRect().top
       const next =
         event.ctrlKey || event.metaKey
           ? zoom(
               Math.exp(Math.max(-0.4, Math.min(0.4, dy * 0.004))),
-              position(event.clientY - element.getBoundingClientRect().top),
+              position(event.clientY - wheelTop),
               state,
             )
           : continuous(
@@ -414,6 +479,7 @@ export default function TimePillar(p: Props) {
   }
   function closeModal() {
     setModal(null)
+    setCluster([])
     setError('')
     setQuery('')
     setContinuingOnly(false)
@@ -421,18 +487,17 @@ export default function TimePillar(p: Props) {
       (modalTrigger.current?.isConnected ? modalTrigger.current : optionsTrigger.current)?.focus(),
     )
   }
-  function openCluster(records: HistoryEvent[], trigger: HTMLElement) {
+  function openCluster(records: PillarEntry[], trigger: HTMLElement) {
     pauseBrowsing()
     flush()
+    setDirectoryFirstEvent(undefined)
     setCluster([...records].sort((a, b) => a.year - b.year || b.importance - a.importance))
     openPanel('cluster', trigger)
   }
   function expandCategoryRange() {
-    if (!p.allCategoryEvents.length) return
-    const first = Math.min(...p.allCategoryEvents.map((event) => toOrdinal(event.year)))
-    const last = Math.max(
-      ...p.allCategoryEvents.map((event) => toOrdinal(event.endYear ?? event.year)),
-    )
+    if (!allEntries.length) return
+    const first = Math.min(...allEntries.map((event) => toOrdinal(event.year)))
+    const last = Math.max(...allEntries.map((event) => toOrdinal(event.endYear ?? event.year)))
     pauseBrowsing()
     flush()
     p.onRange(null)
@@ -477,7 +542,7 @@ export default function TimePillar(p: Props) {
     <section
       className="time-pillar"
       aria-label="时空柱"
-      data-side={p.side}
+      data-side={layoutSide}
       data-theme={theme}
       data-focused={!!p.focused}
       data-narrow={narrow}
@@ -488,11 +553,29 @@ export default function TimePillar(p: Props) {
           '--axis': `${axis}px`,
           '--pillar-top': `${padding}px`,
           '--pillar-bottom': `${bottomPadding}px`,
-          '--scene-zoom': 1 + Math.log(MAX_SPAN / span) * 0.015,
-          '--scene-drift': `${(ordinal / MAX_SPAN) * 18}px`,
         } as CSSProperties
       }
     >
+      {era && p.lifePerson && (
+        <PersonEraBar
+          person={p.lifePerson}
+          era={era}
+          stops={lifeStops}
+          stop={p.lifeStop}
+          onFocus={(id, value, span) => {
+            pauseBrowsing()
+            flush()
+            p.onLifeFocus(id, value, span)
+          }}
+          only={lifeOnly}
+          onOnly={(value) => {
+            pauseBrowsing()
+            flush()
+            p.onLifeOnly(value)
+          }}
+          onExit={p.onExitLife}
+        />
+      )}
       <div
         ref={stage}
         className="pillar-stage"
@@ -595,17 +678,19 @@ export default function TimePillar(p: Props) {
         <div className="pillar-lanes" aria-hidden="true">
           <span>
             <i />
-            {p.side === 'china' ? '中国历史' : '世界历史'}
+            {lifeOnly ? p.lifePerson?.name : p.side === 'china' ? '中国历史' : '世界历史'}
             <small>
-              {p.side === 'china'
-                ? '历代脉络'
-                : p.region === 'all'
-                  ? '中国之外'
-                  : historyRegions[p.region as keyof typeof historyRegions]}
+              {lifeOnly
+                ? '生平纪年'
+                : p.side === 'china'
+                  ? '历代脉络'
+                  : p.region === 'all'
+                    ? '中国之外'
+                    : historyRegions[p.region as keyof typeof historyRegions]}
             </small>
           </span>
           <span>
-            {p.side === 'compare' ? (
+            {layoutSide === 'compare' ? (
               <>
                 <i />
                 中国历史<small>历代脉络</small>
@@ -615,8 +700,33 @@ export default function TimePillar(p: Props) {
             )}
           </span>
         </div>
+        {visibleCount > 0 && (
+          <button
+            className="pillar-range-link"
+            aria-haspopup="dialog"
+            aria-label={`当前范围事件，${visibleCount} 件，打开目录`}
+            data-pillar-control
+            onClick={(event) => openCluster(windowEvents, event.currentTarget)}
+          >
+            <List size={14} aria-hidden="true" />
+            当前范围 {visibleCount} 件
+          </button>
+        )}
         <div className="pillar-spine" aria-hidden="true" />
-        <PillarScenery />
+        {lifeYears
+          .filter((y) => toOrdinal(y) >= windowRange.bottom && toOrdinal(y) <= windowRange.top)
+          .map((y) => (
+            <span
+              aria-hidden="true"
+              key={y}
+              className="life-year-mark"
+              style={{ top: yFor(toOrdinal(y)) }}
+            />
+          ))}
+        <PillarScenery
+          zoom={1 + Math.log(MAX_SPAN / p.span) * 0.015}
+          drift={(toOrdinal(p.year) / MAX_SPAN) * 18}
+        />
         <svg className="pillar-lines" width="100%" height="100%" aria-hidden="true">
           {ticks.map((t) => (
             <line
@@ -639,6 +749,7 @@ export default function TimePillar(p: Props) {
                   <g
                     key={c.event.id}
                     className={`pillar-connector ${c.side}`}
+                    data-life-event={lifeOnly || lifeEvents.has(c.event.id) || undefined}
                     data-event-id={c.event.id}
                   >
                     <path
@@ -694,6 +805,7 @@ export default function TimePillar(p: Props) {
               <div
                 key={c.event.id}
                 className={`pillar-card ${c.side} ${c.event.id === activeEventId ? 'selected' : ''}`}
+                data-life-event={lifeOnly || lifeEvents.has(c.event.id) || undefined}
                 data-event-id={c.event.id}
                 data-category={c.event.category}
                 style={
@@ -718,13 +830,24 @@ export default function TimePillar(p: Props) {
                   onClick={() => {
                     pauseBrowsing()
                     flush()
-                    p.onEvent(c.event.id)
+                    openEntry(c.event)
                   }}
                   aria-label={`${c.event.title}，${formatEventDate(c.event)}`}
                   title={`${formatEventDate(c.event)} · ${c.event.title}`}
                 >
                   <span className="pillar-event-line">
-                    <time>{pillarDateLabel(c.event)}</time>
+                    <span className="pillar-date-group">
+                      <time>{pillarDateLabel(c.event)}</time>
+                      {p.lifePerson && (lifeOnly || lifeEvents.has(c.event.id)) && (
+                        <small className="life-card-name">
+                          {lifeOnly
+                            ? 'stop' in c.event
+                              ? c.event.stop.group.replace('已核对的', '')
+                              : '关联史事'
+                            : p.lifePerson.name}
+                        </small>
+                      )}
+                    </span>
                     <strong>{c.event.title}</strong>
                   </span>
                   {summaryVisible && <p>{c.event.summary}</p>}
@@ -736,10 +859,10 @@ export default function TimePillar(p: Props) {
         {!visibleCount && !cards.length && (
           <div className="pillar-empty" data-pillar-control>
             <Globe2 size={32} />
-            <h2>{p.allCategoryEvents.length ? '这段时间暂无记录' : '这个筛选暂无记录'}</h2>
+            <h2>{allEntries.length ? '这段时间暂无记录' : '这个筛选暂无记录'}</h2>
             <p>
-              {p.allCategoryEvents.length
-                ? `当前时间范围没有匹配事件，其他年代还有 ${p.allCategoryEvents.length} 件可读。`
+              {allEntries.length
+                ? `当前时间范围没有匹配事件，其他年代还有 ${allEntries.length} 件可读。`
                 : '当前地区、类别或地点组合在全部年代均无已收录事件；扩大时间范围不会增加结果。'}
             </p>
             {nearestEvent && (
@@ -750,7 +873,7 @@ export default function TimePillar(p: Props) {
                 前往附近记录：{nearestEvent.title}
               </button>
             )}
-            {p.allCategoryEvents.length ? (
+            {allEntries.length ? (
               <button data-pillar-control onClick={expandCategoryRange}>
                 展开该筛选的全部年代
               </button>
@@ -849,7 +972,10 @@ export default function TimePillar(p: Props) {
                 <input
                   type="checkbox"
                   checked={continuingOnly}
-                  onChange={(event) => setContinuingOnly(event.target.checked)}
+                  onChange={(event) => {
+                    setDirectoryFirstEvent(undefined)
+                    setContinuingOnly(event.target.checked)
+                  }}
                 />
                 只看延续中的记录 · {clusterContinuing.length}
               </label>
@@ -860,7 +986,10 @@ export default function TimePillar(p: Props) {
                 aria-label="搜索聚合事件"
                 placeholder="在这组事件中搜索"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setDirectoryFirstEvent(undefined)
+                  setQuery(e.target.value)
+                }}
               />
             </label>
             <p className="pillar-search-count" role="status">
@@ -884,24 +1013,37 @@ export default function TimePillar(p: Props) {
                 </button>
               </div>
             )}
-            <div className="pillar-cluster-list">
-              {clusterResults.map((e) => (
+            <PagedEventList
+              className="pillar-cluster-list"
+              events={clusterResults}
+              firstId={directoryFirstEvent}
+              onPage={setDirectoryFirstEvent}
+              renderEvent={(e) => (
                 <button
                   key={e.id}
+                  data-life-event={lifeOnly || lifeEvents.has(e.id) || undefined}
                   onClick={() => {
                     closeModal()
-                    p.onEvent(e.id)
+                    openEntry(e)
                   }}
                 >
                   <time>{formatEventDate(e)}</time>
                   <strong>{e.title}</strong>
                   <p>{e.summary}</p>
                   <span>
-                    {historyRegions[eventRegion(e)]} · {e.category}
+                    {'stop' in e
+                      ? e.stop.group
+                      : [
+                          historyRegions[eventRegion(e)],
+                          e.category,
+                          lifeEvents.has(e.id) && p.lifePerson?.name,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
                   </span>
                 </button>
-              ))}
-            </div>
+              )}
+            />
             <button
               className="pillar-primary"
               disabled={!clusterResults.length}
@@ -920,112 +1062,127 @@ export default function TimePillar(p: Props) {
               {query.trim() ? '查看搜索结果的时间范围' : '查看这组记录的时间范围'}
             </button>
           </>
-        ) : (
+        ) : modal === 'settings' ? (
           <div className="pillar-options">
-            <section className="pillar-filter-options" aria-label="内容筛选">
-              <div>
-                <span className="pillar-option-label">浏览方式</span>
-                <div className="pillar-browse-mode" role="group" aria-label="时空柱浏览方式">
-                  {(
-                    [
-                      ['compare', '中外对照'],
-                      ['china', '中国'],
-                      ['world', '世界'],
-                    ] as const
-                  ).map(([side, label]) => (
-                    <button
-                      key={side}
-                      aria-pressed={p.side === side}
-                      onClick={() => p.onSide(side)}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="pillar-option-grid" data-single={p.side === 'china'}>
-                {p.side !== 'china' && (
-                  <label>
-                    世界历史地区
-                    <select
-                      aria-label="世界历史地区"
-                      value={p.region}
-                      onChange={(e) => p.onRegion(e.target.value)}
-                    >
-                      <option value="all">所有地区</option>
-                      {Object.entries(historyRegions)
-                        .filter(([id]) => id !== 'china')
-                        .map(([id, label]) => (
-                          <option key={id} value={id}>
-                            {label}
+            <PillarPersonPicker
+              current={p.lifePerson}
+              onChoose={(person, nextEra) => {
+                closeModal()
+                flush()
+                p.onChoosePerson(person, nextEra)
+              }}
+            />
+            {!lifeOnly && (
+              <>
+                <section className="pillar-filter-options" aria-label="内容筛选">
+                  <div>
+                    <span className="pillar-option-label">浏览方式</span>
+                    <div className="pillar-browse-mode" role="group" aria-label="时空柱浏览方式">
+                      {(
+                        [
+                          ['compare', '中外对照'],
+                          ['china', '中国'],
+                          ['world', '世界'],
+                        ] as const
+                      ).map(([side, label]) => (
+                        <button
+                          key={side}
+                          aria-pressed={p.side === side}
+                          onClick={() => p.onSide(side)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="pillar-option-grid" data-single={p.side === 'china'}>
+                    {p.side !== 'china' && (
+                      <label>
+                        世界历史地区
+                        <select
+                          aria-label="世界历史地区"
+                          value={p.region}
+                          onChange={(e) => p.onRegion(e.target.value)}
+                        >
+                          <option value="all">所有地区</option>
+                          {Object.entries(historyRegions)
+                            .filter(([id]) => id !== 'china')
+                            .map(([id, label]) => (
+                              <option key={id} value={id}>
+                                {label}
+                              </option>
+                            ))}
+                        </select>
+                      </label>
+                    )}
+                    <label>
+                      事件类别
+                      <select
+                        aria-label="时空柱事件类别"
+                        value={p.category}
+                        onChange={(e) => p.onCategory(e.target.value as EventCategoryFilter)}
+                      >
+                        {categories.map((c) => (
+                          <option key={c} value={c}>
+                            {c === '全部' ? '全部类别' : c}
                           </option>
                         ))}
-                    </select>
-                  </label>
-                )}
-                <label>
-                  事件类别
-                  <select
-                    aria-label="时空柱事件类别"
-                    value={p.category}
-                    onChange={(e) => p.onCategory(e.target.value as EventCategoryFilter)}
+                      </select>
+                    </label>
+                  </div>
+                  <p
+                    className="pillar-category-summary"
+                    role="status"
+                    title="数量按当前地区与地点条件统计；主题可交叉归属。"
                   >
-                    {categories.map((c) => (
-                      <option key={c} value={c}>
-                        {c === '全部' ? '全部类别' : c}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <p
-                className="pillar-category-summary"
-                role="status"
-                title="数量按当前地区与地点条件统计；主题可交叉归属。"
-              >
-                {p.category === '全部' ? '全部类别' : p.category} · 当前画布 {visibleCount} 件 /
-                全部年代 {p.allCategoryEvents.length} 件
-              </p>
-              {p.category !== '全部' && (
-                <button
-                  className="pillar-text-action pillar-category-overview"
-                  disabled={!p.allCategoryEvents.length}
-                  onClick={expandCategoryRange}
-                >
-                  展开“{p.category}”的全部年代
-                </button>
-              )}
-              {(p.range || p.region !== 'all' || p.category !== '全部' || p.hasSpatialFilter) && (
-                <div className="pillar-filter-status" aria-label="已应用筛选">
-                  {p.range && (
-                    <p className="pillar-range-status">
-                      时间限制：{compactYear(p.range[0])}年—{compactYear(p.range[1])}年
-                    </p>
-                  )}
-                  {p.hasSpatialFilter && (
-                    <div className="pillar-filter-note">
-                      <p>当前还保留着地点或地图视野筛选，可能只显示少数事件。</p>
-                      <button className="pillar-reset" onClick={p.onClearSpatial}>
-                        解除地点与视野限制
-                      </button>
-                    </div>
-                  )}
-                  {(p.range || p.region !== 'all' || p.category !== '全部') && (
+                    {p.category === '全部' ? '全部类别' : p.category} · 当前画布 {visibleCount} 件 /
+                    全部年代 {allEntries.length} 件
+                  </p>
+                  {p.category !== '全部' && (
                     <button
-                      className="pillar-text-action"
-                      onClick={() => {
-                        p.onRange(null)
-                        p.onRegion('all')
-                        p.onCategory('全部')
-                        setError('')
-                      }}
+                      className="pillar-text-action pillar-category-overview"
+                      disabled={!allEntries.length}
+                      onClick={expandCategoryRange}
                     >
-                      清除时间、地区与类别筛选
+                      展开“{p.category}”的全部年代
                     </button>
                   )}
-                </div>
-              )}
-            </section>
+                  {(p.range ||
+                    p.region !== 'all' ||
+                    p.category !== '全部' ||
+                    p.hasSpatialFilter) && (
+                    <div className="pillar-filter-status" aria-label="已应用筛选">
+                      {p.range && (
+                        <p className="pillar-range-status">
+                          时间限制：{compactYear(p.range[0])}年—{compactYear(p.range[1])}年
+                        </p>
+                      )}
+                      {p.hasSpatialFilter && (
+                        <div className="pillar-filter-note">
+                          <p>当前还保留着地点或地图视野筛选，可能只显示少数事件。</p>
+                          <button className="pillar-reset" onClick={p.onClearSpatial}>
+                            解除地点与视野限制
+                          </button>
+                        </div>
+                      )}
+                      {(p.range || p.region !== 'all' || p.category !== '全部') && (
+                        <button
+                          className="pillar-text-action"
+                          onClick={() => {
+                            p.onRange(null)
+                            p.onRegion('all')
+                            p.onCategory('全部')
+                            setError('')
+                          }}
+                        >
+                          清除时间、地区与类别筛选
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </section>
+              </>
+            )}
             <section className="pillar-window-options" aria-label="当前画布">
               <p className="pillar-view-window">
                 当前视野：{compactYear(fromOrdinal(Math.round(windowRange.bottom)))}年—
@@ -1086,97 +1243,101 @@ export default function TimePillar(p: Props) {
                     </button>
                   </div>
                 </form>
-                <label>
-                  快速展开时期
-                  <select
-                    aria-label="时空柱历史时期"
-                    value=""
-                    onChange={(e) => {
-                      if (e.target.value === 'all') {
+                {!lifeOnly && (
+                  <>
+                    <label>
+                      快速展开时期
+                      <select
+                        aria-label="时空柱历史时期"
+                        value=""
+                        onChange={(e) => {
+                          if (e.target.value === 'all') {
+                            closeModal()
+                            commit({
+                              year: limited((toOrdinal(MAX_YEAR) + toOrdinal(MIN_YEAR)) / 2),
+                              span: MAX_SPAN,
+                            })
+                            return
+                          }
+                          const [a, b] = e.target.value.split(',').map(Number)
+                          if (!a || !b) return
+                          closeModal()
+                          commit({
+                            year: limited((toOrdinal(a) + toOrdinal(b)) / 2),
+                            span: clampSpan(toOrdinal(b) - toOrdinal(a)),
+                          })
+                        }}
+                      >
+                        <option value="" disabled>
+                          选择一段历史…
+                        </option>
+                        <option value="all">全部年代 · 公元前10000年—2000年</option>
+                        {[
+                          [-10000, -3000, '史前与早期聚落'],
+                          [-3000, -500, '早期文明'],
+                          [-500, 500, '古典时代'],
+                          [500, 1000, '中古世界'],
+                          [1000, 1500, '交流与变迁'],
+                          [1500, 1800, '跨洋联系'],
+                          [1800, 1912, '工业时代'],
+                          [1913, 1945, '世界大战与思想变革'],
+                          [1946, 2000, '战后世界'],
+                        ].map(([a, b, t]) => (
+                          <option value={`${a},${b}`} key={t}>
+                            {t}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault()
+                        const a = Number(rangeFrom),
+                          b = Number(rangeTo)
+                        if (
+                          !Number.isInteger(a) ||
+                          !Number.isInteger(b) ||
+                          !a ||
+                          !b ||
+                          a > b ||
+                          a < MIN_YEAR ||
+                          b > MAX_YEAR
+                        ) {
+                          setError('请填写有效的起止年份，起始年不能晚于结束年。')
+                          return
+                        }
+                        p.onRange([a, b])
                         closeModal()
                         commit({
-                          year: limited((toOrdinal(MAX_YEAR) + toOrdinal(MIN_YEAR)) / 2),
-                          span: MAX_SPAN,
+                          year: limited((toOrdinal(a) + toOrdinal(b)) / 2),
+                          span: clampSpan(toOrdinal(b) - toOrdinal(a)),
                         })
-                        return
-                      }
-                      const [a, b] = e.target.value.split(',').map(Number)
-                      if (!a || !b) return
-                      closeModal()
-                      commit({
-                        year: limited((toOrdinal(a) + toOrdinal(b)) / 2),
-                        span: clampSpan(toOrdinal(b) - toOrdinal(a)),
-                      })
-                    }}
-                  >
-                    <option value="" disabled>
-                      选择一段历史…
-                    </option>
-                    <option value="all">全部年代 · 公元前10000年—2000年</option>
-                    {[
-                      [-10000, -3000, '史前与早期聚落'],
-                      [-3000, -500, '早期文明'],
-                      [-500, 500, '古典时代'],
-                      [500, 1000, '中古世界'],
-                      [1000, 1500, '交流与变迁'],
-                      [1500, 1800, '跨洋联系'],
-                      [1800, 1912, '工业时代'],
-                      [1913, 1945, '世界大战与思想变革'],
-                      [1946, 2000, '战后世界'],
-                    ].map(([a, b, t]) => (
-                      <option value={`${a},${b}`} key={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    const a = Number(rangeFrom),
-                      b = Number(rangeTo)
-                    if (
-                      !Number.isInteger(a) ||
-                      !Number.isInteger(b) ||
-                      !a ||
-                      !b ||
-                      a > b ||
-                      a < MIN_YEAR ||
-                      b > MAX_YEAR
-                    ) {
-                      setError('请填写有效的起止年份，起始年不能晚于结束年。')
-                      return
-                    }
-                    p.onRange([a, b])
-                    closeModal()
-                    commit({
-                      year: limited((toOrdinal(a) + toOrdinal(b)) / 2),
-                      span: clampSpan(toOrdinal(b) - toOrdinal(a)),
-                    })
-                  }}
-                >
-                  <label>限定探索与自动浏览范围</label>
-                  <div className="pillar-range-row">
-                    <input
-                      aria-label="时空柱起始年份"
-                      type="number"
-                      placeholder="起始年"
-                      value={rangeFrom}
-                      onChange={(e) => setRangeFrom(e.target.value)}
-                    />
-                    <span>—</span>
-                    <input
-                      aria-label="时空柱结束年份"
-                      type="number"
-                      placeholder="结束年"
-                      value={rangeTo}
-                      onChange={(e) => setRangeTo(e.target.value)}
-                    />
-                    <button type="submit" aria-label="应用时空柱时间范围">
-                      <Check size={18} />
-                    </button>
-                  </div>
-                </form>
+                      }}
+                    >
+                      <label>限定探索与自动浏览范围</label>
+                      <div className="pillar-range-row">
+                        <input
+                          aria-label="时空柱起始年份"
+                          type="number"
+                          placeholder="起始年"
+                          value={rangeFrom}
+                          onChange={(e) => setRangeFrom(e.target.value)}
+                        />
+                        <span>—</span>
+                        <input
+                          aria-label="时空柱结束年份"
+                          type="number"
+                          placeholder="结束年"
+                          value={rangeTo}
+                          onChange={(e) => setRangeTo(e.target.value)}
+                        />
+                        <button type="submit" aria-label="应用时空柱时间范围">
+                          <Check size={18} />
+                        </button>
+                      </div>
+                    </form>
+                  </>
+                )}
                 {error && (
                   <p role="alert" className="pillar-error">
                     {error}
@@ -1262,7 +1423,7 @@ export default function TimePillar(p: Props) {
               </p>
             </details>
           </div>
-        )}
+        ) : null}
       </dialog>
     </section>
   )

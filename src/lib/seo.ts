@@ -12,6 +12,8 @@ export function breadcrumbData(path: string, title: string, siteUrl: string) {
   const relative = path.startsWith(root.pathname) ? path.slice(root.pathname.length) : path
   const group = relative.split('/')[0] as keyof typeof readingDirectories
   const items = [{ name: '山河纪', item: root.href }]
+  if (relative.split('/')[0] === 'directory')
+    items.push({ name: '浏览目录', item: new URL('directory/', root).href })
   if (readingDirectories[group]) {
     items.push({ name: readingDirectories[group], item: new URL(`${group}/`, root).href })
     if (relative.split('/').filter(Boolean).length > 1)

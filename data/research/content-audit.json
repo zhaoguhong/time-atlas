@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T15:10:17.655Z",
+  "generatedAt": "2026-11-25T04:33:02.176Z",
   "validation": {
     "allIntroductionsAndSources": true,
     "datesAndCoordinates": true,
@@ -2135,12 +2135,14 @@
       "death": -60,
       "sourceCount": 2,
       "biographyCharacters": 174,
-      "eventCount": 0,
-      "eventIds": [],
+      "eventCount": 1,
+      "eventIds": [
+        "su-wu-returns"
+      ],
       "journeyNodes": 0,
       "outsideMapRange": false,
       "outsideReadingRange": false,
-      "coverage": "no-linked-events"
+      "coverage": "one-linked-event"
     },
     {
       "id": "q197425",
@@ -13145,11 +13147,11 @@
     },
     {
       "id": "completeness-wu-lien-teh",
-      "name": "吴连德",
+      "name": "伍连德",
       "recordKind": "curated",
       "birth": 1879,
       "death": 1960,
-      "sourceCount": 1,
+      "sourceCount": 2,
       "biographyCharacters": 153,
       "eventCount": 1,
       "eventIds": [
@@ -28801,6 +28803,20 @@
       "readingCharacters": 367
     },
     {
+      "id": "su-wu-returns",
+      "title": "苏武归汉，拜典属国",
+      "year": -81,
+      "people": [
+        "q1280148"
+      ],
+      "region": "china",
+      "sourceCount": 1,
+      "placeIds": [
+        "changan"
+      ],
+      "readingCharacters": 225
+    },
+    {
       "id": "early-plus-salt-iron-debate",
       "title": "盐铁会议讨论国家经营与民生",
       "year": -81,
@@ -32721,7 +32737,7 @@
           "note": "用一则明确纪年的碑文对照室利佛逝长期的区域活动。"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 3,
       "locationNote": "坐标代表碑石出土地的巨港一带；铭文所涉行程不据此绘制。",
       "readingCharacters": 214
     },
@@ -44546,9 +44562,9 @@
       "year": 1864,
       "people": [],
       "region": "europe",
-      "sourceCount": 1,
+      "sourceCount": 3,
       "locationNote": "坐标为所述城市、战场或区域的阅读参照，不表示事件仅发生于此，也不是人物行程记录。",
-      "readingCharacters": 274
+      "readingCharacters": 263
     },
     {
       "id": "exp-em-first-international",
@@ -46646,7 +46662,7 @@
         "completeness-wu-lien-teh"
       ],
       "region": "china",
-      "sourceCount": 1,
+      "sourceCount": 2,
       "dateNote": "区间覆盖1910年冬疫情扩散至1911年防治及国际会议；后续常设机构建设另有时间过程。",
       "locationNote": "哈尔滨为防疫的重要工作中心；疫情和检疫覆盖多个地点，不能缩为一处医院。",
       "readingCharacters": 288
@@ -54278,7 +54294,9 @@
       "introductionCharacters": 189,
       "readingCharacters": 1537,
       "sourceCount": 28,
-      "eventIds": [],
+      "eventIds": [
+        "wanganshi"
+      ],
       "worldEventIds": []
     },
     {
@@ -54377,7 +54395,7 @@
       "routeIds": [],
       "introductionCharacters": 126,
       "readingCharacters": 1260,
-      "sourceCount": 13,
+      "sourceCount": 14,
       "eventIds": [
         "world-black-death",
         "category-jenner",
@@ -54605,6 +54623,7 @@
         "wugu",
         "early-plus-zhaoguo-daitian",
         "luntai",
+        "su-wu-returns",
         "early-plus-salt-iron-debate",
         "early-plus-han-huoguang",
         "early-plus-changping-granary",
@@ -56957,6 +56976,19 @@
         {
           "kind": "event",
           "id": "completeness-cultural-revolution"
+        }
+      ]
+    },
+    {
+      "url": "https://avalon.law.yale.edu/20th_century/geneva04.asp",
+      "title": "耶鲁法学院 Avalon Project · 1864年《日内瓦公约》全文",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-11-25T04:30:05.717606+00:00",
+      "sha256": "73f81ceb3b63b6b76244da0d458a3b4ae2acfe01181d8f6478eae2e5d602c911",
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-geneva-convention"
         }
       ]
     },
@@ -63465,6 +63497,32 @@
       ]
     },
     {
+      "url": "https://raw.githubusercontent.com/erc-dharma/tfc-nusantara-epigraphy/72454d8c263cc3d9c679f1d316bef3e491d13e02/xml/DHARMA_INSIDENK00159.xml",
+      "title": "Arlo Griffiths · 吉都坎武吉碑校勘本（DHARMA）",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-11-25T04:32:11.154378+00:00",
+      "sha256": "fd9555728930fac10a25ef3fafc4d5df4777e832704bf07b2e5481386387b909",
+      "references": [
+        {
+          "kind": "event",
+          "id": "kedukan-bukit-inscription"
+        }
+      ]
+    },
+    {
+      "url": "https://repositori.kemendikdasmen.go.id/7287/1/Peeradaban%20Masa%20Lalu%20Sumatera%20Selatan.pdf",
+      "title": "Wahyu R. Andhifani ·《Peradaban Masa Lalu Sumatra Selatan》",
+      "status": "request-failed",
+      "attemptedAt": "2026-11-25T04:30:24.710104+00:00",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+      "references": [
+        {
+          "kind": "event",
+          "id": "kedukan-bukit-inscription"
+        }
+      ]
+    },
+    {
       "url": "https://repositori.kemendikdasmen.go.id/9924/",
       "title": "印度尼西亚教育文化部文献库 · Nagarakertagama dan Trowulan",
       "status": "request-failed",
@@ -65972,6 +66030,19 @@
         {
           "kind": "event",
           "id": "depth-bank-france"
+        }
+      ]
+    },
+    {
+      "url": "https://www.bar.admin.ch/en/geneva-conventions",
+      "title": "瑞士联邦档案馆 · Geneva Conventions",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-11-25T04:30:06.294878+00:00",
+      "sha256": "5718e0a6c7255dffe6759cd6831ee3235c3ebd2c851a9b99eacbab91273a32ff",
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-geneva-convention"
         }
       ]
     },
@@ -75364,6 +75435,27 @@
         {
           "kind": "topic",
           "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hrbmu.edu.cn/info/1041/10751.htm",
+      "title": "哈尔滨医科大学 · 首任校长伍连德",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-11-25T04:30:06.032707+00:00",
+      "sha256": "94d727b484a557e070a1e79d3a3e533e88cf2c83139e43164b319d4e2a8b7b14",
+      "references": [
+        {
+          "kind": "event",
+          "id": "completeness-manchurian-plague"
+        },
+        {
+          "kind": "person",
+          "id": "completeness-wu-lien-teh"
+        },
+        {
+          "kind": "topic",
+          "id": "disease-medicine-public-health"
         }
       ]
     },
@@ -89758,6 +89850,10 @@
           "id": "liling-affair"
         },
         {
+          "kind": "event",
+          "id": "su-wu-returns"
+        },
+        {
           "kind": "person",
           "id": "q1280148"
         },
@@ -93834,6 +93930,145 @@
       ]
     }
   ],
+  "snapshotReviewQueue": [
+    {
+      "url": "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/traces_of_buddhism_in_sumatra_an_archaeological_perspective.pdf",
+      "sha256": "b756fdba8768afb0c5a17968cc677649d2dc02824d7e45dc8266add09db711e9",
+      "warnings": [
+        "expected-pdf"
+      ],
+      "singleSourceRecords": []
+    },
+    {
+      "url": "https://ihl-databases.icrc.org/assets/treaties/120-IHL-GC1864-EN.pdf",
+      "sha256": "f916fda1c7a23aee640f5b6fe9f832fa69562a42959c3791a717bad914a918f0",
+      "warnings": [
+        "expected-pdf",
+        "javascript-shell"
+      ],
+      "singleSourceRecords": []
+    },
+    {
+      "url": "https://iris.who.int/bitstream/handle/10665/261900/PMC2395794.pdf",
+      "sha256": "a859cc83d11508435744f1ce4fb6f39396083c22e60bea3f872887eb2dd1863f",
+      "warnings": [
+        "expected-pdf"
+      ],
+      "singleSourceRecords": []
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4291938/",
+      "sha256": "a1df3c0e9993f8e89a3731e6edef0afd73f41f7611c9c3523a45c83e7a506003",
+      "warnings": [
+        "challenge-page"
+      ],
+      "singleSourceRecords": []
+    },
+    {
+      "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Roman_Art_A_Resource_for_Educators.pdf",
+      "sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d",
+      "warnings": [
+        "expected-pdf"
+      ],
+      "singleSourceRecords": []
+    },
+    {
+      "url": "https://resources.metmuseum.org/resources/metpublications/pdf/The_Art_of_Gandhara_in_The_Metropolitan_Museum_of_Art.pdf",
+      "sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d",
+      "warnings": [
+        "expected-pdf"
+      ],
+      "singleSourceRecords": []
+    },
+    {
+      "url": "https://www.nature.com/articles/s41477-021-00962-6.pdf",
+      "sha256": "baff8272e41844e712f9210f3649c2ce25de30d48f6af2a08ae22d919e89ad5d",
+      "warnings": [
+        "expected-pdf"
+      ],
+      "singleSourceRecords": []
+    },
+    {
+      "url": "https://www.un.org/dppa/decolonization/sites/www.un.org.dppa.decolonization/files/decon_num_15-1.pdf",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": [
+        "expected-pdf"
+      ],
+      "singleSourceRecords": []
+    }
+  ],
+  "claimReviews": [
+    {
+      "kind": "person",
+      "id": "completeness-wu-lien-teh",
+      "url": "https://www.hrbmu.edu.cn/info/1041/10751.htm",
+      "reviewedOn": "2026-11-25",
+      "rawPath": "data/raw/research/68edd3329bc22f5a6f5390df.html",
+      "sha256": "94d727b484a557e070a1e79d3a3e533e88cf2c83139e43164b319d4e2a8b7b14",
+      "locator": "以“伍连德（1879—1960）”起首的生平段及1911年4月3日一段。",
+      "claim": "姓名为伍连德，生于槟榔屿；曾任奉天国际鼠疫会议主席。"
+    },
+    {
+      "kind": "event",
+      "id": "completeness-manchurian-plague",
+      "url": "https://www.hrbmu.edu.cn/info/1041/10751.htm",
+      "reviewedOn": "2026-11-25",
+      "rawPath": "data/raw/research/68edd3329bc22f5a6f5390df.html",
+      "sha256": "94d727b484a557e070a1e79d3a3e533e88cf2c83139e43164b319d4e2a8b7b14",
+      "locator": "1910年冬、1911年4月3日两段。",
+      "claim": "伍连德在1910年冬前往哈尔滨组织防疫，次年赴奉天主持会议。"
+    },
+    {
+      "kind": "event",
+      "id": "world-geneva-convention",
+      "url": "https://www.bar.admin.ch/en/geneva-conventions",
+      "reviewedOn": "2026-11-25",
+      "rawPath": "data/raw/research/de8ef9c291008b5a172b90c6.html",
+      "sha256": "5718e0a6c7255dffe6759cd6831ee3235c3ebd2c851a9b99eacbab91273a32ff",
+      "locator": "首段、末部馆藏目录 K1#1777。",
+      "claim": "首部日内瓦公约于1864年8月22日签署。"
+    },
+    {
+      "kind": "event",
+      "id": "world-geneva-convention",
+      "url": "https://avalon.law.yale.edu/20th_century/geneva04.asp",
+      "reviewedOn": "2026-11-25",
+      "rawPath": "data/raw/research/4501b00d798f0098b28cca05.html",
+      "sha256": "73f81ceb3b63b6b76244da0d458a3b4ae2acfe01181d8f6478eae2e5d602c911",
+      "locator": "卷首条约日期与第1、2、6、7条。",
+      "claim": "公约保护战地救护机构和人员，要求救治各国伤员，规定白底红十字标识；生效于1865年6月22日。"
+    },
+    {
+      "kind": "event",
+      "id": "su-wu-returns",
+      "url": "https://zh.wikisource.org/wiki/漢書/卷054",
+      "reviewedOn": "2026-11-25",
+      "rawPath": "data/raw/research/7e4c4cdf04a62af0e10b6840.html",
+      "sha256": "770669f9fce9d3f0f0646a2608ff137a76f55267fd0560499818b0a98c5bf025",
+      "locator": "苏武传“昭帝即位數年”至“武留匈奴凡十九歳”。",
+      "claim": "常惠向汉使透露苏武仍在，始元六年春苏武回到京师，获授典属国。"
+    },
+    {
+      "kind": "topic",
+      "id": "tax-money-markets",
+      "url": "https://zh.wikisource.org/wiki/宋史/卷176",
+      "reviewedOn": "2026-11-25",
+      "rawPath": "data/raw/research/df9d680b8ee6506e6314aa46.html",
+      "sha256": "6dcb9f8613d8895ee6f9dd4942f8e98c59361652a59942bf05a36c2031cb05e1",
+      "locator": "食货志“常平”，熙宁二年制置三司条例司言一段。",
+      "claim": "青苗借贷随夏秋税输纳，灾伤时准许展期，是读变法事件时可核的一项制度。"
+    },
+    {
+      "kind": "event",
+      "id": "kedukan-bukit-inscription",
+      "url": "https://raw.githubusercontent.com/erc-dharma/tfc-nusantara-epigraphy/72454d8c263cc3d9c679f1d316bef3e491d13e02/xml/DHARMA_INSIDENK00159.xml",
+      "reviewedOn": "2026-11-25",
+      "rawPath": "data/raw/research/2191e3f1b757cb3de80c0192.html",
+      "sha256": "fd9555728930fac10a25ef3fafc4d5df4777e832704bf07b2e5481386387b909",
+      "locator": "edition第1—7行、apparatus第7行。",
+      "claim": "碑铭采用塞迦历604年，记载乘舟出行及人员集结；残缺的地名有不同释读。"
+    }
+  ],
   "editorialGaps": [
     {
       "id": "chensheng",
@@ -94505,12 +94740,14 @@
       "death": -60,
       "sourceCount": 2,
       "biographyCharacters": 174,
-      "eventCount": 0,
-      "eventIds": [],
+      "eventCount": 1,
+      "eventIds": [
+        "su-wu-returns"
+      ],
       "journeyNodes": 0,
       "outsideMapRange": false,
       "outsideReadingRange": false,
-      "coverage": "no-linked-events"
+      "coverage": "one-linked-event"
     },
     {
       "id": "q197425",
@@ -103461,11 +103698,11 @@
     },
     {
       "id": "completeness-wu-lien-teh",
-      "name": "吴连德",
+      "name": "伍连德",
       "recordKind": "curated",
       "birth": 1879,
       "death": 1960,
-      "sourceCount": 1,
+      "sourceCount": 2,
       "biographyCharacters": 153,
       "eventCount": 1,
       "eventIds": [

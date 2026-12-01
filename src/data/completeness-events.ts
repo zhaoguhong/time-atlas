@@ -1,11 +1,18 @@
 import type { HistoryEvent, Person, Source } from '../types'
 
 const source = (title: string, url: string, note: string): Source => ({ title, url, note })
-const plague = source(
-  'Singapore Medical Journal · Dr Wu Lien-teh: modernising post-1911 China’s public health service',
-  'https://pmc.ncbi.nlm.nih.gov/articles/PMC4291938/',
-  '吴连德主持东北肺鼠疫防疫、隔离与1911年国际防疫会议的医学史研究。',
-)
+export const wuLienTehSources = [
+  source(
+    '哈尔滨医科大学 · 首任校长伍连德',
+    'https://www.hrbmu.edu.cn/info/1041/10751.htm',
+    '校史开篇记姓名、生卒与出生地槟榔屿。1910年冬及1911年4月3日两段分别记抵达哈尔滨、组织防疫及主持奉天会议。',
+  ),
+  source(
+    'Singapore Medical Journal · Dr Wu Lien-teh: modernising post-1911 China’s public health service',
+    'https://pmc.ncbi.nlm.nih.gov/articles/PMC4291938/',
+    '医学史论文的书目信息。本站此前保存的该入口响应为验证页；姓名和会议经过另见上列校史。',
+  ),
+]
 const thunderstorm = source(
   '国家大剧院 · 跨越世纪的经典——《雷雨》的前生今世',
   'https://www.chncpa.org/cgyl_278/yszl/wqzl/201508/t20150819_158895.shtml',
@@ -29,6 +36,39 @@ const maoSociety = source(
 
 // These records fill specific reading gaps; ranges describe processes, not precise one-day events.
 export const completenessEvents: HistoryEvent[] = [
+  {
+    id: 'su-wu-returns',
+    year: -81,
+    dateLabel: '公元前81年春',
+    title: '苏武归汉，拜典属国',
+    category: '交流',
+    region: 'china',
+    location: '长安 · 今陕西西安',
+    placeIds: ['changan'],
+    coordinates: [108.86, 34.3],
+    people: ['q1280148'],
+    importance: 3,
+    summary: '汉昭帝始元六年春，苏武从匈奴返回长安。朝廷命他拜谒汉武帝园庙，随后授以典属国之职。',
+    background: '汉与匈奴重新通使后，汉廷才有机会询问此前被扣留的使团。',
+    impact: '苏武结束使臣生涯中的长期扣留，回到汉廷任职。',
+    narrative: {
+      sections: [
+        {
+          paragraphs: [
+            '汉武帝时，苏武持节出使匈奴，因使团副使卷入事变而被扣留。到汉昭帝与匈奴议和时，汉使问起苏武，单于起初答称他已经去世。随苏武出使的常惠设法见到汉使，告知实情。汉使再次交涉，单于才承认苏武还活着。',
+            '《汉书》记载，苏武在匈奴前后十九年，始元六年春才回到京师长安，当年同行的人中，随他归来的有九人。朝廷让他拜谒武帝园庙，随后任命他为典属国。他奉武帝之命出使，归来时已是昭帝在位。',
+          ],
+        },
+      ],
+    },
+    sources: [
+      source(
+        '《汉书》卷五十四 · 苏武传',
+        'https://zh.wikisource.org/wiki/漢書/卷054',
+        '由“昭帝即位數年，匈奴與漢和親”读至“武留匈奴凡十九歳”，内记常惠相告、始元六年春至京师与拜典属国。',
+      ),
+    ],
+  },
   {
     id: 'completeness-jingzhang-railway',
     year: 1909,
@@ -75,7 +115,7 @@ export const completenessEvents: HistoryEvent[] = [
     location: '哈尔滨及东北铁路沿线',
     coordinates: [126.64, 45.76],
     summary:
-      '东北暴发严重肺鼠疫，吴连德等人组织检验、隔离和交通检疫，防疫工作随后推动常设公共卫生机构的发展。',
+      '东北暴发严重肺鼠疫，伍连德等人组织检验、隔离和交通检疫，防疫工作随后推动常设公共卫生机构的发展。',
     background: '铁路、务工和人口往来使疫情跨地区传播，地方医疗、行政与跨国协作都面临压力。',
     impact: '防疫把医学检验与人口流动管理联系起来，1911年的国际会议又推动了专业交流。',
     people: ['completeness-wu-lien-teh'],
@@ -86,13 +126,13 @@ export const completenessEvents: HistoryEvent[] = [
       sections: [
         {
           paragraphs: [
-            '1910年冬，东北的肺鼠疫沿人员流动与铁路交通扩散。病人很快死亡，医护人员也面临感染风险。吴连德到哈尔滨后进行调查和检验，判断这次疫情主要通过呼吸道传播，防治因而不能只围绕灭鼠展开。',
+            '1910年冬，东北的肺鼠疫沿人员流动与铁路交通扩散。病人很快死亡，医护人员也面临感染风险。伍连德到哈尔滨后进行调查和检验，判断这次疫情主要通过呼吸道传播，防治因而不能只围绕灭鼠展开。',
             '防疫人员隔离病人、检查往来旅客、使用防护口罩，并处理可能继续传播疾病的遗体。这些措施需要医护、地方官员、警察和居民共同配合，也引起出行、丧葬与生活上的困难。1911年疫情得到控制后，奉天召开国际鼠疫会议，检验和防疫经验获得讨论。东北防疫此后进一步走向常设机构，公共卫生逐渐成为持续的行政与医学工作。',
           ],
         },
       ],
     },
-    sources: [plague],
+    sources: wuLienTehSources,
   },
   {
     id: 'completeness-thunderstorm',
@@ -989,7 +1029,8 @@ export const completenessEvents: HistoryEvent[] = [
 export const completenessPeople: Person[] = [
   {
     id: 'completeness-wu-lien-teh',
-    name: '吴连德',
+    name: '伍连德',
+    aliases: ['Wu Lien-teh'],
     birth: 1879,
     death: 1960,
     role: '医者、公共卫生组织者',
@@ -997,8 +1038,8 @@ export const completenessPeople: Person[] = [
     recordKind: 'curated',
     summary: '主持东北肺鼠疫防治，并推动近代公共卫生机构建设的医学工作者。',
     biography:
-      '吴连德出生于槟榔屿，受过英国医学教育。1910年东北发生严重肺鼠疫后，他前往哈尔滨调查，以医学检验判断传播方式，组织隔离、检疫和防护措施。1911年的国际鼠疫会议促进不同国家医务人员交流，之后他继续参与防疫机构与公共卫生工作。他的经历显示，医学实践既需要实验与临床知识，也依赖行政协调、公众合作和持续组织。',
-    sources: [plague],
+      '伍连德出生于槟榔屿，受过英国医学教育。1910年东北发生严重肺鼠疫后，他前往哈尔滨调查，以医学检验判断传播方式，组织隔离、检疫和防护措施。1911年的国际鼠疫会议促进不同国家医务人员交流，之后他继续参与防疫机构与公共卫生工作。他的经历显示，医学实践既需要实验与临床知识，也依赖行政协调、公众合作和持续组织。',
+    sources: wuLienTehSources,
   },
   {
     id: 'completeness-cao-yu',

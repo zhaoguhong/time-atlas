@@ -108,17 +108,33 @@ for (const viewport of [
       await page.goto(`/topics/${articleSlugs[article.id]}/`)
       const overview = page.locator('.topic-route-overview')
       await overview.scrollIntoViewIfNeeded()
-      await expect(overview.locator('.topic-route-visibility')).toHaveAttribute(
-        'aria-expanded',
-        'false',
-      )
-      await expect(overview.locator('canvas')).toHaveCount(0)
-      await overview.getByRole('button', { name: '展开路线总览' }).click()
+      if (article.id !== 'silk-road') {
+        await expect(overview.locator('.topic-route-visibility')).toHaveAttribute(
+          'aria-expanded',
+          'false',
+        )
+        await expect(overview.locator('canvas')).toHaveCount(0)
+        await overview.getByRole('button', { name: '展开路线总览' }).click()
+      }
       await expect(overview.locator('.topic-route-map')).toHaveAttribute('data-ready', 'true')
       await expect(overview.locator('.topic-route-visibility')).toHaveAttribute(
         'aria-expanded',
         'true',
       )
+      if (article.id === 'silk-road') {
+        const map = overview.locator('.topic-route-map')
+        const landStop = map.locator('.route-marker[data-route-id="silk-north"]').first()
+        await expect(landStop).toBeVisible()
+        await expect(overview.locator('.topic-route-legend button')).toHaveCount(2)
+        await overview.getByRole('button', { name: '印度洋', exact: true }).click()
+        await expect(landStop).toBeHidden()
+        await expect(
+          map.locator('.route-marker[data-route-id="zheng-seventh"]').first(),
+        ).toBeVisible()
+        await expect(overview.locator('.topic-route-legend button')).toHaveCount(2)
+        await overview.getByRole('button', { name: '全部路线', exact: true }).click()
+        await expect(landStop).toBeVisible()
+      }
       await expect(overview.locator('.topic-route-legend button')).toHaveCount(article.routes)
       await expect(page.getByRole('dialog')).toHaveCount(0)
       await expect(page.locator('.map-canvas, .pillar-stage')).toHaveCount(0)
@@ -143,7 +159,6 @@ for (const viewport of [
     )
     const overview = page.locator('.topic-route-overview')
     await overview.scrollIntoViewIfNeeded()
-    await overview.getByRole('button', { name: '展开路线总览' }).click()
     await expect(overview.locator('.topic-route-map')).toHaveAttribute('data-ready', 'true')
     const address = page.url()
     const state = mapViewState(page)
@@ -249,4 +264,62 @@ test('从完整索引进入史事后可暂停、继续并在末章停止播放',
   await expect(page).toHaveURL(`/events/${eventSlugs[last!]}/`)
   await page.getByRole('button', { name: '专题导读与目录', exact: true }).click()
   await expect(page.locator('.topic-related-events details')).toHaveAttribute('open', '')
+})
+
+test('refreshed event returns to its source article with matching content and bookmarks', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (url: string) => sessionStorage.setItem('copied-link', url) },
+    }),
+  )
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/topics/silk-road/')
+  const chapter = page.locator('.topic-event-link[data-event-id="zhangqian"]')
+  await chapter.click()
+  await expect(page.locator('.event-detail h2')).toHaveText('张骞第一次出使西域')
+  await page.reload()
+  const resume = page.getByRole('link', { name: '返回原专题', exact: true })
+  await expect(resume).toHaveAttribute('href', '/topics/silk-road/')
+  await expect(page.locator('canvas')).toHaveCount(0)
+  await page.goBack()
+  await expect(page).toHaveURL('/topics/silk-road/')
+  await expect(page.locator('.topic-introduction h2')).toContainText('丝绸之路')
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+    'href',
+    /\/topics\/silk-road\/$/,
+  )
+  await expect(chapter).toBeInViewport()
+  await page.getByRole('button', { name: '收藏专题', exact: true }).click()
+  const stored = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem('time-atlas:v1')!).bookmarks)
+  await expect.poll(stored).toContain('topic:silk-road')
+  expect(await stored()).not.toContain('event:zhangqian')
+  await page.getByRole('button', { name: '分享专题', exact: true }).click()
+  await expect
+    .poll(() => page.evaluate(() => sessionStorage.getItem('copied-link')))
+    .toBe(new URL('/topics/silk-road/', baseURL).href)
+  await page.goForward()
+  await expect(page.locator('.reader-body h1')).toHaveText('张骞第一次出使西域')
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+    'href',
+    /\/events\/zhangqian\/$/,
+  )
+  await page.getByRole('button', { name: '分享', exact: true }).click()
+  await expect
+    .poll(() => page.evaluate(() => sessionStorage.getItem('copied-link')))
+    .toBe(new URL('/events/zhangqian/', baseURL).href)
+  await resume.click()
+  await expect(chapter).toBeInViewport()
+
+  const fresh = await context.newPage()
+  await fresh.goto('/events/zhangqian/')
+  await expect(fresh.locator('.reader-body h1')).toHaveText('张骞第一次出使西域')
+  await expect(fresh.getByRole('link', { name: '返回原专题', exact: true })).toHaveCount(0)
+  await fresh.close()
 })

@@ -29,6 +29,8 @@ Made with **Natural Earth**. Primary authors **Tom Patterson and Nathaniel Vaugh
 
 Natural Earth map data is in the public domain. Time Atlas simplifies the global land and water layers and extracts the main islands of Taiwan and Hainan and selected Penghu land polygons from the 1:10m land layer. These layers provide present-day physical geography for reference.
 
+Silk Road maps also use Natural Earth’s public-domain [Cross-blended Hypsometric Tints with Shaded Relief and Water](https://www.naturalearthdata.com/downloads/10m-cross-blend-hypso/10m-cross-blended-hypso-with-shaded-relief-and-water/). Time Atlas reprojects this raster to Web Mercator, resamples it and encodes local WebP tiles. Selected Chinese landform labels are placed at representative points from `ne_10m_geography_regions_polys` at the vector revision above.
+
 ## Historical reading references
 
 Editorial Chinese introductions of events, dynasties and people are project-authored drafts, including the individual backgrounds in `src/data/backgrounds.ts` and period learning guides in `src/data/learning.ts`. Reference links are supplied within each record in `src/data/content.ts`; they are not automatically imported article text. These drafts still require source-by-source historical review. Linked pages, editions, translations and images retain their respective rights. Reference-page images are not bundled unless separately catalogued and licensed, as with the Museum Open Access figures documented below.

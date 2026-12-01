@@ -69,7 +69,7 @@ for (const [width, height] of [
     ).toBeVisible()
     await page.keyboard.press('Escape')
     const overview = page.locator('.topic-route-overview')
-    await openOverview(overview)
+    await overview.scrollIntoViewIfNeeded()
     await expect(overview.locator('.topic-route-map')).toHaveAttribute('data-ready', 'true')
     await page.evaluate(() => {
       document.documentElement.dataset.colorMode = 'dark'
@@ -153,7 +153,7 @@ test('郑和航次切换与地图失败后继续阅读、恢复', async ({ page 
   )
   await expect(page.getByRole('region', { name: '专题讲解' })).toContainText('1433年以后')
   await expect(page).toHaveURL(/\/topics\/silk-road\/$/)
-  await openOverview(page.locator('.topic-route-overview'))
+  await page.locator('.topic-route-overview').scrollIntoViewIfNeeded()
   await expect(page.locator('.topic-route-overview .topic-route-map')).toHaveAttribute(
     'data-ready',
     'true',
@@ -204,7 +204,7 @@ test('路线总览失败时保留文章和路线入口，并可重试', async ({
   await page.route('**/data/land.geojson', (route) => route.abort())
   await page.goto('/topics/silk-road/')
   const overview = page.locator('.topic-route-overview')
-  await openOverview(overview)
+  await overview.scrollIntoViewIfNeeded()
   await expect(overview.getByRole('status')).toContainText('地图暂时无法载入')
   await expect(page.getByRole('region', { name: '专题讲解' })).toContainText(
     '汉朝向西，先要解决下一站的粮与水',

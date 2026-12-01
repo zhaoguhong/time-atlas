@@ -54,6 +54,16 @@ def now():
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
+def public_resolved_url(url):
+    parts = urllib.parse.urlsplit(url)
+    keys = {key.casefold() for key, _ in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)}
+    signed = keys.intersection({"signature", "sig", "token", "access_token", "api_key",
+                                "apikey", "key-pair-id", "x-amz-signature", "x-goog-signature"})
+    if signed or parts.username is not None:
+        return urllib.parse.urlunsplit((parts.scheme, parts.netloc.rsplit("@", 1)[-1], parts.path, "", ""))
+    return url
+
+
 def read_response(response, deadline):
     # urllib's timeout is per socket operation. A slowly streamed body can
     # keep a single read() alive indefinitely.
@@ -97,7 +107,7 @@ def collect(source, previous, attempts=3, timeout=35):
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 charset = response.headers.get_content_charset() or "utf-8"
                 content_type = response.headers.get_content_type()
-                resolved = response.url
+                resolved = public_resolved_url(response.url)
                 status = response.status
                 data = read_response(response, deadline)
             if content_type == "application/pdf":

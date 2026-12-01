@@ -523,7 +523,7 @@ export const worldMilestoneEvents: HistoryEvent[] = [
       {
         title: 'International Committee of the Red Cross · Geneva Convention, 22 August 1864',
         url: 'https://ihl-databases.icrc.org/assets/treaties/120-IHL-GC1864-EN.pdf',
-        note: '1864年公约正文，第1—6条及签署日期；不以其代替后续版本。',
+        note: '红十字国际委员会旧文件入口。本站留存的响应为网页外壳，条文可在耶鲁法学院所录公约全文中核对。',
       },
     ],
   }),

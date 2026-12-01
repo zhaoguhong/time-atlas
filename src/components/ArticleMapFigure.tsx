@@ -8,11 +8,13 @@ import CanvasBoundary from './CanvasBoundary'
 import '../topic-inline-map.css'
 const TopicInlineMap = lazy(() => import('./TopicInlineMap'))
 
-/** Create a canvas only on request and release it when the reader moves away. */
+/** Keep expanded figures mounted only near the reader or in the dialog. */
 export default function ArticleMapFigure({
   map,
   eventById,
+  silkRoad,
 }: {
+  silkRoad: boolean
   map: ArticleMap
   eventById: ReadonlyMap<string, TopicEvent>
 }) {
@@ -29,7 +31,7 @@ export default function ArticleMapFigure({
     return element
   })
   const [near, setNear] = useState(false)
-  const [collapsed, setCollapsed] = useState(true)
+  const [collapsed, setCollapsed] = useState(!silkRoad)
   const [enlarged, setEnlarged] = useState(false)
   const [inlineHeight, setInlineHeight] = useState(450)
   // Move the existing map rather than creating another WebGL context. Its camera,
@@ -60,15 +62,15 @@ export default function ArticleMapFigure({
       (entries) => {
         setNear(entries.some((entry) => entry.isIntersecting))
       },
-      { rootMargin: '240px' },
+      { rootMargin: silkRoad ? '0px' : '240px' },
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [])
+  }, [silkRoad])
   const placeholder = (
     <div className="topic-map-placeholder" role="status">
       <strong>{map.title}</strong>
-      <span>{formatYear(map.year)} · 展开后查看交互地图</span>
+      <span>{formatYear(map.year)} · 正在载入地图…</span>
       <p>{map.caption}</p>
     </div>
   )
@@ -109,7 +111,12 @@ export default function ArticleMapFigure({
             }}
           >
             <Suspense fallback={placeholder}>
-              <TopicInlineMap map={map} eventById={eventById} expanded={enlarged} />
+              <TopicInlineMap
+                silkRoad={silkRoad}
+                map={map}
+                eventById={eventById}
+                expanded={enlarged}
+              />
             </Suspense>
           </CanvasBoundary>,
           mapHost,

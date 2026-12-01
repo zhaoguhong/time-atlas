@@ -1,3 +1,5 @@
+import { personEra, personEraStops, personEraUrl } from './lib/person-era'
+import { searchYear } from './lib/year-search'
 import { breadcrumbData } from './lib/seo'
 import { mapUrl } from './lib/map-url'
 import { useRecordPosition } from './hooks/use-record-position'
@@ -100,7 +102,7 @@ import JourneyPanel from './components/JourneyPanel'
 import DynastyPanel, { DynastyIntroduction } from './components/DynastyPanel'
 import ReadingText from './components/ReadingText'
 import PersonFurtherReading from './components/PersonFurtherReading'
-import TopicPanel from './components/TopicPanel'
+import WorkspaceTopicPanel from './components/WorkspaceTopicPanel'
 import AtlasNavigation from './components/AtlasNavigation'
 import type { TopicAction } from './lib/topic-action'
 import { topicRouteById } from './data/topic-routes'
@@ -108,6 +110,7 @@ import TopicDirectory from './components/TopicDirectory'
 import PlacePanel from './components/PlacePanel'
 import ComparisonPanel from './components/ComparisonPanel'
 import ExplorationFilters from './components/ExplorationFilters'
+import PagedEventList from './components/PagedEventList'
 import {
   places,
   placeById,
@@ -175,6 +178,9 @@ import {
   formatYear,
   fromOrdinal,
   lifeDates,
+  formatSourceRange,
+  referenceDescription,
+  type ReferenceCoverage,
   MAX_YEAR,
   TERRITORY_MAX_YEAR,
   MIN_YEAR,
@@ -220,6 +226,9 @@ function initialState() {
   const preferences = { ...readPreferences() },
     hash = parseHash(contextHash)
   const view = parseViewParams(contextHash)
+  const lifePerson = view.visualization === 'pillar' ? personById.get(view.lifeId ?? '') : undefined
+  const era = lifePerson && personEra(lifePerson, journeyByPerson.get(lifePerson.id))
+  if (era && !new URLSearchParams(contextHash.slice(1)).has('span')) view.pillarSpan = era.span
   if (window.location.pathname === topicDirectoryUrl) view.mode = 'tours'
   let selection: Selection | null = recordFromPath(window.location.pathname)
   const entry = window.history.state?.timeAtlas
@@ -244,6 +253,7 @@ function initialState() {
   }
   let year =
     hash.year ??
+    era?.year ??
     (selection?.type === 'event' ? eventById.get(selection.id)!.year : preferences.year)
   if (selection?.type === 'dynasty' && hash.year === undefined) {
     const dynasty = dynastyById.get(selection.id) ?? worldPolityById.get(selection.id)!
@@ -309,6 +319,20 @@ function initialState() {
     contextHash,
     freshHome,
     recordView,
+    sidebarView:
+      window.location.pathname === siteBase &&
+      !selection &&
+      !articleId &&
+      !topic &&
+      view.visualization === 'pillar' &&
+      (!view.mode || view.mode === 'events') &&
+      saved?.visualization === 'pillar' &&
+      saved.mode === 'events' &&
+      !saved.selection &&
+      saved.year === year
+        ? saved
+        : undefined,
+    lifeId: era ? view.lifeId : null,
     view,
     year: view.visualization === 'pillar' ? clampPillarYear(year) : clampYear(year),
     selection,
@@ -371,6 +395,28 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const [visualization, setVisualization] = useState<'map' | 'pillar'>(initial.view.visualization)
   const [pillarSide, setPillarSide] = useState<PillarSide>(initial.view.pillarSide)
   const [pillarRegion, setPillarRegion] = useState(initial.view.pillarRegion)
+  const [lifeId, setLifeId] = useState(initial.lifeId)
+  const [lifeStop, setLifeStop] = useState(initial.view.lifeStop)
+  const lifePerson = personById.get(lifeId ?? '')
+  const [lifeOnly, setLifeOnly] = useState(!!initial.lifeId && initial.view.lifeOnly)
+  const era = useMemo(
+    () => lifePerson && personEra(lifePerson, journeyByPerson.get(lifePerson.id)),
+    [lifePerson],
+  )
+  const lifeStops = useMemo(
+    () =>
+      lifePerson && era
+        ? personEraStops(lifePerson, era, journeyByPerson.get(lifePerson.id), events)
+        : [],
+    [lifePerson, era],
+  )
+  const lifeEvents = useMemo(
+    () =>
+      new Set(
+        lifeStops.filter((stop) => stop.group === '关联史事').map((stop) => stop.key.slice(6)),
+      ),
+    [lifeStops],
+  )
   const [pillarSpan, setPillarSpan] = useState(initial.view.pillarSpan)
   const [selection, setSelection] = useState<Selection | null>(initial.selection)
   const [mode, setMode] = useState<PanelMode>(
@@ -414,6 +460,15 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const [compareYear, setCompareYear] = useState<number | null>(initial.compare)
   const [compareDraft, setCompareDraft] = useState(String(initial.compare ?? 220))
   const [compareError, setCompareError] = useState('')
+  const [referenceLayer, setReferenceLayer] = useState<{
+    year: number
+    coverage: ReferenceCoverage
+  } | null>(null)
+  const onReferenceCoverage = useCallback((year: number, coverage: ReferenceCoverage) => {
+    setReferenceLayer((last) =>
+      last?.year === year && last.coverage === coverage ? last : { year, coverage },
+    )
+  }, [])
   const [trailPerson, setTrailPerson] = useState<string | null>(initial.trail)
   const [trailPoint, setTrailPoint] = useState<string | null>(initial.point)
   const [showFutureJourney, setShowFutureJourney] = useState(initial.future)
@@ -422,6 +477,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const [peopleQuery, setPeopleQuery] = useState('')
   const [peopleDepth, setPeopleDepth] = useState<'all' | 'reading' | 'journey'>('all')
   const [peopleLimit, setPeopleLimit] = useState(80)
+  const [sidebarFirstEvent, setSidebarFirstEvent] = useState(initial.sidebarView?.sidebarFirstEvent)
   const [dynastyRange, setDynastyRange] = useState<'period' | 'all'>('period')
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
@@ -479,7 +535,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const searchRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
-  const pendingScroll = useRef<number | null>(null)
+  const pendingScroll = useRef<number | null>(initial.sidebarView?.scrollTop ?? null)
   const changeMobileView = useCallback((view: 'map' | 'split' | 'reading') => {
     setMobileView(view)
     if (view === 'reading') setPlaying(false)
@@ -490,6 +546,9 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     pillarSide,
     pillarRegion,
     pillarSpan,
+    lifeId,
+    lifeOnly,
+    lifeStop,
     selection,
     mode,
     year,
@@ -513,6 +572,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     peopleQuery,
     peopleDepth,
     peopleLimit,
+    sidebarFirstEvent,
     dynastyRange,
     query,
     playbackMode,
@@ -531,6 +591,9 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setVisualization(previous.visualization ?? 'map')
     setPillarSide(previous.pillarSide ?? 'compare')
     setPillarRegion(previous.pillarRegion ?? 'all')
+    setLifeId(previous.lifeId ?? null)
+    setLifeOnly(!!previous.lifeId && !!previous.lifeOnly)
+    setLifeStop(previous.lifeStop ?? '')
     setPillarSpan(previous.pillarSpan ?? 600)
     setScope(previous.scope)
     setCategory(previous.category)
@@ -560,6 +623,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setPeopleQuery(previous.peopleQuery)
     setPeopleDepth(previous.peopleDepth)
     setPeopleLimit(previous.peopleLimit)
+    setSidebarFirstEvent(previous.sidebarFirstEvent)
     setDynastyRange(previous.dynastyRange)
     setQuery(previous.query)
     setPlaybackMode(previous.playbackMode)
@@ -585,6 +649,14 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   )
   const topicReading =
     topicEntrySelected && (!!readingArticle || (!selection && !tour && mode === 'tours'))
+  const referenceCoverage =
+    visualization !== 'map' || topicReading || !canvasEnabled
+      ? 'inactive'
+      : referenceLayer?.year === compareYear
+        ? referenceLayer.coverage
+        : 'loading'
+  const referenceNote =
+    compareYear === null ? '' : referenceDescription(compareYear, referenceCoverage)
   const period = periodAt(year)
   // Side and world-region choices belong to the pillar. Map browsing always
   // includes both China and the rest of the world, even after a shared link.
@@ -616,13 +688,25 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   }
   const allCategoryEvents = useMemo(
     () =>
-      filterExploration(events, { ...exploration, range: null }).filter(
-        (event) =>
-          (visualization === 'pillar' || event.year <= MAX_YEAR) &&
-          matchesEventCategory(event, category) &&
-          pillarMatches(event, historySide, historyRegion),
-      ),
-    [exploration.place, exploration.bounds, category, historySide, historyRegion, visualization],
+      lifePerson && lifeOnly && visualization === 'pillar'
+        ? events.filter((event) => lifeEvents.has(event.id))
+        : filterExploration(events, { ...exploration, range: null }).filter(
+            (event) =>
+              (visualization === 'pillar' || event.year <= MAX_YEAR) &&
+              matchesEventCategory(event, category) &&
+              pillarMatches(event, historySide, historyRegion),
+          ),
+    [
+      exploration.place,
+      exploration.bounds,
+      category,
+      historySide,
+      historyRegion,
+      visualization,
+      lifePerson,
+      lifeOnly,
+      lifeEvents,
+    ],
   )
   const explorationEvents = useMemo(
     () =>
@@ -724,6 +808,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     [selectedEventIndex],
   )
   const selectedPerson = personReading.record ?? selectedPersonIndex
+  const selectedEra =
+    selectedPerson && personEra(selectedPerson, journeyByPerson.get(selectedPerson.id))
   const liveEvent = liveEventReading.record ?? currentYearEvents[0]
   const selectedPolity =
     year <= TERRITORY_MAX_YEAR && selection?.type === 'polity'
@@ -754,9 +840,13 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     const namesMatch = (names: string[]) =>
       names.some((name) => normalizeSearchText(name).includes(text))
     if (!text) return []
+    const date = searchYear(query)
     return [
       ...events.flatMap((event) => {
-        const match = eventSearchMatch(event, query, personById)
+        const match =
+          date && event.year === date.year
+            ? { rank: 1, reason: date.reign }
+            : eventSearchMatch(event, query, personById)
         return match
           ? [
               {
@@ -816,17 +906,14 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
           sub: `${topic.subject ?? '历史专题'} · 文章`,
           rank: exact([topic.name]) ? 0 : namesMatch([topic.name]) ? 1 : 5,
         })),
-      ...(/^-?\d+$/.test(text) &&
-      Number(text) !== 0 &&
-      Number(text) >= MIN_YEAR &&
-      Number(text) <= PILLAR_MAX_YEAR
+      ...(date
         ? [
             {
               type: 'year' as const,
-              id: text,
-              title: `前往${formatYear(Number(text))}`,
-              sub: '切换观察年份',
-              rank: 0,
+              id: String(date.year),
+              title: `前往${formatYear(date.year)}`,
+              sub: date.reign ?? '切换观察年份',
+              rank: -1,
             },
           ]
         : []),
@@ -841,6 +928,9 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     else if (result.type === 'topic') startTour(result.id)
     else {
       rememberView()
+      setArticleId(null)
+      setLifeId(null)
+      setLifeStop('')
       changeYear(Number(result.id))
       setMode('events')
     }
@@ -983,16 +1073,30 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setMobileView((view) => (view === 'reading' ? 'split' : view))
       return
     }
+    const observation = navigation.previous
     rememberView()
     setPlaying(false)
     setScope(readScopePreferences(initial.preferences.scope)[value])
     setVisualization(value)
     if (value === 'map') {
+      setLifeId(null)
       setYear(clampYear(year))
       setExploration((old) =>
         old.range && old.range[1] > MAX_YEAR ? { ...old, range: null } : old,
       )
       if (year > MAX_YEAR) setToast(`地图已切回${MAX_YEAR}年供地点参考，现代事件仍可继续阅读。`)
+    } else if (
+      observation?.visualization === 'pillar' &&
+      (observation.year > MAX_YEAR ||
+        (observation.exploration.range?.[1] ?? MAX_YEAR) > MAX_YEAR) &&
+      year === clampYear(observation.year) &&
+      selection?.type === observation.selection?.type &&
+      selection?.id === observation.selection?.id
+    ) {
+      setYear(observation.year)
+      if (!exploration.range && observation.exploration.range) {
+        setExploration({ ...exploration, range: observation.exploration.range })
+      }
     } else if (value === 'pillar' && selection?.type === 'event') {
       const selected = eventById.get(selection.id)
       if (selected && selected.year > MAX_YEAR) setYear(selected.year)
@@ -1052,7 +1156,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setYear(focusedYear)
       setTourState(null)
       setMode('people')
-      setFocus({ region: 'china', token: Date.now() })
+      setFocus(null)
     }
     if (!backTo || trailPerson !== id) {
       setTrailPerson(null)
@@ -1265,6 +1369,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setTopicEntrySelected(true)
     rememberView()
     setScope(readScopePreferences(initial.preferences.scope).map)
+    setLifeId(null)
     setVisualization('map')
     setExploration(emptyExploration)
     setMobileView('reading')
@@ -1322,6 +1427,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setSelection(null)
     setTourState({ id: guide.id, step: -1 })
     setTopicEntrySelected(false)
+    setLifeId(null)
     setVisualization('map')
     setYear(clampYear(year))
     setScope(readScopePreferences(initial.preferences.scope).map)
@@ -1335,6 +1441,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setMobileView('split')
   }
   function goHome() {
+    setLifeId(null)
     setCanvasEnabled(true)
     navigateMode('events')
     setFocus({ region: 'china', token: Date.now() })
@@ -1467,6 +1574,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setCanvasEnabled(true)
     rememberView()
     setScope(readScopePreferences(initial.preferences.scope).map)
+    setLifeId(null)
     setVisualization('map')
     setMobileView('split')
     const journey = journeyByPerson.get(id)
@@ -1598,6 +1706,9 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     const params = new URLSearchParams({ year: String(year), scope })
     if (visualization === 'pillar') {
       params.set('visual', 'pillar')
+      if (lifeId) params.set('life', lifeId)
+      if (lifeId && lifeOnly) params.set('lifeView', 'person')
+      if (lifeId && lifeStop) params.set('lifeStop', lifeStop)
       params.set('side', pillarSide)
       params.set('region', pillarRegion)
       params.set('span', String(Math.round(pillarSpan * 100) / 100))
@@ -1664,6 +1775,9 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     pillarSide,
     pillarRegion,
     pillarSpan,
+    lifeId,
+    lifeOnly,
+    lifeStop,
     selection,
     camera,
     scope,
@@ -1808,6 +1922,9 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setVisualization(next.view.visualization)
       setPillarSide(next.view.pillarSide)
       setPillarRegion(next.view.pillarRegion)
+      setLifeId(next.lifeId)
+      setLifeOnly(!!next.lifeId && next.view.lifeOnly)
+      setLifeStop(next.view.lifeStop)
       setPillarSpan(next.view.pillarSpan)
       setScope(next.scope)
       setCompareYear(next.compare)
@@ -2170,10 +2287,22 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     </button>
   )
 
+  function focusLifeStop(id: string, value: number, span: number) {
+    if (selection) rememberView()
+    setSelection(null)
+    setMode('events')
+    setLifeStop(id)
+    setYear(value)
+    setPillarSpan(span)
+    setPlaying(false)
+    setPlaybackReading(false)
+  }
+
   function eventCard(event: HistoryEvent) {
     return (
       <a
         className="event-card"
+        data-life-event={(lifePerson && lifeEvents.has(event.id)) || undefined}
         href={eventUrl(event.id)}
         key={event.id}
         onClick={(click) => {
@@ -2187,6 +2316,9 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
             <span style={{ background: categoryColors[event.category] }} />
             {event.category}
           </span>
+          {lifePerson && lifeEvents.has(event.id) && (
+            <span className="life-card-name">{lifePerson.name}</span>
+          )}
           <span>{formatEventDate(event)}</span>
           <span className={`event-relation ${event.year > year ? 'future' : ''}`}>
             {eventDateRelation(event, year)}
@@ -2240,6 +2372,9 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         break
       case 'event':
         openTopicEvent(action.id)
+        break
+      case 'journey':
+        startTrail(action.id)
         break
       case 'resume':
         if (readingArticle?.guideId) resumeTopic(readingArticle.guideId)
@@ -2296,7 +2431,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
             aria-activedescendant={
               searchOpen && searchIndex >= 0 ? `history-search-${searchIndex}` : undefined
             }
-            placeholder="寻找事件、人物、地名…"
+            placeholder="搜人物、地名、年份或年号…"
             aria-label="搜索历史事件、人物或地名"
             value={query}
             onChange={(event) => {
@@ -2574,6 +2709,47 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
               >
                 {visualization === 'pillar' ? (
                   <TimePillar
+                    lifePerson={lifePerson}
+                    lifeStop={lifeStop}
+                    era={era}
+                    lifeStops={lifeStops}
+                    lifeEvents={lifeEvents}
+                    lifeOnly={lifeOnly && !!lifePerson}
+                    onLifeOnly={(value) => {
+                      if (lifeOnly === value) return
+                      rememberView()
+                      setPlaying(false)
+                      setPlaybackReading(false)
+                      setSelection(null)
+                      setMode('events')
+                      setLifeOnly(value)
+                    }}
+                    onChoosePerson={(person, nextEra) => {
+                      rememberView()
+                      setPlaying(false)
+                      setPlaybackReading(false)
+                      setTourState(null)
+                      setArticleId(null)
+                      setTrailPerson(null)
+                      setSelection(null)
+                      setMode('events')
+                      setScope('period')
+                      setCategory('全部')
+                      setExploration(emptyExploration)
+                      setPillarSide('compare')
+                      setPillarRegion('all')
+                      setYear(nextEra.year)
+                      setPillarSpan(nextEra.span)
+                      setLifeStop('')
+                      if (!lifePerson) setLifeOnly(false)
+                      setLifeId(person.id)
+                    }}
+                    onLifeFocus={focusLifeStop}
+                    onExitLife={() => {
+                      rememberView()
+                      setLifeId(null)
+                      setPlaying(false)
+                    }}
                     focused={focusMode}
                     year={year}
                     span={pillarSpan}
@@ -2591,6 +2767,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                     playing={playing}
                     range={exploration.range}
                     onNavigate={(value, span) => {
+                      setLifeStop('')
                       setYear(clampPillarYear(value))
                       setPillarSpan(span)
                       setPlaying(false)
@@ -2598,6 +2775,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                     }}
                     onPause={() => setPlaying(false)}
                     onBrowseStart={() => {
+                      setLifeStop('')
                       setTourState(null)
                       setTrailPerson(null)
                       setPlaying(true)
@@ -2625,7 +2803,10 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                       setExploration((old) => ({ ...old, range }))
                       setPlaying(false)
                     }}
-                    onEvent={(id) => openEvent(id, false, false, true)}
+                    onEvent={(id) => {
+                      openEvent(id, false, false, true)
+                      if (lifePerson && lifeEvents.has(id)) setLifeStop('event:' + id)
+                    }}
                     readerCollapsed={readerCollapsed}
                     onToggleReader={() => {
                       setReaderCollapsed(false)
@@ -2650,6 +2831,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                     onSelect={selectMap}
                     onPolities={onPolities}
                     onLoadState={setMapLoadState}
+                    onReferenceCoverage={onReferenceCoverage}
                     onBounds={setMapBounds}
                     onCamera={onCamera}
                     compareYear={compareYear}
@@ -2692,7 +2874,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                   当前 {compactYear(year)}年
                 </span>
                 <label>
-                  {compareYear <= TERRITORY_MAX_YEAR && <i className="reference-key" />}
+                  {referenceCoverage === 'visible' && <i className="reference-key" />}
                   参考{' '}
                   <input
                     type="number"
@@ -2711,10 +2893,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                 </button>
               </form>
               <p>
-                {compareYear <= TERRITORY_MAX_YEAR
-                  ? `蓝色虚线表示${formatYear(compareYear)}的疆域记录`
-                  : `${compareYear}年疆界待补，可对照两年间的事件`}{' '}
-                · {worldBrowsing ? worldPeriodAt(compareYear).name : periodAt(compareYear).name}
+                {referenceNote} ·{' '}
+                {worldBrowsing ? worldPeriodAt(compareYear).name : periodAt(compareYear).name}
               </p>
               <button className="comparison-read-button" onClick={() => navigateMode('comparison')}>
                 解读这段变化 <ArrowRight size={13} />
@@ -2880,6 +3060,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       </main>
 
       {!selection &&
+        !lifeId &&
         !articleId &&
         !tourState &&
         mode === 'events' &&
@@ -3067,7 +3248,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                 </div>
               )}
               {readingArticle ? (
-                <TopicPanel
+                <WorkspaceTopicPanel
                   key={readingArticle.id}
                   topic={readingArticle}
                   routes={articleRoutes}
@@ -3395,6 +3576,14 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                       {lifeDates(selectedPerson)} <span>·</span> {selectedPerson.role}
                     </p>
                   </div>
+                  {selectedEra && (
+                    <a
+                      className="outline-action person-era-action"
+                      href={personEraUrl(siteBase, selectedPerson.id, selectedEra)}
+                    >
+                      看人物生活的时代 · 时空柱 <ArrowRight size={14} />
+                    </a>
+                  )}
                   <ReadingStatus {...personReading} />
                   {trail?.personId !== selectedPerson.id && (
                     <ReadingText
@@ -3528,7 +3717,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                         <span>
                           来源中的适用区间
                           <strong>
-                            {compactYear(selectedPolity.from)} — {compactYear(selectedPolity.to)}
+                            {formatSourceRange(selectedPolity.from, selectedPolity.to)}
                           </strong>
                         </span>
                       </div>
@@ -3577,6 +3766,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                 <ComparisonPanel
                   year={year}
                   reference={compareYear}
+                  referenceNote={referenceNote}
                   all={archiveFilters.allChanges}
                   onAll={(allChanges) => setArchiveFilters((old) => ({ ...old, allChanges }))}
                   events={explorationEvents}
@@ -3967,6 +4157,37 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                     </button>
                   )}
                 </div>
+              ) : lifeOnly && lifePerson && era && visualization === 'pillar' ? (
+                <section className="events-panel life-reading-list" aria-label="人物生平目录">
+                  <h2>{lifePerson.name}的生平</h2>
+                  <p>
+                    {era.dates} · {lifeStops.length} 个节点
+                  </p>
+                  <ol>
+                    {lifeStops.map((stop) => (
+                      <li key={stop.key}>
+                        <button
+                          aria-current={stop.key === lifeStop ? 'step' : undefined}
+                          onClick={() => focusLifeStop(stop.key, stop.year, Math.min(era.span, 12))}
+                        >
+                          <small>
+                            {compactYear(stop.year)}年 · {stop.group}
+                          </small>
+                          <strong>{stop.title}</strong>
+                        </button>
+                        {stop.key === lifeStop && (
+                          <a
+                            href={stop.href}
+                            target={stop.external ? '_blank' : undefined}
+                            rel={stop.external ? 'noreferrer' : undefined}
+                          >
+                            {stop.linkText}
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </section>
               ) : (
                 <div className="events-panel">
                   {historySide !== 'world' && (
@@ -4118,7 +4339,16 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                     maximum={visualization === 'pillar' ? PILLAR_MAX_YEAR : MAX_YEAR}
                   />
                   {filteredEvents.length ? (
-                    filteredEvents.map(eventCard)
+                    visualization === 'pillar' ? (
+                      <PagedEventList
+                        events={filteredEvents}
+                        firstId={sidebarFirstEvent}
+                        onPage={setSidebarFirstEvent}
+                        renderEvent={eventCard}
+                      />
+                    ) : (
+                      filteredEvents.map(eventCard)
+                    )
                   ) : (
                     <div className="empty-state">
                       <Flag size={30} strokeWidth={1} />

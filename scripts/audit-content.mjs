@@ -2,6 +2,7 @@ import { createServer } from 'vite'
 import { writeFile, readFile, mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
+import { snapshotWarnings } from './source-review.mjs'
 const args = new Set(process.argv.slice(2))
 for (const arg of args)
   assert(['--metadata-only', '--check'].includes(arg), `Unknown option: ${arg}`)
@@ -17,14 +18,14 @@ const verifySnapshot = async (file, expectedHash) => {
   } catch (error) {
     if (!metadataOnly || error.code !== 'ENOENT') throw error
     missingSnapshots++
-    return false
+    return null
   }
   assert.equal(
     createHash('sha256').update(bytes).digest('hex'),
     expectedHash,
     `Changed source cache: ${file}`,
   )
-  return true
+  return bytes
 }
 const server = await createServer({
   configFile: false,
@@ -581,17 +582,53 @@ try {
   const fetches = JSON.parse(await readFile('data/research/fetches.json', 'utf8'))
   const references = JSON.parse(await readFile('data/research/references.json', 'utf8'))
   const sourceRecords = []
+  const snapshotReviewQueue = []
+  const inventory = JSON.parse(await readFile('data/research/source-inventory.json', 'utf8'))
+  const referenceCounts = new Map()
+  for (const { references } of inventory.sources) {
+    for (const { kind, id } of references) {
+      const key = kind + ':' + id
+      referenceCounts.set(key, (referenceCounts.get(key) ?? 0) + 1)
+    }
+  }
+  const claimReviews = JSON.parse(await readFile('data/research/claim-reviews.json', 'utf8'))
+  for (const review of claimReviews) {
+    assert(
+      /^\d{4}-\d{2}-\d{2}$/.test(review.reviewedOn) &&
+        review.locator?.trim() &&
+        review.claim?.trim(),
+      'Incomplete claim review',
+    )
+    const source = inventory.sources.find((item) => item.url === review.url)
+    assert(
+      source?.references.some((ref) => ref.kind === review.kind && ref.id === review.id),
+      'Uncited review source for ' + review.id,
+    )
+    assert.match(review.rawPath, /^data\/raw\/research\/[a-zA-Z0-9_.-]+$/)
+    assert.match(review.sha256, /^[a-f0-9]{64}$/)
+    // Check the version actually read, including when a newer response is archived separately.
+    const retained = fetches.sources.find((item) => item.url === review.url)
+    if (retained?.sha256 === review.sha256) assert.equal(retained.rawPath, review.rawPath)
+    else await verifySnapshot(review.rawPath, review.sha256)
+  }
   for (const source of references.sources) {
     const retained = fetches.sources.find((entry) => entry.url === source.url)
     assert(retained, `Unrecorded reference request: ${source.url}`)
     let verified = true
     if (retained.sha256) {
-      for (const [path, expectedHash] of [
-        [retained.rawPath, retained.sha256],
-        [retained.textPath, retained.textSha256],
-      ]) {
-        if (!(await verifySnapshot(path, expectedHash))) verified = false
-      }
+      const raw = await verifySnapshot(retained.rawPath, retained.sha256)
+      const extracted = await verifySnapshot(retained.textPath, retained.textSha256)
+      verified = !!(raw && extracted)
+      const warnings = snapshotWarnings(source.url, raw, extracted)
+      if (warnings.length)
+        snapshotReviewQueue.push({
+          url: source.url,
+          sha256: retained.sha256,
+          warnings,
+          singleSourceRecords: source.references.filter(
+            ({ kind, id }) => referenceCounts.get(kind + ':' + id) === 1,
+          ),
+        })
     } else
       assert(retained.error && retained.attemptedAt, `Undocumented source failure: ${source.url}`)
     if (retained.failureRawPath) {
@@ -718,6 +755,8 @@ try {
             sourceCount: placeReading[place.id].sources.length,
           })),
           sources: sourceRecords,
+          snapshotReviewQueue,
+          claimReviews,
           editorialGaps: personRecords.filter((person) =>
             ['no-linked-events', 'one-linked-event'].includes(person.coverage),
           ),
@@ -906,6 +945,15 @@ try {
   )
   console.log(
     `Source snapshots: ${report.sourceRetention.retained} verified, ${report.sourceRetention.unavailable} unavailable locally, ${report.sourceRetention.failed} recorded request failures; ${missingSnapshots} snapshot files not checked.`,
+  )
+  console.log(
+    'Snapshot review queue: ' +
+      snapshotReviewQueue.length +
+      ' flagged responses in available local files, ' +
+      snapshotReviewQueue.reduce((n, item) => n + item.singleSourceRecords.length, 0) +
+      ' records cite a flagged response alone. ' +
+      claimReviews.length +
+      ' individually documented claim checks.',
   )
   console.log(
     'Major people with fewer than two linked events:',

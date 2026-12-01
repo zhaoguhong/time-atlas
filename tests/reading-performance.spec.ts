@@ -184,7 +184,7 @@ test('slow topic startup transfers the paragraph already visible in static HTML'
     .toBeLessThan(0.08)
 })
 
-test('topic maps load only after opening, render and release their canvases', async ({
+test('Silk Road maps render on entering the viewport and release their canvases', async ({
   page,
 }, info) => {
   await page.setViewportSize({ width: 390, height: 844 })
@@ -217,8 +217,7 @@ test('topic maps load only after opening, render and release their canvases', as
   await expect(page.locator('#topic-route-overview')).toBeInViewport()
   const figure = page.locator('.topic-map-figure').first()
   await figure.scrollIntoViewIfNeeded()
-  await expect(figure.locator('canvas')).toHaveCount(0)
-  await figure.locator('.topic-map-visibility').click()
+  await expect(figure.locator('.topic-map-visibility')).toHaveAttribute('aria-expanded', 'true')
   await expect(figure.locator('.topic-inline-map')).toHaveAttribute('data-ready', 'true')
   await page.screenshot({ path: info.outputPath('requested-map.png') })
   const expand = figure.locator('.topic-map-enlarge')
@@ -235,7 +234,6 @@ test('topic maps load only after opening, render and release their canvases', as
   await expect(figure.locator('canvas')).toHaveCount(0)
   const overview = page.locator('.topic-route-overview')
   await overview.scrollIntoViewIfNeeded()
-  await overview.locator('.topic-route-visibility').click()
   await expect(overview.locator('.topic-route-map')).toHaveAttribute('data-ready', 'true')
   await overview.locator('.topic-route-visibility').click()
   await expect(page.locator('canvas')).toHaveCount(0)
@@ -247,6 +245,7 @@ test('related topic events keep the canvas off until the reader requests it', as
   await page.goto('/topics/silk-road/')
   await page.locator('.topic-events-summary').click()
   const chapter = page.locator('.topic-chapter-list li').first().getByRole('button')
+  requests.length = 0
   await chapter.click()
   await expect(page.locator('.event-detail h2')).toBeVisible()
   await page.waitForLoadState('networkidle')
@@ -261,4 +260,27 @@ test('related topic events keep the canvas off until the reader requests it', as
   await expect(page.locator('.event-detail h2')).toBeVisible()
   await page.locator('.main-nav').getByRole('button', { name: '地图', exact: true }).click()
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
+})
+
+test('the workspace loads only the requested topic and can retry without leaving it', async ({
+  page,
+}) => {
+  const requests: string[] = []
+  page.on('request', (request) => {
+    const path = new URL(request.url()).pathname
+    if (/\/topics\/[^/]+\/$/.test(path)) requests.push(path)
+  })
+  await page.goto('/#view=tours')
+  const link = page.locator('.tour-card[href$="/topics/silk-road/"]')
+  await expect(link).toBeVisible()
+  expect(requests).toEqual([])
+  await page.route('**/topics/silk-road/', (route) => route.fulfill({ status: 503 }))
+  await link.click()
+  await expect(page.getByRole('status').filter({ hasText: '专题正文暂时未能载入' })).toBeVisible()
+  await page.unroute('**/topics/silk-road/')
+  await page.getByRole('button', { name: '重试', exact: true }).click()
+  await expect(page.locator('[data-article-block="introduction-0"]')).toContainText('敦煌')
+  await expect(page).toHaveURL(/\/topics\/silk-road\/$/)
+  expect(new Set(requests)).toEqual(new Set(['/topics/silk-road/']))
+  await expect(page.locator('canvas')).toHaveCount(0)
 })

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T15:10:17.655Z",
+  "generatedAt": "2026-11-25T04:33:02.176Z",
   "mapRange": {
     "from": -10000,
     "to": 1950
@@ -19,16 +19,16 @@
     "basicRecords": 0,
     "unknownBirth": 430,
     "unknownDeath": 292,
-    "noLinkedEvents": 547,
-    "oneLinkedEvent": 765,
+    "noLinkedEvents": 546,
+    "oneLinkedEvent": 766,
     "outsideMapRange": 1,
     "outsideReadingRange": 0
   },
   "events": {
-    "total": 2112,
+    "total": 2113,
     "world": 1073,
     "byRegion": {
-      "china": 1039,
+      "china": 1040,
       "europe": 432,
       "west-asia": 101,
       "central-asia": 35,
@@ -211,11 +211,11 @@
         }
       },
       "交流": {
-        "total": 165,
-        "china": 67,
+        "total": 166,
+        "china": 68,
         "world": 98,
         "byRegion": {
-          "china": 67,
+          "china": 68,
           "europe": 28,
           "west-asia": 6,
           "central-asia": 5,
@@ -249,11 +249,11 @@
       "政治": 518,
       "战争": 228,
       "文化": 903,
-      "交流": 104,
+      "交流": 105,
       "社会": 359
     },
     "withCuratedRelatedReading": 195,
-    "withExplicitPlaces": 133
+    "withExplicitPlaces": 134
   },
   "dynasties": {
     "total": 53
@@ -276,7 +276,7 @@
     "withMapOverview": 9,
     "chapters": 267,
     "withWorldEvents": 12,
-    "uniqueEvents": 249,
+    "uniqueEvents": 250,
     "uniqueWorldEvents": 125
   },
   "places": {
@@ -670,9 +670,9 @@
     {
       "id": "han",
       "name": "两汉",
-      "events": 128,
+      "events": 129,
       "byRegion": {
-        "china": 103,
+        "china": 104,
         "europe": 6,
         "west-asia": 2,
         "central-asia": 1,
@@ -694,7 +694,7 @@
         "经济贸易": 26,
         "工程建筑": 6,
         "文化": 39,
-        "交流": 11,
+        "交流": 12,
         "社会": 39
       },
       "people": 114
@@ -1296,10 +1296,10 @@
     }
   ],
   "sourceRetention": {
-    "references": 2228,
-    "retained": 1473,
+    "references": 2233,
+    "retained": 1477,
     "unavailable": 0,
-    "failed": 755,
+    "failed": 756,
     "detailedAudit": "data/research/content-audit.json"
   },
   "importUnresolved": [

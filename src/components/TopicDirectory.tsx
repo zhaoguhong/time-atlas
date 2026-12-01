@@ -14,13 +14,12 @@ import {
   Swords,
   X,
 } from 'lucide-react'
-import type { ReadingArticle } from '../types'
+import type { ArticleDirectoryEntry } from '../data/article-runtime'
 import type { ReadingProgress } from '../lib/reading-progress'
 import {
   readTopicDirectoryPreferences,
   topicDirectoryLayouts,
   topicMatchesQuery,
-  topicReadingStats,
   writeTopicDirectoryPreferences,
 } from '../lib/topic-directory'
 import '../topic-directory.css'
@@ -33,7 +32,7 @@ export default function TopicDirectory({
   onOpen,
   onResume,
 }: {
-  topics: ReadingArticle[]
+  topics: ArticleDirectoryEntry[]
   progress: ReadingProgress
   onOpen: (id: string) => void
   onResume: (id: string) => void
@@ -63,8 +62,8 @@ export default function TopicDirectory({
     onOpen(id)
   }
 
-  function renderTopic(topic: ReadingArticle) {
-    const reading = topicReadingStats(topic)
+  function renderTopic(topic: ArticleDirectoryEntry) {
+    const reading = topic.readingStats
     const saved = progress.topics[topic.guideId ?? topic.id]
     const readCount = new Set(
       saved?.read.filter((step) => step >= 0 && step < (topic.relatedEventIds?.length ?? 0)),

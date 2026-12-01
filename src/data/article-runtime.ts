@@ -2,7 +2,23 @@ import generated from './generated/article-runtime.json'
 import type { ReadingArticle, Tour } from '../types'
 export { canonicalArticleId } from './article-groups'
 
-export const readingArticles = generated.readingArticles as unknown as ReadingArticle[]
+export type ArticleDirectoryEntry = Pick<
+  ReadingArticle,
+  | 'id'
+  | 'name'
+  | 'description'
+  | 'question'
+  | 'subject'
+  | 'color'
+  | 'icon'
+  | 'cover'
+  | 'routeIds'
+  | 'guideId'
+  | 'relatedEventIds'
+  | 'mapOverview'
+  | 'searchTerms'
+> & { readingStats: { characters: number; minutes: number } }
+export const readingArticles = generated.readingArticles as ArticleDirectoryEntry[]
 export const articleById = new Map(readingArticles.map((article) => [article.id, article]))
 export const articleGuides = generated.articleGuides as Tour[]
 // Previous memberships are retained for saved event marks, without shipping old prose.

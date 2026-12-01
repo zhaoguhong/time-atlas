@@ -1,17 +1,17 @@
-import type { HistoryEvent } from '../types'
+import type { PillarEntry } from './time-pillar'
 import { PILLAR_MAX_YEAR as MAX_YEAR, MIN_YEAR } from './history'
 
-export type BrowseStop = { year: number; event: HistoryEvent }
+export type BrowseStop = { year: number; event: PillarEntry }
 
 /** Wide views visit landmarks; zoomed views admit smaller historical nodes. */
 export function pillarBrowseStops(
-  events: HistoryEvent[],
+  events: PillarEntry[],
   span: number,
   range: [number, number] | null,
 ): BrowseStop[] {
   const [first, last] = range ?? [MIN_YEAR, MAX_YEAR]
   const importance = span >= 800 ? 5 : span >= 160 ? 4 : 1
-  const stops = new Map<number, HistoryEvent>()
+  const stops = new Map<number, PillarEntry>()
   for (const event of events) {
     if (event.importance < importance || event.year > last || (event.endYear ?? event.year) < first)
       continue

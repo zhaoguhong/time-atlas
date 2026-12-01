@@ -371,9 +371,14 @@ const sourcesById: Record<string, Source[]> = {
   ],
   'world-geneva-convention': [
     {
-      title: 'International Committee of the Red Cross · Geneva Convention, 22 August 1864',
-      url: 'https://ihl-databases.icrc.org/assets/treaties/120-IHL-GC1864-EN.pdf',
-      note: '1864年公约正文，第1—6条及签署日期；不以其代替后续版本。',
+      title: '瑞士联邦档案馆 · Geneva Conventions',
+      url: 'https://www.bar.admin.ch/en/geneva-conventions',
+      note: '首段及馆藏目录 K1#1777 记1864年8月22日签署；馆方另列此后的修订与1949年四部公约。',
+    },
+    {
+      title: '耶鲁法学院 Avalon Project · 1864年《日内瓦公约》全文',
+      url: 'https://avalon.law.yale.edu/20th_century/geneva04.asp',
+      note: '卷首列签署与生效日期；第1、2条讲救护机构及人员，第6条讲救治交战双方伤病军人，第7条规定救护标识。',
     },
   ],
   'category-maxwell': [
@@ -1900,9 +1905,9 @@ export const modernWorldNarratives: Record<
       sections: [
         {
           paragraphs: [
-            '1864年，多国代表在日内瓦签订改善战地伤病军人处境的公约。此前战场上大量伤员得不到及时救护，使组织志愿救援、保护医务人员成为跨国讨论的具体问题。',
+            '1864年8月22日，多国代表在日内瓦签订改善战地伤病军人处境的公约。此前战场上大量伤员得不到及时救护，使组织志愿救援、保护医务人员成为跨国讨论的具体问题。',
             '公约要求对伤兵施救，并保护执行救护任务的人员、机构和设施，使帮助敌方伤员也能具有共同承认的规则。相关标识帮助军队辨认医疗救援，国家承诺则为执行提供法律基础。',
-            '首部公约集中处理战地救护，后来的保护范围经过多次修订扩大。签署意味着接受义务，实际战场是否遵守仍需组织、监督与追责，不能把后来四部公约的全部内容提前放入1864年。',
+            '这部公约于1865年6月22日生效。1864年的条文集中处理陆战中的救护，海战、战俘和平民等问题在此后的国际协商中又有了各自的条约。',
           ],
         },
       ],

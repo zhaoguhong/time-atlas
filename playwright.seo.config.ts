@@ -7,6 +7,7 @@ export default defineConfig({
   testMatch: [
     'seo.spec.ts',
     'record-pages.spec.ts',
+    'person-era.spec.ts',
     'archive-pages.spec.ts',
     'reading-performance.spec.ts',
   ],

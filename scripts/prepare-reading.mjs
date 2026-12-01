@@ -160,16 +160,33 @@ async function prepareReading({ catalogOnly }) {
         people: compactColumns(catalog.people),
       }),
     )
-    // Resolve authoring-time merges once. Browsers need current essays and navigation,
-    // not every superseded draft and its construction functions.
+    // Resolve authoring-time merges once. The atlas needs the directory and saved
+    // guide memberships; each complete essay is served on its own reading page.
     const { readingArticles, articleGuides, articleTourCatalog } =
       await server.ssrLoadModule('/src/data/articles.ts')
     const { topicTours } = await server.ssrLoadModule('/src/data/topics.ts')
     const guides = articleGuides.map(
       ({ article, introduction, conclusion, sources, ...guide }) => guide,
     )
+    const { topicReadingStats } = await server.ssrLoadModule('/src/lib/topic-directory.ts')
+    const directory = readingArticles.map((topic) => ({
+      id: topic.id,
+      name: topic.name,
+      description: topic.description,
+      question: topic.question,
+      subject: topic.subject,
+      color: topic.color,
+      icon: topic.icon,
+      cover: topic.cover,
+      routeIds: topic.routeIds,
+      guideId: topic.guideId,
+      relatedEventIds: topic.relatedEventIds,
+      mapOverview: topic.mapOverview,
+      searchTerms: [...(topic.searchTerms ?? []), ...Object.values(topic.article.headings ?? {})],
+      readingStats: topicReadingStats(topic),
+    }))
     let articleJson = JSON.stringify({
-      readingArticles,
+      readingArticles: directory,
       articleGuides: guides,
       legacyTours: articleTourCatalog
         .filter((t) => !guides.some((g) => g.id === t.id))

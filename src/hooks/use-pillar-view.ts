@@ -42,7 +42,7 @@ export function usePillarView(
     const start = displayed.current
     if (direct || reduced || (center(start) === ordinal && start.span === span)) {
       displayed.current = target
-      setView(target)
+      if (!direct) setView(target)
       setMoving(false)
       return
     }

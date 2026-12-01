@@ -11,6 +11,7 @@ import type { Dynasty, HistoryEvent } from '../types'
 export default function ComparisonPanel({
   year,
   reference,
+  referenceNote,
   events,
   dynasties,
   onEvent,
@@ -22,6 +23,7 @@ export default function ComparisonPanel({
 }: {
   year: number
   reference: number
+  referenceNote: string
   events: HistoryEvent[]
   dynasties: Dynasty[]
   onEvent: (id: string) => void
@@ -47,9 +49,7 @@ export default function ComparisonPanel({
       </h2>
       <p>
         相隔 {Math.abs(toOrdinal(to) - toOrdinal(from))} 年。
-        {reference <= TERRITORY_MAX_YEAR
-          ? '可结合参考年份的疆域轮廓与史事阅读。'
-          : '参考年份提供地点与史事，疆界资料待补。'}
+        {referenceNote}
       </p>
       <div className="comparison-years">
         {[from, to].map((value, index) => (

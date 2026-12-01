@@ -1,0 +1,230 @@
+.atlas-app {
+  --life-paper: #f7e6bf;
+  --life-edge: #a16d24;
+  --life-ink: #493317;
+  --life-seal: #795019;
+}
+:root[data-color-mode='dark'] .atlas-app {
+  --life-paper: #493a24;
+  --life-edge: #d1a765;
+  --life-ink: #ffedc8;
+  --life-seal: #ebc98a;
+}
+.time-pillar[data-side='person'] .pillar-card.person {
+  left: 74px;
+  right: 16px;
+  width: auto;
+}
+.time-pillar[data-theme] .pillar-card[data-life-event='true'],
+.time-pillar[data-theme] .pillar-cluster-list button[data-life-event='true'],
+.atlas-app .event-card[data-life-event='true'] {
+  background: var(--life-paper);
+  color: var(--life-ink);
+  border: 1px solid var(--life-edge);
+  border-inline-start-width: 4px;
+  border-radius: 6px;
+}
+.time-pillar[data-theme] .pillar-card[data-life-event='true'] .pillar-event {
+  box-shadow: none;
+  background: transparent;
+  color: var(--life-ink);
+}
+.time-pillar[data-theme] .pillar-card[data-life-event='true'] :is(time, strong, p) {
+  color: var(--life-ink);
+}
+.time-pillar[data-theme] .pillar-card[data-life-event='true'].selected {
+  outline: 2px solid var(--life-edge);
+  outline-offset: 1px;
+}
+.pillar-date-group {
+  display: contents;
+}
+.pillar-card[data-life-event] .pillar-date-group {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 54%;
+  gap: 5px;
+}
+.pillar-card[data-life-event] .pillar-date-group time {
+  max-width: none;
+  min-width: 0;
+}
+.life-card-name {
+  background: var(--life-seal);
+  color: var(--life-paper);
+  border-radius: 3px;
+  padding: 1px 4px;
+  font:
+    600 10px/1.4 system-ui,
+    sans-serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 8em;
+}
+.time-pillar[data-narrow='true'] .pillar-date-group {
+  max-width: 100%;
+}
+.life-display-row,
+.life-display-switch,
+.life-key {
+  display: flex;
+  align-items: center;
+}
+.life-display-row {
+  gap: 12px;
+  margin-top: 5px;
+}
+.life-display-switch {
+  padding: 2px;
+  border: 1px solid var(--pillar-rule);
+  border-radius: 8px;
+  background: var(--pillar-soft);
+}
+.person-era-bar .life-display-switch button {
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 30px;
+  padding: 4px 12px;
+  background: transparent;
+  border: 0;
+}
+.person-era-bar .life-display-switch [aria-pressed='true'] {
+  background: var(--pillar-ink);
+  color: var(--pillar-surface);
+}
+.life-key {
+  gap: 5px;
+  font-size: 11px;
+  color: var(--pillar-muted);
+}
+.life-key i {
+  width: 14px;
+  height: 10px;
+  border: 1px solid var(--life-edge);
+  border-inline-start-width: 4px;
+  border-radius: 2px;
+  background: var(--life-paper);
+}
+.pillar-person-picker {
+  border-radius: 10px;
+  border: 1px solid var(--pillar-rule);
+  background: var(--pillar-soft);
+}
+.life-picker-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  color: var(--pillar-ink);
+}
+.life-picker-toggle span {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+}
+.life-picker-toggle small,
+.life-picker-results small {
+  color: var(--pillar-muted);
+  font-size: 12px;
+}
+.life-picker-toggle[aria-expanded='true'] > svg:last-child {
+  transform: rotate(180deg);
+}
+.life-picker-body {
+  padding: 0 12px 12px;
+}
+.life-picker-body input {
+  width: 100%;
+  font: inherit;
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid var(--pillar-rule);
+  background: var(--pillar-surface);
+  color: var(--pillar-ink);
+  padding: 7px 10px;
+}
+.life-picker-results {
+  max-height: 210px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.life-picker-results button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px;
+  color: var(--pillar-ink);
+  border-bottom: 1px solid var(--pillar-rule);
+}
+.life-picker-results button:hover,
+.life-picker-results [aria-pressed='true'] {
+  background: var(--pillar-surface);
+}
+.life-reading-list ol {
+  list-style: none;
+  padding: 0;
+  border-left: 2px solid var(--life-edge);
+  margin: 18px 8px;
+}
+.life-reading-list li {
+  margin: 0 0 12px 12px;
+}
+.life-reading-list button {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  color: inherit;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.life-reading-list button[aria-current='step'] {
+  background: var(--life-paper);
+  color: var(--life-ink);
+}
+.life-reading-list li a {
+  display: inline-block;
+  margin: 3px 10px;
+  text-decoration: underline;
+  color: inherit;
+  font-size: 13px;
+}
+@media (pointer: coarse) {
+  .person-era-bar .life-display-switch button {
+    min-height: 40px;
+  }
+}
+:root[data-color-mode='dark'] .atlas-app .pillar-card .life-card-name,
+:root[data-color-mode='dark'] .atlas-app .event-card .life-card-name {
+  color: var(--life-paper);
+}
+:root[data-color-mode='dark'] .atlas-app .life-display-switch button[aria-pressed='true'] {
+  color: var(--pillar-surface);
+}
+:root[data-color-mode='dark'] .atlas-app .life-key i {
+  border-color: var(--life-edge);
+}
+@media (min-width: 1200px) and (min-height: 521px) {
+  .person-era-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+  }
+  .person-era-heading,
+  .person-era-detail {
+    grid-column: 1 / -1;
+  }
+  .life-display-row {
+    margin-top: 2px;
+  }
+}

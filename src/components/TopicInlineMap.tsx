@@ -13,7 +13,12 @@ import {
   polityOrder,
   setModernIslandLand,
 } from '../lib/maps'
-import { clampYear, formatEventDate, formatYear, MAX_YEAR } from '../lib/history'
+import { clampYear, formatEventDate, formatYear, formatSourceRange, MAX_YEAR } from '../lib/history'
+import {
+  addSilkRoadTerrain,
+  silkRoadLabelLayout,
+  styleSilkRoadTerrain,
+} from '../lib/silk-road-terrain'
 import ModernMapNote from './ModernMapNote'
 import Sources from './Sources'
 import { topicRouteById } from '../data/topic-routes'
@@ -48,7 +53,9 @@ function palette(instance: maplibregl.Map, dark: boolean) {
   instance.setPaintProperty('inline-water', 'background-color', dark ? '#101e29' : '#e3ebeb')
   instance.setPaintProperty('inline-land', 'fill-color', dark ? '#263336' : '#e8e8df')
   instance.setPaintProperty('inline-coast', 'line-color', dark ? '#52676c' : '#b9c6c0')
-  instance.setPaintProperty('inline-territories', 'fill-opacity', dark ? 0.46 : 0.7)
+  const relief = !!instance.getLayer('relief-world')
+  if (relief) styleSilkRoadTerrain(instance, dark)
+  instance.setPaintProperty('inline-territories', 'fill-opacity', relief ? 0.2 : dark ? 0.46 : 0.7)
   instance.setPaintProperty('inline-borders', 'line-color', dark ? '#b0c0ba' : '#fffef6')
   instance.setPaintProperty('inline-lakes', 'fill-color', dark ? '#1b3442' : '#c9d8d7')
   instance.setPaintProperty('inline-rivers', 'line-color', dark ? '#7ca6b1' : '#6e979b')
@@ -59,10 +66,12 @@ export default function TopicInlineMap({
   map: figure,
   eventById,
   expanded = false,
+  silkRoad,
 }: {
   map: ArticleMap
   eventById: ReadonlyMap<string, TopicEvent>
   expanded?: boolean
+  silkRoad: boolean
 }) {
   const container = useRef<HTMLDivElement>(null)
   const instanceRef = useRef<maplibregl.Map | null>(null)
@@ -226,6 +235,7 @@ export default function TopicInlineMap({
         source: 'inline-land',
         paint: { 'fill-color': '#e8e8df' },
       })
+      if (silkRoad) addSilkRoadTerrain(instance)
       instance.addLayer({
         id: 'inline-coast',
         type: 'line',
@@ -262,6 +272,7 @@ export default function TopicInlineMap({
         source: 'inline-rivers',
         paint: { 'line-color': '#6e979b', 'line-width': 1, 'line-opacity': 0.6 },
       })
+      const layoutLabels = silkRoad ? silkRoadLabelLayout(instance) : layoutMapLabels
       if (routes.length) {
         instance.addSource('inline-routes', {
           type: 'geojson',
@@ -369,7 +380,7 @@ export default function TopicInlineMap({
             priority: focused ? 3 : selected ? 2 : entry.eventId ? 1 : 0,
           }
         })
-        const positions = layoutMapLabels(points, { width, height }, [
+        const positions = layoutLabels(points, { width, height }, [
           { x: width - 56, y: 8, width: 48, height: 138 },
           { x: width - 220, y: height - 32, width: 220, height: 32 },
         ])
@@ -403,6 +414,7 @@ export default function TopicInlineMap({
       instanceRef.current = null
     }
   }, [
+    silkRoad,
     figure.id,
     figure.year,
     figure.center,
@@ -585,7 +597,7 @@ export default function TopicInlineMap({
           <strong>{selectedPolity.nameZh}</strong>
           {selectedPolity.displayNote && <p>{selectedPolity.displayNote}</p>}
           <small>
-            来源图形适用区间：{formatYear(selectedPolity.from)}—{formatYear(selectedPolity.to)}
+            来源图形适用区间：{formatSourceRange(selectedPolity.from, selectedPolity.to)}
           </small>
         </div>
       )}

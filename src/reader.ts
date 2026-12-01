@@ -1,5 +1,13 @@
+import { articleSlugs } from './data/article-slugs'
+import { followDocumentHistory } from './lib/document-navigation'
+import type { TopicAction } from './lib/topic-action'
+import type { NavigationView } from './lib/navigation'
+
 /** Enhance generated HTML without loading React, the catalog or the map engine. */
-export function setupReader(root: HTMLElement, startAtlas: () => Promise<unknown>) {
+export function setupReader(
+  root: HTMLElement,
+  startAtlas: (action?: TopicAction) => Promise<unknown>,
+) {
   const path = new URL(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href)
     .pathname
   const key = root.dataset.recordKey
@@ -14,8 +22,31 @@ export function setupReader(root: HTMLElement, startAtlas: () => Promise<unknown
   if (!location.hash) history.replaceState(history.state, '', path)
 
   const lifecycle = new AbortController()
+  lifecycle.signal.addEventListener('abort', followDocumentHistory(), { once: true })
   let leaving = false
   if (key) {
+    const entry = history.state?.timeAtlas
+    const selected = entry?.view?.selection
+    const stack: NavigationView[] =
+      entry?.version === 1 && Array.isArray(entry.stack) ? entry.stack : []
+    const last = stack.at(-1)
+    const source = last?.articleId
+      ? last
+      : stack.find((view) => view.articleId && view.articleId === entry.view?.tourState?.id)
+    // A fresh share has no navigation stack. Only offer the article the reader
+    // actually came from in this tab, including a link outside its event guide.
+    if (
+      selected &&
+      key === `${selected.type}:${selected.id}` &&
+      source?.mode === 'tours' &&
+      source.articleId &&
+      Object.hasOwn(articleSlugs, source.articleId)
+    ) {
+      const back = document.createElement('a')
+      back.href = `${import.meta.env.BASE_URL}topics/${articleSlugs[source.articleId]}/`
+      back.textContent = '返回原专题'
+      root.querySelector('.reader-actions')?.prepend(back)
+    }
     try {
       const progress = JSON.parse(localStorage.getItem('time-atlas:reading:v2') ?? '{}')
       const recent = Array.isArray(progress.recent) ? progress.recent : []
@@ -78,23 +109,34 @@ export function setupReader(root: HTMLElement, startAtlas: () => Promise<unknown
       }
     })
     const mapButton = root.querySelector<HTMLButtonElement>('[data-reader-map]')!
-    mapButton.addEventListener('click', async () => {
+    const journeyButton = root.querySelector<HTMLButtonElement>('[data-reader-journey]')
+    const launch = async (button: HTMLButtonElement, action?: TopicAction) => {
+      if (leaving) return
       save()
       leaving = true
-      mapButton.disabled = true
-      mapButton.textContent = '正在打开地图…'
+      button.disabled = true
+      const label = button.textContent
+      button.textContent = '正在打开地图…'
       document.documentElement.dataset.atlasLaunch = 'map'
       try {
-        await startAtlas()
+        await startAtlas(action)
         clearTimeout(timer)
         lifecycle.abort()
       } catch {
         leaving = false
-        mapButton.disabled = false
-        mapButton.textContent = '重新打开地图'
+        button.disabled = false
+        button.textContent = action ? label : '重新打开地图'
         announce('地图暂时未能加载，正文仍可阅读。请检查网络后重试。')
       }
-    })
+    }
+    mapButton.addEventListener('click', () => void launch(mapButton))
+    if (journeyButton && key.startsWith('person:')) {
+      journeyButton.hidden = false
+      journeyButton.addEventListener(
+        'click',
+        () => void launch(journeyButton, { type: 'journey', id: key.slice('person:'.length) }),
+      )
+    }
   }
 
   root.querySelector('[data-reader-theme]')?.addEventListener('click', () => {

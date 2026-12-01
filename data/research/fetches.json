@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-20T15:10:11.521966+00:00",
+  "updatedAt": "2026-11-25T04:32:11.154856+00:00",
   "sources": [
     {
       "url": "https://1997-2001.state.gov/background_notes/southkorea_0006_bgn.html",
@@ -396,6 +396,27 @@
         {
           "kind": "event",
           "id": "completeness-cultural-revolution"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://avalon.law.yale.edu/20th_century/geneva04.asp",
+      "resolvedUrl": "https://avalon.law.yale.edu/20th_century/geneva04.asp",
+      "title": "耶鲁法学院 Avalon Project · 1864年《日内瓦公约》全文",
+      "retrievedAt": "2026-11-25T04:30:05.717606+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/4501b00d798f0098b28cca05.html",
+      "textPath": "data/raw/research/4501b00d798f0098b28cca05.txt",
+      "sha256": "73f81ceb3b63b6b76244da0d458a3b4ae2acfe01181d8f6478eae2e5d602c911",
+      "textSha256": "316358627c88a808ee8941808fcf572f994713ca2687921fa18c339e2ffd69bb",
+      "bytes": 12195,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-geneva-convention"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -1806,6 +1827,18 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://dharmalekha.info/texts/INSIDENK00159",
+      "title": "Arlo Griffiths · 吉都坎武吉碑校勘本（DHARMA）",
+      "attemptedAt": "2026-11-25T04:31:27.955932+00:00",
+      "error": "<urlopen error _ssl.c:993: The handshake operation timed out>",
+      "references": [
+        {
+          "kind": "event",
+          "id": "kedukan-bukit-inscription"
+        }
+      ]
+    },
+    {
       "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=146341&q=1&word=%E5%AE%97",
       "resolvedUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=146341&q=1&word=%E5%AE%97",
       "title": "教育部《重编国语辞典修订本》· 宋哲宗",
@@ -2326,7 +2359,7 @@
     },
     {
       "url": "https://ecommons.cornell.edu/bitstreams/9ae9d05d-a62c-4d8a-b26f-ff83b2be2c77/download",
-      "resolvedUrl": "https://cf003.cdn.4science.cloud/4s-assetstore-prod--cornell--ecommons/12/15/79/121579850585848237148222806372721117122?response-content-type=application%2Fpdf&response-content-disposition=attachment%3B+filename%3D%229781501780554.pdf%22&Expires=1795146539&Signature=l8TKK6keUwFRDglLDxXAFxlZKauOqZnaEcFOYi2uw8uxMxtMYzhA6-751Vx5bylnAiKOvI5L7eCBafn9-nAGO5ELUUTtu6n5tbRhr6CvIVVVYxLT2dCpxFgh3nuTa4PGEh-9LEFkTBkiueOhF83UlNtQEMbAyY8jXf4g07z~gkCa~mOU5pscmnFSEVvvy4QCRE1qb-a~VlZUQEjuX~oMHYHnXeg7jIXwTMt6WbHB68Qwfq2bKc2jSnxXqB73eir97ZV9ngRtMYU1RkH5Sw651v4405M14jabEx9Ml81w1ZifcghKbDHlZJ2vPp-IwmB0JN1G4N0C2QSKOia8fPlYFA__&Key-Pair-Id=K1M0LPFHJMTXJX",
+      "resolvedUrl": "https://cf003.cdn.4science.cloud/4s-assetstore-prod--cornell--ecommons/12/15/79/121579850585848237148222806372721117122",
       "title": "Adrienne Lynn Edgar · Borders in Red",
       "retrievedAt": "2026-11-20T03:34:13.869296+00:00",
       "status": 200,
@@ -9810,6 +9843,39 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://raw.githubusercontent.com/erc-dharma/tfc-nusantara-epigraphy/72454d8c263cc3d9c679f1d316bef3e491d13e02/xml/DHARMA_INSIDENK00159.xml",
+      "resolvedUrl": "https://raw.githubusercontent.com/erc-dharma/tfc-nusantara-epigraphy/72454d8c263cc3d9c679f1d316bef3e491d13e02/xml/DHARMA_INSIDENK00159.xml",
+      "title": "Arlo Griffiths · 吉都坎武吉碑校勘本（DHARMA）",
+      "retrievedAt": "2026-11-25T04:32:11.154378+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/2191e3f1b757cb3de80c0192.html",
+      "textPath": "data/raw/research/2191e3f1b757cb3de80c0192.txt",
+      "sha256": "fd9555728930fac10a25ef3fafc4d5df4777e832704bf07b2e5481386387b909",
+      "textSha256": "446cc1d3da615d37315eb1b6f86b7d9634166634980b751a80e10b7b13d0c68c",
+      "bytes": 10737,
+      "contentType": "text/plain",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "kedukan-bukit-inscription"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://repositori.kemendikdasmen.go.id/7287/1/Peeradaban%20Masa%20Lalu%20Sumatera%20Selatan.pdf",
+      "title": "Wahyu R. Andhifani ·《Peradaban Masa Lalu Sumatra Selatan》",
+      "attemptedAt": "2026-11-25T04:30:24.710104+00:00",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+      "references": [
+        {
+          "kind": "event",
+          "id": "kedukan-bukit-inscription"
+        }
+      ]
+    },
+    {
       "url": "https://repositori.kemendikdasmen.go.id/9924/",
       "title": "印度尼西亚教育文化部文献库 · Nagarakertagama dan Trowulan",
       "attemptedAt": "2026-11-18T17:37:24.651224+00:00",
@@ -13625,6 +13691,27 @@
         {
           "kind": "event",
           "id": "depth-bank-france"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://www.bar.admin.ch/en/geneva-conventions",
+      "resolvedUrl": "https://www.bar.admin.ch/en/geneva-conventions",
+      "title": "瑞士联邦档案馆 · Geneva Conventions",
+      "retrievedAt": "2026-11-25T04:30:06.294878+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/de8ef9c291008b5a172b90c6.html",
+      "textPath": "data/raw/research/de8ef9c291008b5a172b90c6.txt",
+      "sha256": "5718e0a6c7255dffe6759cd6831ee3235c3ebd2c851a9b99eacbab91273a32ff",
+      "textSha256": "bc2082f4450672b650d71904fec2e0caa2fc496ff91cdb85666a9e4b8799d19d",
+      "bytes": 153222,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-geneva-convention"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -25192,6 +25279,35 @@
       ],
       "usage": "Local verification only; website contains project-authored summaries and links.",
       "lastCacheCheckAt": "2026-11-18T17:37:25.074651+00:00"
+    },
+    {
+      "url": "https://www.hrbmu.edu.cn/info/1041/10751.htm",
+      "resolvedUrl": "https://www.hrbmu.edu.cn/info/1041/10751.htm",
+      "title": "哈尔滨医科大学 · 首任校长伍连德",
+      "retrievedAt": "2026-11-25T04:30:06.032707+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/68edd3329bc22f5a6f5390df.html",
+      "textPath": "data/raw/research/68edd3329bc22f5a6f5390df.txt",
+      "sha256": "94d727b484a557e070a1e79d3a3e533e88cf2c83139e43164b319d4e2a8b7b14",
+      "textSha256": "5b0c36d82e4272b26fb94ebb2be85dc10a92b1555a2cca8828eb35bc79858234",
+      "bytes": 45436,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "completeness-manchurian-plague"
+        },
+        {
+          "kind": "person",
+          "id": "completeness-wu-lien-teh"
+        },
+        {
+          "kind": "topic",
+          "id": "disease-medicine-public-health"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://www.icm.gov.mo/handovermuseum/en",

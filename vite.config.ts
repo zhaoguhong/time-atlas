@@ -3,6 +3,34 @@ import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
+function developmentArchiveIndexes(): Plugin {
+  return {
+    name: 'time-atlas-development-indexes',
+    apply: 'serve',
+    async transformIndexHtml(html, context) {
+      if (!context.server) return
+      const path = (context.originalUrl ?? context.path).split(/[?#]/)[0]
+      const match = path.match(
+        /\/(directory|people|places|events|dynasties|polities)\/(?:index\.html)?$/,
+      )
+      if (!match) return
+      const [{ archiveIndex }, { readerShell }] = await Promise.all([
+        context.server.ssrLoadModule('/src/lib/archive-index.ts'),
+        context.server.ssrLoadModule('/src/lib/static-reader-shell.ts'),
+      ])
+      const base = context.server.config.base
+      const { title, body } = archiveIndex(match[1], base)
+      const breadcrumbHtml = `<nav aria-label="当前位置"><a href="${base}">山河纪</a> › <span aria-current="page">${title}</span></nav>`
+      return html
+        .replace('<div id="root"></div>', () =>
+          readerShell({ base, body, breadcrumbHtml, filter: match[1] !== 'directory' }),
+        )
+        .replace(/<title>.*?<\/title>/, `<title>${title} · 山河纪</title>`)
+        .replace(/rel="canonical" href="[^"]+"/, `rel="canonical" href="${base}${match[1]}/"`)
+    },
+  }
+}
+
 function copyPublicAssets(territoryOnly: boolean): Plugin {
   let publicDir: string
   let root: string
@@ -49,7 +77,7 @@ function copyPublicAssets(territoryOnly: boolean): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), copyPublicAssets(mode === 'public')],
+  plugins: [react(), developmentArchiveIndexes(), copyPublicAssets(mode === 'public')],
   worker: { format: 'es' },
   build: { target: 'es2022', chunkSizeWarningLimit: 900, copyPublicDir: false },
 }))

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-20T15:10:12.980Z",
-  "totalSourceLinks": 3880,
-  "referenceDocuments": 2228,
-  "successfulSnapshots": 1473,
+  "generatedAt": "2026-11-25T04:33:00.375Z",
+  "totalSourceLinks": 3885,
+  "referenceDocuments": 2233,
+  "successfulSnapshots": 1477,
   "unavailable": [
     {
       "url": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553500140?login=false",
@@ -258,6 +258,11 @@
       "url": "https://onlinelibrary.wiley.com/doi/10.1111/pbr.13134",
       "attemptedAt": "2026-11-02T15:55:48.871612+00:00",
       "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://repositori.kemendikdasmen.go.id/7287/1/Peeradaban%20Masa%20Lalu%20Sumatera%20Selatan.pdf",
+      "attemptedAt": "2026-11-25T04:30:24.710104+00:00",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
     },
     {
       "url": "https://repositori.kemendikdasmen.go.id/9924/",
@@ -3909,6 +3914,13 @@
       "revisionId": null
     },
     {
+      "url": "https://avalon.law.yale.edu/20th_century/geneva04.asp",
+      "title": "耶鲁法学院 Avalon Project · 1864年《日内瓦公约》全文",
+      "retrievedAt": "2026-11-25T04:30:05.717606+00:00",
+      "sha256": "73f81ceb3b63b6b76244da0d458a3b4ae2acfe01181d8f6478eae2e5d602c911",
+      "revisionId": null
+    },
+    {
       "url": "https://azhar.eg/alazharmosque/about_alazhar.htm",
       "title": "爱资哈尔官方门户 · الجامع الأزهر الشريف",
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
@@ -6518,6 +6530,19 @@
       "revisionId": null
     },
     {
+      "url": "https://raw.githubusercontent.com/erc-dharma/tfc-nusantara-epigraphy/72454d8c263cc3d9c679f1d316bef3e491d13e02/xml/DHARMA_INSIDENK00159.xml",
+      "title": "Arlo Griffiths · 吉都坎武吉碑校勘本（DHARMA）",
+      "retrievedAt": "2026-11-25T04:32:11.154378+00:00",
+      "sha256": "fd9555728930fac10a25ef3fafc4d5df4777e832704bf07b2e5481386387b909",
+      "revisionId": null
+    },
+    {
+      "url": "https://repositori.kemendikdasmen.go.id/7287/1/Peeradaban%20Masa%20Lalu%20Sumatera%20Selatan.pdf",
+      "title": "Wahyu R. Andhifani ·《Peradaban Masa Lalu Sumatra Selatan》",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+      "attemptedAt": "2026-11-25T04:30:24.710104+00:00"
+    },
+    {
       "url": "https://repositori.kemendikdasmen.go.id/9924/",
       "title": "印度尼西亚教育文化部文献库 · Nagarakertagama dan Trowulan",
       "error": "<urlopen error _ssl.c:993: The handshake operation timed out>",
@@ -7704,6 +7729,13 @@
       "title": "Banque de France · L’histoire de la Banque de France",
       "retrievedAt": "2026-10-25T17:16:33.464520+00:00",
       "sha256": "23dbf123bdca8edadd2436974847e2a6a99e8856b3555ebfd94d242081093922",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.bar.admin.ch/en/geneva-conventions",
+      "title": "瑞士联邦档案馆 · Geneva Conventions",
+      "retrievedAt": "2026-11-25T04:30:06.294878+00:00",
+      "sha256": "5718e0a6c7255dffe6759cd6831ee3235c3ebd2c851a9b99eacbab91273a32ff",
       "revisionId": null
     },
     {
@@ -11784,6 +11816,13 @@
       "retrievedAt": "2026-11-13T13:37:59.643838+00:00",
       "lastCacheCheckAt": "2026-11-18T17:37:25.074651+00:00",
       "sha256": "5a325eebc8299cef00e666a311576e00f0ea05d51ca28521247546c9ce20bb82",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.hrbmu.edu.cn/info/1041/10751.htm",
+      "title": "哈尔滨医科大学 · 首任校长伍连德",
+      "retrievedAt": "2026-11-25T04:30:06.032707+00:00",
+      "sha256": "94d727b484a557e070a1e79d3a3e533e88cf2c83139e43164b319d4e2a8b7b14",
       "revisionId": null
     },
     {

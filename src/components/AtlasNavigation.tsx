@@ -1,4 +1,4 @@
-import { BookOpen, Compass, Layers3, Map as MapIcon } from 'lucide-react'
+import { BookOpen, Compass, LibraryBig, Layers3, Map as MapIcon } from 'lucide-react'
 
 export default function AtlasNavigation({
   base,
@@ -59,6 +59,11 @@ export default function AtlasNavigation({
           <BookOpen size={15} aria-hidden="true" />
           <span>历史专题</span>
         </button>
+        <a className="header-directory" href={base + 'directory/'} aria-label="浏览目录">
+          <LibraryBig size={15} aria-hidden="true" />
+          <span className="directory-wide-label">浏览</span>
+          <span>目录</span>
+        </a>
       </nav>
     </>
   )

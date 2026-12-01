@@ -25,6 +25,16 @@ describe('stable pillar pan scene', () => {
       }
   })
 
+  it('packs only the visible tile during a scale change and keeps its cards when settling', () => {
+    const window = { ...pillarWindow(1850, 180), year: 1850 }
+    const scene = createPillarScene(events, window, 820, 44, 'compare')
+    const preview = samplePillarScene(scene, window, true)
+    expect(scene.tiles.size).toBe(1)
+    const settled = samplePillarScene(scene, window)
+    expect(scene.tiles.size).toBe(5)
+    expect(settled.cards.filter((card) => card.y >= 0 && card.y <= 820)).toEqual(preview.cards)
+  })
+
   it('moves retained rows and their date anchors by one common sub-year offset', () => {
     const window = { ...pillarWindow(-2000, 600), year: -2000 }
     const scene = createPillarScene(fixture, window, 600, 44, 'compare')

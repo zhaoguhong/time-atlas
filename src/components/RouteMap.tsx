@@ -4,7 +4,13 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import type { Feature, LineString, MultiLineString } from 'geojson'
 import type { RouteCoordinate, TopicRoute } from '../data/topic-routes'
+import type { SilkRoadView } from '../lib/silk-road-views'
 import { routeGeometry, routeMapSegments } from '../lib/topic-routes'
+import {
+  addSilkRoadTerrain,
+  silkRoadLabelLayout,
+  styleSilkRoadTerrain,
+} from '../lib/silk-road-terrain'
 import { layoutMapLabels, shortMapLabel } from '../lib/map-labels'
 
 maplibregl.setWorkerUrl(maplibreWorkerUrl)
@@ -15,6 +21,16 @@ const lineFeature = (coordinates: number[][]): Feature<LineString> => ({
   properties: {},
   geometry: { type: 'LineString', coordinates },
 })
+
+const regionalFit = { padding: { top: 40, bottom: 40, left: 22, right: 26 }, maxZoom: 5 }
+const routeFit = { padding: { top: 48, bottom: 48, left: 46, right: 58 }, maxZoom: 5 }
+
+function applyRouteFilter(map: maplibregl.Map, view: SilkRoadView) {
+  const filter: maplibregl.FilterSpecification | null = view.routeIds
+    ? ['in', ['get', 'id'], ['literal', view.routeIds]]
+    : null
+  for (const id of ['route', 'route-halo']) map.setFilter(id, filter)
+}
 
 interface MapStop {
   routeId: string
@@ -33,6 +49,7 @@ interface MarkerElements extends MapStop {
 
 function palette(instance: maplibregl.Map, dark: boolean) {
   if (!instance.getLayer('land')) return
+  if (instance.getLayer('relief-world')) styleSilkRoadTerrain(instance, dark)
   instance.setPaintProperty('ocean', 'background-color', dark ? '#101e29' : '#e3ebeb')
   instance.setPaintProperty('land', 'fill-color', dark ? '#263336' : '#e8e8df')
   instance.setPaintProperty('coast', 'line-color', dark ? '#52676c' : '#b9c6c0')
@@ -49,6 +66,8 @@ export default function RouteMap({
   focusVersion = 0,
   overview = false,
   colorOffset = 0,
+  silkRoad,
+  view,
 }: {
   routes: TopicRoute[]
   selectedRouteId?: string
@@ -56,6 +75,8 @@ export default function RouteMap({
   onSelect: (routeId: string, index: number) => void
   focusVersion?: number
   overview?: boolean
+  silkRoad: boolean
+  view?: SilkRoadView
   colorOffset?: number
 }) {
   const container = useRef<HTMLDivElement>(null)
@@ -64,6 +85,8 @@ export default function RouteMap({
   const [ready, setReady] = useState(false)
   const [error, setError] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const currentView = useRef(view)
+  currentView.current = view
   const selectRef = useRef(onSelect)
   selectRef.current = onSelect
   const selection = useRef({ routeId: selectedRouteId ?? routes[0]?.id, index: selected })
@@ -95,6 +118,12 @@ export default function RouteMap({
     return { paths, stops, line }
   }, [routes, overview, colorOffset])
 
+  const routeBounds = useMemo(() => {
+    const bounds = new maplibregl.LngLatBounds()
+    geometry.line.forEach((point) => bounds.extend(point))
+    return bounds
+  }, [geometry])
+
   useEffect(() => {
     if (!container.current || !geometry.line.length) return
     setReady(false)
@@ -112,15 +141,6 @@ export default function RouteMap({
       fail()
       abort.abort()
     }, 30_000)
-    const fit = (duration: number) => {
-      const bounds = new maplibregl.LngLatBounds()
-      geometry.line.forEach((point) => bounds.extend(point))
-      instance?.fitBounds(bounds, {
-        padding: { top: 48, bottom: 48, left: 46, right: 58 },
-        duration,
-        maxZoom: 5,
-      })
-    }
     void fetch(`${import.meta.env.BASE_URL}data/land.geojson`, { signal: abort.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error('Land unavailable')
@@ -141,6 +161,8 @@ export default function RouteMap({
           scrollZoom: true,
           cooperativeGestures: overview,
           locale: {
+            'NavigationControl.ZoomIn': '放大地图',
+            'NavigationControl.ZoomOut': '缩小地图',
             'CooperativeGesturesHandler.WindowsHelpText': '双指捏合缩放，或按住 Ctrl 键并滚动',
             'CooperativeGesturesHandler.MacHelpText': '双指捏合缩放，或按住 ⌘ 键并滚动',
             'CooperativeGesturesHandler.MobileHelpText': '用双指移动或捏合缩放地图',
@@ -177,19 +199,21 @@ export default function RouteMap({
             source: 'land',
             paint: { 'fill-color': '#e8e8df' },
           })
+          if (silkRoad) addSilkRoadTerrain(instance)
           instance.addLayer({
             id: 'coast',
             type: 'line',
             source: 'land',
             paint: { 'line-color': '#b9c6c0', 'line-width': 0.8 },
           })
+          const layoutLabels = silkRoad ? silkRoadLabelLayout(instance) : layoutMapLabels
           instance.addSource('route', {
             type: 'geojson',
             data: {
               type: 'FeatureCollection',
               features: geometry.paths.map((path): Feature<LineString | MultiLineString> => ({
                 type: 'Feature',
-                properties: { color: path.color },
+                properties: { color: path.color, id: path.route.id },
                 geometry: overview
                   ? { type: 'MultiLineString', coordinates: path.segments }
                   : { type: 'LineString', coordinates: path.geometry.line },
@@ -208,6 +232,7 @@ export default function RouteMap({
             source: 'route',
             paint: { 'line-color': ['get', 'color'], 'line-width': 2.5, 'line-dasharray': [2, 2] },
           })
+          if (currentView.current) applyRouteFilter(instance, currentView.current)
           instance.addSource('selected-leg', {
             type: 'geojson',
             data: { type: 'FeatureCollection', features: [] },
@@ -227,7 +252,10 @@ export default function RouteMap({
             attributes: true,
             attributeFilter: ['data-color-mode'],
           })
-          fit(0)
+          instance.fitBounds(currentView.current?.bounds ?? routeBounds, {
+            ...(currentView.current?.bounds ? regionalFit : routeFit),
+            duration: 0,
+          })
           markers.current = geometry.stops.map((stop) => {
             const button = document.createElement('button')
             button.type = 'button'
@@ -285,7 +313,14 @@ export default function RouteMap({
                     Math.max(...geometry.line.map((p) => p[0]))) /
                   2
             const shift = 360 * Math.round((instance.getCenter().lng - referenceLongitude) / 360)
-            const points = markers.current.map((marker) => {
+            const visibleIds = currentView.current?.routeIds
+            const visible = markers.current.filter((marker) => {
+              if (!visibleIds || visibleIds.includes(marker.routeId)) return true
+              marker.button.hidden = true
+              marker.label.hidden = true
+              return false
+            })
+            const points = visible.map((marker) => {
               const point = instance!.project([
                 marker.coordinates[0] + shift,
                 marker.coordinates[1],
@@ -303,16 +338,17 @@ export default function RouteMap({
                 x: point.x,
                 y: point.y,
                 width: marker.width,
+                markerRadius: overview && silkRoad ? 6 : 14,
                 height: marker.height,
                 priority: isSelected ? 20 : marker.button === activeMarker ? 10 : 0,
               }
             })
-            const placements = layoutMapLabels(points, { width, height }, [
+            const placements = layoutLabels(points, { width, height }, [
               { x: width - 55, y: 0, width: 55, height: 110 },
               { x: width - 190, y: height - 35, width: 190, height: 35 },
               { x: 0, y: height - 35, width: 170, height: 35 },
             ])
-            markers.current.forEach((marker, index) => {
+            visible.forEach((marker, index) => {
               const placement = placements[index]
               marker.label.hidden = !placement
               if (placement)
@@ -342,13 +378,23 @@ export default function RouteMap({
       map.current = null
       markers.current = []
     }
-  }, [geometry, overview, attempt])
+  }, [geometry, overview, attempt, silkRoad, routeBounds])
 
   useEffect(() => {
     const instance = map.current
-    if (!ready || !instance || overview) return
+    if (!ready || !instance) return
     instance.stop()
     const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650
+    if (overview) {
+      if (view) {
+        applyRouteFilter(instance, view)
+        instance.fitBounds(view.bounds ?? routeBounds, {
+          ...(view.bounds ? regionalFit : routeFit),
+          duration,
+        })
+      }
+      return
+    }
     const path = geometry.paths.find((item) => item.route.id === selection.current.routeId)
     const source = instance.getSource('selected-leg') as maplibregl.GeoJSONSource
     source.setData(
@@ -357,16 +403,10 @@ export default function RouteMap({
         : { type: 'FeatureCollection', features: [] },
     )
     if (selected < 0) {
-      const bounds = new maplibregl.LngLatBounds()
-      geometry.line.forEach((point) => bounds.extend(point))
-      instance.fitBounds(bounds, {
-        padding: { top: 48, bottom: 48, left: 46, right: 58 },
-        duration,
-        maxZoom: 5,
-      })
+      instance.fitBounds(routeBounds, { ...routeFit, duration })
     } else if (path?.geometry.stops[selected])
       instance.easeTo({ center: path.geometry.stops[selected], zoom: 3.7, duration })
-  }, [ready, selected, selectedRouteId, geometry, focusVersion, overview])
+  }, [ready, selected, selectedRouteId, geometry, focusVersion, overview, view, routeBounds])
 
   return (
     <div className="topic-route-map-wrap">

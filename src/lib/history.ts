@@ -25,10 +25,34 @@ export const fromOrdinal = (ordinal: number) => (ordinal >= 0 ? ordinal + 1 : or
 export const formatYear = (year: number) =>
   year < 0 ? `公元前 ${Math.abs(year)} 年` : `公元 ${year} 年`
 export const compactYear = (year: number) => (year < 0 ? `前${Math.abs(year)}` : `${year}`)
+/** Cliopatria has several raw endpoints encoded as 0, with no documented era mapping. */
+export function formatSourceRange(from: number, to: number) {
+  const endpoint = (year: number) => (year === 0 ? '年代待核（源值 0）' : compactYear(year))
+  return `${endpoint(from)} — ${endpoint(to)}`
+}
+
+export type ReferenceCoverage = 'inactive' | 'loading' | 'failed' | 'empty' | 'outside' | 'visible'
+export function referenceDescription(year: number, coverage: ReferenceCoverage) {
+  if (year > TERRITORY_MAX_YEAR) return `${year}年疆界待补，参考年份提供地点与史事。`
+  switch (coverage) {
+    case 'inactive':
+      return '可打开地图查看参考年份的疆域记录。'
+    case 'loading':
+      return `正在核对${formatYear(year)}的疆域图层…`
+    case 'failed':
+      return '参考图层载入失败，仍可对照这段时期的史事。'
+    case 'empty':
+      return `${formatYear(year)}暂无可用疆域轮廓，可对照这段时期的史事。`
+    case 'outside':
+      return `${formatYear(year)}有疆域记录，当前视野内没有可见的参考边线。`
+    case 'visible':
+      return `蓝色虚线表示${formatYear(year)}的疆域记录。`
+  }
+}
 export const formatEventDate = (event: Pick<HistoryEvent, 'dateLabel' | 'year'>) =>
   event.dateLabel ?? formatYear(event.year)
 // Keep the primary date in compact labels, leaving axis conversions and other notes to the reader.
-export function compactEventDate(event: HistoryEvent) {
+export function compactEventDate(event: Pick<HistoryEvent, 'dateLabel' | 'year' | 'endYear'>) {
   if (event.dateLabel)
     return event.dateLabel
       .split('·')[0]

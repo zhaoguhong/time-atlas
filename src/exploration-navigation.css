@@ -17,14 +17,14 @@
   flex-shrink: 0;
 }
 .atlas-app .header-view-switch,
-.atlas-app .main-nav button {
+.atlas-app .main-nav :is(button, .header-directory) {
   display: flex;
   align-items: center;
 }
 .atlas-app .header-view-switch {
   gap: 4px;
 }
-.atlas-app .main-nav button {
+.atlas-app .main-nav :is(button, .header-directory) {
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
@@ -37,7 +37,7 @@
   white-space: nowrap;
 }
 @media (hover: hover) {
-  .atlas-app .main-nav button:hover {
+  .atlas-app .main-nav :is(button, .header-directory):hover {
     background: var(--header-nav-hover);
   }
 }
@@ -55,7 +55,7 @@
   --header-nav-line: #63816e;
   --header-nav-text: #c9ddca;
 }
-.atlas-app .main-nav button:focus-visible,
+.atlas-app .main-nav :is(button, .header-directory):focus-visible,
 .atlas-app .visualization-switch button:focus-visible {
   outline: 2px solid #367c9b;
   outline-offset: -2px;
@@ -178,7 +178,7 @@
   .atlas-app .header-view-switch {
     gap: 2px;
   }
-  .atlas-app .main-nav button {
+  .atlas-app .main-nav :is(button, .header-directory) {
     padding-inline: 8px;
     gap: 4px;
   }
@@ -191,7 +191,7 @@
     gap: 5px;
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 435px) {
   .atlas-app .main-nav svg {
     display: none;
   }
@@ -200,7 +200,7 @@
   .atlas-app .topbar .main-nav {
     gap: 6px;
   }
-  .atlas-app .main-nav button {
+  .atlas-app .main-nav :is(button, .header-directory) {
     padding-inline: 6px;
   }
 }
@@ -231,5 +231,42 @@
     .maplibregl-ctrl-bottom-right
     .maplibregl-ctrl {
     margin: 0;
+  }
+}
+
+.atlas-app .header-directory {
+  text-decoration: none;
+}
+.atlas-app .header-directory span + span {
+  margin-inline-start: -6px;
+}
+@media (max-width: 960px) {
+  .atlas-app .header-directory .directory-wide-label {
+    display: none;
+  }
+  .atlas-app .header-directory span + span {
+    margin: 0;
+  }
+}
+@media (max-width: 700px) {
+  .atlas-app .topbar .main-nav {
+    gap: 2px;
+  }
+  .atlas-app .topbar .header-view-switch {
+    gap: 0;
+  }
+  .atlas-app .topbar .main-nav :is(button, .header-directory) {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 360px) {
+  .atlas-app .topbar .main-nav :is(button, .header-directory) {
+    padding-inline: 2px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 740px) {
+  .atlas-app .main-nav .header-directory svg {
+    display: none;
   }
 }

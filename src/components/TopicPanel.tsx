@@ -271,6 +271,7 @@ export default function TopicPanel({
         {routes.length ? (
           <ArticleRouteFigure
             key={topic.id}
+            silkRoad={topic.id === 'silk-road'}
             routes={routes}
             title={articleRouteLabels[topic.id] ?? '路线与地点总览'}
           />
@@ -296,7 +297,12 @@ export default function TopicPanel({
               {topic.article.maps
                 ?.filter((map) => map.afterParagraph === index)
                 .map((map) => (
-                  <ArticleMapFigure key={map.id} map={map} eventById={eventById} />
+                  <ArticleMapFigure
+                    key={map.id}
+                    silkRoad={topic.id === 'silk-road'}
+                    map={map}
+                    eventById={eventById}
+                  />
                 ))}
               {linksByParagraph.has(index) && (
                 <aside className="topic-reading-links" aria-label="本节延伸阅读">

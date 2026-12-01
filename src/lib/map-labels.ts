@@ -5,6 +5,8 @@ export interface MapLabelPoint {
   width: number
   height: number
   priority?: number
+  areaLabel?: boolean
+  markerRadius?: number
 }
 
 interface Rect {
@@ -34,7 +36,14 @@ export function layoutMapLabels(
   const result: ({ x: number; y: number } | null)[] = points.map(() => null)
   const occupied = [
     ...obstacles,
-    ...points.map(({ x, y }) => ({ x: x - 14, y: y - 14, width: 28, height: 28 })),
+    ...points
+      .filter((point) => !point.areaLabel)
+      .map(({ x, y, markerRadius = 14 }) => ({
+        x: x - markerRadius,
+        y: y - markerRadius,
+        width: markerRadius * 2,
+        height: markerRadius * 2,
+      })),
   ]
   const ordered = points
     .map((point, index) => ({ ...point, index }))
@@ -50,16 +59,22 @@ export function layoutMapLabels(
       height > viewport.height - 12
     )
       continue
-    const candidates = [
-      { x: x + 20, y: y - height / 2 },
-      { x: x - width - 20, y: y - height / 2 },
-      { x: x - width / 2, y: y - height - 20 },
-      { x: x - width / 2, y: y + 20 },
-      { x: x + 18, y: y - height - 18 },
-      { x: x - width - 18, y: y - height - 18 },
-      { x: x + 18, y: y + 18 },
-      { x: x - width - 18, y: y + 18 },
-    ]
+    const candidates = point.areaLabel
+      ? [
+          { x: x - width / 2, y: y - height / 2 },
+          { x: x - width / 2, y: y - height - 8 },
+          { x: x - width / 2, y: y + 8 },
+        ]
+      : [
+          { x: x + 20, y: y - height / 2 },
+          { x: x - width - 20, y: y - height / 2 },
+          { x: x - width / 2, y: y - height - 20 },
+          { x: x - width / 2, y: y + 20 },
+          { x: x + 18, y: y - height - 18 },
+          { x: x - width - 18, y: y - height - 18 },
+          { x: x + 18, y: y + 18 },
+          { x: x - width - 18, y: y + 18 },
+        ]
     const position = candidates.find(
       (candidate) =>
         candidate.x >= 6 &&

@@ -1,0 +1,101 @@
+import { eventUrl, personUrl } from './record-url'
+import type { HistoryEvent, Person, PersonJourney } from '../types'
+import { compactYear, fromOrdinal, MIN_YEAR, PILLAR_MAX_YEAR, toOrdinal } from './history'
+import { clampSpan } from './time-pillar'
+
+export function personEra(person: Person, journey?: PersonJourney) {
+  const known = [
+    person.birth,
+    person.death,
+    ...(journey?.nodes.map((node) => node.year) ?? []),
+  ].filter((year): year is number => year !== null && Number.isInteger(year) && year !== 0)
+  if (!known.length) return null
+  const from = Math.max(MIN_YEAR, Math.min(...known))
+  const to = Math.min(PILLAR_MAX_YEAR, Math.max(...known))
+  if (to < from) return null
+  const start = toOrdinal(from),
+    end = toOrdinal(to)
+  const center = Math.round((start + end) / 2)
+  const span = clampSpan(2 * Math.max(center - start, end - center))
+  const dates = from === to ? compactYear(from) : compactYear(from) + '—' + compactYear(to)
+  const label = person.birth === from && person.death === to ? '生卒年' : '有记录的年代'
+  return { from, to, year: fromOrdinal(center), span, dates: dates + '年', label }
+}
+
+export type PersonEra = NonNullable<ReturnType<typeof personEra>>
+export function personEraUrl(base: string, id: string, era: PersonEra) {
+  const params = new URLSearchParams({
+    visual: 'pillar',
+    life: id,
+    year: String(era.year),
+    span: String(era.span),
+    scope: 'period',
+  })
+  return base + '#' + params
+}
+
+export interface LifeStop {
+  key: string
+  year: number
+  title: string
+  group: '档案纪年' | '已核对的年谱' | '关联史事'
+  detail?: string
+  href: string
+  linkText: string
+  external?: boolean
+}
+
+export function personEraStops(
+  person: Person,
+  era: PersonEra,
+  journey: PersonJourney | undefined,
+  events: HistoryEvent[],
+) {
+  const stops: LifeStop[] = []
+  const nodes = journey?.nodes ?? []
+  for (const [kind, year] of [
+    ['出生', person.birth],
+    ['逝世', person.death],
+  ] as const) {
+    if (
+      year === null ||
+      year < era.from ||
+      year > era.to ||
+      nodes.some((n) => n.year === year && n.kind === kind)
+    )
+      continue
+    stops.push({
+      key: kind === '出生' ? 'birth' : 'death',
+      year,
+      title: kind,
+      group: '档案纪年',
+      href: personUrl(person.id),
+      linkText: '查看人物档案与出处',
+    })
+  }
+  for (const node of nodes) {
+    if (node.year < era.from || node.year > era.to) continue
+    stops.push({
+      key: 'node:' + node.id,
+      year: node.year,
+      title: node.title,
+      group: '已核对的年谱',
+      detail: [node.location + ' · ' + node.summary, node.dateNote].filter(Boolean).join(' '),
+      href: node.sources[0].url,
+      linkText: '年谱出处',
+      external: true,
+    })
+  }
+  for (const event of events) {
+    if (event.year < era.from || event.year > era.to || !event.people.includes(person.id)) continue
+    stops.push({
+      key: 'event:' + event.id,
+      year: event.year,
+      title: event.title,
+      group: '关联史事',
+      href: eventUrl(event.id),
+      linkText: '阅读史事 · ' + event.title,
+    })
+  }
+  return stops.sort((a, b) => a.year - b.year)
+}

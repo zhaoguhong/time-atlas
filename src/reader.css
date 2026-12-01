@@ -200,6 +200,16 @@ body:has(.static-reader, [data-static-topic]) {
   opacity: 0.65;
   cursor: wait;
 }
+.reader-actions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.reader-body details summary {
+  cursor: pointer;
+  padding-block: 8px;
+  min-height: 44px;
+}
 .reader-status {
   color: var(--reader-muted);
   font-size: 13px;
@@ -248,5 +258,120 @@ body:has(.static-reader, [data-static-topic]) {
 @media (prefers-reduced-motion: no-preference) {
   html:has(.static-reader) {
     scroll-behavior: smooth;
+  }
+}
+
+.city-guide {
+  margin: 1.2em 0 1.6em;
+}
+.city-guide ol {
+  list-style: none;
+  border-inline-start: 2px solid #ac8c5a;
+  margin: 1em 0 0 0.35em;
+  padding: 0 0 0 1.1em;
+}
+.city-guide li + li {
+  margin-top: 1.25em;
+}
+.city-guide li :is(h3, h4) {
+  font-size: 1.05em;
+  margin: 0.2em 0;
+}
+.city-guide li p {
+  margin: 0.35em 0;
+}
+.city-guide li div {
+  display: flex;
+  gap: 5px 16px;
+  flex-wrap: wrap;
+}
+.city-guide li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.person-era-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.45em 0.8em;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.archive-hub .archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.archive-grid a,
+.archive-city-guide {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  border: 1px solid var(--reader-line);
+  border-radius: 8px;
+  padding: 16px 20px;
+  text-decoration: none;
+}
+.archive-grid a:hover,
+.archive-city-guide:hover {
+  border-color: var(--reader-accent);
+  background: color-mix(in srgb, var(--reader-accent) 6%, var(--reader-bg));
+}
+.archive-grid strong,
+.archive-city-guide strong {
+  color: var(--reader-ink);
+  font-size: 21px;
+  line-height: 1.6;
+}
+.archive-grid span,
+.archive-city-guide small,
+.archive-city-guide span {
+  font:
+    14px/1.6 system-ui,
+    sans-serif;
+  color: var(--reader-muted);
+}
+.archive-city-guide {
+  margin: 20px 0;
+  border-inline-start: 4px solid var(--reader-accent);
+  background: color-mix(in srgb, var(--reader-accent) 6%, var(--reader-bg));
+}
+.archive-city-guide span {
+  color: var(--reader-accent);
+}
+.reader-layout:has(.archive-hub) {
+  display: block;
+  max-width: 940px;
+}
+.reader-main:has(.archive-hub) .reader-actions {
+  float: right;
+  position: static;
+  padding: 0;
+}
+.reader-body .city-guide {
+  scroll-margin-top: 75px;
+}
+@media (max-width: 560px) {
+  .archive-hub .archive-grid {
+    gap: 8px;
+  }
+  .archive-grid a,
+  .archive-city-guide {
+    padding: 12px;
+  }
+  .archive-grid strong {
+    font-size: 18px;
+  }
+  .archive-grid span {
+    font-size: 12px;
+  }
+  .reader-main:has(.archive-hub) .reader-actions {
+    float: none;
   }
 }

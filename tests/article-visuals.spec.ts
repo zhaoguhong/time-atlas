@@ -2,14 +2,17 @@ import { articleSlugs } from '../src/data/article-slugs'
 import { expect, test, type Locator } from '@playwright/test'
 import { articleGroups } from '../src/data/article-groups'
 
-async function openChapterMap(map: Locator) {
-  const open = map.getByRole('button', { name: /^展开地图：/ })
-  await open.scrollIntoViewIfNeeded()
-  await expect(open).toBeVisible()
-  await expect(open).toHaveAttribute('aria-expanded', 'false')
-  await expect(open).toHaveText(/公元.*年.*展开地图/)
-  await expect(map.locator('canvas')).toHaveCount(0)
-  await open.click()
+async function openChapterMap(map: Locator, defaultOpen = false) {
+  await map.scrollIntoViewIfNeeded()
+  if (!defaultOpen) {
+    const open = map.getByRole('button', { name: /^展开地图：/ })
+    await open.scrollIntoViewIfNeeded()
+    await expect(open).toBeVisible()
+    await expect(open).toHaveAttribute('aria-expanded', 'false')
+    await expect(open).toHaveText(/公元.*年.*展开地图/)
+    await expect(map.locator('canvas')).toHaveCount(0)
+    await open.click()
+  }
   await expect(map.getByRole('button', { name: /^收起地图：/ })).toHaveAttribute(
     'aria-expanded',
     'true',
@@ -45,7 +48,7 @@ for (const width of [1440, 390]) {
       const maps = page.locator('.topic-map-figure')
       expect(await maps.count()).toBeGreaterThan(0)
       for (const map of await maps.all()) {
-        await openChapterMap(map)
+        await openChapterMap(map, id === 'silk-road')
         expect(
           (await map.locator('.topic-inline-map-canvas').boundingBox())!.height,
         ).toBeGreaterThanOrEqual(300)
@@ -102,7 +105,7 @@ for (const width of [1440, 320]) {
           .toBe(true)
       }
       for (const map of await page.locator('.topic-map-figure').all()) {
-        await openChapterMap(map)
+        await openChapterMap(map, id === 'silk-road')
         expect(
           (await map.locator('.topic-inline-map-canvas').boundingBox())!.height,
         ).toBeGreaterThanOrEqual(260)

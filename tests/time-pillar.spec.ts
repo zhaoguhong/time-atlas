@@ -483,8 +483,9 @@ for (const [width, height] of [
     await settings(page)
     await page.locator('.pillar-cluster').click()
     const buttons = page.locator('.pillar-cluster-list button')
-    const total = await buttons.count()
-    expect(listLabel).toBe(`查看这段时间的全部${total}个事件`)
+    const total = Number(listLabel!.match(/全部(\d+)个事件/)![1])
+    await expect(page.locator('.pillar-search-count')).toHaveText(`共 ${total} 件事件`)
+    await expect(buttons).toHaveCount(Math.min(total, 40))
     expect(total).toBeGreaterThan(await page.locator('.pillar-card').count())
     await page.getByLabel('搜索聚合事件', { exact: true }).fill('哥伦布')
     await expect(buttons).toHaveCount(1)
@@ -860,6 +861,100 @@ test('switching out of active automatic browsing restores independent map playba
   await expect(page.locator('.pillar-play')).toHaveCount(0)
 })
 
+test('dense window directory opens directly, pages and searches every event', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await ready(page, 'year=1900&span=100&scope=period')
+  const entry = page.getByRole('button', { name: '当前范围事件，458 件，打开目录' })
+  await expect(entry).toBeInViewport()
+  await expect(page.locator('.events-panel .event-card')).toHaveCount(40)
+  await expect(page.locator('.pillar-card')).toHaveCount(32)
+  await entry.focus()
+  await page.keyboard.press('Enter')
+  const dialog = page.locator('.pillar-dialog')
+  const search = dialog.getByRole('textbox', { name: '搜索聚合事件' })
+  await expect(search).toBeFocused()
+  await expect(dialog.locator('.pillar-cluster-list button')).toHaveCount(40)
+  const first = await dialog.locator('.pillar-cluster-list strong').first().innerText()
+  await dialog.getByRole('button', { name: '下一页' }).click()
+  await expect(dialog.locator('.pillar-cluster-list button').first()).toBeFocused()
+  await expect(dialog.locator('.pillar-cluster-list strong').first()).not.toHaveText(first)
+  await page.keyboard.press('Escape')
+  await expect(entry).toBeFocused()
+  await entry.click()
+  await search.fill('新西兰占领德属萨摩亚')
+  await expect(dialog.locator('.pillar-cluster-list button')).toHaveCount(1)
+  await dialog.locator('.pillar-cluster-list button').click()
+  await expect(page.locator('.event-detail h2')).toHaveText('新西兰占领德属萨摩亚')
+  await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1900')
+})
+
+test('the second sidebar page and its scroll position survive returning from a reloaded event', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await ready(page, 'year=1900&span=100&scope=period')
+  const panel = page.locator('.events-panel')
+  const scroller = page.locator('.panel-scroll')
+  const cards = panel.locator('.event-card')
+  const firstPage = await cards.first().getAttribute('href')
+  await panel.getByRole('button', { name: '下一页' }).click()
+  const secondPage = await cards.first().getAttribute('href')
+  expect(secondPage).not.toBe(firstPage)
+  const sharedUrl = page.url()
+  for (const reload of [false, true]) {
+    const event = cards.nth(5)
+    // WebKit may finish restoring the previous entry or scroll a link into
+    // view during click actionability checks. Capture what the reader sees
+    // at activation, before React navigates away from this list.
+    const marked = await event.evaluateHandle((element) => {
+      const position = { top: 0, firstVisible: '' }
+      const panel = element.closest<HTMLElement>('.panel-scroll')!
+      element.addEventListener(
+        'click',
+        () => {
+          position.top = panel.scrollTop
+          const top = panel.getBoundingClientRect().top
+          const visible = [...panel.querySelectorAll('a.event-card')].find(
+            (card) => card.getBoundingClientRect().bottom > top,
+          )
+          position.firstVisible = visible?.getAttribute('href') ?? ''
+        },
+        { capture: true, once: true },
+      )
+      element.scrollIntoView({ block: 'center', behavior: 'instant' })
+      return position
+    })
+    await event.click()
+    const { top, firstVisible } = await marked.jsonValue()
+    await marked.dispose()
+    expect(top).toBeGreaterThan(0)
+    expect(firstVisible).toBeTruthy()
+    await expect(page.locator('.event-detail h2')).toBeVisible()
+    if (reload) {
+      await page.reload()
+      await expect(page.locator('.reader-body h1')).toBeVisible()
+    }
+    await page.goBack()
+    await expect(cards.first()).toHaveAttribute('href', secondPage!)
+    await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBe(top)
+    expect(
+      await scroller.evaluate((panel) => {
+        const top = panel.getBoundingClientRect().top
+        return [...panel.querySelectorAll('a.event-card')]
+          .find((card) => card.getBoundingClientRect().bottom > top)
+          ?.getAttribute('href')
+      }),
+    ).toBe(firstVisible)
+  }
+  const fresh = await page.context().newPage()
+  await fresh.goto(sharedUrl)
+  await expect(fresh.locator('.events-panel .event-card').first()).toHaveAttribute(
+    'href',
+    firstPage!,
+  )
+  await fresh.close()
+})
+
 test('pillar reading stays in place while explicit map reading uses the event date', async ({
   page,
 }) => {
@@ -897,15 +992,28 @@ for (const width of [1440, 390]) {
     ]) {
       await ready(page, query)
       if (width === 390) await setSheet(page, 'split')
-      const titles = (await page.locator('.event-card h3').allTextContents()).sort()
-      expect(titles.length).toBeGreaterThan(0)
+      const total = parseInt(await page.locator('.event-list-heading h3 span').innerText())
+      expect(total).toBeGreaterThan(0)
+      async function collectPages(container: string, title: string) {
+        const list = page.locator(container)
+        const collected: string[] = []
+        do {
+          const batch = await list.locator(title).allTextContents()
+          expect(batch.length).toBeGreaterThan(0)
+          expect(batch.length).toBeLessThanOrEqual(40)
+          collected.push(...batch)
+          if (collected.length >= total) break
+          await list.getByRole('button', { name: '下一页', exact: true }).click()
+        } while (collected.length < total)
+        expect(collected).toHaveLength(total)
+        return collected.sort()
+      }
+      const titles = await collectPages('.events-panel', '.event-card h3')
       await settings(page)
       await page.screenshot({ path: info.outputPath(`settings-${width}-${titles.length}.png`) })
       await page.locator('.pillar-cluster').click()
       await expect(page.getByLabel('搜索聚合事件', { exact: true })).toBeFocused()
-      expect((await page.locator('.pillar-cluster-list strong').allTextContents()).sort()).toEqual(
-        titles,
-      )
+      expect(await collectPages('.pillar-dialog', '.pillar-cluster-list strong')).toEqual(titles)
       await closeSettings(page)
       await expect(page.locator('.pillar-settings')).toBeFocused()
     }

@@ -25,6 +25,7 @@ import { readPreferences, writePreferences } from './lib/history'
 import { readProgress, writeProgress } from './lib/reading-progress'
 import type { NavigationView } from './lib/navigation'
 import type { TopicAction } from './lib/topic-action'
+import { followDocumentHistory } from './lib/document-navigation'
 import type { TopicEvent } from './lib/topic-reading-presentation'
 import type { ReadingArticle, Tour } from './types'
 import './atlas-styles'
@@ -87,16 +88,7 @@ function TopicReader({
     )
   }, [article.name, bookmarkKey, guides, path, progress])
   useEffect(() => writePreferences({ ...readPreferences(), bookmarks }), [bookmarks])
-  useEffect(() => {
-    const initialPath = location.pathname
-    function restoreDocument() {
-      if (location.pathname !== initialPath) location.reload()
-    }
-    // A topic reached inside the atlas can share a history document with the
-    // directory. After a reload, the standalone reader only owns its topic path.
-    window.addEventListener('popstate', restoreDocument)
-    return () => window.removeEventListener('popstate', restoreDocument)
-  }, [])
+  useEffect(followDocumentHistory, [])
   useEffect(() => {
     if (!moreOpen && !focusMode) return
     function close(event: KeyboardEvent | PointerEvent) {
@@ -199,7 +191,7 @@ function TopicReader({
             aria-autocomplete="list"
             aria-expanded="false"
             aria-label="搜索历史事件、人物或地名"
-            placeholder="寻找事件、人物、地名…"
+            placeholder="搜人物、地名、年份或年号…"
             value={query}
             onChange={(event) => {
               setQuery(event.currentTarget.value)

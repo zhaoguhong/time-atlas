@@ -249,9 +249,19 @@ export const worldCoverageEvents = [
       impact: '为早期室利佛逝的政治活动和古马来语的使用提供了可定位的材料。',
       sources: [
         webSource(
+          'Arlo Griffiths · 吉都坎武吉碑校勘本（DHARMA）',
+          'https://raw.githubusercontent.com/erc-dharma/tfc-nusantara-epigraphy/72454d8c263cc3d9c679f1d316bef3e491d13e02/xml/DHARMA_INSIDENK00159.xml',
+          '固定版本的碑文转写，第1—7行记塞迦历604年与乘舟出行。校勘部分列出第7行地名的不同读法。',
+        ),
+        webSource(
+          'Wahyu R. Andhifani ·《Peradaban Masa Lalu Sumatra Selatan》',
+          'https://repositori.kemendikdasmen.go.id/7287/1/Peeradaban%20Masa%20Lalu%20Sumatera%20Selatan.pdf',
+          '第139—140页“Prasasti Kedukan Bukit”收录馆藏 D 146 的十行转写，并说明出土地及塞迦历604年（公元682年）。',
+        ),
+        webSource(
           '联合国教科文组织丝路项目 · 苏门答腊佛教的考古证据',
           'https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/traces_of_buddhism_in_sumatra_an_archaeological_perspective.pdf',
-          '见 Kedukan Bukit 碑、682年纪年及相关解释。',
+          '旧 PDF 入口留存的是项目主页；碑文和纪年见上列转写。',
         ),
       ],
     },

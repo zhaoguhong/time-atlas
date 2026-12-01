@@ -17,6 +17,10 @@
 
 Cliopatria 的 CC BY 4.0 署名、来源、许可链接及修改说明必须保留。Wikidata 身份数据与项目编辑讲解适用的许可不同；引用网页不意味着可以重新分发全文或图片。完整范围见[第三方声明](../THIRD_PARTY_NOTICES.md)和[许可说明](../LICENSE-CONTENT.md)。未导入 CHGIS 或 CBDB 原始整库，CBDB 的研究参考不能替代再分发许可。
 
+丝绸之路使用本地地形瓦片。原图为 Natural Earth 1:10m [HYP_HR_SR_W.zip](https://naturalearth.s3.amazonaws.com/10m_raster/HYP_HR_SR_W.zip)，包内版本为 2.0.0。使用装有 Pillow 的 Python 3.11+ 运行 `python scripts/build-silk-relief.py /path/to/HYP_HR_SR_W.zip`，脚本核验原包 SHA-256，重投影并生成 `public/images/terrain/`。0—2 级覆盖全球，3—5 级覆盖专题所涉欧亚非陆海通道，更大比例尺沿用最高一级瓦片。网站直接使用随仓库分发的瓦片。
+
+年份搜索的年号起讫取自中国科学院自然科学史研究所的[中国历代年号索引表](https://agri-history.ihns.ac.cn/history/historic%20table.htm)，采用年表的年度对应关系。已收录年号保存在 `src/lib/year-search.ts`，改元当年的具体月日须另查。
+
 ## 历史内容规则
 
 - 每条事件、人物、政权档案与年谱记录均需介绍和可定位出处。事件另有背景、影响、日期与地点；按需要说明不确定性。引用应核对实际卷次与内容，不能仅按标题或人物名称匹配。
@@ -162,6 +166,10 @@ npm run data:audit:ci
 
 内容变更后的完整审校使用 `npm run data:audit`，要求已留存来源缓存存在且哈希一致，随后生成 `public/data/coverage.json` 和 `data/research/content-audit.json`，并从覆盖清单同步 README 的收录统计。`npm run data:docs` 可单独同步该统计区块，`data:audit:ci` 检查其一致性。覆盖清单中的 `events.byFilterCategory` 按实际筛选规则列出各类别的中外与地区分布；`periods[].byRegion` 和 `periods[].byFilterCategory` 分别列出各导航分期内的地区、主题数量，以事件起始年归入分期，不表示该分期的独有或完整历史。主题可交叉，不能将这些计数相加当作独立事件总量。失败抓取与成功快照分别记录；缓存缺失或损坏时不能当作完整审校通过。没有必要缓存的贡献者应说明限制，由持有缓存的维护者完成审校。
 
+`content-audit.json` 的 `snapshotReviewQueue` 列出已留存响应中的内容异常，包括 PDF 地址返回其他格式、仅有 JavaScript 提示或验证码。每条列出该 URL 是唯一登记出处的记录，便于先核查读者没有其他来源可读的条目。提示依赖本地已经验过哈希的字节，缓存缺失时沿用原有缺失统计。格式异常不会改变原请求状态，也不能单凭文件头判定文中事实。
+
+逐句核读结果另存 `data/research/claim-reviews.json`。每项注明记录、具体说法、卷次或段落、核读日期及所读版本的 URL、路径和哈希。添加证据时先确认读到正文，再把能支持该说法的定位写入权威内容的来源备注。若原入口返回验证码，可以保留原始响应与记录，同时补入可读版本；元数据审校不会自动增加逐句核读记录。
+
 专题实物图以 `data/article-images.json` 保存馆藏页面、官方元数据 API、许可及图片哈希。来源索引分别记录网页与 API 请求；网页拒绝自动抓取不改记为成功，官方 API 的成功快照也不冒充网页快照。完整审校同时校验随站点发布的图片字节与封面、正文图的对应关系。
 
 内容汇总时，`canonicalSources` 先规范原典卷次链接，再合并相同 URL 的引用，保留不同的出处说明。不同卷次、页面锚点或查询参数不自动合并；该处理不修改来源快照及抓取记录。
@@ -182,5 +190,7 @@ npm run data:audit:ci
 | `data/research/searches/`、`data/research/verification/`                      | 检索证据和验证输出，保留在本地，不提交                 |
 
 请求记录中的 `retrievedAt` 是实际抓取时间，`lastCacheCheckAt` 是缓存检查时间，`attemptedAt` 是失败尝试时间。未知的旧时间保持未知，不能从文件修改时间倒推。检索应保留查询、提供方、实际时间与返回证据，失败和修正也应保留。
+
+若资料库将请求重定向到带临时签名的下载地址，公开记录在 `url` 保留引用入口，在 `resolvedUrl` 仅保留目标协议、主机和路径。核对下载版本时使用快照哈希。
 
 遵守 `.prettierignore`，不格式化原始快照、生成的来源清单或追加式请求历史。Git 忽略不代表可以删除：缓存是验证来源的证据。公开网站分发运行地图、项目编写的讲解和来源元数据，不分发下载的参考文章正文。

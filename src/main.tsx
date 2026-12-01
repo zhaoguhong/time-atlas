@@ -1,9 +1,11 @@
 import { setupReader } from './reader'
+import type { TopicAction } from './lib/topic-action'
 import './reader.css'
 
 const reader = document.querySelector<HTMLElement>('[data-static-reader]')
 const topic = document.querySelector<HTMLScriptElement>('#reading-topic')
-const startAtlas = async () => (await import('./app-entry')).mountAtlas()
+const startAtlas = async (action?: TopicAction) =>
+  (await import('./app-entry')).mountAtlas(undefined, action)
 const { retryAtlasCanvas, ...historyState } = history.state ?? {}
 if (retryAtlasCanvas) history.replaceState(historyState, '')
 if (reader) {

@@ -1,5 +1,9 @@
-import type { HistoryEvent } from '../types'
-import { layoutPillarWindow, type PillarCard, type PillarSide } from './time-pillar'
+import {
+  layoutPillarWindow,
+  type PillarCard,
+  type PillarLayout,
+  type PillarEntry,
+} from './time-pillar'
 
 type SceneWindow = { bottom: number; top: number; span: number; year?: number }
 
@@ -7,23 +11,26 @@ export type PillarScene = {
   window: SceneWindow
   height: number
   cardHeight: number
-  side: PillarSide
+  side: PillarLayout
   selectedId?: string
-  events: HistoryEvent[]
+  featured?: ReadonlySet<string>
+  events: PillarEntry[]
   tiles: Map<number, PillarCard[]>
 }
 
 const GAP = 4
 const TILE_RADIUS = 2
+const cardOrder = (a: PillarCard, b: PillarCard) => a.side.localeCompare(b.side) || a.y - b.y
 
 /** The first tile keeps exactly the normal importance-first layout. */
 export function createPillarScene(
-  events: HistoryEvent[],
+  events: PillarEntry[],
   window: SceneWindow,
   height: number,
   cardHeight: number,
-  side: PillarSide,
+  side: PillarLayout,
   selectedId?: string,
+  featured?: ReadonlySet<string>,
 ): PillarScene {
   return {
     window: { ...window },
@@ -31,11 +38,22 @@ export function createPillarScene(
     cardHeight,
     side,
     selectedId,
+    featured,
     events,
     tiles: new Map([
       [
         0,
-        layoutPillarWindow(events, window, height, cardHeight, side, selectedId, GAP, window.year),
+        layoutPillarWindow(
+          events,
+          window,
+          height,
+          cardHeight,
+          side,
+          selectedId,
+          GAP,
+          window.year,
+          featured,
+        ),
       ],
     ]),
   }
@@ -50,7 +68,17 @@ function addTile(scene: PillarScene, index: number) {
     bottom: window.bottom + index * window.span,
     span: window.span,
   }
-  const cards = layoutPillarWindow(events, tileWindow, height, cardHeight, side, selectedId, GAP)
+  const cards = layoutPillarWindow(
+    events,
+    tileWindow,
+    height,
+    cardHeight,
+    side,
+    selectedId,
+    GAP,
+    undefined,
+    scene.featured,
+  )
     .map((card) => ({
       ...card,
       y: card.y - index * height,
@@ -74,11 +102,14 @@ function addTile(scene: PillarScene, index: number) {
  * The bounded cache covers the visible tiles plus offscreen neighbors; distant
  * travel evicts old tiles without accumulating the entire historical range.
  */
-export function samplePillarScene(scene: PillarScene, window: SceneWindow) {
+export function samplePillarScene(scene: PillarScene, window: SceneWindow, zooming = false) {
   if (Math.abs(window.span - scene.window.span) > Math.max(1, scene.window.span) * 1e-8)
     throw new RangeError('A pillar scene must be recreated when its time scale changes')
 
   const position = (window.top - scene.window.top) / scene.window.span
+  const centerTile = scene.tiles.get(0)
+  if (zooming && position === 0 && centerTile)
+    return { cards: [...centerTile].sort(cardOrder), offset: 0 }
   const first = Math.floor(position)
   const wanted = Array.from({ length: TILE_RADIUS * 2 + 1 }, (_, i) => first + i - TILE_RADIUS)
   const keep = new Set(wanted)
@@ -92,9 +123,7 @@ export function samplePillarScene(scene: PillarScene, window: SceneWindow) {
   for (const index of missing) addTile(scene, index)
 
   return {
-    cards: [...scene.tiles.values()]
-      .flat()
-      .sort((a, b) => a.side.localeCompare(b.side) || a.y - b.y),
+    cards: [...scene.tiles.values()].flat().sort(cardOrder),
     offset: position * scene.height,
   }
 }

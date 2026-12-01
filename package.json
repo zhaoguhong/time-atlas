@@ -12,7 +12,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "check": "npm run format:check && npm run data:prepare && npm --ignore-scripts test && npm --ignore-scripts run data:check && npm run data:audit:ci && npm --ignore-scripts run build",
     "pretest": "npm run data:prepare",
-    "test": "vitest run && node --test scripts/map-packs.test.mjs scripts/prepare-reading.test.mjs",
+    "test": "vitest run && node --test scripts/map-packs.test.mjs scripts/prepare-reading.test.mjs scripts/source-review.test.mjs",
     "test:e2e": "playwright test",
     "data:build": "python3 scripts/build_maps.py && npm run data:pack",
     "data:pack": "node scripts/pack-maps.mjs",

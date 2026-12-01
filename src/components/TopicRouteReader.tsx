@@ -8,10 +8,12 @@ import '../topic-routes.css'
 
 export default function TopicRouteReader({
   routeIds,
+  silkRoad,
   onClose,
   initialRouteId,
   initialSelected = -1,
 }: {
+  silkRoad: boolean
   routeIds: string[]
   onClose: () => void
   initialRouteId?: string
@@ -84,6 +86,7 @@ export default function TopicRouteReader({
         <div className="route-reader-geography">
           <RouteMap
             key={routeId}
+            silkRoad={silkRoad}
             routes={routes}
             selectedRouteId={routeId}
             colorOffset={routeIds.indexOf(routeId)}
