@@ -1,6 +1,7 @@
 import { choosePeriod, expandTimeline } from './timeline-helpers'
 import { openHeaderMenu, pillarSideButton } from './refinement-helpers'
 import { expect, test, type Page } from '@playwright/test'
+import { eventNarratives } from '../src/data/event-narratives'
 import { setSheet } from './mobile-sheet-helpers'
 import {
   expectExploration,
@@ -443,7 +444,9 @@ test('world archives persist in bookmarks and recent reading with their own star
   await expect(page.locator('.dynasty-detail h2')).toHaveText('罗马帝国')
   await openHeaderMenu(page)
   await page.getByRole('button', { name: '我的阅读', exact: true }).click()
-  await expect(page.locator('.resume-reading')).toContainText('罗马帝国')
+  await expect(
+    page.locator('.resume-reading').getByRole('button', { name: '罗马帝国', exact: true }),
+  ).toBeVisible()
   await expect(page.locator('.saved-panel .dynasty-list-card')).toHaveCount(1)
   await page.screenshot({ path: info.outputPath('world-archive-bookmarks.png') })
   await page.locator('.saved-panel .dynasty-list-card').click()
@@ -506,8 +509,9 @@ test('an explicit Pacific camera shows Hawaii independently of pillar region pre
   }
   await sheet(page, 'reading')
   await expect(page.locator('.event-detail h2')).toHaveText('夏威夷君主制被推翻')
-  await expect(page.locator('.event-article')).toContainText(
-    /1893年.*成立临时政府.*1898年美国国会的联合决议/s,
+  const { sections } = eventNarratives['world-hawaiian-overthrow'].narrative
+  await expect(page.locator('.event-article-section p')).toHaveText(
+    sections.flatMap((section) => section.paragraphs),
   )
   await sheet(page, 'split')
   for (const [width, height] of [

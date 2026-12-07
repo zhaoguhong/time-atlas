@@ -381,7 +381,6 @@ export default function TopicPanel({
             </button>
           )}
         </header>
-        <TopicFilmPlayer key={'film-' + topic.id} topicId={topic.id} />
         <div className="topic-reader-introduction">
           {(topic.introduction ?? [topic.description]).map((text, index) => (
             <p key={index} data-article-block={`introduction-${index}`}>
@@ -389,6 +388,7 @@ export default function TopicPanel({
             </p>
           ))}
         </div>
+        <TopicFilmPlayer key={'film-' + topic.id} topicId={topic.id} />
         {routes.length ? (
           <ArticleRouteFigure
             key={topic.id}

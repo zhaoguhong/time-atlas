@@ -1,12 +1,8 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { readingArticles } from '../data/articles'
 import { articleSlugs } from '../data/article-slugs'
-import {
-  articleUrl,
-  articleIdFromPath,
-  readingContextHash,
-  saveReadingContext,
-} from './article-url'
+import { articleUrl, articleIdFromPath } from './article-url'
+import { readingContextHash, saveReadingContext } from './reading-context'
 
 afterEach(() => vi.unstubAllGlobals())
 test('every article has one unique descriptive public path independent of its internal ID', () => {

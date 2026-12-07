@@ -369,7 +369,7 @@ try {
           (item) => item.name,
         )}</nav>`
       : ''
-    const body = `<article data-static-topic><h1 data-article-block="start">${escape(a.name)}</h1>${activity ? `<p><a href="#topic-activity">本文互动 · ${escape(activity.title)}</a></p>` : ''}${contents ? `<nav aria-label="文章目录"><ol><li><a href="#topic-film">专题短片</a></li>${contents}</ol></nav>` : ''}${filmHtml(a.id)}${introduction}${paragraphs}${a.conclusion ? `<p data-article-block="conclusion">${escape(a.conclusion)}</p>` : ''}${companions}${sources ? `<section data-article-block="sources"><h2>参考来源</h2><ul>${sources}</ul></section>` : ''}</article><p><a href="${base}topics/">浏览全部专题</a></p>`
+    const body = `<article data-static-topic><h1 data-article-block="start">${escape(a.name)}</h1>${activity ? `<p><a href="#topic-activity">本文互动 · ${escape(activity.title)}</a></p>` : ''}${contents ? `<nav aria-label="文章目录"><ol><li><a href="#topic-film">专题短片</a></li>${contents}</ol></nav>` : ''}${introduction}${filmHtml(a.id)}${paragraphs}${a.conclusion ? `<p data-article-block="conclusion">${escape(a.conclusion)}</p>` : ''}${companions}${sources ? `<section data-article-block="sources"><h2>参考来源</h2><ul>${sources}</ul></section>` : ''}</article><p><a href="${base}topics/">浏览全部专题</a></p>`
     const eventIds = new Set([
       ...(a.relatedEventIds ?? []),
       ...(a.article.mapStops ?? []).map(({ eventId }) => eventId),

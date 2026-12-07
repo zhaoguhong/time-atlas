@@ -24,9 +24,8 @@ import {
   articleIdFromLegacyHash,
   topicDirectoryUrl,
   siteBase,
-  readingContextHash,
-  saveReadingContext,
 } from './lib/article-url'
+import { readingContextHash, saveReadingContext } from './lib/reading-context'
 import {
   eventCategories as categories,
   matchesEventCategory,
@@ -3561,6 +3560,13 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                       {lifeDates(selectedPerson)} <span>·</span> {selectedPerson.role}
                     </p>
                   </div>
+                  <ReadingStatus {...personReading} />
+                  {trail?.personId !== selectedPerson.id && (
+                    <ReadingText
+                      className="detail-lead person-biography"
+                      text={selectedPerson.biography}
+                    />
+                  )}
                   {selectedPerson.id === 'kangxi' &&
                     Object.values(kangxiViews).map((view) => (
                       <a key={view.hash} className="outline-action" href={siteBase + view.hash}>
@@ -3574,13 +3580,6 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                     >
                       看人物生活的时代 · 时空柱 <ArrowRight size={14} />
                     </a>
-                  )}
-                  <ReadingStatus {...personReading} />
-                  {trail?.personId !== selectedPerson.id && (
-                    <ReadingText
-                      className="detail-lead person-biography"
-                      text={selectedPerson.biography}
-                    />
                   )}
                   {trail?.personId !== selectedPerson.id && (
                     <PersonFurtherReading person={selectedPerson} />
