@@ -29,9 +29,9 @@ function cityGuideLink(base: string) {
 export function archiveIndex(folder: 'directory' | Folder, base: string) {
   if (folder === 'directory')
     return {
-      title: '山河纪浏览目录',
+      title: '山河纪全站目录',
       description: '按人物、事件、地点、政权或专题浏览山河纪。',
-      body: `<div class="archive-hub"><h1>山河纪浏览目录</h1><nav class="archive-grid" aria-label="分类索引">${folders.map((key) => `<a href="${base}${key}/"><strong>${readingDirectories[key]}</strong><span>${descriptions[key]}</span></a>`).join('')}</nav>${cityGuideLink(base)}</div>`,
+      body: `<div class="archive-hub"><h1>山河纪全站目录</h1><nav class="archive-grid" aria-label="分类索引">${folders.map((key) => `<a href="${base}${key}/"><strong>${readingDirectories[key]}</strong><span>${descriptions[key]}</span></a>`).join('')}</nav>${cityGuideLink(base)}</div>`,
     }
   const item = (url: string, name: string, detail = '') =>
     `<li><a href="${escapeHtml(url)}">${escapeHtml(name)}</a>${detail ? ' · ' + escapeHtml(detail) : ''}</li>`

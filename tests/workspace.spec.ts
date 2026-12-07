@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { choosePeriod } from './timeline-helpers'
+import { choosePeriod, expandTimeline } from './timeline-helpers'
 import { dynastyReading } from '../src/data/dynasty-reading'
 
 test('keeps a long traveler caption inside the small phone map while approaching a distant stop', async ({
@@ -8,6 +8,7 @@ test('keeps a long traveler caption inside the small phone map while approaching
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/#person=sushi&journey=sushi&year=1094')
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-trail-rendered', 'true')
+  await expandTimeline(page)
   await page.getByRole('combobox', { name: '播放速度', exact: true }).selectOption('0.5')
   await page.getByRole('button', { name: '播放时间', exact: true }).click()
   await expect
@@ -120,7 +121,7 @@ test('loads global time slices and reaches Rome, the Americas and Africa', async
   await page.goto('/#year=230&lng=-91&lat=17&zoom=4')
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
   await expect(
-    page.getByRole('button', { name: '查看Mayan City-States疆域资料', exact: true }),
+    page.getByRole('button', { name: '查看玛雅城邦疆域资料', exact: true }),
   ).toBeVisible()
   await page.screenshot({ path: info.outputPath('maya-map-label.png') })
   await page.goto('/#year=230&lng=33&lat=19&zoom=4')
@@ -135,7 +136,7 @@ test('loads global time slices and reaches Rome, the Americas and Africa', async
   )
   await page.getByRole('button', { name: '地图图层', exact: true }).click()
   await expect(
-    page.getByRole('button', { name: '查看Kingdom of Kush疆域资料', exact: true }),
+    page.getByRole('button', { name: '查看库施王国疆域资料', exact: true }),
   ).toBeVisible()
   await page.screenshot({ path: info.outputPath('kush-map-label.png') })
   expect(mapRequests.length).toBeGreaterThan(0)
@@ -155,6 +156,7 @@ for (const width of [390, 768, 1440]) {
   }, info) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
     await page.goto('/#year=1840&event=opium-war&scope=period')
+    await expandTimeline(page)
     await expect(page.locator('.rail-label.selected')).toContainText('鸦片战争')
     // Initial captions use a fallback rail width until ResizeObserver measures
     // the actual viewport. Inspect the settled page, retaining strict geometry.

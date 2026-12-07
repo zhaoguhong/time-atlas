@@ -79,7 +79,7 @@ test('finds topics and stores explicit reading progress across reloads', async (
   await page.goto('/#year=750')
   await search(page, '安史之乱与唐代转折')
   await expect(page.locator('.topic-introduction h2')).toHaveText(
-    '石壕村的这一夜：安史之乱怎样征人',
+    '石壕村一夜与安史之乱：大唐帝国如何转折',
   )
   await page.locator('.topic-events-summary').click()
   await page.locator('.topic-chapter-list li').first().getByRole('button').click()

@@ -204,6 +204,7 @@ export interface PolityProperties {
   id: string
   name: string
   nameZh: string
+  nameSource?: string | null
   from: number
   to: number
   color: string
@@ -225,6 +226,7 @@ export interface ExplorationFilter {
   bounds: MapBounds | null
 }
 export interface Preferences {
+  compactTimeline?: boolean
   year: number
   cities: boolean
   events: boolean

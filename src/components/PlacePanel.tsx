@@ -5,6 +5,7 @@ import { placeReading } from '../data/place-reading'
 import { MapPin, ArrowRight } from 'lucide-react'
 import type { HistoryEvent, Person, PersonJourney } from '../types'
 import { eventAtPlace, namesPlace, type Place } from '../lib/exploration'
+import { visibleLocationNote } from '../lib/editorial-notes'
 import { compactYear, formatEventDate, periodAt } from '../lib/history'
 import EventSources from './EventSources'
 import { SourceCitation } from './Sources'
@@ -70,7 +71,7 @@ export default function PlacePanel({
       <CityGuide place={place} events={events} onEvent={onEvent} />
       <details className="place-names">
         <summary>本版地图中的地名标签</summary>
-        <p>以下是标签在本版地图中的显示区间，不代表建城、改名或城市存续的准确年代。</p>
+        <p>以下为本版地图标注的常用历史称谓与起止时期，便于按年代对照阅读。</p>
         {place.labels.map((label) => (
           <p key={label.id}>
             <strong>{label.name}</strong> · {compactYear(label.from)}—{compactYear(label.to)}年
@@ -88,7 +89,7 @@ export default function PlacePanel({
           ))}
         </select>
       </div>
-      {!visible.length && <p>此地暂未收录可关联的事件。地名标签本身不代表完整的地方史。</p>}
+      {!visible.length && <p>此处暂未收录可关联的史事记录，可点击其他年份或周边地点继续探索。</p>}
       <div className="archive-event-list">
         {visible.map((event) => (
           <ReadingLink
@@ -132,7 +133,9 @@ export default function PlacePanel({
                 {compactYear(node.year)}年 · {node.kind} · {node.location}
               </strong>
               <p>{node.summary}</p>
-              <small>{node.locationNote}</small>
+              {visibleLocationNote(node.locationNote) && (
+                <small>{visibleLocationNote(node.locationNote)}</small>
+              )}
               {node.sources.map((source) => (
                 <SourceCitation key={source.url} source={source} />
               ))}

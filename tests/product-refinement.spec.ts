@@ -439,7 +439,7 @@ for (const [width, height] of [
     }
     await page.locator('.tour-card[href="/topics/silk-road/"]').click()
     await expect(page.locator('.topic-introduction h2')).toHaveText(
-      '丝绸之路：陆海之间的贸易与文明交流',
+      '丝绸之路：陆海之间的商队、信札与文明网络',
     )
     await page.getByRole('button', { name: '查看专题地点', exact: true }).click()
     // Check geographic anchors even when colliding labels are intentionally hidden.

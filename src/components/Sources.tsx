@@ -1,5 +1,6 @@
 import { Fragment, useState } from 'react'
 import { BookOpen, ExternalLink } from 'lucide-react'
+import { visibleSourceNote } from '../lib/editorial-notes'
 import { readingSourceUrl } from '../lib/source-links'
 import type { Source } from '../types'
 import '../sources.css'
@@ -13,6 +14,7 @@ export function SourceCitation({
   className?: string
   icons?: boolean
 }) {
+  const note = visibleSourceNote(source.note)
   return (
     <>
       <a
@@ -25,7 +27,7 @@ export function SourceCitation({
         <span>{source.title}</span>
         {icons && <ExternalLink size={12} aria-hidden="true" />}
       </a>
-      {source.note && <p className="source-note">{source.note}</p>}
+      {note && <p className="source-note">{note}</p>}
     </>
   )
 }

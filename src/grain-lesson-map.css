@@ -1,0 +1,133 @@
+.grain-lesson-map {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #eeeadb;
+  color: #304941;
+}
+
+.grain-map-field {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  container-type: inline-size;
+}
+
+.grain-map-field svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.grain-map-relief {
+  filter: saturate(0.55) contrast(0.86) brightness(1.12);
+  opacity: 0.86;
+}
+
+.grain-map-capital,
+.grain-map-port {
+  stroke: #fffaf0;
+  stroke-width: 2.2px;
+}
+
+.grain-map-capital {
+  fill: #723a2b;
+}
+
+.grain-map-port {
+  fill: #274e45;
+}
+
+.grain-map-place,
+.grain-map-north text,
+.grain-map-region,
+.grain-map-scale text {
+  fill: #253f38;
+  stroke: #fff9e9;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.grain-map-place {
+  font-family: var(--serif, 'Songti SC', serif);
+  font-size: clamp(19px, 3.35cqw, 30px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  stroke-width: 4.5px;
+}
+
+.grain-map-north text {
+  font-size: 13px;
+  font-weight: 700;
+  stroke-width: 2px;
+}
+
+.grain-map-region {
+  stroke-width: 2.5px;
+  font: 600 clamp(12px, 2cqw, 18px) var(--serif, 'Songti SC', serif);
+  letter-spacing: 0.08em;
+}
+
+.grain-map-scale text {
+  font-size: 11px;
+  font-weight: 650;
+  stroke-width: 2px;
+}
+
+.grain-map-scale path {
+  fill: none;
+  stroke: #374b41;
+  stroke-width: 1.5px;
+}
+
+.grain-map-north path {
+  fill: #314b40;
+  stroke: #fff9e9;
+  stroke-width: 1px;
+}
+
+.grain-lesson-map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  min-height: 30px;
+  margin: 0;
+  padding: 4px 12px;
+  border-top: 1px solid #c4cab9;
+  background: #f7f6ee;
+  color: #374b41;
+  font:
+    500 13px/1.35 'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.grain-map-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 650;
+}
+
+.grain-map-legend i {
+  width: 23px;
+  border-top: 3px solid #225d55;
+}
+
+.grain-map-legend .grain-map-sea-key {
+  border-color: #8c3c26;
+  border-top-style: dashed;
+}
+
+.grain-map-credit {
+  margin-left: auto;
+  color: #536659;
+  font-size: 11px;
+}

@@ -53,16 +53,20 @@ export default function AtlasNavigation({
         </div>
         <button
           data-main-topics
+          aria-label="历史专题"
           aria-current={topicsActive ? 'true' : undefined}
           onClick={onTopics}
         >
           <BookOpen size={15} aria-hidden="true" />
-          <span>历史专题</span>
+          <span>
+            <span className="topic-label-prefix">历史</span>专题
+          </span>
         </button>
-        <a className="header-directory" href={base + 'directory/'} aria-label="浏览目录">
+        <a className="header-directory" href={base + 'directory/'} aria-label="全站目录">
           <LibraryBig size={15} aria-hidden="true" />
-          <span className="directory-wide-label">浏览</span>
-          <span>目录</span>
+          <span>
+            <span className="directory-label-prefix">全站</span>目录
+          </span>
         </a>
       </nav>
     </>

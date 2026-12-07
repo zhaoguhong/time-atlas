@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { useSearchShortcut } from './hooks/use-search-shortcut'
+import { startAtlas } from './start-atlas'
 import { createRoot } from 'react-dom/client'
 import {
   Bookmark,
@@ -64,6 +66,8 @@ function TopicReader({
   const [focusMode, setFocusMode] = useState(false)
   const [message, setMessage] = useState('')
   const [query, setQuery] = useState('')
+  const searchRef = useRef<HTMLDivElement>(null)
+  useSearchShortcut(searchRef, !focusMode)
   const action = useRef<TopicAction | null>(null)
   const panel = useRef<HTMLDivElement>(null)
   const header = useRef<HTMLElement>(null)
@@ -184,7 +188,7 @@ function TopicReader({
           onVisualization={(type) => void activate({ type })}
           onTopics={library}
         />
-        <div className="top-search">
+        <div className="top-search" ref={searchRef}>
           <Search size={16} />
           <input
             role="combobox"
@@ -198,7 +202,7 @@ function TopicReader({
               void activate({ type: 'search', query: event.currentTarget.value })
             }}
           />
-          <kbd>探索</kbd>
+          <kbd title="聚焦搜索">/</kbd>
           <button className="search-dismiss" onClick={(event) => event.currentTarget.blur()}>
             取消搜索
           </button>
@@ -326,10 +330,7 @@ export function mountTopic(payload: HTMLScriptElement) {
       page={page}
       openingPosition={openingPosition}
       path={path}
-      openAtlas={async (action) => {
-        const { mountAtlas } = await import('./app-entry')
-        mountAtlas(root, action)
-      }}
+      openAtlas={(action) => startAtlas(action, root)}
     />,
   )
 }

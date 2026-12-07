@@ -57,3 +57,5 @@ Thumbs.db
 /src/data/generated/reading-routes.json
 
 /src/data/generated/article-runtime.json
+
+/src/data/generated/map-windows/

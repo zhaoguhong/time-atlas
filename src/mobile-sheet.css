@@ -36,7 +36,9 @@
 @media (max-width: 700px), (max-width: 1000px) and (max-height: 540px) {
   .atlas-app[data-mobile-view] {
     --mobile-header-height: calc(60px + env(safe-area-inset-top, 0px));
-    --mobile-timeline-height: calc(148px + env(safe-area-inset-bottom, 0px));
+    --mobile-timeline-height: calc(
+      var(--map-timeline-height, 148px) + env(safe-area-inset-bottom, 0px)
+    );
     --sheet-space: calc(100dvh - var(--mobile-header-height) - var(--mobile-timeline-height));
     --sheet-height: 44px;
     grid-template-columns: minmax(0, 1fr);
@@ -248,7 +250,9 @@
 @media (min-width: 560px) and (max-width: 1000px) and (max-height: 540px) and (orientation: landscape) {
   .atlas-app[data-mobile-view] {
     --mobile-header-height: calc(52px + env(safe-area-inset-top, 0px));
-    --mobile-timeline-height: calc(108px + env(safe-area-inset-bottom, 0px));
+    --mobile-timeline-height: calc(
+      var(--map-timeline-height, 108px) + env(safe-area-inset-bottom, 0px)
+    );
     grid-template-columns: minmax(0, 1fr) clamp(280px, 40vw, 360px);
     grid-template-rows: var(--mobile-header-height) minmax(0, 1fr) var(--mobile-timeline-height);
   }
@@ -503,5 +507,28 @@
     left: calc(12px + env(safe-area-inset-left, 0px));
     bottom: calc(var(--mobile-timeline-height) + 8px);
     max-height: calc(100dvh - var(--mobile-header-height) - var(--mobile-timeline-height) - 16px);
+  }
+}
+
+/* In the full-width landscape reader keep the first event alongside the clock. */
+@media (min-width: 700px) and (max-width: 1000px) and (max-height: 540px) and (orientation: landscape) {
+  .atlas-app[data-visualization='map'][data-mobile-view='reading'] .events-panel {
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) minmax(220px, 1.5fr) auto;
+    align-items: start;
+    column-gap: 12px;
+  }
+  .atlas-app[data-mobile-view='reading'] .events-panel > * {
+    grid-column: 1/-1;
+  }
+  .atlas-app[data-mobile-view='reading'] .events-panel > .event-list-controls {
+    grid-column: 1;
+  }
+  .atlas-app[data-mobile-view='reading'] .events-panel > .map-event-scope {
+    grid-column: 2;
+    margin-block: 0;
+  }
+  .atlas-app[data-mobile-view='reading'] .events-panel > .exploration-filters:not([open]) {
+    grid-column: 3;
   }
 }

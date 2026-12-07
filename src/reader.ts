@@ -183,13 +183,38 @@ export function setupReader(
     filter.hidden = false
     const input = filter.querySelector('input')!
     const rows = [...root.querySelectorAll<HTMLElement>('.reader-body > ul > li')]
-    const searchable = rows.map((row) => row.textContent?.toLocaleLowerCase() ?? '')
+    let index: Promise<{ matches: (query: string) => boolean[] }> | undefined
+    function loadFilter() {
+      return (index ??= import('./lib/search-text')
+        .then(({ normalizeSearchText, matchesFields, prepareQuery }) => {
+          const records = rows.map((row) => normalizeSearchText(row.textContent ?? ''))
+          return {
+            matches(query: string) {
+              const prepared = prepareQuery(query)
+              return records.map((record) => matchesFields([record], prepared))
+            },
+          }
+        })
+        .catch((error) => {
+          index = undefined
+          throw error
+        }))
+    }
     filter.addEventListener('submit', (event) => event.preventDefault())
-    input.addEventListener('input', () => {
-      const query = input.value.trim().toLocaleLowerCase()
+    input.addEventListener('input', async () => {
+      let matches: boolean[]
+      try {
+        const filter = await loadFilter()
+        matches = filter.matches(input.value)
+      } catch {
+        const terms = input.value.toLowerCase().trim().split(/\s+/)
+        matches = rows.map((row) =>
+          terms.every((term) => row.textContent?.toLowerCase().includes(term)),
+        )
+      }
       let count = 0
       rows.forEach((row, index) => {
-        row.hidden = !searchable[index].includes(query)
+        row.hidden = !matches[index]
         if (!row.hidden) count++
       })
       announce(`找到 ${count} 条记录`)

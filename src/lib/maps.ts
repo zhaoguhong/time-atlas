@@ -2,12 +2,34 @@ import type { PolityFeature, PolityProperties } from '../types'
 import type { FillLayerSpecification, Map as MapInstance } from 'maplibre-gl'
 import { worldPolityForMap } from '../data/world-polities'
 import { taiwanReturnedByYearEnd } from '../data/modern-map-places'
-import { periodAt, TERRITORY_MAX_YEAR, toOrdinal } from './history'
+import { fromOrdinal, periodAt, TERRITORY_MAX_YEAR, toOrdinal } from './history'
 
 export function mapTerritorySlice(year: number) {
   if (year > TERRITORY_MAX_YEAR) return null
   const period = periodAt(year)
   return `${period.id}/${Math.floor((toOrdinal(year) - toOrdinal(period.from)) / 20)}`
+}
+
+const windows = import.meta.glob<string>('../data/generated/map-windows/*.json', {
+  eager: true,
+  query: '?url&no-inline',
+  import: 'default',
+})
+export function mapTerritoryWindow(year: number) {
+  const slice = mapTerritorySlice(year)
+  if (!slice) return { url: null, next: null }
+  const period = periodAt(year)
+  const offset = toOrdinal(year) - toOrdinal(period.from)
+  const start = fromOrdinal(toOrdinal(year) - (offset % 5))
+  const fine = windows[`../data/generated/map-windows/${period.id}-${start}.json`]
+  const span = fine ? 5 : 20
+  const next = fromOrdinal(
+    Math.min(toOrdinal(period.to) + 1, toOrdinal(year) - (offset % span) + span),
+  )
+  return {
+    url: fine ?? `${import.meta.env.BASE_URL}data/maps/${slice}.geojson`,
+    next: next <= TERRITORY_MAX_YEAR ? next : null,
+  }
 }
 
 export const chinaPlaceColor = '#448178'
@@ -127,8 +149,13 @@ export function activeMapFeatures(features: PolityFeature[], year: number): Poli
       .map((feature) => {
         const properties = { ...feature.properties }
         const worldPolity = worldPolityForMap(properties.name, year)
-        if (worldPolity) {
+        if (worldPolity && properties.nameZh === properties.name && !properties.displayNote) {
           properties.nameZh = worldPolity.name
+        }
+        if (properties.name === 'Ngô Dynasty' && year > 965) {
+          properties.nameZh = '越南北部（归属待核）'
+          properties.displayNote =
+            '吴昌文于965年去世，随后进入十二使君割据时期。来源继续沿用吴朝名称，图上仅标示地区。'
         }
         if (properties.name === 'Later Zhou' && year < 0) {
           properties.nameZh = '周王室'

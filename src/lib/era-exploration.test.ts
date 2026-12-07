@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { searchYear } from './year-search'
+import { searchYears } from './year-search'
 import { personEra } from './person-era'
 import { personById } from '../data/catalog'
 import { journeyByPerson } from '../data/journeys'
@@ -20,7 +20,7 @@ describe('year expressions', () => {
       ['康熙六十一年', 1722],
       ['乾隆六十年', 1795],
     ] as const)
-      expect(searchYear(text)?.year, text).toBe(year)
+      expect(searchYears(text)[0]?.year, text).toBe(year)
     for (const text of [
       '0',
       '公元前0年',
@@ -33,7 +33,7 @@ describe('year expressions', () => {
       '-前1年',
       '宋元丰五十六',
     ])
-      expect(searchYear(text), text).toBeUndefined()
+      expect(searchYears(text), text).toEqual([])
   })
 })
 describe('person-era camera bounds', () => {
@@ -69,4 +69,12 @@ describe('person-era camera bounds', () => {
     expect(window.bottom).toBeLessThanOrEqual(-3)
     expect(window.top).toBeGreaterThanOrEqual(2)
   })
+})
+
+it('lists ambiguous eras and bounds each candidate independently', () => {
+  expect(searchYears('貞觀元年').map((match) => match.year)).toEqual([627, 1102])
+  expect(searchYears('唐貞觀二十三年').map((match) => match.year)).toEqual([649])
+  expect(searchYears('貞觀二十四年')).toEqual([])
+  expect(searchYears('至元元年').map((match) => match.year)).toEqual([1264, 1335])
+  expect(searchYears('元狩元年')[0]?.year).toBe(-122)
 })

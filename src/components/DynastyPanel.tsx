@@ -1,11 +1,13 @@
+import { matchesEvent } from '../lib/search'
 import ReadingLink from './ReadingLink'
-import { eventUrl } from '../lib/record-url'
+import { qingRulers, qingRulerSource, qingRulerNote } from '../data/qing-rulers'
+import { personUrl, eventUrl } from '../lib/record-url'
 import { ArrowRight } from 'lucide-react'
 import { useRef } from 'react'
 import type { Dynasty, HistoryEvent } from '../types'
 import ReadingText from './ReadingText'
 import Sources from './Sources'
-import { compactYear, matchesEvent, MAX_YEAR, MIN_YEAR } from '../lib/history'
+import { compactYear, MAX_YEAR, MIN_YEAR } from '../lib/history'
 export function DynastyIntroduction({ dynasty }: { dynasty: Dynasty }) {
   return (
     <div className="dynasty-introduction">
@@ -34,6 +36,7 @@ export function DynastyIntroduction({ dynasty }: { dynasty: Dynasty }) {
 }
 export default function DynastyPanel({
   dynasty,
+  onPerson,
   onYear,
   events,
   onEvent,
@@ -42,6 +45,7 @@ export default function DynastyPanel({
   world = false,
 }: {
   dynasty: Dynasty
+  onPerson: (id: string) => void
   onYear: (year: number) => void
   events: HistoryEvent[]
   onEvent: (id: string) => void
@@ -61,6 +65,27 @@ export default function DynastyPanel({
     <article className="dynasty-detail">
       <span className="eyebrow">{world ? '世界政权档案' : '朝代与政权档案'}</span>
       <h2>{dynasty.name}</h2>
+      {dynasty.id === 'qing' && (
+        <section className="dynasty-roster" aria-labelledby="qing-rulers">
+          <h3 id="qing-rulers" tabIndex={-1}>
+            清朝历代皇帝
+          </h3>
+          <p>{qingRulerNote}</p>
+          <ol>
+            {qingRulers.map((ruler, i) => (
+              <li key={ruler.id}>
+                <ReadingLink href={personUrl(ruler.id)} onNavigate={() => onPerson(ruler.id)}>
+                  <small>{i + 1}</small>
+                  {ruler.label}
+                </ReadingLink>
+              </li>
+            ))}
+          </ol>
+          <a className="ruler-source" href={qingRulerSource.url} target="_blank" rel="noreferrer">
+            {qingRulerSource.title}
+          </a>
+        </section>
+      )}
       {allEvents.length > 0 && (
         <button
           className="dynasty-jump"

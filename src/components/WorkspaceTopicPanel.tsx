@@ -3,40 +3,59 @@ import type { ReadingArticle } from '../types'
 import type { ArticleDirectoryEntry } from '../data/article-runtime'
 import { articleUrl } from '../lib/article-url'
 import { fetchRecordHtml } from '../lib/record-html'
-import TopicPanel from './TopicPanel'
+import type TopicPanel from './TopicPanel'
 
-const loaded = new Map<string, ReadingArticle>()
-const pending = new Map<string, Promise<ReadingArticle>>()
+type TopicPage = Pick<ComponentProps<typeof TopicPanel>, 'topic' | 'routes'>
+type LoadedTopic = TopicPage & { Panel: typeof TopicPanel }
+const loaded = new Map<string, LoadedTopic>()
+const pending = new Map<string, Promise<LoadedTopic>>()
 
-async function readTopic(id: string) {
-  let article: ReadingArticle | undefined
+function valid(page: TopicPage | undefined, id: string) {
+  return (
+    page?.topic?.id === id &&
+    Array.isArray(page.topic.article?.paragraphs) &&
+    Array.isArray(page.routes)
+  )
+}
+async function readTopic(id: string): Promise<TopicPage> {
   if (import.meta.env.DEV) {
-    article = (await import('../data/articles')).articleById.get(id)
-  } else {
-    const embedded = document.getElementById('reading-topic')
-    if (embedded) {
-      try {
-        const current = JSON.parse(embedded.textContent ?? '{}').article
-        if (current?.id === id) article = current
-      } catch {
-        // A truncated embed can be recovered from the canonical reading page.
-      }
-    }
-    if (!article)
-      article = (await fetchRecordHtml<{ article: ReadingArticle }>(articleUrl(id), 'topic'))
-        .article
+    const [{ articleById }, { topicRouteById }] = await Promise.all([
+      import('../data/articles'),
+      import('../data/topic-routes'),
+    ])
+    const topic = articleById.get(id)
+    if (!topic) throw new Error('Unknown topic')
+    return { topic, routes: (topic.routeIds ?? []).flatMap((key) => topicRouteById.get(key) ?? []) }
   }
-  if (article?.id !== id || !Array.isArray(article.article?.paragraphs))
-    throw new Error('Missing topic article')
-  loaded.set(id, article)
+  const embedded = document.getElementById('reading-topic')
+  if (embedded) {
+    try {
+      const { article: topic, routes } = JSON.parse(embedded.textContent ?? '{}')
+      if (valid({ topic, routes }, id)) return { topic, routes }
+    } catch {
+      // A truncated embed can be recovered from the canonical reading page.
+    }
+  }
+  const { article: topic, routes } = await fetchRecordHtml<{
+    article: ReadingArticle
+    routes: TopicPage['routes']
+  }>(articleUrl(id), 'topic')
+  if (!valid({ topic, routes }, id)) throw new Error('Missing topic article')
+  return { topic, routes }
+}
+
+async function loadTopic(id: string) {
+  const [page, { default: Panel }] = await Promise.all([readTopic(id), import('./TopicPanel')])
+  const result = { ...page, Panel }
+  loaded.set(id, result)
   if (loaded.size > 6) loaded.delete(loaded.keys().next().value!)
-  return article
+  return result
 }
 
 export default function WorkspaceTopicPanel({
   topic,
   ...props
-}: Omit<ComponentProps<typeof TopicPanel>, 'topic'> & { topic: ArticleDirectoryEntry }) {
+}: Omit<ComponentProps<typeof TopicPanel>, 'topic' | 'routes'> & { topic: ArticleDirectoryEntry }) {
   const [article, setArticle] = useState(() => loaded.get(topic.id))
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -45,7 +64,7 @@ export default function WorkspaceTopicPanel({
     let current = true
     let request = pending.get(topic.id)
     if (!request) {
-      request = readTopic(topic.id).finally(() => pending.delete(topic.id))
+      request = loadTopic(topic.id).finally(() => pending.delete(topic.id))
       pending.set(topic.id, request)
     }
     void request.then(
@@ -56,7 +75,7 @@ export default function WorkspaceTopicPanel({
       current = false
     }
   }, [topic.id, attempt, article])
-  if (article) return <TopicPanel {...props} topic={article} />
+  if (article) return <article.Panel {...props} topic={article.topic} routes={article.routes} />
   return (
     <article className="reading-status">
       <h2>{topic.name}</h2>

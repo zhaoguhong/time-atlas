@@ -1,3 +1,4 @@
+import { expandTimeline } from './timeline-helpers'
 import { expect, test, type Page } from '@playwright/test'
 import { setSheet } from './mobile-sheet-helpers'
 
@@ -105,6 +106,7 @@ for (const [width, height] of [
   }) => {
     await page.setViewportSize({ width, height })
     await page.goto('/#year=230')
+    await expandTimeline(page)
     const next = page.getByRole('button', { name: '下一个历史事件', exact: true })
     const previous = page.getByRole('button', { name: '上一个历史事件', exact: true })
     const speed = page.getByRole('combobox', { name: '播放速度', exact: true })
@@ -207,22 +209,77 @@ test('shows a clean Five Dynasties label while retaining the combined-source exp
   await expect(page.locator('.polity-english')).toHaveText('(Five Dynasties and Ten Kingdoms)')
 })
 
-test('topic introduction can drag to full reading without a bottom timeline', async ({ page }) => {
+test('topic introduction uses the full reader and returns to the compact map clock', async ({
+  page,
+}) => {
   await page.goto('/#tour=zheng-he-voyages&step=-1')
-  await setSheet(page, 'split')
   await expect(page.locator('.timeline')).toBeHidden()
-  const handle = page.locator('.mobile-sheet-handle')
-  const bounds = (await handle.boundingBox())!
-  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + 22)
-  await page.mouse.down()
-  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y - 178, { steps: 8 })
-  await expect(page.locator('.atlas-app')).toHaveAttribute('data-sheet-dragging', 'true')
-  const panel = (await page.locator('.story-panel').boundingBox())!
-  expect(panel.height).toBeGreaterThan(400)
-  await page.mouse.up()
-  await expect(page.locator('.atlas-app')).toHaveAttribute('data-mobile-view', 'reading')
-  const expanded = (await page.locator('.story-panel').boundingBox())!
+  await expect(page.locator('.story-panel')).toBeVisible()
+  const reader = (await page.locator('.story-panel').boundingBox())!
   const header = (await page.locator('.topbar').boundingBox())!
-  expect(expanded.y).toBeCloseTo(header.y + header.height, 0)
-  expect(expanded.y + expanded.height).toBeCloseTo(844, 0)
+  expect(reader.y).toBeCloseTo(header.y + header.height, 0)
+  expect(reader.y + reader.height).toBeCloseTo(844, 0)
+  await page
+    .getByRole('group', { name: '探索模式' })
+    .getByRole('button', { name: '地图', exact: true })
+    .click()
+  await expect(page.locator('.timeline-disclosure')).toHaveAttribute('aria-expanded', 'false')
+})
+
+for (const width of [390, 1440]) {
+  test(`map timeline gives space back and remembers disclosure at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/#year=-1')
+    const toggle = page.locator('.timeline-disclosure')
+    const slider = page.getByRole('slider', { name: '拖动历史时间轴' })
+    const map = page.locator('.map-shell')
+    await expect(toggle).toHaveAttribute('aria-expanded', String(width > 700))
+    await expandTimeline(page)
+    const expandedHeight = (await map.boundingBox())!.height
+    await toggle.press('Enter')
+    await expect(toggle).toBeFocused()
+    await expect(toggle).toContainText('前1 年')
+    await expect(slider).toHaveCount(0)
+    await expect
+      .poll(async () => (await map.boundingBox())!.height)
+      .toBeGreaterThan(expandedHeight + 60)
+    const modes = page.getByRole('group', { name: '探索模式' })
+    await modes.getByRole('button', { name: '时空柱', exact: true }).click()
+    await expect(toggle).toHaveCount(0)
+    await modes.getByRole('button', { name: '地图', exact: true }).click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await page.reload()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await toggle.press('Space')
+    await expect(slider).toBeVisible()
+    await expect(toggle).toBeFocused()
+    await page.reload()
+    await expect(slider).toBeVisible()
+  })
+}
+
+test('compact timeline steps between two stops in the same year and pauses a running journey', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#year=1684&person=kangxi&journey=kangxi&point=kangxi-nanjing-1684')
+  const timeline = page.getByRole('region', { name: '历史时间轴' })
+  const toggle = timeline.locator('.timeline-disclosure')
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  const card = page.locator('.journey-active-card')
+  await timeline.getByRole('button', { name: '下一条人物行迹' }).click()
+  await expect(card).toContainText('曲阜')
+  await expect(toggle).toContainText('1684')
+  await timeline.getByRole('button', { name: '上一条人物行迹' }).click()
+  await expect(card).toContainText('江宁')
+  await toggle.click()
+  await page.clock.install()
+  await page.clock.pauseAt(new Date(Date.now() + 1000))
+  await timeline.getByRole('button', { name: '播放时间', exact: true }).click()
+  await toggle.click()
+  await timeline.getByRole('button', { name: '暂停时间播放' }).click()
+  const stopped = await card.innerText()
+  await page.clock.runFor(5000)
+  await expect(card).toHaveText(stopped, { useInnerText: true })
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
 })

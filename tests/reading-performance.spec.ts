@@ -44,7 +44,9 @@ for (const viewport of [
       await expect(page.locator('.reader-body h1')).toHaveText(title)
       await page.waitForLoadState('networkidle')
       expect(
-        requests.filter((url) => /geojson|app-entry|maplibre|reading\/.*json/.test(url)),
+        requests.filter((url) =>
+          /geojson|app-entry|maplibre|reading-catalog|reading\/.*json/.test(url),
+        ),
       ).toEqual([])
       await expect(page.locator('canvas,.atlas-app')).toHaveCount(0)
       expect(
@@ -125,7 +127,7 @@ for (const viewport of [
 
 test('directory search and night mode remain small native enhancements', async ({ page }) => {
   await page.goto('/people/')
-  await page.getByLabel('查找本页记录').fill('李白')
+  await page.getByLabel('查找本页记录').fill('李白 詩人')
   await expect(page.locator('.reader-body > ul > li:visible')).toHaveCount(1)
   await page.getByRole('button', { name: '切换日间与夜间模式' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-color-mode', 'dark')

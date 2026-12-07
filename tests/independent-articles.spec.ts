@@ -7,8 +7,8 @@ const viewports = [
   { width: 844, height: 390 },
 ]
 const independentArticles = [
-  { id: 'observing-sky-measuring-position', title: '船上正午，港口几点？航海钟与经度' },
-  { id: 'tax-money-markets', title: '青苗钱：北宋官府为什么要给农户放贷' },
+  { id: 'observing-sky-measuring-position', title: '船上正午，港口几点？从日影星盘到航海钟' },
+  { id: 'tax-money-markets', title: '青苗钱与王安石变法：北宋国家为什么给农户放贷' },
 ]
 const geography = /\/data\/(?:maps\/|land\.geojson|lakes\.geojson|rivers_lake_centerlines\.geojson)/
 
@@ -77,10 +77,10 @@ for (const viewport of viewports) {
     await expect(page.locator('.topic-directory')).toBeVisible()
     await expect(mainMap).toHaveCount(0)
     await page
-      .getByRole('link', { name: '阅读专题：船上正午，港口几点？航海钟与经度', exact: true })
+      .getByRole('link', { name: '阅读专题：船上正午，港口几点？从日影星盘到航海钟', exact: true })
       .click()
     await expect(page.locator('.topic-introduction h2')).toHaveText(
-      '船上正午，港口几点？航海钟与经度',
+      '船上正午，港口几点？从日影星盘到航海钟',
     )
     await expect(page).toHaveURL(/\/topics\/time-and-science\/$/)
     await page.reload()
@@ -102,7 +102,7 @@ for (const viewport of viewports) {
     })
     await page.goto('/topics/silk-road/#year=741&scope=nearby&category=战争')
     await expect(page.locator('.topic-introduction h2')).toHaveText(
-      '丝绸之路：陆海之间的贸易与文明交流',
+      '丝绸之路：陆海之间的商队、信札与文明网络',
     )
     const entry = page.locator('[data-article-block="map-hexi-corridor"]')
     const toggle = entry.locator('.topic-map-visibility')
@@ -198,7 +198,7 @@ for (const viewport of viewports) {
 test('文章内全局搜索事件会退出文章并能返回原文', async ({ page }) => {
   await page.goto('/topics/time-and-science/#year=741')
   await expect(page.locator('.topic-introduction h2')).toHaveText(
-    '船上正午，港口几点？航海钟与经度',
+    '船上正午，港口几点？从日影星盘到航海钟',
   )
   const search = page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })
   await search.fill('赤壁之战')
@@ -212,7 +212,7 @@ test('文章内全局搜索事件会退出文章并能返回原文', async ({ pa
   await expect(page).toHaveURL(/\/events\/battle-of-chibi\/$/)
   await page.goBack()
   await expect(page.locator('.topic-introduction h2')).toHaveText(
-    '船上正午，港口几点？航海钟与经度',
+    '船上正午，港口几点？从日影星盘到航海钟',
   )
 })
 
@@ -230,12 +230,13 @@ for (const viewport of viewports) {
   test(`原理图片放大与焦点返回 ${viewport.width}`, async ({ page }, info) => {
     await page.setViewportSize(viewport)
     await page.goto('/topics/time-and-science/#year=741')
-    const figure = page.locator('[data-article-block="media-longitude-two-times"]')
+    await expect(page.locator('#topic-activity .inquiry-activity')).toBeVisible()
+    const figure = page.locator('[data-article-block="media-marine-chronometer"]')
     const image = figure.locator('img').first()
     await image.scrollIntoViewIfNeeded()
     await expect
       .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
-      .toBe(600)
+      .toBe(1280)
     const preview = figure.getByRole('button', { name: /^放大查看图片：/ })
     await preview.scrollIntoViewIfNeeded()
     const panel = page.locator('#history-reading-content')
@@ -244,8 +245,10 @@ for (const viewport of viewports) {
     await preview.click()
     const dialog = page.getByRole('dialog', { name: /^图片详情：/ })
     await expect(dialog).toBeVisible()
-    await expect(dialog.locator('img')).toHaveAttribute('width', '600')
+    await expect(dialog.locator('img')).toHaveAttribute('width', '1280')
     await expect(dialog.getByRole('region', { name: '图片细节' })).toBeVisible()
+    await expect(dialog.locator('.topic-image-canvas')).toHaveAttribute('data-zoomed', 'false')
+    await dialog.getByRole('button', { name: '查看原尺寸' }).click()
     if (viewport.width < 600)
       expect(
         await dialog

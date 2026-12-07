@@ -1,3 +1,4 @@
+import { expandTimeline } from './timeline-helpers'
 import { journeys } from '../src/data/journeys'
 import { setSheet } from './mobile-sheet-helpers'
 import { test, expect, type Page } from '@playwright/test'
@@ -34,6 +35,7 @@ for (const [width, height] of [
 ]) {
   test(`keeps the clock and controls within ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height })
+    await expandTimeline(page)
     await expect(page.locator('.timeline')).toBeInViewport({ ratio: 1 })
     await expect(page.getByRole('button', { name: '播放时间', exact: true })).toBeInViewport({
       ratio: 1,
@@ -133,6 +135,7 @@ test('mobile layers reveal all polities, close on Escape, and restore map after 
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 667 })
+  await expandTimeline(page)
   await page.getByRole('combobox', { name: '切换历史时期' }).selectOption('qing')
   await page.getByRole('button', { name: '地图图层', exact: true }).click()
   await expect(page.locator('.layers-popover')).toBeInViewport({ ratio: 1 })
@@ -153,6 +156,7 @@ test('small phone journey labels and clock remain visible during playback', asyn
   await page.getByRole('button', { name: /在地图上看人物经历/ }).click()
   await expect(page.locator('.journey-marker.selected[data-visible="true"]')).toBeVisible()
   await setSheet(page, 'map')
+  await expandTimeline(page)
   await page.getByRole('combobox', { name: '播放速度' }).selectOption('3')
   await page.getByRole('button', { name: '播放时间', exact: true }).click()
   await expect(page.locator('.journey-traveler')).toHaveAttribute('data-playing', 'true')

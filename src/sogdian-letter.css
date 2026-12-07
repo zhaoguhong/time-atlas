@@ -1,0 +1,191 @@
+.sogdian-letter {
+  min-width: 0;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+.letter-catalog,
+.letter-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 14px;
+}
+.letter-catalog {
+  border-top: 2px solid var(--green);
+  padding: 12px 0 6px;
+}
+.letter-catalog strong {
+  font: 600 19px/1.5 var(--serif);
+}
+.letter-catalog span,
+.letter-sources,
+.letter-chart figcaption {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.letter-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border: 0;
+  padding: 0;
+  margin: 10px 0;
+}
+.letter-layers legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.letter-layers label {
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.letter-layers input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+.letter-layers span {
+  padding: 10px 14px;
+  min-height: 44px;
+  color: var(--ink);
+  font: 600 14px/1.55 var(--sans, system-ui);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.letter-layers input:checked + span {
+  background: var(--green);
+  color: var(--paper);
+  border-color: var(--green);
+}
+.letter-layers input:focus-visible + span,
+.letter-map button:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+.letter-chart {
+  margin: 0;
+}
+.letter-map {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+  height: clamp(194px, 23vw, 244px);
+  border: 1px solid var(--line);
+  background: #e5dfc8;
+}
+.letter-relief {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  filter: saturate(0.72);
+  pointer-events: none;
+}
+.letter-map .letter-pin {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0 9px;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -100%);
+  cursor: pointer;
+}
+.letter-pin::before {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  background: #fff9e9;
+  border: 2px solid #473e28;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fffbeb;
+}
+.letter-pin[aria-pressed='true']::before {
+  background: #984322;
+  border-color: #713019;
+}
+.letter-map .letter-pin span {
+  white-space: nowrap;
+  padding: 1px 5px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: #203729;
+  background: #fbf8eb;
+  border: 1px solid #786e50;
+  border-radius: 3px;
+}
+.letter-map .letter-pin[aria-pressed='true'] span {
+  background: #74391e;
+  border-color: #74391e;
+  color: #fff9ea;
+}
+.letter-map .letter-pin[data-place='guzang'] {
+  transform: translate(-50%, 0);
+  align-items: flex-start;
+  padding: 9px 0 0;
+}
+.letter-pin[data-place='guzang']::before {
+  bottom: auto;
+  top: -5px;
+}
+.sogdian-letter .letter-map .letter-credit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 1px 5px;
+  background: #faf6ea;
+  color: #3b4538;
+  font: 10px/1.6 system-ui;
+}
+.letter-chart figcaption {
+  padding: 8px 0;
+}
+.letter-note {
+  border-left: 3px solid var(--green);
+  padding: 5px 0 6px 14px;
+  margin: 6px 0 10px;
+}
+.letter-note small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.letter-note h4 {
+  margin: 2px 0 4px;
+  color: var(--ink);
+  font: 600 21px/1.5 var(--serif);
+}
+.letter-note p {
+  margin: 0;
+  line-height: 1.8;
+  font-size: 15px;
+}
+.letter-sources {
+  border-top: 1px solid var(--line);
+  gap: 0 14px;
+}
+.letter-sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

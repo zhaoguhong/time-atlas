@@ -165,23 +165,6 @@
     overscroll-behavior: contain;
     z-index: 50;
   }
-  .atlas-app .topbar {
-    gap: 4px;
-    padding-inline: 10px;
-  }
-  .atlas-app .topbar .brand {
-    min-width: 0;
-  }
-  .atlas-app .topbar .main-nav {
-    gap: 8px;
-  }
-  .atlas-app .header-view-switch {
-    gap: 2px;
-  }
-  .atlas-app .main-nav :is(button, .header-directory) {
-    padding-inline: 8px;
-    gap: 4px;
-  }
   .atlas-app .map-tools-row {
     gap: 6px;
   }
@@ -191,20 +174,6 @@
     gap: 5px;
   }
 }
-@media (max-width: 435px) {
-  .atlas-app .main-nav svg {
-    display: none;
-  }
-}
-@media (max-width: 350px) {
-  .atlas-app .topbar .main-nav {
-    gap: 6px;
-  }
-  .atlas-app .main-nav :is(button, .header-directory) {
-    padding-inline: 6px;
-  }
-}
-
 /* The timeline already shows the current year; narrow comparison panes need one form row. */
 @media (min-width: 560px) and (max-width: 700px) and (max-height: 540px) and (orientation: landscape) {
   .atlas-app[data-mobile-view='split'] .comparison-controls {
@@ -237,34 +206,11 @@
 .atlas-app .header-directory {
   text-decoration: none;
 }
-.atlas-app .header-directory span + span {
-  margin-inline-start: -6px;
-}
 @media (max-width: 960px) {
-  .atlas-app .header-directory .directory-wide-label {
+  .atlas-app .directory-label-prefix {
     display: none;
   }
-  .atlas-app .header-directory span + span {
-    margin: 0;
-  }
 }
-@media (max-width: 700px) {
-  .atlas-app .topbar .main-nav {
-    gap: 2px;
-  }
-  .atlas-app .topbar .header-view-switch {
-    gap: 0;
-  }
-  .atlas-app .topbar .main-nav :is(button, .header-directory) {
-    padding-inline: 5px;
-  }
-}
-@media (max-width: 360px) {
-  .atlas-app .topbar .main-nav :is(button, .header-directory) {
-    padding-inline: 2px;
-  }
-}
-
 @media (min-width: 701px) and (max-width: 740px) {
   .atlas-app .main-nav .header-directory svg {
     display: none;

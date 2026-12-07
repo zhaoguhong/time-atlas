@@ -4,6 +4,7 @@ import type { Camera } from '../components/HistoryMap'
 import type { EventScope, ExplorationFilter, PanelMode, Selection } from '../types'
 import { MIN_YEAR, MAX_YEAR, PILLAR_MAX_YEAR } from './history'
 import { clampSpan, historyRegions, type PillarSide } from './time-pillar'
+import type { PersonEraView } from './person-era'
 import { createHistoryWriter } from './history-writer'
 
 export interface ArchiveFilters {
@@ -16,7 +17,8 @@ export interface NavigationView {
   visualization?: 'map' | 'pillar'
   pillarSide?: PillarSide
   pillarRegion?: string
-  lifeOnly?: boolean
+  lifeView?: PersonEraView
+  lifeOnly?: boolean // Older navigation snapshots.
   lifeStop?: string
   lifeId?: string | null
   pillarSpan?: number
@@ -209,6 +211,10 @@ const modes: PanelMode[] = [
   'overview',
   'comparison',
 ]
+function parsePersonEraView(value: string | null): PersonEraView {
+  return value === 'chronology' || value === 'person' ? value : 'era'
+}
+
 export function parseViewParams(hash: string) {
   const params = new URLSearchParams(hash.replace(/^#/, ''))
   const category = params.get('category')
@@ -240,7 +246,7 @@ export function parseViewParams(hash: string) {
         ? params.get('region')!
         : 'all',
     lifeId: params.get('life'),
-    lifeOnly: params.get('lifeView') === 'person',
+    lifeView: parsePersonEraView(params.get('lifeView')),
     lifeStop: params.get('lifeStop') ?? '',
     pillarSpan: params.has('span') ? clampSpan(Number(params.get('span'))) : 600,
     category: parseEventCategory(category),

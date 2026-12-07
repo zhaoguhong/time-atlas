@@ -1,3 +1,4 @@
+import { matchesFields, normalizeSearchText, prepareQuery, type SearchQuery } from './search-text'
 import type { FeatureCollection, LineString } from 'geojson'
 import type { HistoryEvent, JourneyNode, JourneyView, Person, PersonJourney } from '../types'
 import { clampYear, MAX_YEAR } from './history'
@@ -62,9 +63,14 @@ export function personFocusYear(
     maximum,
   )
 }
-export function matchesPerson(person: Person, query: string) {
-  const text = query.trim().toLocaleLowerCase().replace(/\s+/g, '')
-  return [person.name, person.courtesy ?? '', person.role, ...(person.aliases ?? [])].some(
-    (value) => value.toLocaleLowerCase().replace(/\s+/g, '').includes(text),
-  )
+const personSearchFields = new WeakMap<Person, string[]>()
+export function matchesPerson(person: Person, query: string | SearchQuery) {
+  let fields = personSearchFields.get(person)
+  if (!fields) {
+    fields = [person.name, person.courtesy ?? '', person.role, ...(person.aliases ?? [])].map(
+      normalizeSearchText,
+    )
+    personSearchFields.set(person, fields)
+  }
+  return matchesFields(fields, typeof query === 'string' ? prepareQuery(query) : query)
 }

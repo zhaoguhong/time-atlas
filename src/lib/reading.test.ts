@@ -3,7 +3,7 @@ import { events, people, eventById } from '../data/content'
 import { dynasties } from '../data/dynasties'
 import { periods } from '../data/periods'
 import { topicTours as tours } from '../data/topics'
-import { matchesEvent } from './history'
+import { matchesEvent } from './search'
 import { eventNarratives } from '../data/event-narratives'
 
 describe('historical reading and learning paths', () => {

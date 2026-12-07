@@ -1,16 +1,21 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { CatalogContext } from './data/catalog-context'
+import type { ReadingCatalog } from './data/expand-catalog'
 import './atlas-styles'
 import type { TopicAction } from './lib/topic-action'
 
 export function mountAtlas(
+  catalog: ReadingCatalog,
   root = createRoot(document.getElementById('root')!),
   action?: TopicAction,
 ) {
   root.render(
     <React.StrictMode>
-      <App topicAction={action} />
+      <CatalogContext.Provider value={catalog}>
+        <App topicAction={action} />
+      </CatalogContext.Provider>
     </React.StrictMode>,
   )
 }

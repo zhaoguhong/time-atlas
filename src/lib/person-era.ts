@@ -22,6 +22,7 @@ export function personEra(person: Person, journey?: PersonJourney) {
   return { from, to, year: fromOrdinal(center), span, dates: dates + '年', label }
 }
 
+export type PersonEraView = 'era' | 'person' | 'chronology'
 export type PersonEra = NonNullable<ReturnType<typeof personEra>>
 export function personEraUrl(base: string, id: string, era: PersonEra) {
   const params = new URLSearchParams({

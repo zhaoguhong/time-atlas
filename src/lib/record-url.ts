@@ -7,6 +7,7 @@ const dynasties = routes.dynasties as Record<string, string>
 const polities = routes.polities as Record<string, string>
 const places = routes.places as Record<string, string>
 export const eventUrl = (id: string) => `${base}events/${events[id]}/`
+export const personSlug = (id: string) => people[id]
 export const personUrl = (id: string) => `${base}people/${people[id]}/`
 export const dynastyUrl = (id: string) =>
   dynasties[id] ? `${base}dynasties/${dynasties[id]}/` : `${base}polities/${polities[id]}/`

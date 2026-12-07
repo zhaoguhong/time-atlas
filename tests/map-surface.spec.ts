@@ -1,3 +1,4 @@
+import { expandTimeline } from './timeline-helpers'
 import { expect, test } from '@playwright/test'
 
 test('ignores legacy route toggles outside the Silk Road topic', async ({ page }) => {
@@ -70,6 +71,7 @@ for (const [width, height] of [
     await page.goto('/#year=1092')
     await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
     await expect(page.locator('.map-title')).toHaveCount(0)
+    await expandTimeline(page)
     const geometry = await page.evaluate(() => {
       const selectors = [
         '.year-title',

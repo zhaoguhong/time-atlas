@@ -1,3 +1,4 @@
+import { matchesEvent } from '../lib/search'
 import { eventCategories as categories, type EventCategoryFilter } from '../lib/event-categories'
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -13,14 +14,14 @@ import {
   Settings,
   X,
 } from 'lucide-react'
-import PersonEraBar from './PersonEraBar'
-import type { LifeStop, PersonEra } from '../lib/person-era'
+import PersonEraBar, { PersonEraTools } from './PersonEraBar'
+import PersonChronology from './PersonChronology'
+import type { LifeStop, PersonEra, PersonEraView } from '../lib/person-era'
 import PillarPersonPicker from './PillarPersonPicker'
-import { eventById } from '../data/catalog'
+import { useReadingCatalog } from '../data/catalog-context'
 import type { Person, HistoryEvent } from '../types'
 import {
   compactYear,
-  matchesEvent,
   formatEventDate,
   fromOrdinal,
   PILLAR_MAX_YEAR as MAX_YEAR,
@@ -57,8 +58,9 @@ type Props = {
   era?: PersonEra | null
   lifeStops: LifeStop[]
   lifeEvents: ReadonlySet<string>
-  lifeOnly: boolean
-  onLifeOnly: (value: boolean) => void
+  lifeView: PersonEraView
+  onChronologySelect: (stop: string) => void
+  onLifeView: (value: PersonEraView) => void
   onChoosePerson: (person: Person, era: PersonEra) => void
   lifeStop: string
   onLifeFocus: (id: string, year: number, span: number) => void
@@ -90,8 +92,13 @@ type Props = {
 }
 const niceSpan = (n: number) =>
   n >= 1000 ? `${(n / 1000).toFixed(n % 1000 === 0 ? 0 : 1)} 千年` : `${Math.round(n)} 年`
+type Panel = 'settings' | 'cluster' | 'people' | 'life-stops'
+
 export default function TimePillar(p: Props) {
-  const { era, lifeStops, lifeOnly, lifeEvents } = p
+  const { eventById } = useReadingCatalog()
+  const { era, lifeStops, lifeView, lifeEvents } = p
+  const lifeOnly = lifeView !== 'era'
+  const reading = lifeView === 'chronology'
   const entries = useMemo<PillarEntry[]>(
     () =>
       lifeOnly
@@ -114,9 +121,11 @@ export default function TimePillar(p: Props) {
   const allEntries = lifeOnly ? entries : p.allCategoryEvents
   const layoutSide = lifeOnly ? 'person' : p.side
   const range = lifeOnly ? null : p.range
-  function openEntry(entry: PillarEntry) {
-    if ('stop' in entry && era) p.onLifeFocus(entry.stop.key, entry.year, Math.min(era.span, 12))
-    else p.onEvent(entry.id)
+  function openEntry(entry: PillarEntry, trigger: HTMLElement) {
+    if ('stop' in entry && era) {
+      p.onLifeFocus(entry.stop.key, entry.year, Math.min(era.span, 12))
+      openPanel('life-stops', trigger)
+    } else p.onEvent(entry.id)
   }
   const lifeYears = useMemo(() => [...new Set(lifeStops.map((stop) => stop.year))], [lifeStops])
   const [theme, setTheme] = usePillarTheme()
@@ -128,7 +137,7 @@ export default function TimePillar(p: Props) {
   const [size, setSize] = useState({ width: 800, height: 500 })
   const [draft, setDraft] = useState<PillarView | null>(null)
   const [precise, setPrecise] = useState<PillarView | null>(null)
-  const [modal, setModal] = useState<'settings' | 'cluster' | null>(null)
+  const [modal, setModal] = useState<Panel | null>(null)
   const [timeOptionsOpen, setTimeOptionsOpen] = useState(false)
   const [cluster, setCluster] = useState<PillarEntry[]>([])
   const [jump, setJump] = useState('')
@@ -383,7 +392,7 @@ export default function TimePillar(p: Props) {
           ? previous
           : { width: bounds.width, height: bounds.height },
       )
-  }, [p.focused, p.readerCollapsed, p.selectedId])
+  }, [p.focused, p.readerCollapsed, p.selectedId, reading])
   useLayoutEffect(() => {
     const element = stage.current
     if (!element) return
@@ -435,11 +444,12 @@ export default function TimePillar(p: Props) {
   useEffect(() => {
     if (modal) {
       pauseRef.current()
-      dialog.current?.showModal()
+      if (!dialog.current?.open) dialog.current?.showModal()
       if (dialog.current) dialog.current.scrollTop = 0
       if (modal === 'cluster')
         dialog.current?.querySelector<HTMLInputElement>('.pillar-cluster-search input')?.focus()
-      else if (focusYearOnOpen.current)
+      else if (modal === 'people') dialog.current?.querySelector<HTMLInputElement>('input')?.focus()
+      else if (modal === 'settings' && focusYearOnOpen.current)
         dialog.current?.querySelector<HTMLInputElement>('#pillar-jump')?.focus()
     } else dialog.current?.close()
   }, [modal])
@@ -467,7 +477,7 @@ export default function TimePillar(p: Props) {
       priorityId,
     }
   }
-  function openPanel(type: 'settings' | 'cluster', trigger: HTMLElement, focusYear = false) {
+  function openPanel(type: Panel, trigger: HTMLElement, focusYear = false) {
     pauseBrowsing()
     modalTrigger.current = trigger
     if (type === 'settings') {
@@ -483,9 +493,22 @@ export default function TimePillar(p: Props) {
     setError('')
     setQuery('')
     setContinuingOnly(false)
-    requestAnimationFrame(() =>
-      (modalTrigger.current?.isConnected ? modalTrigger.current : optionsTrigger.current)?.focus(),
-    )
+    requestAnimationFrame(() => {
+      const trigger = modalTrigger.current
+      const fallback = stage.current?.parentElement?.querySelector<HTMLElement>(
+        '.life-display-switch button[aria-pressed="true"]',
+      )
+      const focusTarget =
+        trigger?.isConnected && trigger.getClientRects().length
+          ? trigger
+          : (fallback ?? optionsTrigger.current)
+      focusTarget?.focus({ preventScroll: true })
+    })
+  }
+  function choosePerson(person: Person, nextEra: PersonEra) {
+    closeModal()
+    flush()
+    p.onChoosePerson(person, nextEra)
   }
   function openCluster(records: PillarEntry[], trigger: HTMLElement) {
     pauseBrowsing()
@@ -560,23 +583,29 @@ export default function TimePillar(p: Props) {
         <PersonEraBar
           person={p.lifePerson}
           era={era}
-          stops={lifeStops}
-          stop={p.lifeStop}
-          onFocus={(id, value, span) => {
+          view={lifeView}
+          onView={(value) => {
+            if (value === lifeView) return
             pauseBrowsing()
             flush()
-            p.onLifeFocus(id, value, span)
+            p.onLifeView(value)
           }}
-          only={lifeOnly}
-          onOnly={(value) => {
-            pauseBrowsing()
-            flush()
-            p.onLifeOnly(value)
-          }}
+          onPeople={(trigger) => openPanel('people', trigger)}
+          onNodes={(trigger) => openPanel('life-stops', trigger)}
           onExit={p.onExitLife}
         />
       )}
+      {era && p.lifePerson && (
+        <PersonChronology
+          key={p.lifePerson.id}
+          visible={reading}
+          stops={lifeStops}
+          selected={p.lifeStop}
+          onSelect={(stop) => p.onChronologySelect(p.lifeStop === stop.key ? '' : stop.key)}
+        />
+      )}
       <div
+        hidden={reading}
         ref={stage}
         className="pillar-stage"
         tabIndex={0}
@@ -827,10 +856,10 @@ export default function TimePillar(p: Props) {
                       ? undefined
                       : -1
                   }
-                  onClick={() => {
+                  onClick={(event) => {
                     pauseBrowsing()
                     flush()
-                    openEntry(c.event)
+                    openEntry(c.event, event.currentTarget)
                   }}
                   aria-label={`${c.event.title}，${formatEventDate(c.event)}`}
                   title={`${formatEventDate(c.event)} · ${c.event.title}`}
@@ -915,6 +944,21 @@ export default function TimePillar(p: Props) {
         )}
         <div className="pillar-controls" data-pillar-control role="group" aria-label="时空柱工具">
           {zoomControls}
+          {era && (p.year !== era.year || p.span !== era.span) && (
+            <button
+              className="pillar-settings"
+              aria-label="看完整生平时段"
+              title="看完整生平时段"
+              onClick={() => {
+                pauseBrowsing()
+                flush()
+                p.onLifeFocus('', era.year, era.span)
+                stage.current?.focus({ preventScroll: true })
+              }}
+            >
+              全段
+            </button>
+          )}
           <button
             ref={optionsTrigger}
             className="pillar-settings"
@@ -955,7 +999,13 @@ export default function TimePillar(p: Props) {
         <div className="pillar-dialog-head">
           <div>
             <h2 id="pillar-dialog-title">
-              {modal === 'cluster' ? `这段历史 · ${cluster.length} 件事件` : '时空柱设置'}
+              {modal === 'cluster'
+                ? `这段历史 · ${cluster.length} 件事件`
+                : modal === 'people'
+                  ? '选择人物'
+                  : modal === 'life-stops'
+                    ? '查找人物记录'
+                    : '时空柱设置'}
             </h2>
           </div>
           <button aria-label="关闭时空柱面板" onClick={closeModal}>
@@ -1022,9 +1072,10 @@ export default function TimePillar(p: Props) {
                 <button
                   key={e.id}
                   data-life-event={lifeOnly || lifeEvents.has(e.id) || undefined}
-                  onClick={() => {
+                  onClick={(event) => {
+                    const trigger = modalTrigger.current ?? event.currentTarget
                     closeModal()
-                    openEntry(e)
+                    openEntry(e, trigger)
                   }}
                 >
                   <time>{formatEventDate(e)}</time>
@@ -1062,16 +1113,30 @@ export default function TimePillar(p: Props) {
               {query.trim() ? '查看搜索结果的时间范围' : '查看这组记录的时间范围'}
             </button>
           </>
+        ) : modal === 'people' ? (
+          <PillarPersonPicker
+            key="people"
+            current={p.lifePerson}
+            standalone
+            onChoose={choosePerson}
+          />
+        ) : modal === 'life-stops' && era ? (
+          <PersonEraTools
+            era={era}
+            stops={lifeStops}
+            stop={p.lifeStop}
+            reading={reading}
+            onFocus={(id, value, span) =>
+              reading ? p.onChronologySelect(id) : p.onLifeFocus(id, value, span)
+            }
+            onReset={() =>
+              reading ? p.onChronologySelect('') : p.onLifeFocus('', era.year, era.span)
+            }
+            onDone={closeModal}
+          />
         ) : modal === 'settings' ? (
           <div className="pillar-options">
-            <PillarPersonPicker
-              current={p.lifePerson}
-              onChoose={(person, nextEra) => {
-                closeModal()
-                flush()
-                p.onChoosePerson(person, nextEra)
-              }}
-            />
+            <PillarPersonPicker current={p.lifePerson} onChoose={choosePerson} />
             {!lifeOnly && (
               <>
                 <section className="pillar-filter-options" aria-label="内容筛选">

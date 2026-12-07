@@ -6,11 +6,13 @@ import { canonicalSources } from './sources'
 import { articleGroups, canonicalArticleId, previousMergedArticleGroups } from './article-groups'
 import {
   articleEssays,
+  focusedEditionTitles,
   previousArticleTitles,
   recentArticleTitles,
   retainedGuideEvents,
 } from './article-essays'
 import { articleVisuals } from './article-media'
+import { filmPreview, topicFilms } from './topic-films'
 
 const legacyArticles: (Tour | ReadingArticle)[] = [...topicTours, ...standaloneArticles]
 const legacyById = new Map(legacyArticles.map((article) => [article.id, article]))
@@ -145,7 +147,16 @@ export const readingArticles: ReadingArticle[] = articleGroups.map(([id, ...alia
   return {
     id,
     legacyIds: aliases.slice(),
-    cover: visuals[0]?.media,
+    cover: {
+      id: id + '-poster',
+      src: filmPreview(id, 0),
+      width: 480,
+      height: 270,
+      alt: topicFilms[id].shots[0].alt,
+      caption: topicFilms[id].title,
+      credit: topicFilms[id].credit,
+      sourceUrl: topicFilms[id].sourceUrl,
+    },
     relatedArticles: readingPairs
       .filter((pair) => pair.some((key) => key === id))
       .map((pair) => {
@@ -153,6 +164,7 @@ export const readingArticles: ReadingArticle[] = articleGroups.map(([id, ...alia
         return { id: other, name: articleEssays[other].name }
       }),
     searchTerms: [
+      ...(focusedEditionTitles[id] ? [focusedEditionTitles[id]] : []),
       ...(recentArticleTitles[id] ? [recentArticleTitles[id]] : []),
       ...[id, ...aliases].flatMap((key) =>
         previousArticleTitles[key] ? [previousArticleTitles[key]] : [],

@@ -1,0 +1,184 @@
+.grain-transfer {
+  --transfer-paper: #fbfaf4;
+  --transfer-panel: #f1f1e7;
+  --transfer-ink: #2c4036;
+  --transfer-soft: #55685c;
+  --transfer-rule: #d4dbcf;
+  --transfer-accent: #355d4c;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--transfer-ink);
+  font:
+    16px/1.55 'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+}
+[data-color-mode='dark'] .grain-transfer {
+  --transfer-paper: #1a2a24;
+  --transfer-panel: #22352b;
+  --transfer-ink: #e5eee5;
+  --transfer-soft: #becfc1;
+  --transfer-rule: #4b6051;
+  --transfer-accent: #b0d5bc;
+}
+.grain-transfer *,
+.grain-transfer *::before,
+.grain-transfer *::after {
+  box-sizing: border-box;
+}
+.transfer-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0 0 10px;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.transfer-choice legend {
+  padding: 0;
+  font-weight: 650;
+}
+.transfer-choice label {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.transfer-choice input {
+  appearance: auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--transfer-accent);
+}
+.transfer-choice input:focus-visible {
+  outline: 2px solid var(--transfer-accent);
+  outline-offset: 3px;
+}
+.transfer-comparison {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(14px, 2.25cqw, 17px);
+  color: var(--transfer-ink);
+}
+.transfer-comparison th,
+.transfer-comparison td {
+  padding: 10px clamp(6px, 1.8cqw, 17px);
+  border-block-end: 1px solid var(--transfer-rule);
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.transfer-comparison thead {
+  background: var(--transfer-panel);
+  border-block-start: 2px solid var(--transfer-accent);
+}
+.transfer-comparison thead th {
+  font: 650 clamp(17px, 3cqw, 24px)/1.5 var(--serif, serif);
+}
+.transfer-comparison thead th span {
+  display: block;
+  color: var(--transfer-soft);
+  font:
+    500 12px/1.5 system-ui,
+    sans-serif;
+  margin-block-end: 4px;
+}
+.transfer-comparison .transfer-row-label {
+  width: 4.8em;
+}
+.transfer-comparison tbody th {
+  color: var(--transfer-soft);
+  font-size: 0.93em;
+}
+.transfer-comparison tr > :last-child {
+  border-inline-start: 1px solid var(--transfer-rule);
+}
+.transfer-stages {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.transfer-stages li {
+  position: relative;
+  padding: 0 0 7px 15px;
+  line-height: 1.5;
+}
+.transfer-stages li:last-child {
+  padding-bottom: 0;
+}
+.transfer-stages li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--transfer-accent);
+  border-radius: 50%;
+}
+.transfer-stages li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 4px;
+  top: calc(0.5em + 8px);
+  bottom: -0.5em;
+  border-inline-start: 1px solid var(--transfer-rule);
+}
+.grain-transfer .transfer-references p {
+  margin: 5px 0 0;
+  color: var(--transfer-ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.grain-transfer .transfer-references {
+  display: grid;
+}
+.grain-transfer .transfer-references details {
+  border-top: 1px solid var(--transfer-rule);
+}
+.grain-transfer .transfer-references summary {
+  display: list-item;
+  min-height: 44px;
+  padding: 10px 0;
+  font:
+    600 15px/1.5 'PingFang SC',
+    sans-serif;
+  color: var(--transfer-accent);
+  cursor: pointer;
+}
+.grain-transfer .transfer-references ul {
+  margin: 0 0 15px;
+  padding-inline-start: 1.3em;
+}
+.grain-transfer .transfer-references li + li {
+  margin-top: 10px;
+}
+.grain-transfer .transfer-references a {
+  color: var(--transfer-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.grain-transfer .transfer-references li p {
+  font-size: 14px;
+}
+.transfer-origin-maps {
+  display: grid;
+  gap: 8px;
+  margin: 9px 0 15px;
+}
+.transfer-origin-maps > figure {
+  min-width: 0;
+  height: 278px;
+  border: 1px solid var(--transfer-rule);
+}
+@container (min-width: 650px) {
+  .transfer-origin-maps {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -5,11 +5,12 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 import type { FeatureCollection } from 'geojson'
 import { LocateFixed, Minus, Plus } from 'lucide-react'
 import type { ArticleMap, PolityFeature, PolityProperties } from '../types'
+import { visibleLocationNote } from '../lib/editorial-notes'
 import type { TopicEvent } from '../lib/topic-reading-presentation'
 import {
   activeMapFeatures,
   mapAttribution,
-  mapTerritorySlice,
+  mapTerritoryWindow,
   polityOrder,
   setModernIslandLand,
 } from '../lib/maps'
@@ -38,7 +39,7 @@ async function collection(path: string, signal: AbortSignal): Promise<FeatureCol
     collectionCache.set(path, cached)
     return cached
   }
-  const response = await fetch(`${base}data/${path}.geojson`, { signal })
+  const response = await fetch(path, { signal })
   if (!response.ok) throw new Error(`Map data HTTP ${response.status}`)
   const data = (await response.json()) as FeatureCollection
   if (data.type !== 'FeatureCollection' || !Array.isArray(data.features))
@@ -97,7 +98,7 @@ export default function TopicInlineMap({
   const darkRef = useRef(dark)
   darkRef.current = dark
   const mapYear = clampYear(figure.year)
-  const territorySlice = mapTerritorySlice(mapYear)
+  const territorySlice = mapTerritoryWindow(mapYear).url
   const events = useMemo(
     () =>
       (figure.eventIds ?? []).flatMap((id) => {
@@ -213,7 +214,7 @@ export default function TopicInlineMap({
       resize = new ResizeObserver(() => instance?.resize())
       resize.observe(container)
       const [territories] = await Promise.all([
-        territorySlice ? collection(`maps/${territorySlice}`, controller.signal) : undefined,
+        territorySlice ? collection(territorySlice, controller.signal) : undefined,
         instance.once('load'),
       ])
       if (disposed || loadFailed) return
@@ -586,7 +587,9 @@ export default function TopicInlineMap({
         <div className="topic-inline-map-selection">
           <strong>{event.title}</strong>
           <p>{event.summary}</p>
-          {event.locationNote && <p>{event.locationNote}</p>}
+          {visibleLocationNote(event.locationNote) && (
+            <p>{visibleLocationNote(event.locationNote)}</p>
+          )}
           <small>
             {formatEventDate(event)} · {event.location}
           </small>

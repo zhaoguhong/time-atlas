@@ -68,5 +68,25 @@
     "sha256": "fd9555728930fac10a25ef3fafc4d5df4777e832704bf07b2e5481386387b909",
     "locator": "edition第1—7行、apparatus第7行。",
     "claim": "碑铭采用塞迦历604年，记载乘舟出行及人员集结；残缺的地名有不同释读。"
+  },
+  {
+    "kind": "event",
+    "id": "region-japan-constitution",
+    "url": "https://www.ndl.go.jp/constitution/e/etc/c01.html",
+    "reviewedOn": "2026-12-04",
+    "rawPath": "data/raw/research/42f95609eb80739c8f6f531b.html",
+    "sha256": "4c293546b1ac7e0e5bfaee39813dabcbc0f98641b0e8873c02b40021be11c559",
+    "locator": "公布诏书的落款及第 1、9、100 条。",
+    "claim": "1946 年 11 月 3 日公布，满六个月施行。第 1 条说明天皇的地位来自拥有主权的国民，第 9 条规定放弃以战争解决国际争端。"
+  },
+  {
+    "kind": "event",
+    "id": "region-india-constitution",
+    "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=2&NoteId=157078&lang=1&reg=3",
+    "reviewedOn": "2026-12-04",
+    "rawPath": "data/raw/research/6d5896416174901aea1b200b.html",
+    "sha256": "e7d8ac612b9ff4c78837ea0ed46bab448428f75ce809ef36bbd1e23471354594",
+    "locator": "制宪历程年表中 1949 年 11 月 26 日和 1950 年 1 月 26 日两项。",
+    "claim": "制宪议会于 1949 年 11 月 26 日通过宪法，1950 年 1 月 26 日印度成为共和国。"
   }
 ]

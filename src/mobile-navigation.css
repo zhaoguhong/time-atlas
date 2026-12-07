@@ -18,12 +18,14 @@
     grid-template-columns: auto minmax(0, 1fr) 44px 44px;
     grid-template-rows: 44px;
     grid-template-areas: 'brand navigation search more';
-    gap: 4px;
-    padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
+    gap: 0;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 6px 8px 12px;
   }
   .atlas-app .topbar .brand {
     grid-area: brand;
-    min-width: 0;
+    min-width: 44px;
+    min-height: 44px;
+    margin-inline-end: 12px;
   }
   .atlas-app .topbar .brand-mark,
   .atlas-app .topbar .brand small {
@@ -37,11 +39,26 @@
   }
   .atlas-app .topbar .main-nav {
     grid-area: navigation;
-    justify-self: end;
+    justify-self: start;
+    gap: 4px;
+  }
+  .atlas-app .header-view-switch {
+    gap: 2px;
+  }
+  .atlas-app .main-nav :is(button, .header-directory) {
+    padding-inline: 6px;
+  }
+  .atlas-app .topic-label-prefix,
+  .atlas-app .directory-label-prefix {
+    display: none;
   }
   .atlas-app .top-search {
     grid-area: search;
     margin: 0;
+  }
+  .atlas-app .top-search:not(:focus-within):not([data-search-open='true']) > svg {
+    inset: 0;
+    margin: auto;
   }
   .atlas-app .top-search:is(:focus-within, [data-search-open='true']) {
     grid-area: 1 / 1 / 2 / 5;
@@ -88,22 +105,38 @@
     --mobile-header-height: env(safe-area-inset-top, 0px);
   }
 }
-@media (max-width: 350px) {
-  .atlas-app .topbar {
-    padding-inline: 6px;
-    column-gap: 2px;
-  }
-  .atlas-app .topbar .brand > span:last-child {
-    font-size: 16px;
+@media (max-width: 435px) {
+  .atlas-app .main-nav svg {
+    display: none;
   }
 }
 @media (max-width: 374px) {
+  .atlas-app .topbar {
+    padding-inline: 6px;
+  }
+  .atlas-app .topbar .brand {
+    margin-inline-end: 6px;
+  }
   .atlas-app .topbar .brand > span:last-child {
     font-size: 15px;
     letter-spacing: 0;
   }
+  .atlas-app .topbar .main-nav,
+  .atlas-app .header-view-switch {
+    gap: 0;
+  }
+  .atlas-app .main-nav :is(button, .header-directory) {
+    padding-inline: 4px;
+  }
 }
 @media (max-width: 344px) {
+  .atlas-app .topbar {
+    padding-inline: 4px;
+  }
+  .atlas-app .topbar .brand {
+    justify-content: center;
+    margin-inline-end: 0;
+  }
   .atlas-app .topbar .brand > span:last-child {
     display: none;
   }
@@ -112,9 +145,5 @@
     place-items: center;
     width: 26px;
     height: 26px;
-  }
-  .atlas-app .topbar .brand {
-    width: 26px;
-    min-height: 44px;
   }
 }

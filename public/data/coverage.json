@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T04:33:02.176Z",
+  "generatedAt": "2026-12-04T15:42:34.917Z",
   "mapRange": {
     "from": -10000,
     "to": 1950
@@ -1296,8 +1296,8 @@
     }
   ],
   "sourceRetention": {
-    "references": 2233,
-    "retained": 1477,
+    "references": 2239,
+    "retained": 1483,
     "unavailable": 0,
     "failed": 756,
     "detailedAudit": "data/research/content-audit.json"

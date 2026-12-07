@@ -81,7 +81,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '宫廷支持文学和学术，工匠以砖、陶器等发展新的艺术形式。伊斯兰文化与当地传统相互结合，而非一夜之间取代原有社会。',
     ],
-    impact: '波斯语文化的繁荣对中亚及其相邻地区留下深远影响。',
+    impact:
+      '萨曼尼宫廷赞助了新波斯语诗歌、史学与译介，使波斯语重新确立为中亚和伊朗的文学与行政语言。',
     importance: 4,
     people: [],
     sources: [
@@ -210,12 +211,13 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     themes: ['天文学', '城市与学术'],
     location: '撒马尔罕天文台',
     coordinates: [67.0056, 39.6747],
-    summary: '兀鲁伯支持的观测台以大型子午仪开展天文观测，成为中亚数学与天文学的重要节点。',
+    summary:
+      '兀鲁伯在撒马尔罕建成配有大型子午仪的天文台，主持编制《兀鲁伯星表》，精确测定了回归年长度与上千颗恒星位置。',
     background: '撒马尔罕在帖木儿后裔统治下汇聚学者，宫廷和学校为学术活动提供条件。',
     details: [
       '遗存的巨大测量弧体现了望远镜出现之前的精密观测技术。观测台的成就属于多位数学家和天文学家的合作，不能只归于君主个人。',
     ],
-    impact: '这一传统说明中亚不仅是贸易通道，也是知识生产的重要地区。',
+    impact: '《兀鲁伯星表》随后流传至奥斯曼、莫卧儿和欧洲，在望远镜发明前长期作为重要的天文参考。',
     importance: 4,
     locationNote: '坐标按ICOMOS–IAU案例所列北纬39°40′29″、东经67°0′20″换算，标记天文台遗址。',
     people: [],
@@ -276,7 +278,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '北印度工匠为佛教、印度教和耆那教制作造像，秣菟罗是佛教雕塑的重要中心。艺术影响也远超王权的直接统治范围。',
     ],
-    impact: '这一时期的宗教形象成为南亚及其他地区后来艺术的重要参照。',
+    impact:
+      '笈多时期形成的佛像与印度教神像范式随后传播至南亚各地与东南亚，梵语戏剧与诗学也随之兴盛。',
     importance: 5,
     people: [],
     sources: [
@@ -346,7 +349,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '灌溉设施、街道和宗教建筑组成复杂城市系统。1565年战败后都城遭到毁坏，但部分宗教活动继续存在。',
     ],
-    impact: '遗址为理解南印度国家、商业与宗教空间的联系提供重要材料。',
+    impact:
+      '亨比城内的水利渠网、市场街区与神庙建筑群延续兴盛两个多世纪，直至1565年塔利科塔战败后遭到劫掠废弃。',
     importance: 4,
     people: [],
     sources: [
@@ -373,7 +377,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '卡尔萨入门仪式强调勇气、责任与社群义务，并反对以种姓判断人的高下。后世纪念承载宗教传统，不宜把全部具体仪式细节都当作无争议的同期记录。',
     ],
-    impact: '卡尔萨成为锡克宗教与社会生活的重要组成部分。',
+    impact:
+      '卡尔萨确立了锡克社群的武装自卫传统与外在服饰礼仪，在莫卧儿晚期动荡中维系了旁遮普锡克群体的凝聚力。',
     importance: 4,
     dateNote: '采用常见的1699年纪年，不混用当年的历法日期与今日节日日期。',
     people: [],
@@ -406,7 +411,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '首届大会于1885年12月召开。早期组织主要吸纳知识界和专业人士，不能等同于后来覆盖更广泛社会群体的群众运动。',
     ],
-    impact: '这一平台后来在印度政治动员与独立运动中承担重要作用。',
+    impact:
+      '国大党最初主要向殖民政府请愿争取参政与行政改革，20世纪后逐步转向群众动员，成为推动印度独立的核心政治组织。',
     importance: 5,
     people: [],
     sources: [
@@ -438,7 +444,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '城市采用方格状规划，贵族家族通过婚姻与官职扩大影响。宫廷文化繁荣并不意味着地方社会没有军事和经济变化。',
     ],
-    impact: '平安京长期保有都城地位，平安时期的文学与艺术深刻影响日本文化。',
+    impact:
+      '平安京此后作为日本皇都延续逾千年，假名文学、和歌、绘卷与贵族礼仪都在此定型并流传后世。',
     importance: 4,
     people: [],
     sources: [
@@ -493,7 +500,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '高丽的建立与后来完成半岛大部整合是不同阶段。开城成为统治基地，其宫殿、城墙、学校与陵墓体现多种思想传统的结合。',
     ],
-    impact: '高丽延续至14世纪，在国家制度、佛教文化与对外交流方面留下重要遗产。',
+    impact:
+      '高丽统治朝鲜半岛近五百年，推行科举、资助佛教大藏经雕印，并发展出青瓷烧造与金属活字印刷技术。',
     importance: 5,
     dateNote: '918年为王朝建立；不是开城所有宫城建筑同时建成或半岛统一完成的年份。',
     people: [],
@@ -542,12 +550,12 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     themes: ['朝鲜半岛', '文字与知识'],
     location: '汉城（今首尔）',
     coordinates: [126.98, 37.58],
-    summary: '世宗时代的《训民正音》公布新文字及其使用说明，成为朝鲜语文字史的重要节点。',
+    summary: '朝鲜世宗颁布《训民正音》，公布依发音器官与音韵结构设计的表音文字及使用体例。',
     background: '汉字长期用于书写和行政，但并不直接对应朝鲜语的所有语音特点。',
     details: [
       '新字母于1443年完成，1446年的文本包含正式公布与解说。文字的设计、公布和日后普及是不同过程，汉字也继续用于多种书写场合。',
     ],
-    impact: '这一文字体系为后来韩文的发展奠定基础，扩大了记录本国语言的可能。',
+    impact: '表音文字降低了普通人识字与书写朝鲜语的门槛，此后逐步普及并演变为现代韩文。',
     importance: 5,
     people: [],
     sources: [
@@ -638,7 +646,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '吴哥遗址包含不同阶段的都城，水库、堤坝和宗教建筑逐步扩展。今天看见的遗迹并非同一时期整体建成，也不能直接用作精确政治边界。',
     ],
-    impact: '吴哥成为观察高棉国家、宗教与环境关系的重要历史窗口。',
+    impact:
+      '大型蓄水池与渠网支撑了吴哥数百年的人口与城市扩张，也使都城在后期季风波动与邻国战争冲击下难以维持。',
     importance: 5,
     people: [],
     sources: [
@@ -668,7 +677,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '建筑最初与印度教毗湿奴崇拜相连，后来形成持续的佛教使用传统。不同阶段的宗教用途不应混为最初设计时的一种状态。',
     ],
-    impact: '它成为高棉建筑的重要代表，其意义同时来自营建与后来的使用历史。',
+    impact:
+      '吴哥寺最初奉祀印度教毗湿奴，后来转为上座部佛教寺院并延续香火，高棉石构与浮雕艺术在此达到高峰。',
     importance: 4,
     people: [],
     sources: [
@@ -733,7 +743,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '城镇、水利和佛教纪念物共同构成王国的文化景观。所谓素可泰风格来自多种传统的融合，不意味着当地此前缺少文化和社会组织。',
     ],
-    impact: '素可泰成为后来泰国历史与艺术传统的重要参照。',
+    impact:
+      '素可泰时期推广上座部佛教、创制泰文碑铭并形成佛像造像风格，这些文化要素后来被阿瑜陀耶与曼谷王朝承袭。',
     importance: 4,
     people: [],
     sources: [
@@ -785,11 +796,12 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     location: '爪哇东部特罗武兰地区',
     coordinates: [112.39, -7.55],
     summary: '克尔塔拉贾萨在爪哇建立满者伯夷王权，成为群岛政治与文化的重要中心。',
-    background: '爪哇既有农业腹地，也连接群岛海运，多个王国围绕资源和贸易竞争。',
+    background: '爪哇稻作腹地富庶，又扼守群岛香料海路，当地多个王国围绕农田与港口贸易反复争夺。',
     details: [
       '宫廷文学、雕塑和金属工艺体现这一时期的文化活动。文献中的朝贡或势力声称，不等于所有岛屿都接受同样的直接行政统治。',
     ],
-    impact: '满者伯夷在爪哇与群岛历史记忆中占据重要地位。',
+    impact:
+      '满者伯夷在14世纪一度将政治与贸易影响延伸至苏门答腊、巴厘等群岛多地，其统合疆域后来常被印度尼西亚民族主义者援引。',
     importance: 4,
     locationNote: '坐标以特罗武兰遗址地区为近似阅读参照，不表示宫殿精确位置或势力范围。',
     people: [],
@@ -842,7 +854,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '1898年6月12日的宣告与国旗展示留下历史记录。宣告主权并不等于战争结束、各地统一控制或立即获得国际承认。',
     ],
-    impact: '这一天成为菲律宾民族国家历史的重要纪念节点。',
+    impact:
+      '不过美国与西班牙随后签署《巴黎和约》移交菲律宾主权，新生的第一共和国随即陷入反抗美国占领的美菲战争。',
     importance: 5,
     locationNote:
       '坐标标示菲律宾Kawit宣告地附近；所引NHCP页面中的香港标记纪念国旗缝制，其铭文另明确记载Kawit宣告地点。',
@@ -900,7 +913,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '关于桑贾塔的记忆兼见于口述史诗与后来记载。马里的形成应理解为联盟、战争和贸易资源逐渐整合，不能把史诗全部当作同时代实录。',
     ],
-    impact: '马里为此后曼萨·穆萨时代的扩展与跨区域交往奠定基础。',
+    impact:
+      '马里由此掌控尼日尔河上游商道与布雷金矿贸易，到14世纪曼萨·穆萨时期成为西非最富庶的帝国。',
     importance: 5,
     locationNote: '以今巴马科附近作上尼日尔河区域定位，不指认有争议的古都或某次战役地点。',
     relatedEvents: [
@@ -941,7 +955,8 @@ export const worldAsiaAfricaEvents: HistoryEvent[] = [
     details: [
       '港市使用货币，营建清真寺与宫殿，并输入亚洲陶瓷等物品。这种繁荣依赖非洲腹地和海岸居民的参与，不只是外来商人的活动。',
     ],
-    impact: '斯瓦希里城市使东非成为前近代印度洋交流的重要一环。',
+    impact:
+      '基尔瓦凭借黄金中转关税兴建清真寺与珊瑚石宫殿，并把东非海岸紧密纳入阿拉伯海、印度与东南亚的季风贸易圈。',
     importance: 4,
     people: [],
     sources: [

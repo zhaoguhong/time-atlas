@@ -638,7 +638,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 .topic-directory .topic-directory-cover:has(.topic-cover-image)::before,
 .topic-directory .topic-directory-cover:has(.topic-cover-image)::after {

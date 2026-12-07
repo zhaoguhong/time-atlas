@@ -1,0 +1,130 @@
+body:has(.experiment-page) {
+  margin: 0;
+}
+.experiment-page {
+  --page-paper: #fbfaf5;
+  --page-ink: #233b32;
+  --page-muted: #53685d;
+  --page-rule: #d6ddd0;
+  --page-hover: #edf1e7;
+  --serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+  min-height: 100svh;
+  font:
+    16px/1.55 'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+  color: var(--page-ink);
+  background: var(--page-paper);
+}
+[data-color-mode='dark'] .experiment-page {
+  --page-paper: #17231f;
+  --page-ink: #ebeee4;
+  --page-muted: #b7c5b8;
+  --page-rule: #415247;
+  --page-hover: #28392e;
+}
+.experiment-page *,
+.experiment-page *::before,
+.experiment-page *::after {
+  box-sizing: border-box;
+}
+.experiment-page__sheet {
+  max-width: 1240px;
+  margin: auto;
+  padding: 0 clamp(16px, 4vw, 60px) max(24px, env(safe-area-inset-bottom));
+}
+.experiment-page__toolbar,
+.experiment-page__toolbar > div,
+.experiment-page__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.experiment-page__toolbar {
+  min-height: 54px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--page-rule);
+}
+.experiment-page__toolbar :is(button, a),
+.experiment-page__footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--page-muted);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.experiment-page__toolbar :is(button, a):hover,
+.experiment-page__footer a:hover {
+  color: var(--page-ink);
+  text-decoration: underline;
+}
+.experiment-page :is(button, a, summary, input, select):focus-visible {
+  outline: 2px solid var(--page-muted);
+  outline-offset: 3px;
+}
+.experiment-page__heading {
+  padding: clamp(16px, 3vh, 32px) 0 clamp(16px, 2.5vh, 28px);
+}
+.experiment-page__heading > span {
+  font-size: 13px;
+  color: var(--page-muted);
+  letter-spacing: 0.06em;
+}
+.experiment-page__heading > span span {
+  padding-inline: 5px;
+}
+.experiment-page__heading h1 {
+  margin: 4px 0 6px;
+  font: 650 clamp(27px, 4vw, 48px)/1.24 var(--serif);
+  text-wrap: balance;
+}
+.experiment-page__heading p {
+  margin: 0;
+  color: var(--page-muted);
+  text-wrap: pretty;
+}
+.experiment-page__footer {
+  justify-content: space-between;
+  margin-top: 22px;
+  border-top: 1px solid var(--page-rule);
+}
+.experiment-page__share {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  color: var(--page-muted);
+}
+.experiment-page__share input {
+  min-width: 0;
+  flex: 1;
+  padding: 9px;
+  color: var(--page-ink);
+  border: 1px solid var(--page-rule);
+  background: var(--page-paper);
+  font: inherit;
+}
+@media (max-width: 540px) {
+  .experiment-page__toolbar,
+  .experiment-page__toolbar > div {
+    gap: 6px;
+    min-height: 44px;
+  }
+  .experiment-page__heading p {
+    font-size: 15px;
+  }
+  .experiment-page__footer {
+    gap: 0 10px;
+  }
+}

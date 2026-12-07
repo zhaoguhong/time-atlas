@@ -16,7 +16,7 @@ for (const [width, height] of [
     await page.getByRole('button', { name: '返回专题文章', exact: true }).click()
     const article = page.getByRole('region', { name: '专题讲解' })
     await expect(article).toContainText('元代大都为什么同时需要海运和内河')
-    await expect(article).toContainText('明迁北京，南方供给成为北方都城的日常')
+    await expect(article).toContainText('永乐迁都与南旺分水：运河如何成为帝国命脉')
     const mapStop = article.locator('.topic-event-link[data-event-id="huitong-canal"]')
     await mapStop.scrollIntoViewIfNeeded()
     await expect(mapStop).toBeInViewport()
@@ -30,9 +30,9 @@ for (const [width, height] of [
     await page.goto('/topics/state-and-markets/')
     if (compact) await setSheet(page, 'reading')
     await expect(page.locator('.topic-introduction h2')).toHaveText(
-      '青苗钱：北宋官府为什么要给农户放贷',
+      '青苗钱与王安石变法：北宋国家为什么给农户放贷',
     )
-    await expect(article).toContainText('谁想借，谁被催着借')
+    await expect(article).toContainText('抑配摊派与朝堂大辩论：为什么好心办成恶政')
     await expect(page.locator('.topic-chapter-list li')).toHaveCount(0)
     await expect(page.getByRole('button', { name: '查看专题地点', exact: true })).toHaveCount(0)
     await expect(page.getByRole('button', { name: '开始地图学习', exact: true })).toHaveCount(0)
@@ -52,7 +52,9 @@ for (const [width, height] of [
     const filter = page.getByLabel('专题分类')
     await filter.selectOption('国家与社会')
     await expect(page.locator('.tour-card')).toHaveCount(3)
-    await expect(page.locator('.tours-panel')).toContainText('青苗钱：北宋官府为什么要给农户放贷')
+    await expect(page.locator('.tours-panel')).toContainText(
+      '青苗钱与王安石变法：北宋国家为什么给农户放贷',
+    )
     await filter.selectOption('全部')
     await expect(page.locator('.tour-card')).toHaveCount(articleCount)
   })
@@ -94,7 +96,10 @@ for (const viewport of [
       fullPage: true,
     })
     await page
-      .getByRole('link', { name: '阅读专题：青苗钱：北宋官府为什么要给农户放贷', exact: true })
+      .getByRole('link', {
+        name: '阅读专题：青苗钱与王安石变法：北宋国家为什么给农户放贷',
+        exact: true,
+      })
       .click()
     await expect(page.locator('.topic-introduction h2')).toContainText('青苗钱')
     await page.getByRole('button', { name: '全部专题', exact: true }).click()
@@ -115,14 +120,20 @@ for (const viewport of [
     await page.goto('/topics/state-and-markets/')
     const panel = page.locator('#history-reading-content')
     const article = page.getByRole('region', { name: '专题讲解' })
-    await expect(article).toContainText('谁想借，谁被催着借')
+    await expect(article).toContainText('抑配摊派与朝堂大辩论：为什么好心办成恶政')
     const contents = page.getByRole('navigation', { name: '文章目录', exact: true })
     if (viewport.width <= 900)
       await contents.getByRole('button', { name: '文章目录', exact: true }).click()
-    await contents.getByRole('button', { name: '谁想借，谁被催着借', exact: true }).click()
-    await expect(article.getByRole('heading', { name: '谁想借，谁被催着借' })).toBeInViewport()
+    await contents
+      .getByRole('button', { name: '抑配摊派与朝堂大辩论：为什么好心办成恶政', exact: true })
+      .click()
+    await expect(
+      article.getByRole('heading', { name: '抑配摊派与朝堂大辩论：为什么好心办成恶政' }),
+    ).toBeInViewport()
     if (viewport.width <= 900) {
-      const heading = article.getByRole('heading', { name: '谁想借，谁被催着借' })
+      const heading = article.getByRole('heading', {
+        name: '抑配摊派与朝堂大辩论：为什么好心办成恶政',
+      })
       await expect
         .poll(async () => {
           const titleBox = await heading.boundingBox()
@@ -138,7 +149,7 @@ for (const viewport of [
         page.evaluate(
           () =>
             JSON.parse(
-              localStorage.getItem('time-atlas:topic-article:v7:tax-money-markets') ?? 'null',
+              localStorage.getItem('time-atlas:topic-article:v8:tax-money-markets') ?? 'null',
             )?.block,
         ),
       )
@@ -154,7 +165,7 @@ for (const viewport of [
     await page.goto('/#view=saved')
     if (viewport.width <= 700 || viewport.height <= 540) await setSheet(page, 'reading')
     await page
-      .getByRole('button', { name: /青苗钱：北宋官府为什么要给农户放贷.*国家与社会/ })
+      .getByRole('button', { name: /青苗钱与王安石变法：北宋国家为什么给农户放贷.*国家与社会/ })
       .click()
     await expect(page.locator('.topic-introduction h2')).toContainText('青苗钱')
     await page.goto('/topics/silk-road/#year=741')
@@ -185,8 +196,8 @@ for (const viewport of [
 
 test('新增文章具备独立正文、小节、相关史事与来源', async ({ page }) => {
   for (const [id, title] of [
-    ['rivers-and-cities', '江南的粮怎样运到北京'],
-    ['books-and-society', '868年的《金刚经》是怎样印成的'],
+    ['rivers-and-cities', '大运河与北京城：江南漕粮怎样走完进京路'],
+    ['books-and-society', '从868年《金刚经》到雕版时代：书籍怎样改变知识传播'],
   ]) {
     await page.goto(`/topics/${id}/`)
     await expect(page.locator('.topic-introduction h2')).toHaveText(title)
@@ -203,7 +214,8 @@ test('手机长文旋转保留正文，切回地图后恢复画布', async ({ pa
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/topics/books-and-society/')
   const panel = page.locator('#history-reading-content')
-  const paragraph = page.locator('.topic-article p').nth(7)
+  await expect(page.locator('#topic-activity .hlab')).toBeVisible()
+  const paragraph = page.locator('.topic-article > div > p').nth(7)
   await paragraph.scrollIntoViewIfNeeded()
   // A sliver of the preceding paragraph can remain below the sticky menu.
   // Synchronize the actual scroll event before rotating the viewport.

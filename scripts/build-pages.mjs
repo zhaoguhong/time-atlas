@@ -1,9 +1,14 @@
-import { mkdir, readFile, writeFile, rm } from 'node:fs/promises'
+import { access, mkdir, readFile, writeFile, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { createServer, minifySync } from 'vite'
 
 const root = resolve(import.meta.dirname, '..')
 const dist = resolve(root, 'dist')
+await writeFile(
+  resolve(dist, 'assets/opencc-dictionary-license.txt'),
+  'opencc-data dictionary from opencc-js. https://github.com/nk2028/opencc-data\n\n' +
+    (await readFile(resolve(root, 'LICENSES/OpenCC-Apache-2.0.txt'), 'utf8')),
+)
 const template = (await readFile(resolve(dist, 'index.html'), 'utf8'))
   .replace(
     /<script>([\s\S]*?)<\/script>/g,
@@ -31,6 +36,9 @@ try {
   const { events, people } = await server.ssrLoadModule('/src/data/content.ts')
   const { formatEventDate, lifeDates, compactYear, MIN_YEAR } =
     await server.ssrLoadModule('/src/lib/history.ts')
+  const { qingRulers, qingRulerNote, qingRulerSource, kangxiViews } = await server.ssrLoadModule(
+    '/src/data/qing-rulers.ts',
+  )
   const { dynasties } = await server.ssrLoadModule('/src/data/dynasties.ts')
   const { worldPolities } = await server.ssrLoadModule('/src/data/world-polities.ts')
   const { places, eventAtPlace, namesPlace } = await server.ssrLoadModule('/src/lib/exploration.ts')
@@ -70,6 +78,94 @@ try {
   }))
   const eventsById = new Map(events.map((event) => [event.id, event]))
   const { articleSlugs, articleSlug } = await server.ssrLoadModule('/src/data/article-slugs.ts')
+  const { articleActivities, activityByTopic, formerActivityHeading } = await server.ssrLoadModule(
+    '/src/data/article-activities.ts',
+  )
+  const { topicFilms, filmPreview } = await server.ssrLoadModule('/src/data/topic-films.ts')
+  if (Object.keys(topicFilms).length !== readingArticles.length)
+    throw new Error('Topic film catalog and reading catalog differ')
+  for (const article of readingArticles) {
+    const film = topicFilms[article.id]
+    if (!film || !film.shots.length || !film.title || !film.credit)
+      throw new Error('Missing film or credits for ' + article.id)
+    const resources = new Set()
+    for (const [i, shot] of film.shots.entries()) {
+      if (!shot.image || !shot.caption || !shot.alt || !shot.label || !(shot.seconds > 0))
+        throw new Error('Incomplete film shot for ' + article.id)
+      resources.add(filmPreview(article.id, i))
+      resources.add(shot.image)
+      if (shot.clip) resources.add(shot.clip)
+    }
+    if (film.video) resources.add(film.video)
+    if (film.sourceUrl && !/^https?:/.test(film.sourceUrl))
+      resources.add(film.sourceUrl.split('#')[0])
+    await Promise.all([...resources].map((path) => access(resolve(dist, path))))
+  }
+  function filmHtml(topicId) {
+    const film = topicFilms[topicId]
+    const image = escape(base + filmPreview(topicId, 0))
+    const size = 'width="1280" height="720" style="width:100%;height:auto;display:block"'
+    const visual = film.video
+      ? `<video controls playsinline preload="none" aria-label="${escape(film.title)}" poster="${image}" src="${escape(base + film.video)}" ${size}></video>`
+      : `<img loading="lazy" src="${image}" alt="${escape(film.shots[0].alt)}" ${size}>`
+    const shots = film.shots
+      .map((shot) => {
+        const href = escape(base + (shot.clip ?? shot.image))
+        return `<li><a href="${href}">${escape(shot.label)}</a><p>${escape(shot.caption)}</p>${shot.material ? '<small>' + escape(shot.material) + '</small>' : ''}</li>`
+      })
+      .join('')
+    const source = film.sourceUrl
+      ? escape(/^https?:/.test(film.sourceUrl) ? film.sourceUrl : base + film.sourceUrl)
+      : null
+    const credit = source ? `<a href="${source}">${escape(film.credit)}</a>` : escape(film.credit)
+    const alias = topicId === 'porcelain-world' ? '<span id="topic-activity"></span>' : ''
+    return `<figure id="topic-film" tabindex="-1" data-article-block="film" style="max-width:48rem;margin:1rem 0">${alias}${visual}<figcaption><strong>${escape(film.title)}</strong><details><summary>分镜与出处</summary><ol>${shots}</ol><p>${credit}</p></details></figcaption></figure>`
+  }
+  for (const [topicId, heading] of [
+    ...articleActivities.map((a) => [a.topicId, a.heading]),
+    ...Object.entries(formerActivityHeading),
+  ]) {
+    const article = readingArticles.find((a) => a.id === topicId)
+    if (
+      Object.values(article?.article.headings ?? {}).filter((title) => title === heading).length !==
+      1
+    )
+      throw new Error(`Missing or ambiguous section for ${topicId}: ${heading}`)
+  }
+  if (
+    activityByTopic.size !== articleActivities.length ||
+    Object.keys(formerActivityHeading).some((id) => activityByTopic.has(id))
+  )
+    throw new Error('An article has conflicting activity entries')
+  const { letterLayers, letterPlaces, letterCollection, letterTranslation } =
+    await server.ssrLoadModule('/src/data/sogdian-letter.ts')
+  const staticLetter =
+    letterLayers
+      .map(
+        (layer) =>
+          `<h3>${escape(layer.title)}</h3><p>${escape(layer.note)}</p><dl>${letterPlaces
+            .filter((p) => p.layer === layer.id)
+            .map(
+              (p) => `<dt>${escape(p.name)} · ${escape(p.source)}</dt><dd>${escape(p.note)}</dd>`,
+            )
+            .join('')}</dl>`,
+      )
+      .join('') +
+    `<p><a href="${escape(letterCollection)}">馆藏原件</a> · <a href="${escape(letterTranslation)}">第 2 号信英译</a></p>`
+  const experiments = articleActivities.flatMap(({ experiment }) =>
+    experiment ? [experiment] : [],
+  )
+  const experimentParents = new Map(
+    experiments.map(({ topicId, path, topicPath }) => [
+      path,
+      { name: readingArticles.find((article) => article.id === topicId).name, path: topicPath },
+    ]),
+  )
+  const { grainTransferRoutes, grainLessonSources } = await server.ssrLoadModule(
+    '/src/data/grain-map-lesson.ts',
+  )
+  const { shipwreckDatingClues, shipwreckDatingFinding, shipwreckDatingSources } =
+    await server.ssrLoadModule('/src/data/shipwreck-dating.ts')
   const slugs = readingArticles.map((a) => articleSlug(a.id))
   if (
     new Set(slugs).size !== slugs.length ||
@@ -115,7 +211,16 @@ try {
       ? `<script id="reading-topic" type="application/json">${JSON.stringify(topic).replace(/</g, '\\u003c')}</script>`
       : ''
     let html = template.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
+    const shot = topic && topicFilms[topic.article.id]?.shots[0]
+    const shareImage = shot
+      ? /\.(jpe?g|png|webp)$/i.test(shot.image)
+        ? shot.image
+        : filmPreview(topic.article.id, 0)
+      : 'icons/icon-512.png'
     for (const [attribute, key, value] of [
+      ['property', 'og:image', url(shareImage)],
+      ['property', 'og:image:alt', shot?.alt ?? '山河纪'],
+      ['name', 'twitter:card', shot ? 'summary_large_image' : 'summary'],
       ['name', 'description', description],
       ['property', 'og:title', title],
       ['property', 'og:description', description],
@@ -134,13 +239,18 @@ try {
       ? `<script id="article-structured-data" type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: title.replace(/ · 山河纪$/, ''), description, url: canonical, mainEntityOfPage: canonical, inLanguage: 'zh-CN', isPartOf: { '@type': 'WebSite', name: '山河纪 · Time Atlas', url: url('') } }).replace(/</g, '\\u003c')}</script>`
       : ''
     const breadcrumbs = path
-      ? breadcrumbData(`${base}${path}`, title.replace(/ · 山河纪$/, ''), url(''))
+      ? breadcrumbData(
+          `${base}${path}`,
+          title.replace(/ · 山河纪$/, ''),
+          url(''),
+          experimentParents.get(path),
+        )
       : null
     const breadcrumbSchema = breadcrumbs
       ? `<script id="breadcrumb-structured-data" type="application/ld+json">${JSON.stringify(breadcrumbs).replace(/</g, '\\u003c')}</script>`
       : ''
     const navigation =
-      `<a href="${base}directory/">浏览目录</a> · ` +
+      `<a href="${base}directory/">全站目录</a> · ` +
       Object.entries(readingDirectories)
         .map(([folder, name]) => `<a href="${base}${folder}/">${name}</a>`)
         .join(' · ')
@@ -179,26 +289,69 @@ try {
     '阅读山河纪历史专题，沿正文、地图与史料来源理解历史。',
     directory,
   )
+  const experimentReadings = {
+    grain: {
+      summary: '阅读运粮办法与出处',
+      body: grainTransferRoutes
+        .map(
+          (route) =>
+            `<h2>${escape(route.label)}</h2><p>${escape(route.period)}</p><p>${route.stages.map(escape).join(' → ')}</p><p>${escape(route.handling)}</p><p>${escape(route.condition)}</p>`,
+        )
+        .join(''),
+      sources: grainLessonSources,
+    },
+    shipwreck: {
+      summary: '阅读线索、判断与出处',
+      body: `<ul>${shipwreckDatingClues.map(({ label, observation }) => `<li><strong>${escape(label)}</strong><p>${escape(observation)}</p></li>`).join('')}</ul><p>${escape(shipwreckDatingFinding)}</p>`,
+      sources: shipwreckDatingSources,
+    },
+  }
+  for (const { kind, path, title, topicPath, description } of experiments) {
+    const reading = experimentReadings[kind]
+    const sources = reading.sources.map(({ label, href, detail }) => ({
+      title: label,
+      url: href,
+      note: detail,
+    }))
+    await page(
+      path,
+      `${title} · 山河纪`,
+      description,
+      `<article><h1>${escape(title)}</h1><p>${escape(description)}</p><details><summary>${escape(reading.summary)}</summary>${reading.body}${sourcesHtml(sources)}</details><p><a href="${base}${topicPath}">回到专题《${escape(experimentParents.get(path).name)}》</a></p></article>`,
+    )
+  }
   for (const a of readingArticles) {
     if (!/^[a-z0-9-]+$/.test(a.id)) throw new Error(`Invalid article ID: ${a.id}`)
     const links = articleReadingLinks(a, eventsById)
+    const activity = activityByTopic.get(a.id)
+    const experiment = activity?.experiment
     const contents = Object.entries(a.article.headings ?? {})
       .map(([index, title]) => `<li><a href="#topic-paragraph-${index}">${escape(title)}</a></li>`)
       .join('')
     const paragraphs = a.article.paragraphs
-      .map(
-        (p, i) =>
-          `${a.article.headings?.[i] ? `<h2 id="topic-paragraph-${i}" data-article-block="heading-${i}">${escape(a.article.headings[i])}</h2>` : ''}<p data-article-block="paragraph-${i}">${escape(p)}</p>${
-            links.has(i)
-              ? `<p>延伸阅读 · ${links
-                  .get(i)
-                  .map(
-                    ({ eventId, label }) => `<a href="${eventHref(eventId)}">${escape(label)}</a>`,
-                  )
-                  .join(' · ')}</p>`
-              : ''
-          }`,
-      )
+      .map((text, index) => {
+        const heading = a.article.headings?.[index]
+        const headingText =
+          heading && heading === formerActivityHeading[a.id]
+            ? `<span id="topic-activity" tabindex="-1">${escape(heading)}</span>`
+            : escape(heading ?? '')
+        const headingHtml = heading
+          ? `<h2 id="topic-paragraph-${index}" data-article-block="heading-${index}">${headingText}</h2>`
+          : ''
+        const activityLink = experiment
+          ? `<p><a href="${base}${experiment.path}">${escape(experiment.entryLabel)}</a></p>`
+          : ''
+        const activityHtml =
+          activity && heading === activity.heading
+            ? `<section id="topic-activity" tabindex="-1" data-article-block="${experiment ? 'experiment-' + experiment.kind : 'activity-' + a.id}"><details><summary>${escape(activity.title)}</summary><p>${escape(activity.prompt)}</p><p>${escape(activity.fallback)}</p>${activity.group === 'letter' ? staticLetter : ''}</details>${activityLink}</section>`
+            : ''
+        const paragraph = `<p data-article-block="paragraph-${index}">${escape(text)}</p>`
+        const related = links
+          .get(index)
+          ?.map(({ eventId, label }) => `<a href="${eventHref(eventId)}">${escape(label)}</a>`)
+        const furtherReading = related?.length ? `<p>延伸阅读 · ${related.join(' · ')}</p>` : ''
+        return headingHtml + activityHtml + paragraph + furtherReading
+      })
       .join('')
     const sources = (a.sources ?? [])
       .map(
@@ -216,7 +369,7 @@ try {
           (item) => item.name,
         )}</nav>`
       : ''
-    const body = `<article data-static-topic><h1 data-article-block="start">${escape(a.name)}</h1>${contents ? `<nav aria-label="文章目录"><ol>${contents}</ol></nav>` : ''}${introduction}${paragraphs}${a.conclusion ? `<p data-article-block="conclusion">${escape(a.conclusion)}</p>` : ''}${companions}${sources ? `<section data-article-block="sources"><h2>参考来源</h2><ul>${sources}</ul></section>` : ''}</article><p><a href="${base}topics/">浏览全部专题</a></p>`
+    const body = `<article data-static-topic><h1 data-article-block="start">${escape(a.name)}</h1>${activity ? `<p><a href="#topic-activity">本文互动 · ${escape(activity.title)}</a></p>` : ''}${contents ? `<nav aria-label="文章目录"><ol><li><a href="#topic-film">专题短片</a></li>${contents}</ol></nav>` : ''}${filmHtml(a.id)}${introduction}${paragraphs}${a.conclusion ? `<p data-article-block="conclusion">${escape(a.conclusion)}</p>` : ''}${companions}${sources ? `<section data-article-block="sources"><h2>参考来源</h2><ul>${sources}</ul></section>` : ''}</article><p><a href="${base}topics/">浏览全部专题</a></p>`
     const eventIds = new Set([
       ...(a.relatedEventIds ?? []),
       ...(a.article.mapStops ?? []).map(({ eventId }) => eventId),
@@ -296,6 +449,10 @@ try {
           (world ? (event.endYear ?? event.year) : event.year) >= dynasty.from &&
           event.year <= dynasty.to,
       )
+      const roster =
+        dynasty.id === 'qing'
+          ? `<section><h2 id="qing-rulers">清朝历代皇帝</h2><p>${escape(qingRulerNote)}</p><ol>${qingRulers.map((r) => `<li><a href="${personHref(r.id)}">${escape(r.label)}</a></li>`).join('')}</ol><a href="${escape(qingRulerSource.url)}">${escape(qingRulerSource.title)}</a></section>`
+          : ''
       const chronologyNote = world
         ? '列出档案时间范围内的世界历史节点，用于同时代对照，不表示这些事件都发生在这一政权境内。'
         : '覆盖这一政权的存续年份，包含同时并立政权和周边地区的事件；按时间顺序阅读。'
@@ -303,7 +460,7 @@ try {
         `${kind}/${routes[kind][dynasty.id]}/`,
         `${dynasty.name} · 山河纪`,
         dynasty.summary,
-        `<article><h1>${escape(dynasty.name)}</h1>${paragraphsHtml(dynasty.summary)}<p>政权档案纪年：${escape(compactYear(dynasty.from))}—${escape(compactYear(dynasty.to))}</p><p>都城与中心：${escape(dynasty.capital)}</p>${paragraphsHtml(dynasty.dateNote)}${paragraphsHtml(dynasty.context)}${(dynasty.sections ?? []).map((s) => `${s.title ? `<h2>${escape(s.title)}</h2>` : ''}${paragraphsHtml(s.text)}`).join('')}${dynasty.to < MIN_YEAR ? '<p>这一朝代早于本版地图范围（约前2070—1912年）；可阅读档案，暂不绘制这一时期的疆域。</p>' : ''}${related.length ? `<h2>同时期主要大事</h2><p>${chronologyNote}</p>${linkList(related, eventHref, (e) => `${formatEventDate(e)} · ${e.title}`)}` : ''}${sourcesHtml(dynasty.sources)}</article>`,
+        `<article><h1>${escape(dynasty.name)}</h1>${roster}${paragraphsHtml(dynasty.summary)}<p>政权档案纪年：${escape(compactYear(dynasty.from))}—${escape(compactYear(dynasty.to))}</p><p>都城与中心：${escape(dynasty.capital)}</p>${paragraphsHtml(dynasty.dateNote)}${paragraphsHtml(dynasty.context)}${(dynasty.sections ?? []).map((s) => `${s.title ? `<h2>${escape(s.title)}</h2>` : ''}${paragraphsHtml(s.text)}`).join('')}${dynasty.to < MIN_YEAR ? '<p>这一朝代早于本版地图范围（约前2070—1912年）；可阅读档案，暂不绘制这一时期的疆域。</p>' : ''}${related.length ? `<h2>同时期主要大事</h2><p>${chronologyNote}</p>${linkList(related, eventHref, (e) => `${formatEventDate(e)} · ${e.title}`)}` : ''}${sourcesHtml(dynasty.sources)}</article>`,
         true,
       )
     }
@@ -379,7 +536,16 @@ try {
       `people/${routes.people[person.id]}/`,
       `${person.name} · 山河纪`,
       person.summary,
-      `<article><h1>${escape(person.name)}</h1><p>人物档案 · ${escape(lifeDates(person))} · ${escape(person.role)}</p>${person.courtesy ? `<p>字 ${escape(person.courtesy)}</p>` : ''}${eraLink}${paragraphsHtml(person.biography)}${itinerary}${related.length ? `<h2>相关事件</h2><ul>${related.map((event) => `<li><a href="${eventHref(event.id)}">${escape(event.title)}</a></li>`).join('')}</ul>` : ''}${sourcesHtml(person.sources)}</article>`,
+      `<article><h1>${escape(person.name)}</h1><p>人物档案 · ${escape(lifeDates(person))} · ${escape(person.role)}</p>${person.courtesy ? `<p>字 ${escape(person.courtesy)}</p>` : ''}${eraLink}${
+        person.id === 'kangxi'
+          ? Object.values(kangxiViews)
+              .map(
+                (v) =>
+                  `<a class="person-era-action" href="${escape(base + v.hash)}">${escape(v.title)} · ${escape(v.sub)}</a>`,
+              )
+              .join('')
+          : ''
+      }${paragraphsHtml(person.biography)}${itinerary}${related.length ? `<h2>相关事件</h2><ul>${related.map((event) => `<li><a href="${eventHref(event.id)}">${escape(event.title)}</a></li>`).join('')}</ul>` : ''}${sourcesHtml(person.sources)}</article>`,
       true,
     )
   }
@@ -399,6 +565,7 @@ try {
     ...places.map((p) => `places/${routes.places[p.id]}/`),
     '',
     'topics/',
+    ...experiments.map(({ path }) => path),
     'people/',
     'events/',
     ...readingArticles.map((a) => `topics/${articleSlug(a.id)}/`),

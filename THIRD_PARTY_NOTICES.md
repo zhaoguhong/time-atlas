@@ -17,6 +17,8 @@ Time Atlas modifies the data by retaining POLITY records in the supported dates,
 
 The license applies to the historical map data and its adaptations. It is not a blanket license for all application source code or referenced works.
 
+Historical map names use reviewed Chinese terminology, including [Wikidata structured labels (CC0)](https://www.wikidata.org/wiki/Wikidata:Licensing). [The name catalog](data/map-names.zh.json) identifies the consulted revisions, Chinese-language article titles and other references. The [request manifest](data/research/map-name-requests.json) records the API lookups. Only names and source metadata are distributed.
+
 ## Natural Earth
 
 Made with **Natural Earth**. Primary authors **Tom Patterson and Nathaniel Vaughn Kelso**, and contributors.
@@ -28,6 +30,8 @@ Made with **Natural Earth**. Primary authors **Tom Patterson and Nathaniel Vaugh
 - Layers: `ne_50m_land`, `ne_50m_lakes`, `ne_50m_rivers_lake_centerlines`, `ne_10m_land`
 
 Natural Earth map data is in the public domain. Time Atlas simplifies the global land and water layers and extracts the main islands of Taiwan and Hainan and selected Penghu land polygons from the 1:10m land layer. These layers provide present-day physical geography for reference.
+
+The Yuan grain transport lesson uses a regional SVG of the modern Bohai coastline. Run `python scripts/build-grain-lesson-coast.py` with Shapely 2 and the cached `ne_10m_land.geojson` from the locked revision above to reproduce it.
 
 Silk Road maps also use Natural Earth’s public-domain [Cross-blended Hypsometric Tints with Shaded Relief and Water](https://www.naturalearthdata.com/downloads/10m-cross-blend-hypso/10m-cross-blended-hypso-with-shaded-relief-and-water/). Time Atlas reprojects this raster to Web Mercator, resamples it and encodes local WebP tiles. Selected Chinese landform labels are placed at representative points from `ne_10m_geography_regions_polys` at the vector revision above.
 
@@ -71,3 +75,17 @@ The topic covers and figures include Open Access photographs of public-domain ob
 [data/article-images.json](data/article-images.json) records each object ID, title, date, artist where known, museum credit line, object and image URLs, dimensions, SHA-256, and license. Files under `public/images/articles/met-*.jpg` preserve the Museum's web-large image bytes without editing; display scaling does not alter the files. These images remain CC0 and are not relicensed as project-authored content.
 
 The other explanatory SVG figures are project-authored diagrams, not reproductions of historical objects or AI reconstructions. Their captions identify the illustrated relationship and limits.
+
+## Topic films and full-size illustrations
+
+Each public shot list identifies the source object or publication, creator where known, changes, and the applicable rights for the film and its images. See the [porcelain and Silk Road credits](public/images/topic-films/flagship/sources.html), [archive credits](public/images/topic-films/archive/sources.html), and [world history credits](public/images/topic-films/world/sources.html). The directory covers and shot thumbnails are resized derivatives of their corresponding frames and carry the same attribution and license. The Silk Road film incorporates Liuxingy's Qilian footage and is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The optional larger museum photographs retain their original framing. Object records, source image addresses and dimensions are listed in [the detail-image register](docs/article-image-details.md).
+
+The porcelain workshop figure is a public-domain woodcut from Song Yingxing's _Tiangong Kaiwu_ (1637), scanned by Szilas. The 500-pixel Wikimedia preview is retained without alteration at `public/images/articles/tiangong-potters.jpg` (SHA-256 `541375aff74e95315ee34feaf56c651cc5561009424e0f648edf07264b296a54`). [Scan and rights statement](https://commons.wikimedia.org/wiki/File:Pottery_workshop_-_technology_from_the_time_of_the_Ming_dynasty.jpg).
+
+The full-format pages accompanying the films retain the source images' composition. The [Diamond Sutra frontispiece, British Library Or.8210/P.2](https://commons.wikimedia.org/wiki/File:Jingangjing.jpg) and the [Qing abdication edict](https://commons.wikimedia.org/wiki/File:Qingtuiweizhaoshu.JPG) are public-domain reproductions. The [1801 Saint-Domingue constitution title page](https://commons.wikimedia.org/wiki/Special:Redirect/page/102749076) was scanned by Ambre Troizat and is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). These images were converted to WebP.
+
+## OpenCC 检索字表
+
+繁简检索使用 opencc-js 1.4.2 随附的 opencc-data 单字字典，仅用于比较检索词。[字典来源](https://github.com/nk2028/opencc-data) · [Apache 2.0 许可](LICENSES/OpenCC-Apache-2.0.txt)

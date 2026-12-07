@@ -57,7 +57,7 @@ const voyageStudy: Source = {
 export const voyageJourneys: PersonJourney[] = [
   journey(
     'q714061',
-    '鉴真的东渡由多次准备、受阻、海难和重新出发组成。漂至海南之后，他辗转返回江淮，再随遣唐使船赴日；抵达后，传戒、培养僧人和营建寺院又持续多年。荣睿、普照、思托等同行者的参与，使这段经历成为一群人跨海传承学问与制度的过程。',
+    '应日僧荣睿、普照之请，扬州高僧鉴真历时十二载六次东渡，其间遭告发、遇海难、漂落海南、痛失同行且双目失明。754年终抵奈良，设坛传戒、营建唐招提寺，终老异邦。',
     [
       {
         key: 'yangzhou-invitation',
@@ -67,7 +67,7 @@ export const voyageJourneys: PersonJourney[] = [
         kind: '居住',
         title: '在扬州接受赴日传戒的邀请',
         summary:
-          '荣睿、普照来到大明寺邀请律学高僧赴日。正在讲律的鉴真同意前往，弟子中也有人表示愿意同行。',
+          '日僧荣睿、普照抵扬州大明寺延请律学高僧东渡传戒。正在讲律的鉴真慨然应允，门下弟子亦有人愿随行。',
         sources: [eastward('篇首天宝元年、扬州大明寺讲律及荣睿、普照来请段。'), toshodaiji],
         locationNote: cityNote,
       },
@@ -79,7 +79,7 @@ export const voyageJourneys: PersonJourney[] = [
         kind: '居住',
         title: '首次造船准备被官府中止',
         summary:
-          '僧众在扬州备船、备粮，同行者之间的争执引发告发。官府查问后将船没收，第一次准备没有成为实际出海。',
+          '僧众在扬州筹备船只与粮草，不料同行者心生龃龉向官府告发，船被没收，首次东渡胎死腹中。',
         sources: [eastward('天宝二载造舟、如海告发、船没官及僧众获释段。'), ganjinChronology],
         dateNote: '采用天宝二载；本节点为扬州的准备与受阻，不表示已抵达日本或海上某处。',
         locationNote: cityNote,
@@ -92,7 +92,7 @@ export const voyageJourneys: PersonJourney[] = [
         kind: '居住',
         title: '海难获救后住阿育王寺',
         summary:
-          '再次出海后接连遇风损船，缺水缺粮，获救后由明州官府安置到阿育王寺。这里成为随后巡回讲律与筹划东渡的落脚点。',
+          '再度出海接连遭遇风浪破船，断水绝粮，获救后由明州官府安置于阿育王寺。此处成为他随后讲律与重谋东渡的落脚点。',
         sources: [eastward('天宝二载十二月出海、船破获救及安置鄮山阿育王寺段。'), ganjinChronology],
         dateNote: '天宝二载十二月的出航已近西历年界；寺院年表将获救及入寺活动系于744年。',
         locationNote: cityNote,
@@ -104,8 +104,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [120.58, 30.0],
         kind: '到访',
         title: '应邀到越州讲律授戒',
-        summary:
-          '越州龙兴寺邀请鉴真讲律授戒。此后杭州、湖州、宣州也相继邀请，传记记其巡游后又回到阿育王寺。',
+        summary: '应越州龙兴寺之邀前往讲律授戒，随后复赴杭州、湖州、宣州巡讲，再返阿育王寺。',
         sources: [eastward('明确记天宝三载越州龙兴寺邀请及其后巡游、返回阿育王寺段。')],
         locationNote: '坐标仅定位越州州城一带，未据今同名寺院反推唐代龙兴寺精确地址。',
       },
@@ -116,8 +115,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [121.04, 29.31],
         kind: '到访',
         title: '南行途中到国清寺',
-        summary:
-          '为改从福建出海，鉴真一行离开明州，经宁海越岭到国清寺，随后继续南行。这次尝试后来遭官府追还。',
+        summary: '欲改由福建出海，遂离明州经宁海翻岭至天台国清寺，继续南下途中遭官府追回。',
         sources: [
           eastward('遣法进到福州买舟，鉴真本人经宁海、始丰入国清寺及其后被追回段。'),
           ganjinChronology,
@@ -132,8 +130,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [119.42, 32.39],
         kind: '出行',
         title: '重新备船，从扬州出发',
-        summary:
-          '荣睿、普照再来商议东渡。鉴真与同行者备办船只、粮食和物资，从崇福寺出发，经扬州新河登舟。',
+        summary: '荣睿、普照再来相商，鉴真与众弟子重整舟楫粮草，自崇福寺启行，经扬州新河登船出海。',
         sources: [eastward('天宝七载春重议东渡、六月二十七日发自崇福寺段。')],
         dateNote: '六月二十七日保留原历法；与当年后来漂至振州分为不同节点。',
         locationNote: cityNote,
@@ -146,7 +143,7 @@ export const voyageJourneys: PersonJourney[] = [
         kind: '居住',
         title: '风暴后到达海南振州',
         summary:
-          '船只在风浪中偏离原定方向，最终抵达海南南部。当地官员迎入州城，鉴真等住大云寺，并参与修建佛殿。',
+          '船队在狂风巨浪中失向南漂，终泊海南振州。地方官迎入城中，鉴真一行暂居大云寺并助建佛殿。',
         sources: [
           eastward('天宝七载出海、十一月着岸、至振州江口与大云寺居住修殿段。'),
           ganjinChronology,
@@ -163,7 +160,7 @@ export const voyageJourneys: PersonJourney[] = [
         kind: '到访',
         title: '北返途中在韶州与普照暂别',
         summary:
-          '经广西、广州北返，在韶州寺院停留。普照从这里先往明州，鉴真继续北行；返程中，荣睿与弟子祥彦先后去世，同行者遭受重大损失。',
+          '经广西、广州一路北返，暂驻韶州寺院，与先往明州的普照挥别；此番万里折返中，荣睿与弟子祥彦先后病逝。',
         sources: [eastward('广州之后到韶州禅居寺、法泉寺、开元寺及“是岁天宝九载也”段。')],
         dateNote:
           '采用原典此处明确的天宝九载750年；大明寺年表将离广州、到韶州列为751年，两者有异，保留说明。',
@@ -176,8 +173,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [119.42, 32.39],
         kind: '居住',
         title: '与归国的遣唐使商议同行',
-        summary:
-          '回到扬州后继续讲律。遣唐使归国前来拜访，再次邀请鉴真赴日；鉴真虽已失明，仍决定随船同行。',
+        summary: '重返扬州继续讲律。归国遣唐使登门再请，鉴真虽已双目失明，仍决意随使船启程。',
         sources: [
           eastward('天宝十二载十月，遣唐使到扬州延光寺来请及随后离扬州段。'),
           ganjinChronology,
@@ -191,8 +187,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [120.6, 31.95],
         kind: '出行',
         title: '在黄泗浦登遣唐使船',
-        summary:
-          '鉴真与弟子到黄泗浦集结，搭乘大伴古麻吕的船。遣唐使船队随后出海，几艘船在航行中的遭遇并不相同。',
+        summary: '率弟子赴黄泗浦集结，登上副使大伴古麻吕所乘第二船，随遣唐使船队扬帆东去。',
         sources: [
           eastward('天宝十二载十月二十三日分舟、十一月大伴副使接入己舟及十五、十六日发船段。'),
           ganjinChronology,
@@ -207,8 +202,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [130.5, 30.4],
         kind: '到访',
         title: '在屋久岛停泊后再航',
-        summary:
-          '鉴真所在的第二船在益救岛停泊，待到能够继续航行时才离开。此后遇到风雨，最终驶抵萨摩的港湾。',
+        summary: '所乘第二船泊于屋久岛避风休整，候至风顺方再启航，历风雨终抵萨摩海岸。',
         sources: [eastward('十二月七日至益救岛、十八日发、二十日抵秋妻屋浦段。'), japaneseCalendar],
         dateNote: '原历天平胜宝五年十二月的行程已跨入西历754年初；只按年定位，不换算精确西历日。',
         locationNote: '坐标为屋久岛北部港湾的区域参照，未确定该船的具体泊位。',
@@ -221,7 +215,7 @@ export const voyageJourneys: PersonJourney[] = [
         kind: '到访',
         title: '在萨摩秋妻屋浦登陆',
         summary:
-          '第六次东渡终于抵达日本。鉴真与同行僧人的工作由跨海旅行转向当地的传戒、学习与寺院生活。',
+          '第六次东渡终告成功，船靠萨摩秋妻屋浦。十二年漂泊画上句号，传戒与建寺的岁月就此展开。',
         sources: [
           eastward('十二月二十日第二舟着萨摩国阿多郡秋妻屋浦段。'),
           arrivalYear,
@@ -238,8 +232,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [130.52, 33.51],
         kind: '到访',
         title: '由延庆引至太宰府',
-        summary:
-          '登陆后由僧人延庆引到太宰府，使团将鉴真抵达的消息报告朝廷，随后安排继续前往日本都城。',
+        summary: '由僧人延庆引赴九州太宰府，使团驰奏平城京朝廷，随即安排东进都城。',
         sources: [
           eastward('十二月二十六日延庆引入太宰府、次年正月大伴副使上奏段。'),
           arrivalYear,
@@ -255,8 +248,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [135.5, 34.68],
         kind: '到访',
         title: '到难波，准备进入奈良',
-        summary:
-          '由九州继续东行，到难波后受到在日唐僧迎接，再经河内进入平城京。日本境内的接应与交通继续支持这次远行。',
+        summary: '自九州东行抵难波，受在日唐僧迎候，随后经河内正式进入平城京。',
         sources: [eastward('天平胜宝六年二月一日到难波、三日至河内、四日入京段。')],
         dateNote: '二月一日为原历法；这里只采用754年，不写成公历2月1日。',
         locationNote: cityNote,
@@ -268,8 +260,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [135.84, 34.69],
         kind: '居住',
         title: '住东大寺并主持授戒',
-        summary:
-          '进入平城京后安置于东大寺，获准主持受戒传律。此后在大佛殿前设坛，为皇室及僧人授戒，帮助建立持续的戒律传承。',
+        summary: '入京安置于东大寺，获准执掌授戒传律。不久在大佛殿前筑戒坛，为皇室与僧众授戒。',
         sources: [eastward('天平胜宝六年二月入京、安置东大寺及其年四月立戒坛段。'), toshodaiji],
         dateNote: '入寺与四月授戒是同年的不同活动；原历月日不作公历直译。',
         locationNote: cityNote,
@@ -281,8 +272,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [135.78, 34.68],
         kind: '居住',
         title: '在唐招提寺延续传律工作',
-        summary:
-          '利用获赐园地营建寺院，立唐律招提之名。弟子在寺院和其他讲席讲授律学，使跨海带来的学问进入较稳定的学习生活。',
+        summary: '以朝廷所赐园地营建寺院，榜名唐律招提，门下弟子在此及各地讲席持续传授律学。',
         sources: [eastward('宝字三年八月一日立唐律招提及弟子讲疏记段。'), toshodaiji],
         dateNote: '采用天平宝字三年759年；唐招提寺建立与754年抵日分开。',
         locationNote: cityNote,
@@ -295,7 +285,7 @@ export const voyageJourneys: PersonJourney[] = [
         kind: '逝世',
         title: '在唐招提寺去世',
         summary:
-          '在日本生活和传戒多年后去世。弟子所作肖像、传记与延续的讲学，使这段跨海经历留有文字与实物记忆。',
+          '在日传戒讲学近十载后圆寂于唐招提寺，弟子留下的干漆夹纻像与传记将这段东渡铭刻至今。',
         sources: [eastward('宝字七年弟子造影及五月六日去世段。'), toshodaiji],
         dateNote: '五月六日为天平宝字七年原历日期；不将其直接视为公历5月6日。',
         locationNote: cityNote,
@@ -304,7 +294,7 @@ export const voyageJourneys: PersonJourney[] = [
   ),
   journey(
     'zhenghe',
-    '郑和组织的远航连接东南亚与印度洋，既有使节交涉和贸易，也有武装冲突。这里选取首次出航、旧港活动、忽鲁谟斯与苏门答剌之行，以及国内有碑刻支持的停留，读到第七次出洋前的长乐候风。船队分遣使者各有行程，郑和晚年去世的时间和地点也仍有争议。',
+    '永乐至宣德年间，郑和七度统领庞大舟师下西洋，从刘家港、长乐扬帆，远航南洋直至波斯湾口忽鲁谟斯。一路朝贡贸易与武装交锋并行，在碑刻与史传间留下明初海疆图景。',
     [
       {
         key: 'first-liujiagang',
@@ -313,8 +303,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [121.26, 31.5],
         kind: '出行',
         title: '从刘家港开始首次远航',
-        summary:
-          '奉命与王景弘等组织舟师，从刘家港南下福建，再由五虎门驶入海洋。数万人的船队需要造船、物资、通译和沿途港口共同支持。',
+        summary: '奉命与王景弘等统领舟师，自苏州刘家港南下福建，由五虎门扬帆入海，开启首次远航。',
         sources: [
           mingHistory('永乐三年六月奉命，自苏州刘家河至福建、由五虎门扬帆段。'),
           liujiagang('碑记永乐三年首次统领舟师、五年回还。'),
@@ -329,8 +318,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [104.76, -2.99],
         kind: '到访',
         title: '在旧港与陈祖义势力交战',
-        summary:
-          '到旧港后卷入当地海上势力冲突，郑和率军击败并擒获陈祖义。此次远航的交往也伴随军事强制和地方权力重组。',
+        summary: '船队抵旧港卷入当地海上势力纷争，郑和率军击败并生擒海盗首领陈祖义。',
         sources: [
           {
             title: '马欢《瀛涯胜览》· 旧港国',
@@ -348,8 +336,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [118.8, 32.06],
         kind: '到访',
         title: '首次远航后返回朝廷',
-        summary:
-          '带陈祖义等返回，沿途诸国的使者也随船来朝。远航所建立的联系，由港口交涉继续进入明朝的朝贡与赏赐制度。',
+        summary: '押解陈祖义返抵南京献俘，沿途多国使节亦随船来朝，远航由此接入明廷朝贡赏赐体系。',
         sources: [mingHistory('永乐五年九月和等还、诸国使者随和朝见及献俘段。')],
         dateNote: '采用永乐五年返朝纪年；该时明朝京师在南京。',
         locationNote: cityNote,
@@ -361,8 +348,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [118.8, 32.06],
         kind: '到访',
         title: '锡兰冲突后返朝献俘',
-        summary:
-          '远航中与锡兰地方统治者发生武装冲突，郑和将所俘人员带回朝廷。史书与当地叙述对冲突的背景和王权关系并不完全一致。',
+        summary: '第三次远航途中与锡兰地方统治者发生武装冲突，郑和俘获其王室人员带回南京。',
         sources: [
           mingHistory('永乐九年六月献锡兰俘于朝段。'),
           liujiagang('永乐七年起第三次出航、九年归献段。'),
@@ -378,7 +364,7 @@ export const voyageJourneys: PersonJourney[] = [
         kind: '到访',
         title: '第四次远航到忽鲁谟斯',
         summary:
-          '率舟师抵达波斯湾入口的忽鲁谟斯，与当地统治者交涉并颁赐物品。这次远航使官方船队的活动进一步进入印度洋西部的贸易网络。',
+          '第四次远航率舟师直抵波斯湾入口的忽鲁谟斯，与当地统治者交涉颁赐，明朝官船由此深入西印度洋贸易网。',
         sources: [liujiagang('永乐十二年统领舟师往忽鲁谟斯等国段。'), voyageStudy],
         dateNote: '采用研究文献据第四次远航材料所列1414年；永乐十一年奉诏与随后实际航行分开。',
         locationNote:
@@ -391,8 +377,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [97.21, 5.12],
         kind: '到访',
         title: '返航经苏门答剌并介入冲突',
-        summary:
-          '返航时介入苏门答剌的权力争斗，与苏干剌一方交战并将其擒获。船队的外交活动与武力介入在这里相互交织。',
+        summary: '返航途经苏门答剌介入当地王位之争，率军与苏干剌交战并将其追擒。',
         sources: [
           mingHistory('郑和至苏门答剌、与苏干剌交战并追擒段。'),
           liujiagang('永乐十二年出航、十三年归献苏干剌段。'),
@@ -409,8 +394,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [118.8, 32.06],
         kind: '到访',
         title: '第四次远航后返朝',
-        summary:
-          '带俘虏和远航所得返回，朝廷赏赐将士。不同地区的使者、物产与海上冲突，由此一同进入朝廷对远航的记录。',
+        summary: '押解俘虏并携各国贡使与物产还朝南京，朝廷论功赏赐随行将士。',
         sources: [mingHistory('永乐十三年七月还朝、赏赐将士段。'), voyageStudy],
         dateNote: '七月保留原历法；以返朝明确纪年收束此次航行。',
         locationNote: cityNote,
@@ -422,8 +406,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [118.64, 24.92],
         kind: '到访',
         title: '在泉州行香祈求航行平安',
-        summary:
-          '又一次出海前，郑和到灵山圣墓行香。随员留下记事碑，直接保存这次本人停留的日期与活动。',
+        summary: '第五次出海前夕专程赴泉州灵山圣墓行香祈福，随员勒石为记，留存至今。',
         sources: [
           {
             title: '泉州市人民政府 · 伊斯兰教圣墓（郑和行香碑）',
@@ -446,8 +429,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [118.8, 32.06],
         kind: '任职',
         title: '在南京承担守备工作',
-        summary:
-          '仁宗时远航项目暂停，郑和与下番军士承担南京守备。两次大规模出洋之间，他也参与国内的军务和组织工作。',
+        summary: '明仁宗即位后暂停下西洋，郑和奉命率下番军士留守南京，承担京师防务。',
         sources: [mingHistory('洪熙元年二月命郑和以下番诸军守备南京段。')],
         dateNote: '本条依在南京领下番军守备的明确记述，不扩展为其辖区内各地的到访记录。',
         locationNote: cityNote,
@@ -459,8 +441,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [118.74, 32.09],
         kind: '出行',
         title: '从南京起行，筹备最后一次远航',
-        summary:
-          '恢复远航后，从南京龙湾开船，沿江前往太仓集结。奉诏、国内调集与真正出海是先后不同的阶段。',
+        summary: '宣德朝重启远航，舟师自南京龙湾解缆，沿长江东下太仓集结。',
         sources: [
           {
             title: '祝允明《前闻记》· 下西洋',
@@ -483,8 +464,7 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [121.26, 31.5],
         kind: '居住',
         title: '在刘家港驻船并立碑',
-        summary:
-          '郑和等在刘家港泊船，修整天妃行宫并立碑回顾历次远航。碑文留下出航、返回和对外冲突的自述，也记录了船队的祭祀活动。',
+        summary: '率船队驻泊刘家港，修葺天妃行宫并立《通番事迹记》碑，追述历次出洋与交锋经历。',
         sources: [liujiagang('宣德六年春朔立碑，记宣德五年冬奉使后泊舟祠下。')],
         dateNote: '采用碑首宣德六年春朔1431年；同年先刘家港、后长乐，按文献顺序排列。',
         locationNote: seaNote,
@@ -497,7 +477,7 @@ export const voyageJourneys: PersonJourney[] = [
         kind: '居住',
         title: '在长乐候风，立碑记述远航',
         summary:
-          '郑和等在长乐驻船候风，修建祠宇并留下《天妃灵应之记》。长时间的准备、补给与等待季风，是组织远航的重要部分。',
+          '舟师南下驻泊福建长乐太平港候风开洋，修祠并立《天妃灵应之记》碑，静待冬季朔风启程。',
         sources: [
           {
             title: '郑和等《天妃之神灵应记》',

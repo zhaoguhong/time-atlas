@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T04:33:00.375Z",
+  "generatedAt": "2026-12-04T15:42:31.314Z",
   "sources": [
     {
       "title": "美国国务院历史存档 · Background Notes: Korea",
@@ -695,6 +695,50 @@
         {
           "kind": "topic",
           "id": "opium-wars"
+        }
+      ]
+    },
+    {
+      "title": "图片来源 · 这部 1801 年的宪法把废除奴隶制写进条文，题名页上仍印着“法国殖民地”。从这几个字，可以看出制定宪法与后来宣布独立之间的距离。",
+      "url": "https://commons.wikimedia.org/wiki/File:Constitution_de_la_colonie_fran%C3%A7aise_de_Saint-Domingue,_8_juillet_1801,_page_de_titre.png",
+      "note": "Ambre Troizat 扫描 · CC BY-SA 4.0 · 转为 WebP",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "constitutions-rights-and-participation"
+        }
+      ]
+    },
+    {
+      "title": "图片来源 · 敦煌《金刚经》卷首。顺着展卷的方向，从右往左看，先遇见说法图，再读到经题和文字。原卷末尾留有 868 年的施印题记。",
+      "url": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
+      "note": "大英图书馆 Or.8210/P.2 · 公有领域",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "writing-and-knowledge"
+        }
+      ]
+    },
+    {
+      "title": "图片来源 · 宋应星《天工开物·陶埏》里的作坊。两架陶车并排摆在屋檐下，往下看，地上排着带柄的壶和等待接合的零件。一把带柄的壶要经过好几双手。",
+      "url": "https://commons.wikimedia.org/wiki/File:Pottery_workshop_-_technology_from_the_time_of_the_Ming_dynasty.jpg",
+      "note": "《天工开物》（1637）· Szilas 扫描 · 公有领域",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "porcelain-world"
+        }
+      ]
+    },
+    {
+      "title": "图片来源 · 1912 年 2 月 12 日颁下的退位诏书仍用清朝纪年。诏书面世时，孙中山已经在南京就任临时大总统。",
+      "url": "https://commons.wikimedia.org/wiki/File:Qingtuiweizhaoshu.JPG",
+      "note": "宣统三年退位诏书图版 · 公有领域",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xinhai-revolution"
         }
       ]
     },
@@ -21852,6 +21896,17 @@
       ]
     },
     {
+      "title": "日本国立国会图书馆 · 日本国宪法",
+      "url": "https://www.ndl.go.jp/constitution/e/etc/c01.html",
+      "note": "公布诏书的落款及第 1、9、100 条。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-japan-constitution"
+        }
+      ]
+    },
+    {
       "title": "日本国立国会图书馆 · Modern Japan in archives: Russo-Japanese War",
       "url": "https://www.ndl.go.jp/modern/e/cha2/description26.html",
       "note": "史实与年代参考；中文叙述由本站独立编写。",
@@ -22476,6 +22531,17 @@
         {
           "kind": "topic",
           "id": "west-asian-urban-worlds"
+        }
+      ]
+    },
+    {
+      "title": "印度政府新闻局 · 印度制宪议会与共和国的建立",
+      "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=2&NoteId=157078&lang=1&reg=3",
+      "note": "制宪历程年表中 1949 年 11 月 26 日和 1950 年 1 月 26 日两项。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-india-constitution"
         }
       ]
     },

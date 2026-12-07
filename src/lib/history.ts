@@ -1,6 +1,5 @@
 import { periods } from '../data/periods'
 import type { EventScope, HistoryEvent, Person, Preferences, Period } from '../types'
-import { eventSearchMatch } from './search'
 
 export const MIN_YEAR = -10000
 export const TERRITORY_MAX_YEAR = 1912
@@ -88,14 +87,6 @@ export const periodAt = (year: number) =>
     : (periods.find((p) => year >= p.from && year <= p.to) ?? periods[0])
 export const lifeDates = (person: Person) =>
   `${person.birth === null ? '?' : compactYear(person.birth)} — ${person.death === null ? '?' : compactYear(person.death)}`
-
-export function matchesEvent(
-  event: HistoryEvent,
-  query: string,
-  peopleById?: ReadonlyMap<string, Person>,
-) {
-  return eventSearchMatch(event, query, peopleById) !== undefined
-}
 
 export function eventsInPeriod(events: HistoryEvent[], year: number) {
   const period = periodAt(year)
@@ -186,6 +177,7 @@ export function readPreferences(): Preferences {
         typeof data.year === 'number' && Number.isFinite(data.year)
           ? clampYear(data.year)
           : DEFAULT_YEAR,
+      compactTimeline: typeof data.compactTimeline === 'boolean' ? data.compactTimeline : undefined,
       cities: typeof data.cities === 'boolean' ? data.cities : true,
       events: typeof data.events === 'boolean' ? data.events : true,
       bookmarks: Array.isArray(data.bookmarks)

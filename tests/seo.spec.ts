@@ -7,7 +7,7 @@ test('every sitemap article serves complete text and unique metadata without Jav
   request,
 }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text()
-  const paths = [...sitemap.matchAll(/<loc>https:\/\/[^<]+?(\/topics\/[^<]+\/)<\/loc>/g)].map(
+  const paths = [...sitemap.matchAll(/<loc>https:\/\/[^/<]+(\/topics\/[^/<]+\/)<\/loc>/g)].map(
     (m) => m[1],
   )
   expect(paths).toHaveLength(Object.keys(articleSlugs).length)
@@ -22,6 +22,13 @@ test('every sitemap article serves complete text and unique metadata without Jav
       'href',
       `https://history.zhaoguhong.com${path}`,
     )
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      'content',
+      'summary_large_image',
+    )
+    const image = await page.locator('meta[property="og:image"]').getAttribute('content')
+    expect(image).toMatch(/^https:\/\/history\.zhaoguhong\.com\/images\//)
+    expect((await request.head(new URL(image!).pathname)).ok()).toBe(true)
     expect(await page.title()).toContain(await page.locator('article h1').innerText())
     expect(await page.locator('article a').count()).toBeGreaterThan(0)
     const schema = JSON.parse(

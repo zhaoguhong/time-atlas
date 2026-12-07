@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { JourneyView, PersonJourney } from '../types'
+import { visibleLocationNote } from '../lib/editorial-notes'
 import { compactYear, formatYear } from '../lib/history'
 import ReadingText from './ReadingText'
 import { SourceCitation } from './Sources'
@@ -50,7 +51,9 @@ export default function JourneyPanel({
             </p>
           )}
           {active.dateNote && <p className="journey-date-note">{active.dateNote}</p>}
-          <p className="journey-date-note">{active.locationNote}</p>
+          {visibleLocationNote(active.locationNote) && (
+            <p className="journey-date-note">{visibleLocationNote(active.locationNote)}</p>
+          )}
           {active.sources.map((source) => (
             <SourceCitation className="journey-citation" key={source.url} source={source} />
           ))}

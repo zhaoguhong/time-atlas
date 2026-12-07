@@ -1,4 +1,4 @@
-import { choosePeriod } from './timeline-helpers'
+import { choosePeriod, expandTimeline } from './timeline-helpers'
 import { openHeaderMenu, pillarSideButton } from './refinement-helpers'
 import { expect, test, type Page } from '@playwright/test'
 import { setSheet } from './mobile-sheet-helpers'
@@ -220,6 +220,7 @@ for (const [width, height] of [
     await mapReady(page, 1869)
     await sheet(page, 'map')
     await globalMapEvents(page)
+    await expandTimeline(page)
     await expect(page.locator('.timeline-period-select option[value^="world-"]')).toHaveCount(0)
     await choosePeriod(page, 'han', '汉')
     await mapReady(page, -100)
@@ -300,6 +301,50 @@ test('a Chinese map label opens the sourced Roman world-polity profile without m
   await reloadExploration(page)
   await expect(page.locator('.dynasty-detail h2')).toHaveText('罗马帝国')
 })
+
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+  [844, 390],
+]) {
+  test(`Chinese territory names keep their original layer and source on a ${width}px map`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/#year=1060&events=0&cities=0&lng=88.77&lat=41.81&zoom=4')
+    await mapReady(page, 1060)
+    await sheet(page, 'map')
+    const layers = page.getByRole('button', { name: '地图图层', exact: true })
+    await layers.click()
+    const layer = page
+      .locator('.layer-polities')
+      .getByRole('button', { name: '高昌回鹘', exact: true })
+    await expect(layer).toHaveAttribute('aria-pressed', 'true')
+    await layer.click()
+    await expect(layer).toHaveAttribute('aria-pressed', 'false')
+    await expect
+      .poll(() => new URLSearchParams(new URL(page.url()).hash.slice(1)).getAll('hide'))
+      .toContain('Qocho Kingdom')
+    await layer.click()
+    await layers.click()
+    const label = page.getByRole('button', { name: '查看高昌回鹘疆域资料', exact: true })
+    await expect(label).toBeInViewport()
+    await page.screenshot({ path: info.outputPath('qocho-map.png') })
+    if (width <= 1000) await label.tap()
+    else {
+      await label.focus()
+      await page.keyboard.press('Enter')
+    }
+    await sheet(page, 'reading')
+    const detail = page.locator('.polity-detail')
+    await expect(detail.locator('h2')).toHaveText('高昌回鹘')
+    await expect(detail.locator('.polity-english')).toHaveText('Qocho Kingdom')
+    await expect(detail.getByRole('link', { name: /地图名称与考证/ })).toHaveAttribute(
+      'href',
+      /isrs\.nwu\.edu\.cn/,
+    )
+  })
+}
 
 test('an approximate Central Asian event retains date, location caveats and references across both modes', async ({
   page,

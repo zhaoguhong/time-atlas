@@ -50,7 +50,7 @@ async function expectHeaderFit(page: Page) {
     const frame = header.getBoundingClientRect()
     const items = [
       ...header.querySelectorAll(
-        '.brand, .header-view-switch, [data-main-topics], .top-search, .header-more, .header-actions, .color-mode-toggle',
+        '.brand, .header-view-switch, [data-main-topics], .header-directory, .top-search, .header-more, .header-actions, .color-mode-toggle',
       ),
     ]
       .filter((element) => {
@@ -105,9 +105,12 @@ for (const [width, height] of [
       await expectTouchControl(headerMode(page, name))
       await expect(headerMode(page, name)).toHaveText(name)
     }
-    await expectTouchControl(
-      page.locator('.main-nav').getByRole('button', { name: '历史专题', exact: true }),
-    )
+    const topics = page.locator('.main-nav').getByRole('button', { name: '历史专题', exact: true })
+    const directory = page.locator('.main-nav').getByRole('link', { name: '全站目录' })
+    await expectTouchControl(topics)
+    await expectTouchControl(directory)
+    await expect(topics).toHaveText(mobile ? '专题' : '历史专题', { useInnerText: true })
+    await expect(directory).toHaveText(mobile ? '目录' : '全站目录', { useInnerText: true })
     if (mobile) {
       await expect(page.getByRole('button', { name: '切换到夜间模式', exact: true })).toBeHidden()
       await page.getByRole('button', { name: '更多操作', exact: true }).click()
@@ -306,9 +309,11 @@ test('mobile topics stay in the header and free exploration stays in More', asyn
     'false',
   )
   await topics.click()
-  await page.getByRole('link', { name: '阅读专题：从福州船政到甲午：清朝怎样学着办海军' }).click()
+  await page
+    .getByRole('link', { name: '阅读专题：从五口通商到甲午海战：晚清如何学着建海军' })
+    .click()
   await expect(page.locator('.topic-introduction h2')).toHaveText(
-    '从福州船政到甲午：清朝怎样学着办海军',
+    '从五口通商到甲午海战：晚清如何学着建海军',
   )
   await page.getByRole('button', { name: '更多操作', exact: true }).click()
   const free = page.getByRole('button', { name: '返回自由探索', exact: true })

@@ -61,7 +61,7 @@ export default function ExplorationFilters({
         </button>
         {value.bounds && (
           <p>
-            已固定选取的地理范围；移动地图后可重新选取。地理范围不代表古代疆域。
+            已固定当前地理筛选范围；移动地图后可重新选取。
             <button onClick={() => onChange({ ...value, bounds: null })}>取消范围</button>
           </p>
         )}

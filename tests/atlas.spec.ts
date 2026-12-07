@@ -1,4 +1,4 @@
-import { choosePeriod } from './timeline-helpers'
+import { choosePeriod, expandTimeline } from './timeline-helpers'
 import { openHeaderMenu } from './refinement-helpers'
 import { setSheet } from './mobile-sheet-helpers'
 import { expect, test, type Page } from '@playwright/test'
@@ -101,14 +101,17 @@ test('opens detailed dynasty reading, filters its chronology and returns from an
 
 test('keeps topic context when selecting a map or timeline node', async ({ page }) => {
   await openTopics(page)
-  await page.locator('.tour-card').filter({ hasText: '石壕村的这一夜：安史之乱怎样征人' }).click()
+  await page
+    .locator('.tour-card')
+    .filter({ hasText: '石壕村一夜与安史之乱：大唐帝国如何转折' })
+    .click()
   await page.getByRole('button', { name: '查看专题地点', exact: true }).click()
   const marker = page.locator('.topic-marker[data-visible="true"]').first()
   await marker.click()
   if (await page.locator('.map-event-popup').isVisible())
     await page.locator('.map-event-choice').last().click()
   await expect(page.locator('.topic-chapter-context')).toContainText(
-    '石壕村的这一夜：安史之乱怎样征人',
+    '石壕村一夜与安史之乱：大唐帝国如何转折',
   )
   await expect(page.locator('.tour-banner')).toBeVisible()
   await page.getByRole('button', { name: '专题导读与目录', exact: true }).click()
@@ -124,6 +127,7 @@ test('mobile reading, topic navigation and journey activity labels stay usable',
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
+  await expandTimeline(page)
   await page.getByRole('combobox', { name: '切换历史时期' }).selectOption('qing')
   await setSheet(page, 'reading')
   await expect(page.locator('.dynasty-detail h2')).toHaveText('清朝')
@@ -513,6 +517,7 @@ test('keeps mobile dynasty navigation in the timeline and leaves the map unobstr
   await page.reload()
   await setSheet(page, 'split')
   await expect(page.locator('.period-sidebar')).not.toBeVisible()
+  await expandTimeline(page)
   const select = page.getByRole('combobox', { name: '切换历史时期' })
   await expect(select).toBeVisible()
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
@@ -693,6 +698,7 @@ test('keeps the current journey location and record title visible on mobile whil
   await page.getByRole('combobox', { name: '搜索历史事件、人物或地名' }).fill('苏轼')
   await page.locator('.search-results button').filter({ hasText: '北宋文学家、书画家' }).click()
   await page.getByRole('button', { name: '在地图上看人物经历' }).click()
+  await expandTimeline(page)
   const slider = page.getByRole('slider', { name: '拖动历史时间轴' })
   await expect(page.locator('.journey-marker.selected[data-visible="true"]')).toBeVisible()
   await slider.fill('1096') // Range values are ordinal years: 1096 selects 1097 CE.

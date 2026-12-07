@@ -1,19 +1,27 @@
-import { useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { formatEventDate, MAX_YEAR } from '../lib/history'
 import {
   ArrowLeft,
   ArrowRight,
+  CornerRightDown,
   Bookmark,
   ChevronDown,
   Compass,
   Expand,
+  ZoomIn,
+  Scan,
   List,
   Share2,
   X,
 } from 'lucide-react'
+import { articleImageDetails } from '../data/article-image-details'
 import type { TopicProgress } from '../lib/reading-progress'
 import { articleUrl } from '../lib/article-url'
-import { topicReadingStats } from '../lib/topic-directory'
+import { activityByTopic, formerActivityHeading } from '../data/article-activities'
+import { porcelainLab } from '../data/history-labs'
+import ArticleActivityFigure from './ArticleActivityFigure'
+import TopicFilmPlayer from './TopicFilmPlayer'
+import { topicReadingStats } from '../lib/topic-reading-stats'
 import {
   articleReadingLinks,
   articleRouteLabels,
@@ -30,6 +38,25 @@ import ArticleRouteFigure from './ArticleRouteFigure'
 function ArticleFigure({ media }: { media: ArticleMedia }) {
   const [failed, setFailed] = useState(false)
   const [enlarged, setEnlarged] = useState(false)
+  const [zoomed, setZoomed] = useState(false)
+  const [detailFailed, setDetailFailed] = useState(false)
+  const canvas = useRef<HTMLDivElement>(null)
+  const detail = detailFailed ? undefined : articleImageDetails[media.id]
+  const width = detail?.width ?? media.width
+  const height = detail?.height ?? media.height
+  function inspect(x = 0.5, y = 0.5) {
+    setZoomed(!zoomed)
+    if (!zoomed)
+      requestAnimationFrame(() => {
+        const node = canvas.current
+        const picture = node?.querySelector('img')
+        if (!node || !picture) return
+        node.scrollTo(
+          x * picture.clientWidth - node.clientWidth / 2,
+          y * picture.clientHeight - node.clientHeight / 2,
+        )
+      })
+  }
   const dialogRef = useRef<HTMLDialogElement>(null)
   const previewRef = useRef<HTMLButtonElement>(null)
   const src = /^(https?:|data:|blob:|\/)/.test(media.src)
@@ -53,7 +80,13 @@ function ArticleFigure({ media }: { media: ArticleMedia }) {
     </>
   )
   return (
-    <figure className="topic-article-figure" data-article-block={`media-${media.id}`}>
+    <figure
+      className="topic-article-figure"
+      data-medium={
+        src.includes('.svg') || src.startsWith('data:image/svg') ? 'diagram' : 'photograph'
+      }
+      data-article-block={`media-${media.id}`}
+    >
       {failed ? (
         <div className="topic-image-fallback" role="status">
           <p>{media.alt}</p>
@@ -68,6 +101,8 @@ function ArticleFigure({ media }: { media: ArticleMedia }) {
           aria-label={`放大查看图片：${media.alt}`}
           aria-haspopup="dialog"
           onClick={() => {
+            setZoomed(false)
+            setDetailFailed(false)
             setEnlarged(true)
             if (!dialogRef.current?.open) dialogRef.current?.showModal()
           }}
@@ -101,7 +136,15 @@ function ArticleFigure({ media }: { media: ArticleMedia }) {
         }}
       >
         <div className="topic-image-dialog-toolbar">
-          <span>原尺寸图片 · 可滚动查看细节</span>
+          <button
+            type="button"
+            className="topic-image-size"
+            aria-pressed={zoomed}
+            onClick={() => inspect()}
+          >
+            {zoomed ? <Scan size={16} /> : <ZoomIn size={16} />}
+            {zoomed ? '适应窗口' : '查看原尺寸'}
+          </button>
           <button
             className="icon-button"
             aria-label="关闭图片，返回文章"
@@ -110,15 +153,38 @@ function ArticleFigure({ media }: { media: ArticleMedia }) {
             <X size={20} />
           </button>
         </div>
-        <div className="topic-image-canvas" role="region" aria-label="图片细节" tabIndex={0}>
+        <div
+          className="topic-image-canvas"
+          ref={canvas}
+          role="region"
+          aria-label="图片细节"
+          tabIndex={0}
+          data-zoomed={zoomed}
+        >
           {enlarged && (
-            <img
-              src={src}
-              alt={media.alt}
-              width={media.width}
-              height={media.height}
-              style={{ width: media.width, height: 'auto' }}
-            />
+            <button
+              type="button"
+              className="topic-inspect-image"
+              aria-label={zoomed ? '缩回整张图片' : '放大画面细部'}
+              onClick={(event) => {
+                const box = event.currentTarget.getBoundingClientRect()
+                if (event.detail === 0) inspect()
+                else
+                  inspect(
+                    (event.clientX - box.left) / box.width,
+                    (event.clientY - box.top) / box.height,
+                  )
+              }}
+            >
+              <img
+                src={detail ? import.meta.env.BASE_URL + detail.src : src}
+                alt={media.alt}
+                width={width}
+                height={height}
+                onError={() => setDetailFailed(true)}
+                style={zoomed ? { width, height: 'auto' } : undefined}
+              />
+            </button>
           )}
         </div>
         <div className="topic-image-dialog-caption">{caption}</div>
@@ -157,6 +223,13 @@ export default function TopicPanel({
   onMapOverview?: () => void
 }) {
   const linksByParagraph = articleReadingLinks(topic, eventById)
+  const activity = activityByTopic.get(topic.id)
+  const [activityState, setActivityState] = useState<{ topicId: string; open: boolean } | null>(
+    null,
+  )
+  const [porcelainLabOpen, setPorcelainLabOpen] = useState(true)
+  const activityOpened = activityState?.topicId === topic.id ? activityState.open : true
+  const activityMounted = true
   const indexStorageKey = `time-atlas:topic-event-index:v1:${topic.id}`
   const [eventsOpen, setEventsOpen] = useState(() => {
     try {
@@ -191,28 +264,59 @@ export default function TopicPanel({
   }))
   const contents = [
     { id: 'topic-start', title: '文章开头' },
+    { id: 'topic-film', title: '专题短片' },
     ...(topic.routeIds?.length ? [{ id: 'topic-route-overview', title: '路线总览' }] : []),
     ...sections,
     ...(hasOverview ? [{ id: 'topic-map-overview', title: '地图一览' }] : []),
     ...(related.length ? [{ id: 'topic-events', title: '相关史事' }] : []),
     ...(hasSources ? [{ id: 'topic-sources', title: '参考资料' }] : []),
   ]
-  function scrollTo(id: string) {
-    const element = articleRef.current?.querySelector<HTMLElement>(`#${id}`)
-    if (!element || !panelRef.current) return
-    setContentsOpen(false)
-    if (id === 'topic-events') expandEvents(true)
-    requestAnimationFrame(() => {
-      if (!panelRef.current || !element.isConnected) return
-      const toggleHeight = contentsToggleRef.current?.getBoundingClientRect().height ?? 0
-      panelRef.current.scrollTop +=
-        element.getBoundingClientRect().top -
-        panelRef.current.getBoundingClientRect().top -
-        toggleHeight -
-        24
-      element.focus({ preventScroll: true })
-    })
-  }
+  const scrollTo = useCallback(
+    (id: string) => {
+      const element = articleRef.current?.querySelector<HTMLElement>(`#${id}`)
+      if (!element || !panelRef.current) return
+      setContentsOpen(false)
+      requestAnimationFrame(() => {
+        if (!panelRef.current || !element.isConnected) return
+        // A reader can already be pressing Space on a control when a fragment finishes opening.
+        const focused = document.activeElement
+        if (focused !== element && element.contains(focused)) return
+        const toggleHeight = contentsToggleRef.current?.getBoundingClientRect().height ?? 0
+        panelRef.current.scrollTop +=
+          element.getBoundingClientRect().top -
+          panelRef.current.getBoundingClientRect().top -
+          toggleHeight -
+          24
+        element.focus({ preventScroll: true })
+      })
+    },
+    [panelRef],
+  )
+  const openActivity = useCallback(
+    (fromFragment = false) => {
+      setActivityState({ topicId: topic.id, open: true })
+      scrollTo(fromFragment ? 'topic-activity' : 'topic-activity-toggle')
+    },
+    [topic.id, scrollTo],
+  )
+  useEffect(() => {
+    const followActivityLink = () => {
+      if (location.pathname !== articleUrl(topic.id)) return
+      if (
+        location.hash === '#topic-film' ||
+        (topic.id === 'porcelain-world' && location.hash === '#topic-activity')
+      ) {
+        scrollTo('topic-film')
+        return
+      }
+      if (location.hash !== '#topic-activity') return
+      if (activity) openActivity(true)
+      else if (formerActivityHeading[topic.id]) scrollTo('topic-activity')
+    }
+    followActivityLink()
+    window.addEventListener('hashchange', followActivityLink)
+    return () => window.removeEventListener('hashchange', followActivityLink)
+  }, [topic.id, activity, openActivity, scrollTo])
   return (
     <div className="topic-reader-layout" data-link-layout="compact">
       <div className="topic-reader-tools">
@@ -245,7 +349,13 @@ export default function TopicPanel({
           <span className="topic-contents-label">本文目录</span>
           <div className="topic-contents-links">
             {contents.map((section) => (
-              <button key={section.id} onClick={() => scrollTo(section.id)}>
+              <button
+                key={section.id}
+                onClick={() => {
+                  if (section.id === 'topic-events') expandEvents(true)
+                  scrollTo(section.id)
+                }}
+              >
                 {section.title}
               </button>
             ))}
@@ -260,7 +370,18 @@ export default function TopicPanel({
           {topic.question && topic.question !== topic.name && (
             <p className="topic-reader-question">{topic.question}</p>
           )}
+          {activity && (
+            <button
+              type="button"
+              className="topic-activity-shortcut"
+              onClick={() => openActivity()}
+            >
+              <CornerRightDown size={16} aria-hidden="true" />
+              <span>本文互动</span> {activity.title}
+            </button>
+          )}
         </header>
+        <TopicFilmPlayer key={'film-' + topic.id} topicId={topic.id} />
         <div className="topic-reader-introduction">
           {(topic.introduction ?? [topic.description]).map((text, index) => (
             <p key={index} data-article-block={`introduction-${index}`}>
@@ -285,9 +406,42 @@ export default function TopicPanel({
                   tabIndex={-1}
                   data-article-block={`heading-${index}`}
                 >
-                  {topic.article.headings[index]}
+                  {topic.article.headings[index] === formerActivityHeading[topic.id] ? (
+                    <span id="topic-activity" tabIndex={-1}>
+                      {topic.article.headings[index]}
+                    </span>
+                  ) : (
+                    topic.article.headings[index]
+                  )}
                 </h3>
               )}
+              {activity && topic.article.headings?.[index] === activity.heading && (
+                <ArticleActivityFigure
+                  key={topic.id}
+                  activity={activity}
+                  mounted={activityMounted}
+                  opened={activityOpened}
+                  onToggle={() => setActivityState({ topicId: topic.id, open: !activityOpened })}
+                />
+              )}
+              {topic.id === 'porcelain-world' &&
+                topic.article.headings?.[index] === porcelainLab.heading && (
+                  <ArticleActivityFigure
+                    key="porcelain-lab"
+                    sectionId="topic-porcelain-lab"
+                    activity={{
+                      topicId: porcelainLab.topicId,
+                      heading: porcelainLab.heading,
+                      title: porcelainLab.title,
+                      prompt: porcelainLab.prompt,
+                      fallback: porcelainLab.fallback,
+                      group: 'lab',
+                    }}
+                    mounted={true}
+                    opened={porcelainLabOpen}
+                    onToggle={() => setPorcelainLabOpen((open) => !open)}
+                  />
+                )}
               <p data-article-block={`paragraph-${index}`}>{paragraph}</p>
               {topic.article.media
                 ?.filter((media) => media.afterParagraph === index)

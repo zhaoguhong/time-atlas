@@ -86,10 +86,10 @@ for (const [width, height] of [
     await page.getByRole('button', { name: '返回专题文章', exact: true }).click()
     await expect(page).toHaveURL(/\/topics\/age-of-exploration\/$/)
     await expect(page.locator('.topic-introduction h2')).toHaveText(
-      '大航海时代：几片海洋怎样连成一个世界',
+      '大航海时代：风带、白银与跨洋剧变',
     )
     await expect(page.getByRole('region', { name: '专题讲解' })).toContainText(
-      '欧洲船队出海以前，海洋已经有人往来',
+      '绕过中介：欧洲出海前的印度洋与伊比利亚冲动',
     )
     const overview = page.locator('.topic-route-overview')
     await openOverview(overview)
@@ -138,7 +138,7 @@ for (const [width, height] of [
     await expect(page).toHaveURL(address)
     await expect(overview.locator('.topic-route-map')).toHaveAttribute('data-ready', 'true')
     await expect(page.getByRole('region', { name: '专题讲解' })).toContainText(
-      '沿着非洲向南，寻找通往印度的海路',
+      '借风破浪：迪亚士与达·伽马闯入印度洋',
     )
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
@@ -149,9 +149,9 @@ for (const [width, height] of [
 test('郑和航次切换与地图失败后继续阅读、恢复', async ({ page }, info) => {
   await page.goto('/#tour=zheng-he-voyages&step=-1')
   await expect(page.locator('.topic-introduction h2')).toHaveText(
-    '丝绸之路：陆海之间的贸易与文明交流',
+    '丝绸之路：陆海之间的商队、信札与文明网络',
   )
-  await expect(page.getByRole('region', { name: '专题讲解' })).toContainText('1433年以后')
+  await expect(page.getByRole('region', { name: '专题讲解' })).toContainText('1433年船队归港')
   await expect(page).toHaveURL(/\/topics\/silk-road\/$/)
   await page.locator('.topic-route-overview').scrollIntoViewIfNeeded()
   await expect(page.locator('.topic-route-overview .topic-route-map')).toHaveAttribute(
@@ -176,7 +176,7 @@ test('郑和航次切换与地图失败后继续阅读、恢复', async ({ page 
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
   await expect(page.locator('.topic-introduction h2')).toHaveText(
-    '丝绸之路：陆海之间的贸易与文明交流',
+    '丝绸之路：陆海之间的商队、信札与文明网络',
   )
 })
 
@@ -207,7 +207,7 @@ test('路线总览失败时保留文章和路线入口，并可重试', async ({
   await overview.scrollIntoViewIfNeeded()
   await expect(overview.getByRole('status')).toContainText('地图暂时无法载入')
   await expect(page.getByRole('region', { name: '专题讲解' })).toContainText(
-    '汉朝向西，先要解决下一站的粮与水',
+    '打通河西：从张骞凿空到屯田补给',
   )
   await expect(overview.locator('.topic-route-open')).toBeEnabled()
   await page.unroute('**/data/land.geojson')

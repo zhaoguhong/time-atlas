@@ -101,6 +101,29 @@ ZH = {
     'Kingdom of Tungning': '东宁', 'Taiping Heavenly Kingdom': '太平天国',
     'Republic of China': '中华民国', 'Russian Empire': '俄罗斯帝国',
 }
+# Labels are keyed by the literal upstream name. Several distinct regions or
+# branches share a Wikidata ID, and some upstream IDs point at a person or place.
+MAP_NAMES = json.loads((ROOT / 'data' / 'map-names.zh.json').read_text(encoding='utf-8'))
+
+def name_properties(name):
+    label = MAP_NAMES['labels'].get(name)
+    if label is None:
+        if name in MAP_NAMES['untranslated']:
+            return {'nameZh': name, 'nameSource': None, 'displayNote': MAP_NAMES['untranslated'][name]}
+        return {'nameZh': ZH.get(name, name)}
+    translated, reference = label
+    if reference.startswith('Q'):
+        entity, revision = reference.split('@')
+        url = f'https://www.wikidata.org/w/index.php?title={entity}&oldid={revision}'
+    elif reference.startswith('zh@'):
+        url = 'https://zh.wikipedia.org/w/index.php?oldid=' + reference[3:]
+    else:
+        url = MAP_NAMES['sources'][reference]
+    result = {'nameZh': translated, 'nameSource': url}
+    if name in MAP_NAMES['notes']:
+        result['displayNote'] = MAP_NAMES['notes'][name]
+    return result
+
 COLORS = ['#87a49a', '#c9b383', '#ad9dad', '#97acba', '#bea393', '#a7b487', '#c49c9c', '#b1b8ac']
 SPECIAL = {'Cao Wei': '#91adb3', 'Shu Han': '#9bab83', 'Eastern Wu': '#d0b27f',
            'Han Dynasty': '#b5a280', 'Tang Dynasty': '#cba388',
@@ -200,7 +223,7 @@ for i, feature in enumerate(original['features']):
     name = p['Name']
     digest = int(hashlib.sha256(name.encode()).hexdigest()[:8], 16)
     properties = {
-        'id': f'cp-{i}', 'name': name, 'nameZh': ZH.get(name, name),
+        'id': f'cp-{i}', 'name': name, **name_properties(name),
         'from': start, 'to': end, 'color': SPECIAL.get(name, COLORS[digest % len(COLORS)]),
         'label': [round(label.x, 4), round(label.y, 4)],
         'area': round(geom.area, 2), 'source': 'cliopatria',

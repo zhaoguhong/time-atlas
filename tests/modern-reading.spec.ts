@@ -1,3 +1,4 @@
+import { expandTimeline } from './timeline-helpers'
 import { expect, test, type Page } from '@playwright/test'
 import { setSheet } from './mobile-sheet-helpers'
 import { expandPillarOptions } from './refinement-helpers'
@@ -73,6 +74,7 @@ for (const viewport of [
     const laterYear = viewport.name === 'phone' ? readingEnd : mapEnd < 1949 ? 1949 : 1969
     await page.setViewportSize(viewport)
     await page.goto(`/#year=${mapEnd}`)
+    await expandTimeline(page)
     const timeline = page.getByRole('region', { name: '历史时间轴' })
     const trigger = timeline.getByRole('button', { name: /跳转年份/ })
     const map = page.locator('.map-canvas')
@@ -148,6 +150,7 @@ for (const viewport of [
     await page.goto('/#year=1912')
     const map = page.locator('.map-canvas')
     await expect(map).toHaveAttribute('data-rendered', 'true')
+    await expandTimeline(page)
     const timeline = page.getByRole('region', { name: '历史时间轴' })
     await timeline.getByRole('button', { name: '在地图查看1913—1950年' }).click()
     await expect(map).toHaveAttribute('data-map-year', '1913')
@@ -186,6 +189,7 @@ for (const viewport of [
     const initialRequests = historicalRequests.length
     const note = page.locator('.modern-geography-note')
     let taipeiAnchor: { x: number; y: number } | undefined
+    await expandTimeline(page)
     for (const year of [1937, 1945, 1949, 1950]) {
       await page.locator('.year-title').click()
       const input = page.getByRole('spinbutton', { name: '输入历史年份', exact: true })
@@ -284,6 +288,7 @@ for (const viewport of [
       await expect(page.locator('.map-canvas')).toHaveAttribute('data-map-year', '1949')
       await expectExploration(page, { range: null })
       await page.clock.install()
+      await expandTimeline(page)
       await page.getByRole('button', { name: '播放时间', exact: true }).click()
       await expect(page.getByRole('button', { name: '暂停时间播放', exact: true })).toBeVisible()
       await page.clock.runFor(1000)

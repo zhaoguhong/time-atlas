@@ -1,3 +1,4 @@
+import { matchesFields, normalizeSearchText, prepareQuery, type SearchQuery } from './search-text'
 import type { Tour } from '../types'
 
 export const topicDirectoryLayouts = [
@@ -46,9 +47,8 @@ export function topicMatchesQuery(
     searchTerms?: string[]
     article?: { headings?: Record<number, string> }
   },
-  query: string,
+  query: string | SearchQuery,
 ) {
-  const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
   const text = [
     topic.name,
     topic.description,
@@ -56,24 +56,8 @@ export function topicMatchesQuery(
     topic.subject,
     ...(topic.searchTerms ?? []),
     ...Object.values(topic.article?.headings ?? {}),
-  ]
-    .join(' ')
-    .toLocaleLowerCase()
-  return terms.every((term) => text.includes(term))
+  ].map((value) => normalizeSearchText(value ?? ''))
+  return matchesFields(text, typeof query === 'string' ? prepareQuery(query) : query)
 }
 
-/** Approximate article length; the related event records are separate reading. */
-export function topicReadingStats<
-  T extends Pick<Tour, 'introduction' | 'description' | 'conclusion'> & {
-    article?: { paragraphs: string[]; headings?: Record<number, string> }
-  },
->(topic: T) {
-  const text = [
-    ...(topic.introduction ?? [topic.description]),
-    ...Object.values(topic.article?.headings ?? {}),
-    ...(topic.article?.paragraphs ?? []),
-    topic.conclusion ?? '',
-  ].join('')
-  const characters = text.match(/[\p{L}\p{N}]/gu)?.length ?? 0
-  return { characters, minutes: Math.max(1, Math.ceil(characters / 350)) }
-}
+export { topicReadingStats } from './topic-reading-stats'

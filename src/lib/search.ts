@@ -1,7 +1,6 @@
 import type { HistoryEvent, Person } from '../types'
 
-export const normalizeSearchText = (value: string) => value.toLocaleLowerCase().replace(/\s+/g, '')
-
+import { normalizeSearchText, prepareQuery, type SearchQuery } from './search-text'
 export interface EventSearchMatch {
   rank: number
   reason?: string
@@ -27,10 +26,11 @@ function prepareEvent(event: HistoryEvent) {
 /** Search the lightweight catalog; names are resolved only through explicit person links. */
 export function eventSearchMatch(
   event: HistoryEvent,
-  query: string,
+  query: string | SearchQuery,
   peopleById?: ReadonlyMap<string, Person>,
 ): EventSearchMatch | undefined {
-  const text = normalizeSearchText(query)
+  const prepared = typeof query === 'string' ? prepareQuery(query) : query
+  const { text } = prepared
   if (!text) return { rank: 0 }
   let fields = eventFields.get(event)
   if (!fields) {
@@ -57,7 +57,21 @@ export function eventSearchMatch(
         return { rank: 4, reason: `相关人物：${person.name}` }
     }
   }
-  if (fields.summary.includes(text))
-    return { rank: 5, reason: `介绍提及“${query.trim().slice(0, 20)}”` }
+  if (fields.summary.includes(text)) return { rank: 5, reason: `介绍提及“${text.slice(0, 20)}”` }
+  if (
+    prepared.terms.length > 1 &&
+    prepared.terms.every((term) =>
+      eventSearchMatch(event, { text: term, terms: [term] }, peopleById),
+    )
+  )
+    return { rank: 6 }
   return undefined
+}
+
+export function matchesEvent(
+  event: HistoryEvent,
+  query: string,
+  peopleById?: ReadonlyMap<string, Person>,
+) {
+  return eventSearchMatch(event, query, peopleById) !== undefined
 }

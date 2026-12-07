@@ -109,7 +109,15 @@ export default function TopicDirectory({
           </span>
           <span className="topic-directory-card-body">
             <span className="topic-directory-meta">
-              <span>{topic.subject ?? '历史专题'}</span>
+              <span>
+                {[
+                  topic.subject ?? '历史专题',
+                  topic.routeIds?.length && '路线图',
+                  topic.hasActivity && '互动',
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </span>
               <span className="topic-directory-duration">
                 <Clock3 size={12} />约 {reading.minutes} 分钟
               </span>

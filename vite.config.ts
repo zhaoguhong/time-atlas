@@ -78,6 +78,25 @@ function copyPublicAssets(territoryOnly: boolean): Plugin {
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), developmentArchiveIndexes(), copyPublicAssets(mode === 'public')],
+  // Archived source HTML contains third-party scripts and is never an application entry.
+  optimizeDeps: { entries: ['index.html'] },
   worker: { format: 'es' },
-  build: { target: 'es2022', chunkSizeWarningLimit: 900, copyPublicDir: false },
+  build: {
+    target: 'es2022',
+    chunkSizeWarningLimit: 900,
+    copyPublicDir: false,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react-vendor',
+              test: /[\/]node_modules[\/](?:react|react-dom|scheduler)[\/]/,
+              includeDependenciesRecursively: false,
+            },
+          ],
+        },
+      },
+    },
+  },
 }))

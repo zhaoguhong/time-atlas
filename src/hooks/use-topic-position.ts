@@ -25,7 +25,7 @@ export function useTopicPosition(
     const article = articleRef.current
     if (!panel || !article) return
     // Paragraph indices belong to a specific edition of an essay.
-    const key = `time-atlas:topic-article:v7:${topicId}`
+    const key = `time-atlas:topic-article:v8:${topicId}`
     let restored = false
     const save = () => {
       if (!restored || !panel.clientHeight || !article.isConnected) return

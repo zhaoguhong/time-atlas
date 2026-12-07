@@ -169,6 +169,7 @@ async function prepareReading({ catalogOnly }) {
       ({ article, introduction, conclusion, sources, ...guide }) => guide,
     )
     const { topicReadingStats } = await server.ssrLoadModule('/src/lib/topic-directory.ts')
+    const { activityByTopic } = await server.ssrLoadModule('/src/data/article-activities.ts')
     const directory = readingArticles.map((topic) => ({
       id: topic.id,
       name: topic.name,
@@ -182,6 +183,7 @@ async function prepareReading({ catalogOnly }) {
       guideId: topic.guideId,
       relatedEventIds: topic.relatedEventIds,
       mapOverview: topic.mapOverview,
+      hasActivity: activityByTopic.has(topic.id),
       searchTerms: [...(topic.searchTerms ?? []), ...Object.values(topic.article.headings ?? {})],
       readingStats: topicReadingStats(topic),
     }))

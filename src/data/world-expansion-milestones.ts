@@ -28,7 +28,7 @@ export const worldMilestoneEvents: HistoryEvent[] = [
       '希罗多德、埃斯库罗斯等留下不同性质的叙述，战术细节和兵力数字仍有争议。不能把海战塑造成全部希腊人一致行动或东西文明的简单对立。',
     ],
     impact:
-      '波斯的军事威胁并未立即结束，次年的普拉提亚等战役同样重要；海战则成为理解希波战争转折的关键节点。',
+      '海战摧毁了波斯舰队的海上优势，薛西斯率主力撤回亚洲，留在希腊的陆军失去海上补给，次年在普拉提亚战败。',
     sources: [
       {
         title: 'Encyclopaedia Iranica · Salamis',
@@ -54,7 +54,8 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     details: [
       '四帝分别承担不同地区的军事行政任务，但仍宣称帝国统一。共治者之间的合作并未形成可以自动执行的稳定继承制度。',
     ],
-    impact: '共治体制展示晚期罗马的行政重组，也为此后帝位竞争和君士坦丁重新统一帝国提供背景。',
+    impact:
+      '帝国由此拆分出多处行宫与分区行政体系，但戴克里先退位后诸帝随即爆发内战，最终由君士坦丁重新统一帝国。',
     sources: [
       {
         title: 'The Metropolitan Museum of Art · Roman Art: A Resource for Educators',
@@ -73,7 +74,7 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     location: '雅尔穆克河一带',
     coordinates: [35.9, 32.81],
     importance: 5,
-    summary: '阿拉伯穆斯林军队在雅尔穆克河地区击败拜占庭军队，叙利亚的军事与统治格局出现重大转折。',
+    summary: '阿拉伯穆斯林军队在雅尔穆克河流域击败拜占庭军队，叙利亚自此脱离拜占庭控制。',
     background:
       '拜占庭和萨珊波斯之间的长期战争消耗了资源。阿拉伯半岛形成新的政治力量后，战争延伸至两大帝国边境。',
     details: [
@@ -110,7 +111,7 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     details: [
       '改革诏书主要通过后出的史书保存，诏令中的制度目标与实际实施不宜混为一谈。645年是政治转折点，而非所有制度同时完成的一年。',
     ],
-    impact: '改革构成日本律令国家形成过程的一部分，显示制度跨区域传播中持续的选择与改造。',
+    impact: '改革推动公地公民制、班田收授与官僚体系陆续落地，此后数十年间逐步定型为日本律令国家。',
     dateNote: '政变与改元为645年；改革诏令及落实跨越后续年份，现存文本也有编纂问题。',
     sources: [
       {
@@ -137,7 +138,8 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     details: [
       '城市规划、宫廷需求、市场与知识网络相互作用。后来的学术繁荣历经多代积累，不能归为建城当年的单次成就。',
     ],
-    impact: '巴格达连接伊朗、两河与更广阔的伊斯兰世界，成为中世纪欧亚城市史的重要节点。',
+    impact:
+      '巴格达迅速汇聚伊朗、两河与地中海东岸的商队与学者，在阿拔斯盛期发展为伊斯兰世界的政治与学术中心。',
     sources: [
       {
         title: 'Cambridge University Press · World Cities in History · Baghdad',
@@ -162,7 +164,7 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     details: [
       '战役不是奥斯曼帝国发动的战争，也没有令整个安纳托利亚在一天内易手。其长远意义需要结合其后多年迁徙、内战与地方控制变化理解。',
     ],
-    impact: '它成为拜占庭政治危机与安纳托利亚长期转型的标志性事件。',
+    impact: '战后拜占庭陷入长达十年的内战，东部防线瓦解，大批突厥部落随之迁入并定居安纳托利亚。',
     sources: [
       {
         title: 'Oxford Bibliographies · Battle of Manzikert',
@@ -188,7 +190,7 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     details: [
       '这是具体区域与兵力条件下的胜负，不能解释为蒙古势力从此完全停止西向活动。拉施特的记述也需与其他材料互证。',
     ],
-    impact: '战役巩固马穆鲁克在埃及和叙利亚的地位，成为蒙古西征与近东政治史的重要转折。',
+    impact: '马穆鲁克由此稳固了对埃及与叙利亚的统治，伊儿汗国则止步于幼发拉底河以东。',
     sources: [
       {
         title: 'Texas Tech University · Jami al-Tawarikh: The Battle of Ayn Jalut',
@@ -214,7 +216,8 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     details: [
       '两国的划分没有取得当地原住民同意，也不等于它们已经实际统治分界线两侧的广大地区。经度测定和其他欧洲国家的竞争继续带来争议。',
     ],
-    impact: '条约影响葡萄牙对巴西的主张和后续殖民格局，是研究欧洲海外扩张与原住民主权的切入点。',
+    impact:
+      '分界线划定了葡萄牙后来据以主张巴西的法理依据，却完全无视美洲原住民与英、法、荷等其他欧洲国家的权益。',
     sources: [
       {
         title: 'OpenStax · World History 2 · 5.2 Crossing the Atlantic',
@@ -236,11 +239,12 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     summary:
       '伦敦商人组织的东印度公司获得王室贸易特许，成为英国进入亚洲海上商业网络的重要组织形式。',
     background:
-      '欧洲海上力量围绕亚洲商品竞争。公司需要与亚洲港口统治者协商贸易权，而非自成立时便控制印度。',
+      '欧洲海上力量竞逐亚洲香料与织物贸易，公司最初只能在亚洲港口向当地统治者申请建站和通商许可。',
     details: [
       '早期贸易航次与后来公司的领土统治分属不同阶段。特许状、商站和公司行政档案可以追踪商业组织逐步获得政治与军事权力的过程。',
     ],
-    impact: '公司连接欧洲与亚洲市场，其后向殖民统治转变，对南亚产生深刻影响。',
+    impact:
+      '公司从远洋商贸组织逐步扩张为拥有军队和征税权的殖民机构，18世纪后半叶起直接控制孟加拉及大片南亚地区。',
     sources: [
       {
         title: 'British Library · East India Company Charters, IOR/A/1',
@@ -299,7 +303,8 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     details: [
       '起义后的地方关系并非没有冲突；西班牙在1692年开始重新进入。原住民的政治行动与殖民者的军事反应都需要纳入这一过程。',
     ],
-    impact: '事件显示美洲原住民对殖民秩序的主动抵抗，也改变了西班牙此后在当地的统治方式。',
+    impact:
+      '起义迫使西班牙人撤出新墨西哥十余年；即便1690年代重新进驻，殖民当局也不得不放松对普韦布洛宗教仪式与地方事务的压制。',
     sources: [
       {
         title: 'U.S. National Park Service · The Spaniards, El Morro',
@@ -349,7 +354,7 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     importance: 4,
     summary: '蒂博尼哥罗及其支持者与荷兰殖民军在爪哇交战，战争广泛影响地方政治、人口与农业社会。',
     background:
-      '殖民介入、宫廷竞争、土地与宗教问题共同积累矛盾。参与者来自不同社会群体，诉求并不完全一致。',
+      '荷兰殖民当局干预日惹宫廷继承、推行土地租赁并加重税收，引发王室成员、宗教人士与农民相继起兵，各方诉求各有侧重。',
     details: [
       '蒂博尼哥罗流放期间写成的《蒂博尼哥罗纪事》保存其对战争与爪哇历史的叙述。自传性材料具有重要价值，也需辨析作者立场。',
     ],
@@ -384,7 +389,8 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     details: [
       '赔偿支付给奴隶主，被解放者没有获得同等补偿。学徒制继续限制劳动自由，直到1838年才提前结束；法律解放不等于社会不平等消失。',
     ],
-    impact: '这是殖民劳动制度的重要转折，也说明法律文本、实际人身自由与经济权利之间存在距离。',
+    impact:
+      '法案废除了加勒比等地种植园的法定奴隶身份，但英国政府向奴隶主支付了巨额补偿，被解放者则被迫服多年无偿学徒役且缺乏土地。',
     dateNote: '1833年为立法年份，1834年起主要条款生效；不把二者混写。',
     sources: [
       {
@@ -441,7 +447,8 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     details: [
       '敕令中的平等与安全承诺需要在不同地区落实，也受到权力关系和财政条件制约。改革是跨越数十年的过程，不宜视为一次完成的现代化。',
     ],
-    impact: '坦志麦特重塑奥斯曼的法律行政与臣民身份，成为理解晚期帝国与近代西亚政治的关键。',
+    impact:
+      '坦志麦特推动了近代法典编纂、新式学校与财政整顿，却也在中央集权、宗教平等与列强渗透之间不断引发国内反弹。',
     sources: [
       {
         title: 'The Metropolitan Museum of Art · The Later Ottomans and the Impact of Europe',
@@ -468,7 +475,7 @@ export const worldMilestoneEvents: HistoryEvent[] = [
       '大会不是妇女争取权利的全部起源，参会者也不能代表所有群体。宣言借用独立宣言的语言，把平等原则用于批评现实制度。',
     ],
     impact:
-      '大会成为美国妇女权利运动的标志性节点，后续组织继续围绕投票权及更广泛的社会权利开展行动。',
+      '大会把女性选举权正式写入公开纲领，此后各地陆续召开全国性妇女权利会议，持续推动参政与财产权改革。',
     sources: [
       {
         title: 'U.S. National Park Service · Nineteenth Century Activism',
@@ -490,7 +497,7 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     summary:
       '波塔陶·特·费罗费罗被拥立为首位毛利国王。支持者希望通过共同权威保护土地，并在殖民扩张中加强毛利自主。',
     background:
-      '土地交易、定居殖民压力与地方政治分散使若干部族寻求合作。运动经过多年讨论，并非得到所有毛利共同体一致支持。',
+      '欧洲定居者不断购地扩张，促使怀卡托等地部族经多年协商推举共主以守住土地，不过仍有部分毛利部族选择置身运动之外。',
     details: [
       '毛利国王运动不能简单等同于欧洲王权的移植，也不能据其存在推断全部毛利地区具有统一疆界。它兼具土地保护、协商和政治自主目标。',
     ],
@@ -518,7 +525,8 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     details: [
       '1864年公约只覆盖特定战地救护问题，不能套用后来1949年四部公约的完整保护范围。条约承诺与战争中的实际执行仍有距离。',
     ],
-    impact: '公约成为现代国际人道法发展的重要起点，为此后扩大保护范围提供基础。',
+    impact:
+      '公约确立了战地医护中立与红十字标志保护原则，此后经多次修订扩展至海战伤员、战俘与战时平民。',
     sources: [
       {
         title: 'International Committee of the Red Cross · Geneva Convention, 22 August 1864',
@@ -565,7 +573,7 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     importance: 3,
     summary: '英国军队在第三次英阿散蒂战争中进入阿散蒂都城库马西，城内包括王宫在内的建筑遭到破坏。',
     background:
-      '阿散蒂与英国围绕黄金海岸贸易、通道和政治影响长期竞争。战争牵涉多个非洲政治共同体，而非只有两支欧洲式国家军队。',
+      '阿散蒂与英国长期争夺黄金海岸的贸易通道与沿海霸权，战事卷入了方蒂等多个非洲沿海和内陆政权。',
     details: [
       '攻城与战利品带走属于同一殖民战争背景。博物馆中的军事和宫廷物品需连同征集、掠夺与返还问题阅读。',
     ],
@@ -596,7 +604,7 @@ export const worldMilestoneEvents: HistoryEvent[] = [
       '条约涉及罗马尼亚、塞尔维亚、黑山的独立承认及保加利亚等地的安排。1878年会议不同于1884—1885年讨论非洲殖民规则的柏林会议。',
     ],
     impact:
-      '会议暂时缓和列强冲突，也留下领土与民族政治问题；纸面条约不表示所有地方同时完成行政交接。',
+      '会议暂时避免了英俄直接开战，但重新划定的边界与奥匈占领波斯尼亚埋下长期民族冲突，条约条款在各地的实际落地也历经波折。',
     sources: [
       {
         title: 'U.S. Department of State · FRUS 1878 · The Treaty of Berlin',
@@ -621,11 +629,12 @@ export const worldMilestoneEvents: HistoryEvent[] = [
     summary:
       '德属东非多个地区的共同体反抗殖民统治。德国殖民军的镇压以及食物生产遭到破坏，造成广泛的社会灾难。',
     background:
-      '殖民税收、强制劳动与经济控制激化地方矛盾。不同群体的参与方式和起义目标并不完全一致。',
+      '德国殖民当局推行人头税与强制种棉，激怒了坦噶尼喀南部多个族群，各地起义者按自身组织卷入反抗。',
     details: [
       '殖民军事档案保存行动编制与战事时间，但其“平叛”语言体现统治者立场。本条不照录不一致的死亡估计，也不把德国军队的叙述作为唯一视角。',
     ],
-    impact: '起义是东非反殖民史的重要节点，其后果涉及饥荒、人口流离与地方社会的长期重建。',
+    impact:
+      '德军采取焦土镇压，摧毁农田与村落，导致大饥荒和数十万人丧生，东非南部社会长期元气大伤，也迫使德国调整殖民行政。',
     sources: [
       {
         title: 'University of Potsdam · Maji Maji War',

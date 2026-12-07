@@ -11,6 +11,9 @@ const readArchive = async (id) =>
   fs.readFile(path.join(root, '.cache/map-archives', `${id}.geojson`))
 const manifest = await read('provenance.json')
 const locked = JSON.parse(await fs.readFile(path.join(root, 'data/sources.lock.json'), 'utf8'))
+const mapNames = JSON.parse(await fs.readFile(path.join(root, 'data/map-names.zh.json'), 'utf8'))
+const sourceNames = new Set()
+
 assert.equal(manifest.source, locked.sources[0].url)
 assert.equal(manifest.sha256, locked.sources[0].sha256)
 assert.equal(manifest.license, 'CC-BY-4.0')
@@ -39,11 +42,28 @@ for (const epoch of manifest.epochs) {
     assert.ok(p.from <= p.to, `${p.id} has reversed dates`)
     assert.ok(p.from <= epoch.to && p.to >= epoch.from, `${p.id} is outside period`)
     assert.equal(p.source, 'cliopatria')
+    sourceNames.add(p.name)
+    const label = mapNames.labels[p.name]
+    if (label) {
+      assert.equal(p.nameZh, label[0], p.name)
+      assert.match(p.nameZh, /\p{Script=Han}/u, p.name)
+      if (label[1] === 'source-name') assert.equal(p.nameSource, null, p.name)
+      else assert.match(p.nameSource, /^https:\/\//, p.name)
+    } else if (mapNames.untranslated[p.name]) {
+      assert.equal(p.nameZh, p.name)
+      assert.equal(p.displayNote, mapNames.untranslated[p.name])
+    } else if (p.name !== '(Five Dynasties and Ten Kingdoms)') {
+      assert.match(p.nameZh, /\p{Script=Han}/u, `Unreviewed map name: ${p.name}`)
+    }
     assert.ok(['Polygon', 'MultiPolygon'].includes(feature.geometry.type))
     assert.match(p.color, /^#[a-f0-9]{6}$/i)
     assert.ok(p.label[0] >= -180 && p.label[0] <= 180 && Math.abs(p.label[1]) <= 85)
     checked++
   }
+}
+for (const name of [...Object.keys(mapNames.labels), ...Object.keys(mapNames.untranslated)]) {
+  assert.ok(sourceNames.has(name), `Unknown map source name: ${name}`)
+  assert.ok(!(mapNames.labels[name] && mapNames.untranslated[name]), name)
 }
 for (const source of locked.sources) {
   const rawPath = path.join(root, 'data/raw', source.filename)

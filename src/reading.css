@@ -466,3 +466,36 @@
   background: var(--paper);
   color: inherit;
 }
+
+.dynasty-roster {
+  margin: 12px 0 20px;
+}
+.dynasty-roster p,
+.dynasty-roster .ruler-source {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.dynasty-roster ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+  padding: 0;
+  gap: 4px;
+  list-style: none;
+}
+.dynasty-roster li a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--green);
+  border-bottom: 1px solid var(--line);
+}
+.dynasty-roster small {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.dynasty-roster .ruler-source {
+  color: var(--green);
+  text-decoration: underline;
+}

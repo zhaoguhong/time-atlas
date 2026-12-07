@@ -1,3 +1,4 @@
+import { expandTimeline } from './timeline-helpers'
 import { expect, test, type Page } from '@playwright/test'
 import { setSheet } from './mobile-sheet-helpers'
 
@@ -32,8 +33,10 @@ async function expectSideBySide(page: Page) {
 }
 
 async function expectTimelineControls(page: Page) {
+  await expandTimeline(page)
   const controls = [
     page.locator('.timeline .year-title'),
+    page.locator('.timeline-disclosure'),
     page.getByRole('combobox', { name: '播放速度', exact: true }),
     page.getByRole('combobox', { name: '切换历史时期', exact: true }),
     page.getByRole('button', { name: '时间轴选项', exact: true }),
@@ -153,7 +156,7 @@ for (const startsLandscape of [false, true]) {
       await expect(page.locator('.atlas-app')).toHaveAttribute('data-mobile-view', 'split')
       await expect(page.locator('.person-biography')).toContainText('苏轼')
       await expect(page.locator('.year-title')).toContainText('1082')
-      await expect(page).toHaveURL(/person=sushi/)
+      await expect(page).toHaveURL('/people/su-shi/')
       // Reflow can change the exact pixel offset; rotation must not reset progress to the top.
       await expect.poll(() => panel.evaluate((element) => element.scrollTop)).toBeGreaterThan(60)
       await expect(page.locator('.timeline')).toBeInViewport({ ratio: 1 })
@@ -176,7 +179,7 @@ test('retains the current paragraph when rotating a full-width biography', async
   await page.goto('/#year=1082&person=sushi')
   await setSheet(page, 'reading')
   const paragraph = page.locator('.person-biography p').nth(2)
-  await expect(paragraph).toContainText('年谱')
+  await expect(paragraph).toContainText('诗、词、散文')
   const text = await paragraph.innerText()
   await paragraph.evaluate((element) => {
     const panel = element.closest('.panel-scroll')!
@@ -198,7 +201,7 @@ test('retains the current paragraph when rotating a full-width biography', async
     await expect(page.locator('.atlas-app')).toHaveAttribute('data-mobile-view', 'reading')
     await expect(page.locator('.map-shell')).toBeHidden()
     await expect(page.locator('.year-title')).toContainText('1082')
-    await expect(page).toHaveURL(/person=sushi/)
+    await expect(page).toHaveURL('/people/su-shi/')
     await expect(paragraph).toHaveText(text)
     // Check the same paragraph near the reading edge, not a nonzero but unrelated scroll offset.
     await expect.poll(async () => Math.abs((await offset()) - 20)).toBeLessThanOrEqual(64)
@@ -226,7 +229,7 @@ test('keeps the map open through rotation and retains the selected event marker'
   await page.getByRole('combobox', { name: '搜索历史事件、人物或地名' }).fill('赤壁赋')
   await page.getByRole('option').first().tap()
   await expect(page.locator('.event-detail h2')).toContainText('赤壁赋')
-  await expect(page).toHaveURL(/event=sushi-red-cliff/)
+  await expect(page).toHaveURL('/events/sushi-red-cliff/')
   await setSheet(page, 'map')
   const marker = page.locator('.event-marker[data-active-event="sushi-red-cliff"]')
   for (const viewport of [
@@ -237,7 +240,7 @@ test('keeps the map open through rotation and retains the selected event marker'
     await expect(page.locator('.atlas-app')).toHaveAttribute('data-mobile-view', 'map')
     await expect(page.locator('.panel-scroll')).toBeHidden()
     await expect(page.locator('.year-title')).toContainText('1082')
-    await expect(page).toHaveURL(/event=sushi-red-cliff/)
+    await expect(page).toHaveURL('/events/sushi-red-cliff/')
     await expect(marker).toHaveAttribute('data-visible', 'true')
     await expect(marker).toBeInViewport({ ratio: 1 })
     await expect
@@ -296,6 +299,7 @@ test('keeps search, the More menu and time controls usable on a narrow landscape
   await page.setViewportSize({ width: 667, height: 375 })
   await page.goto('/#year=230')
   const next = page.getByRole('button', { name: '下一个历史事件', exact: true })
+  await expandTimeline(page)
   const speed = page.getByRole('combobox', { name: '播放速度', exact: true })
   await expect(next).toBeInViewport({ ratio: 1 })
   await expect(speed).toBeInViewport({ ratio: 1 })
@@ -333,6 +337,7 @@ test('returns keyboard focus to the timeline options trigger after an action or 
 }) => {
   await page.setViewportSize({ width: 844, height: 390 })
   await page.goto('/#year=1082&person=sushi')
+  await expandTimeline(page)
   const trigger = page.getByRole('button', { name: '时间轴选项', exact: true })
   await trigger.focus()
   await page.keyboard.press('Enter')
@@ -375,7 +380,7 @@ test('keeps a short portrait viewport in sheet layout while searching and restor
   const result = page.getByRole('option').first()
   await expect(result).toBeInViewport({ ratio: 1 })
   await result.tap()
-  await expect(page).toHaveURL(/person=sushi/)
+  await expect(page).toHaveURL('/people/su-shi/')
   await expect(page.locator('.search-results')).toBeHidden()
   await expect(page.locator('.mobile-landscape-controls')).toBeHidden()
 

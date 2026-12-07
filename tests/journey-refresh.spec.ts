@@ -67,7 +67,7 @@ for (const [width, height] of [
     await page.goto('/#visual=map&year=815&person=q337773&journey=q337773')
     if (width <= 700 || height <= 540) await setSheet(page, 'reading')
     await expect(page.locator('.person-hero h2')).toContainText('柳宗元')
-    await expect(page.locator('.person-record-status')).toContainText('尚未整理可绘制的年谱')
+    await expect(page.locator('.person-record-status')).toContainText('本版尚未整理逐年行迹图')
     await expect(page.locator('.person-trail-action')).toHaveCount(0)
     await expect(page.locator('.journey-toolbar')).toHaveCount(0)
   })

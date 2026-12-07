@@ -9,22 +9,22 @@ test('专题目录搜索与独立网址', async ({ page }) => {
   await expect(page.locator('.tour-card')).toHaveCount(1)
   await page.locator('.tour-card').click()
   await expect(page.locator('.topic-introduction h2')).toHaveText(
-    '一件公文走了多久？里耶秦简里的郡县',
+    '从里耶秦简到大一统：秦汉如何运转辽阔帝国',
   )
   await expect(page).toHaveURL(/\/topics\/chinese-statecraft\//)
   for (const [oldId, id, title] of [
-    ['hexi-and-oases', 'silk-road', '丝绸之路：陆海之间的贸易与文明交流'],
-    ['paper-money-and-trust', 'tax-money-markets', '青苗钱：北宋官府为什么要给农户放贷'],
-    ['ganjin-crossing', 'buddhist-texts-and-networks', '长安译场：一部佛经怎样译成汉语'],
+    ['hexi-and-oases', 'silk-road', '丝绸之路：陆海之间的商队、信札与文明网络'],
+    ['paper-money-and-trust', 'tax-money-markets', '青苗钱与王安石变法：北宋国家为什么给农户放贷'],
+    ['ganjin-crossing', 'buddhist-texts-and-networks', '长安译场与东渡传戒：佛经怎样走进东亚'],
     [
       'american-urban-traditions',
       'west-asian-urban-worlds',
-      '古城靠谁供养：乌鲁克、摩亨佐达罗与卡拉尔',
+      '五千年前的城市密码：乌鲁克、摩亨佐达罗与卡拉尔',
     ],
     [
       'south-asian-societies',
       'west-asian-urban-worlds',
-      '古城靠谁供养：乌鲁克、摩亨佐达罗与卡拉尔',
+      '五千年前的城市密码：乌鲁克、摩亨佐达罗与卡拉尔',
     ],
   ]) {
     await page.goto(`/#article=${oldId}`)
@@ -39,7 +39,9 @@ test('旧专题导言和文章收藏打开主文，指定章次仍打开原事�
     'article=capital-moves-and-city-life',
   ]) {
     await page.goto('/#' + hash)
-    await expect(page.locator('.topic-introduction h2')).toHaveText('江南的粮怎样运到北京')
+    await expect(page.locator('.topic-introduction h2')).toHaveText(
+      '大运河与北京城：江南漕粮怎样走完进京路',
+    )
     await expect(page).toHaveURL(/\/topics\/rivers-and-cities\/$/)
   }
   await page.goto('/#tour=capital-moves-and-city-life&step=1')
@@ -132,11 +134,11 @@ for (const width of [1440, 390]) {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     for (const [id, figureId] of [
-      ['grand-canal', 'grain-supply'],
-      ['tax-money-markets', 'green-shoots-loan'],
-      ['buddhist-texts-and-networks', 'translation-work'],
+      ['grand-canal', 'met-41493'],
+      ['tax-money-markets', 'song-rice-harvest'],
+      ['buddhist-texts-and-networks', 'wei-stele'],
       ['writing-and-knowledge', 'diamond-scroll'],
-      ['observing-sky-measuring-position', 'longitude-two-times'],
+      ['observing-sky-measuring-position', 'met-444408'],
     ]) {
       await page.goto(`/topics/${articleSlugs[id]}/`)
       const figure = page.locator(`[data-article-block="media-${figureId}"]`)

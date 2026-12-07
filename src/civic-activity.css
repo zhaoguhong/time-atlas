@@ -1,0 +1,87 @@
+.civic-activity {
+  --civic-ink: #253d36;
+  --civic-muted: #465d52;
+  --civic-line: #aebeb1;
+  --civic-soft: #edf1e9;
+  padding: 12px 0;
+  color: var(--civic-ink);
+  font:
+    15px/1.65 system-ui,
+    sans-serif;
+}
+[data-color-mode='dark'] .civic-activity {
+  --civic-ink: #e6eee7;
+  --civic-muted: #c0d2c5;
+  --civic-line: #788f80;
+  --civic-soft: #233a37;
+}
+.civic-jurisdictions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.civic-jurisdictions > section {
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--civic-soft);
+  border-top: 2px solid var(--civic-line);
+}
+.civic-jurisdictions h4 {
+  margin: 0 0 8px;
+  font: 650 18px/1.6 var(--serif, serif);
+}
+.civic-jurisdictions p {
+  margin: 0;
+  color: var(--civic-ink);
+  font:
+    15px/1.75 system-ui,
+    sans-serif;
+}
+.civic-jurisdictions [role='status'] {
+  border-top: 1px solid var(--civic-line);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.civic-activity .civic-faith {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.civic-faith legend {
+  padding: 0;
+  font-weight: 650;
+}
+.civic-faith label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.civic-faith input[type='radio'] {
+  appearance: auto;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--civic-muted);
+}
+.civic-activity .civic-source {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 11px 0;
+  font:
+    13px/1.65 system-ui,
+    sans-serif;
+  color: var(--civic-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.civic-activity :is(a, input):focus-visible {
+  outline: 2px solid var(--civic-muted);
+  outline-offset: 2px;
+}

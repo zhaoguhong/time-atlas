@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { eventById, personById } from '../data/catalog'
-import { matchesEvent } from './history'
+import { matchesEvent } from './search'
 import { eventSearchMatch } from './search'
 
 describe('catalog search discovery', () => {

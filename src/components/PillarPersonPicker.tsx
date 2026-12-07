@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ChevronDown, UserRound } from 'lucide-react'
-import { people } from '../data/catalog'
+import { useReadingCatalog } from '../data/catalog-context'
 import { journeyByPerson } from '../data/journeys'
 import { matchesPerson } from '../lib/journeys'
 import { personEra, type PersonEra } from '../lib/person-era'
@@ -8,12 +8,15 @@ import type { Person } from '../types'
 
 export default function PillarPersonPicker({
   current,
+  standalone = false,
   onChoose,
 }: {
   current?: Person
+  standalone?: boolean
   onChoose: (person: Person, era: PersonEra) => void
 }) {
-  const [open, setOpen] = useState(false)
+  const { people } = useReadingCatalog()
+  const [open, setOpen] = useState(standalone)
   const [query, setQuery] = useState('')
   const [limit, setLimit] = useState(12)
   const candidates = useMemo(
@@ -37,15 +40,17 @@ export default function PillarPersonPicker({
     [candidates, query],
   )
   return (
-    <section className="pillar-person-picker">
-      <button className="life-picker-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <UserRound size={19} aria-hidden="true" />
-        <span>
-          <strong>{current ? '更换人物' : '选择人物'}</strong>
-          <small>{current ? current.name : '跟随一个人的一生'}</small>
-        </span>
-        <ChevronDown size={16} aria-hidden="true" />
-      </button>
+    <section className="pillar-person-picker" data-standalone={standalone || undefined}>
+      {!standalone && (
+        <button className="life-picker-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <UserRound size={19} aria-hidden="true" />
+          <span>
+            <strong>{current ? '更换人物' : '选择人物'}</strong>
+            <small>{current ? current.name : '跟随一个人的一生'}</small>
+          </span>
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
+      )}
       {open && (
         <div className="life-picker-body">
           <input

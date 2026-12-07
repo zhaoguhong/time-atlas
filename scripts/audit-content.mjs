@@ -51,6 +51,7 @@ try {
   const { readingArticles, articleGuides } = await server.ssrLoadModule('/src/data/articles.ts')
   const { places, placeById, eventAtPlace } = await server.ssrLoadModule('/src/lib/exploration.ts')
   const { placeReading } = await server.ssrLoadModule('/src/data/place-reading.ts')
+  const { topicFilms, filmPreview } = await server.ssrLoadModule('/src/data/topic-films.ts')
   const imageManifest = JSON.parse(await readFile('data/article-images.json', 'utf8'))
   for (const image of imageManifest.images) {
     assert(
@@ -337,10 +338,17 @@ try {
       (article.article.media ?? []).length,
       `Duplicate article media: ${article.id}`,
     )
+    const film = topicFilms[article.id]
+    assert(film?.shots[0], `Missing opening shot: ${article.id}`)
+    assert.equal(article.cover?.src, filmPreview(article.id, 0), `Incorrect cover: ${article.id}`)
+    assert.equal(article.cover.alt, film.shots[0].alt)
+    assert.equal(article.cover.caption, film.title)
+    assert.equal(article.cover.credit, film.credit)
     assert(
-      article.cover?.src && article.article.media?.some((media) => media.src === article.cover.src),
-      `Cover missing or without a captioned figure: ${article.id}`,
+      film.shots[0].caption.trim() && film.credit.trim(),
+      `Uncredited opening shot: ${article.id}`,
     )
+    await readFile('public/' + article.cover.src)
     for (const media of article.article.media ?? []) {
       assert(
         media.id?.trim() && validParagraph(media.afterParagraph, article),

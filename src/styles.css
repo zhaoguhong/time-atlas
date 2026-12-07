@@ -540,6 +540,9 @@ svg {
   font-size: 21px;
   letter-spacing: 7px;
 }
+.polity-label.major.long-name {
+  letter-spacing: 1px;
+}
 .polity-label.foreign {
   font-family: system-ui, sans-serif;
   font-size: 11px;

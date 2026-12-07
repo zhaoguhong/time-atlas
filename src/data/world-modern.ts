@@ -37,7 +37,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '通航并不等于运河主权争议终结。运河区长期由美国控制，运营与管理的移交直到20世纪末才完成。',
     ],
-    impact: '运河显著改变跨洋航运组织，也成为研究工程、帝国权力与巴拿马主权的重要案例。',
+    impact:
+      '运河使大西洋与太平洋间的航程免于绕行合恩角，大幅压缩美洲东西岸及跨洋运费，也使美国长期控制运河区，直至1999年底主权移交巴拿马。',
     sources: [
       ref(
         'Autoridad del Canal de Panamá · Preguntas Frecuentes',
@@ -61,7 +62,7 @@ export const modernWorldEvents: HistoryEvent[] = [
     importance: 5,
     summary: '萨拉热窝危机在动员、联盟与外交决策中扩大为大战，冲突牵动欧洲、殖民地和世界贸易网络。',
     background:
-      '民族主义、帝国竞争、军备建设与安全焦虑积累多年；战争并非一次刺杀之后不可避免的自动结果。',
+      '民族主义、帝国殖民争夺、军备竞赛与同盟猜忌积蓄多年；1914年夏萨拉热窝刺杀发生后，各国总动员与外交最后通牒迅速将地区危机推向全面大战。',
     details: [
       '工业化火力、堑壕、海上封锁与社会动员改变了战争形态。士兵、殖民地劳工与平民的经历也不能用单一战线概括。',
     ],
@@ -95,7 +96,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '1915年的方程报告、1916年的综述论文与1919年的日食观测是不同节点。理论提出不表示当时已经完成全部检验。',
     ],
-    impact: '广义相对论改变了宇宙、引力与时空研究的框架，成为此后天体物理与宇宙学的重要基础。',
+    impact:
+      '广义相对论随后通过日食星光偏折观测得到验证，直接推动了黑洞、引力波、宇宙膨胀及现代卫星导航时间校正等研究与应用。',
     sources: [
       ref(
         'NASA · Einstein and General Relativity',
@@ -148,7 +150,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '小说中的“狂人”是文学人物，不能把故事当作作者的医疗记录或本人行迹。1918年是发表节点，而非现代文学突然诞生的唯一时刻。',
     ],
-    impact: '作品成为中国现代小说的重要文本，其语言与批判方式引发持续阅读和争论。',
+    impact:
+      '作品以白话叙事尖锐抨击传统礼教，很快引发新文学界热烈反响，推动白话小说在五四前后取代文言成为主流创作形式。',
     sources: [
       ref(
         '香港中文大学图书馆 · 文学散步：鲁迅',
@@ -174,7 +177,7 @@ export const modernWorldEvents: HistoryEvent[] = [
       '1918年停战、1919年签约与条约生效属于不同阶段。和会也不只有对德条约，殖民地与中国等地的诉求未得到一致回应。',
     ],
     impact:
-      '和会建立战后秩序的一部分，同时留下民族、赔偿与主权争议，不能把后来所有冲突归结为单一条款。',
+      '条约重划欧洲与殖民地版图并促成国际联盟成立，但巨额赔款、割地与殖民地委任统治引发德国国内强烈反弹，也令中国等战胜国及殖民地代表深感失望。',
     sources: [
       diplomat(
         'The Paris Peace Conference and the Treaty of Versailles',
@@ -224,7 +227,7 @@ export const modernWorldEvents: HistoryEvent[] = [
     importance: 4,
     summary: '包豪斯把工作坊、设计与建筑问题放入共同教育实践，探索艺术生产和现代工业之间的关系。',
     background:
-      '一战后的社会重建、工艺教育改革与现代主义艺术共同塑造学校。其教师和学生并非遵循单一风格。',
+      '一战后的社会重建、工艺教育改革与现代主义艺术思潮汇集于魏玛与德绍，校内汇聚了建筑师、画家与工匠等风格各异的创作者。',
     details: [
       '学校多次迁移并在政治压力下关闭；后世传播的“包豪斯风格”不能代替十四年间的课程、理念与内部争论。',
     ],
@@ -247,12 +250,14 @@ export const modernWorldEvents: HistoryEvent[] = [
     location: '巴黎',
     coordinates: [2.35, 48.85],
     importance: 4,
-    summary: '《尤利西斯》由巴黎莎士比亚书店出版单行本，成为现代主义小说叙事与语言实验的重要文本。',
+    summary:
+      '《尤利西斯》由巴黎莎士比亚书店出版单行本，全书聚焦都柏林一天内的日常行踪，大量运用意识流与多变文体。',
     background: '作品此前曾连载，出版与审查争议反映了新文学、跨国出版网络和道德规范之间的冲突。',
     details: [
       '小说主要写都柏林的一天，1922年则是巴黎单行本出版节点。作品故事地点、写作地点与出版地点不宜互相替代。',
     ],
-    impact: '作品在意识、城市经验与小说形式方面推动了长期讨论，版本与审查史也构成阅读的一部分。',
+    impact:
+      '作品在英美屡遭查禁与淫秽诉讼，直到1933年美国法院解除禁令才得以公开流通，其意识流技法与现代都市书写重塑了20世纪欧美小说的叙事手法。',
     sources: [
       ref(
         'New York Public Library · Ulysses, first edition',
@@ -271,7 +276,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     location: '哥廷根及欧洲物理学网络',
     coordinates: [9.94, 51.54],
     importance: 5,
-    summary: '海森堡对原子物理的重新表述，经玻恩、约尔当等人发展为矩阵力学，量子理论进入新的阶段。',
+    summary:
+      '海森堡放弃经典轨道假设、直接以可观测量重构原子物理，随后与玻恩、约尔当共同发展出矩阵力学。',
     background:
       '旧量子论能够解释部分光谱，却缺乏一致的理论结构。数学形式和可观测量之间的关系成为核心问题。',
     details: [
@@ -326,7 +332,7 @@ export const modernWorldEvents: HistoryEvent[] = [
     summary:
       '经济收缩、股市崩盘和银行危机相继发生，失业与贸易萎缩扩散到多个地区，政策回应也出现重大转变。',
     background:
-      '金融脆弱性、债务、生产与需求失衡以及国际货币制度相互作用，不能只用一次股市下跌解释全部危机。',
+      '1929年股市崩盘前，欧美已积累了投机信贷膨胀、农业过剩、欧洲战债与金本位僵化等结构性失衡，多重压力随即演变为全球金融与实体经济危机。',
     details: [
       '1929年危机和1930—1933年的银行恐慌应加以区别。各国在财政、金融、贸易和社会救济方面采取了不同政策。',
     ],
@@ -355,7 +361,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '落成典礼、工程竣工和各机组发电时间并不完全相同。大型水坝的收益也需与生态变化和用水分配一同考察。',
     ],
-    impact: '大坝改变科罗拉多河的水与能源组织，是现代基础设施与区域治理的典型案例。',
+    impact:
+      '大坝为洛杉矶、拉斯维加斯与西南农区提供了稳定的水电和灌溉水源，同时也永久改变了科罗拉多河下游及三角洲的生态与水权分配。',
     sources: [
       ref(
         'U.S. Bureau of Reclamation · Hoover Dam chronology',
@@ -380,7 +387,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '画作于巴黎绘制，不是空袭现场的摄影记录。作品的象征、展览、流亡与回归西班牙的经历都参与了其公共意义。',
     ],
-    impact: '画作成为现代艺术回应战争暴力的重要案例，并持续进入艺术、记忆与政治讨论。',
+    impact:
+      '画作随后在欧美多地巡展并为西班牙难民筹款，毕加索坚持在佛朗哥独裁结束前不将其送回西班牙，直至1981年才归藏马德里。',
     sources: [
       ref(
         'Museo Reina Sofía · Guernica',
@@ -409,7 +417,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '正面战场、敌后战争与平民的逃难、劳动和生存经验需要同时呈现。1945年的胜利也不意味着中国内部政治冲突结束。',
     ],
-    impact: '中国战场是亚洲战争的重要组成部分，对日本军力部署、战后政治和社会记忆产生长期影响。',
+    impact:
+      '中国军民的长期抵抗牵制了大批日军主力，使日本难以在太平洋与东南亚全力用兵，战争的巨大牺牲也彻底改变了战后中国的政治格局与社会面貌。',
     relatedEvents: [
       {
         id: 'modern-lugou-bridge-incident',
@@ -527,12 +536,13 @@ export const modernWorldEvents: HistoryEvent[] = [
     coordinates: [44.5, 48.71],
     importance: 5,
     summary:
-      '德国及盟军在伏尔加河城市作战后遭苏军反包围，1943年初被围部队投降，东线局势出现重大转折。',
+      '德军及其盟军在伏尔加河畔的巷战中耗尽攻势后遭苏军反包围，1943年初第六集团军残部投降，苏德东线战场从此由苏军转入战略反攻。',
     background: '德国向苏联南部和高加索推进，工业城市、交通与资源目标使这座城市成为关键战场。',
     details: [
       '苏军1942年11月反攻打击包围圈两翼，城市巷战、补给崩溃和严寒共同造成惨重损失；平民经历也不可忽略。',
     ],
-    impact: '战役削弱德军进攻能力与轴心国威望，但东线战争仍持续两年多，不能把它当作战争立即结束。',
+    impact:
+      '德军损失数十万精锐且再未能夺回东线战略主动权，但苏德双方此后仍在库尔斯克及东欧拉锯两年多，才最终攻克柏林。',
     sources: [
       ref(
         'Imperial War Museums · Second World War galleries',
@@ -582,7 +592,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '1944年会议、机构正式成立和开始业务是不同阶段。以美元为中心的汇率安排后来也经过危机和转变，并非永久不变。',
     ],
-    impact: '会议奠定战后国际金融机构的重要基础，其代表权、条件与发展效果持续受到讨论。',
+    impact:
+      '会议确立了美元与黄金挂钩、各国货币与美元挂钩的固定汇率体系，并设立国际货币基金组织与世界银行，主导战后西方金融秩序直至1971年体系瓦解。',
     sources: [
       ref(
         'International Monetary Fund · The IMF in History',
@@ -609,7 +620,7 @@ export const modernWorldEvents: HistoryEvent[] = [
       '1945年1月27日是这处营地的解放日，不能当作大屠杀开始或所有营地同时获释的日期。幸存者仍面临疾病、流离与失去家人的后果。',
     ],
     impact:
-      '遗址、档案与证言成为研究大屠杀和纪念受害者的重要基础，也提醒人们辨析国家组织暴力的机制。',
+      '集中营遗留的档案、设施与幸存者证言成为纽伦堡审判及后续战犯追责的直接证据，奥斯维辛遗址也在1947年辟为国家博物馆以纪念逾百万遇难者。',
     sources: [
       ref(
         'Auschwitz-Birkenau Memorial · Day of liberation',
@@ -634,7 +645,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '广岛为8月6日、长崎为8月9日；直接爆炸损失与随后死亡、疾病应区别统计。核轰炸必要性及其决策长期存在历史争论。',
     ],
-    impact: '轰炸把核武器用于战争，深刻改变国际安全、伦理与幸存者记忆，不能仅以技术成就叙述。',
+    impact:
+      '轰炸加速了日本无条件投降，却也造成两城十余万居民惨死与大量幸存者终生饱受辐射病痛，并随即引发冷战时期的美苏核军备竞赛与全球核威慑阴影。',
     sources: [
       ref(
         'The National WWII Museum · August–September 1945',
@@ -703,8 +715,7 @@ export const modernWorldEvents: HistoryEvent[] = [
     location: '雅加达',
     coordinates: [106.85, -6.2],
     importance: 5,
-    summary:
-      '日本战败前后，苏加诺与哈达在雅加达宣读独立宣言，印度尼西亚共和国的建国进程进入新阶段。',
+    summary: '日本投降两天后，苏加诺与哈达在雅加达宣读独立宣言，宣告成立印度尼西亚共和国。',
     background:
       '荷兰殖民统治、日本占领和民族主义组织共同构成背景。战时政治动员带来机会，也留下冲突和创伤。',
     details: [
@@ -742,7 +753,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '1946年为公开展示节点，并不是计算思想或所有电子计算机的唯一起点。早期ENIAC程序设置方式也不同于后来普及的存储程序结构。',
     ],
-    impact: '它成为电子计算发展史的重要案例，显示硬件、软件、劳动组织与应用目标之间的相互依赖。',
+    impact:
+      'ENIAC将弹道表计算时间从人工数日缩至数秒，其研制团队随后在EDVAC方案中提出存储程序构想，直接推动了通用电子计算机的诞生。',
     sources: [
       ref(
         'Computer History Museum · ENIAC dedication',
@@ -878,7 +890,8 @@ export const modernWorldEvents: HistoryEvent[] = [
         note: '海南岛全境解放发生于1950年5月。',
       },
     ],
-    impact: '新政权重塑中国国家与社会制度，并对东亚和冷战国际关系产生深远影响。',
+    impact:
+      '新政权随即在全国推行土地改革、计划经济与社会重组，国民政府退守台湾，东亚地缘格局与冷战阵营力量对比由此改写。',
     sources: [
       diplomat(
         'The Chinese Revolution of 1949',
@@ -903,7 +916,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '公约建立军事联盟，不等于成员国在所有外交议题上一致；集体防御条款仍涉及各国宪制程序和具体决策。',
     ],
-    impact: '联盟成为冷战安全结构的重要组成部分，其任务、成员与争议在以后不断变化。',
+    impact:
+      '北约确立了欧洲与北美的长期军事同盟机制，直接促使苏联阵营于1955年组建华沙条约组织，欧洲正式形成两大军事集团对峙格局。',
     sources: [
       diplomat(
         'North Atlantic Treaty Organization, 1949',
@@ -992,7 +1006,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     location: '剑桥与伦敦的分子生物学研究网络',
     coordinates: [0.12, 52.2],
     importance: 5,
-    summary: 'DNA双螺旋模型把化学结构与遗传信息复制问题联系起来，成为分子生物学的重要节点。',
+    summary:
+      '沃森与克里克在《自然》发表DNA双螺旋结构模型，首次从分子结构上解释了遗传信息如何配对与复制。',
     background: '遗传学、化学与X射线衍射研究逐渐汇合。模型依赖多个研究者的实验材料和理论工作。',
     details: [
       '沃森、克里克的模型需与富兰克林、威尔金斯等人的衍射研究一同理解。论文发表、实验贡献和后来获奖并非同一件事。',
@@ -1023,7 +1038,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '战场胜负与外交文件分别发生；1954年安排没有带来越南的持久和平，其后南北政治竞争和国际干预仍在继续。',
     ],
-    impact: '战役加速法国在印度支那殖民统治的终结，也构成后来越南战争的重要背景。',
+    impact:
+      '战役迫使法国撤出印度支那，日内瓦协议将越南以北纬17度线临时分治，随后美国逐步介入南方政权，演变为长期的越南战争。',
     sources: [
       diplomat(
         'Dien Bien Phu and the Fall of French Indochina',
@@ -1048,7 +1064,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '1954年的判决与各地实际取消隔离之间存在漫长距离。抵制、后续诉讼和社会动员持续影响学校制度。',
     ],
-    impact: '判决为反种族隔离运动提供法律支点，也显示司法文本与教育现实之间仍需持续行动。',
+    impact:
+      '判决推翻了“隔离但平等”的宪法先例，但在美国南部多州遭遇激烈抵制，直到联邦介入与后续民权运动持续施压，公立学校废除隔离才逐步推进。',
     sources: [
       ref(
         'U.S. National Archives · Brown v. Board of Education',
@@ -1093,13 +1110,14 @@ export const modernWorldEvents: HistoryEvent[] = [
     location: '美国疫苗研究与试验网络',
     coordinates: [-83.74, 42.28],
     importance: 4,
-    summary: '大规模试验结果公布后，索尔克灭活脊灰疫苗获准使用，预防脊髓灰质炎进入新的阶段。',
+    summary: '涵盖逾百万儿童的大规模临床试验确认有效后，索尔克灭活脊灰疫苗迅速获批并投入全国接种。',
     background:
       '脊灰流行造成瘫痪与恐惧，实验室研究、公众募款、志愿者和儿童家庭的参与共同支撑试验。',
     details: [
       '1955年不是全球消灭脊灰的年份。疫苗类型、生产质量、安全监督与公共卫生组织仍需不断改进。',
     ],
-    impact: '疫苗显著改变脊灰防治，也说明科学试验、产业生产与公共信任需要共同建设。',
+    impact:
+      '疫苗接种使美国及多国脊髓灰质炎发病率在数年内骤降，早期批次污染事故也促使卫生部门建立起更严格的疫苗生产监管标准。',
     sources: [
       ref(
         'World Health Organization · History of polio vaccination',
@@ -1119,7 +1137,7 @@ export const modernWorldEvents: HistoryEvent[] = [
     coordinates: [-0.2, 5.56],
     importance: 4,
     summary:
-      '黄金海岸结束英国殖民统治，以加纳之名独立，成为战后撒哈拉以南非洲去殖民进程的重要节点。',
+      '英属黄金海岸在恩克鲁玛领导下结束殖民统治，以加纳之名宣告独立，成为战后撒哈拉以南非洲最早摆脱英国殖民的国家之一。',
     background:
       '政党组织、工人和城市社会动员与战后殖民改革相互作用，非洲自治诉求获得更广泛国际支持。',
     details: [
@@ -1199,7 +1217,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '唱片不能仅归结为领队一人的成就。保存与重新发行使录音跨越演出现场传播，后来的经典地位也有形成过程。',
     ],
-    impact: '这张专辑扩大爵士乐的听众与影响，成为20世纪录音文化和音乐教育的重要参照。',
+    impact:
+      '这张专辑以调式即兴取代繁复和弦进行，创下爵士乐唱片销量纪录，至今仍是爵士乐手练习即兴与编曲的核心范本。',
     sources: [
       ref(
         'Library of Congress · National Recording Registry',
@@ -1303,7 +1322,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '3月协议和停火、7月独立承认与庆祝日期不同。停火没有令所有暴力立即终止，人员流离与记忆争议长期存在。',
     ],
-    impact: '独立结束法国在阿尔及利亚的殖民统治，也深刻影响地中海移民、政治与反殖民运动。',
+    impact:
+      '法国在阿尔及利亚持续132年的殖民统治告终，近百万欧洲裔移民撤往法国本土，两国的移民、政治记忆与外交关系此后数十年仍受战争创伤牵动。',
     sources: [
       ref(
         'United Nations Treaty Series · France and Algeria, No.7395',
@@ -1352,7 +1372,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '法律签署于1964年7月2日，不能据此认为种族不平等从此消失。投票权等议题还涉及后续专门立法与执行。',
     ],
-    impact: '法律扩大平等保护的制度工具，也说明社会动员、司法和立法需要持续配合。',
+    impact:
+      '法案在法律上终结了美国南部的公共场所种族隔离，并推动次年《投票权法》通过，直接改变了美国选民结构与两党政治版图。',
     sources: [
       ref(
         'U.S. National Archives · Civil Rights Act',
@@ -1371,7 +1392,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     location: '休斯敦任务控制中心及月球任务',
     coordinates: [-95.09, 29.56],
     importance: 5,
-    summary: '阿波罗11号把宇航员送到月面并安全返回，载人航天的工程、科学和国际竞争达到新的节点。',
+    summary:
+      '阿波罗11号将阿姆斯特朗与奥尔德林送上月球静海并带回月岩样本，首次实现人类登月并安全返回地球。',
     background:
       '冷战航天竞赛、长期火箭研发、地面追踪与庞大团队协作共同支撑任务，早期试验也付出生命代价。',
     details: [
@@ -1478,13 +1500,14 @@ export const modernWorldEvents: HistoryEvent[] = [
     coordinates: [116.4, 39.9],
     importance: 5,
     summary:
-      '1978年前后的政策调整与中共十一届三中全会，成为中国改革经济体制、扩大对外联系的重要转折。',
+      '1978年底中共十一届三中全会决定把工作重心转向经济建设，随后农村家庭联产承包责任制与沿海经济特区陆续推开。',
     background:
       '既有经济体制、人民生活与科技教育需求引发新的政策讨论，地方实践和中央决策相互影响。',
     details: [
       '改革涉及农村、企业、价格、贸易与社会制度，跨越多年逐步推进。不能把1978年当作所有制度同时完成的年份。',
     ],
-    impact: '改革深刻改变生产、迁移与国际经济联系，也带来分配、环境和社会保障方面的新问题。',
+    impact:
+      '改革释放了农业与制造业活力，带动数亿人口向城市转移并使中国深度融入全球贸易，同时也伴生了城乡与地区收入差距、环境污染及社会保障重构等难题。',
     sources: [
       ref(
         'World Bank · China: Liberalization of Services',
@@ -1507,7 +1530,8 @@ export const modernWorldEvents: HistoryEvent[] = [
       '联合国大会通过消除对妇女歧视公约，把政治参与、教育、就业、健康和家庭关系等领域纳入国际承诺。',
     background: '妇女组织、国际妇女年与联合国讨论推动起草，希望将平等原则转化为更明确的国家义务。',
     details: ['1979年通过与1981年生效不同；加入公约、保留条款和实际执行也需要分别考察。'],
-    impact: '公约为妇女权利改革和监督提供法律工具，社会现实中的平等仍需长期争取。',
+    impact:
+      '公约促使多数缔约国修订婚姻、继承与就业法律并定期向联合国提交履约报告，但多国仍对部分条款提出保留，职场与家庭中的性别不平等在现实中依然普遍。',
     sources: [
       ref(
         'OHCHR · Convention on the Elimination of All Forms of Discrimination against Women',
@@ -1527,7 +1551,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     coordinates: [51.39, 35.69],
     importance: 4,
     summary: '反对巴列维王朝的运动推翻君主统治，伊斯兰共和国在随后的政治竞争和制度建设中形成。',
-    background: '威权统治、社会经济变化、宗教组织及不同反对派共同参与革命，彼此目标并不完全一致。',
+    background:
+      '巴列维国王的威权统治、石油繁荣加剧的贫富分化与激进西化激起广泛不满，宗教势力、左翼团体与城市中产共同推翻王室，但在新政体方向上迅速分化。',
     details: [
       '王朝倒台、共和国确立与后来的人质危机属于不同事件。宗教领导层的优势也不是所有革命参与者原有诉求的简单总和。',
     ],
@@ -1611,7 +1636,7 @@ export const modernWorldEvents: HistoryEvent[] = [
     summary:
       '核电站四号机组在试验过程中发生严重事故，大量放射性物质释放，周边居民被疏散并产生跨境影响。',
     background:
-      '反应堆设计、运行条件、操作决策与安全文化相互作用；事故不能只解释为某个人的一次失误。',
+      'RBMK反应堆在低功率下存在正空泡系数与控制棒石墨尖端缺陷，叠加安全试验中的违规操作与信息封锁机制，最终引发堆芯爆炸。',
     details: [
       '事故发生于1986年4月26日。紧急救援、辐射暴露、长期健康研究和环境治理分别有不同证据与统计口径。',
     ],
@@ -1662,7 +1687,7 @@ export const modernWorldEvents: HistoryEvent[] = [
     importance: 5,
     summary: '东德改革与民众运动之中，旅行规定发布引起人群涌向边境，柏林墙的通行限制迅速瓦解。',
     background:
-      '东欧多地政治改革、人口外流与苏联政策变化共同削弱既有政权，和平转型并不是预先注定的结果。',
+      '匈牙利开放奥匈边境引发大批东德民众外逃，莱比锡等地爆发大规模示威，苏联也明确不再武力干预，东德当局在重压下仓促松动出境限制。',
     details: [
       '1989年11月9日开放通道、随后拆墙与1990年德国统一不同。不能把整个东欧的转型归于单一夜晚。',
     ],
@@ -1691,7 +1716,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '宣言提出共同目标，不表示1990年已实现全民教育。教育质量、性别、贫困和语言等障碍需要长期行动。',
     ],
-    impact: '大会成为此后基础教育国际合作和监测的重要参照，也引发对目标设定与实际成果的检验。',
+    impact:
+      '宣言促使各国政府与国际援助机构加大对初等教育与扫盲的投入，并直接推动2000年达喀尔行动框架将普及初等教育纳入全球发展议程。',
     sources: [
       ref(
         'UNESCO · Educational planning and management modules',
@@ -1839,7 +1865,7 @@ export const modernWorldEvents: HistoryEvent[] = [
     summary:
       '泰戈尔获得1913年诺贝尔文学奖，孟加拉诗歌通过翻译、出版和跨国文学网络获得更广泛的关注。',
     background:
-      '孟加拉文学、宗教文化和殖民时代教育形成丰富交汇，泰戈尔既以母语写作，也参与英文转述。',
+      '孟加拉文艺复兴、本土宗教传统与殖民时代教育在加尔各答交汇，泰戈尔以孟加拉语创作诗歌，并亲自将《吉檀迦利》译为英文推向欧美文坛。',
     details: [
       '获奖地点与作品主要创作背景不同；坐标为孟加拉文学网络参照。西方读者看到的英文本不能完全替代原有作品与语境。',
     ],
@@ -1863,7 +1889,7 @@ export const modernWorldEvents: HistoryEvent[] = [
     coordinates: [-3.2, 55.86],
     importance: 4,
     summary:
-      '研究团队利用成年羊体细胞的细胞核培育出多莉，为理解细胞分化与发育的可逆性提供了重要实验。',
+      '罗斯林研究所团队通过体细胞核移植技术培育出克隆羊多莉，首次证明已分化的成年哺乳动物体细胞仍能重新发育为完整生命体。',
     background:
       '胚胎操作、家畜繁育和细胞核移植研究积累多年，实验依赖研究员、胚胎学家、兽医和农场人员共同工作。',
     details: [
@@ -1896,7 +1922,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '交接仪式、特别行政区成立与其后持续的制度实践需要分别理解。本节点说明1997年的主权和治理转折，不据此提供同期疆域多边形。',
     ],
-    impact: '交接改变香港的政治地位和中央与地方关系，并成为观察一国两制制度实践的重要起点。',
+    impact:
+      '交接结束了英国对香港百余年的殖民管治，香港在“一国两制”框架下保留原有普通法体系与自由港地位，同时也进入中央与特别行政区关系持续磨合的时期。',
     sources: [
       ref(
         '香港政府新闻公报 · 1997年7月1日',
@@ -1977,7 +2004,8 @@ export const modernWorldEvents: HistoryEvent[] = [
     details: [
       '1999年的交接场地与2004年开放的回归贺礼陈列馆不同；后来的纪念建筑不能被当作当时已建成的历史现场。',
     ],
-    impact: '交接改变澳门的政治地位，并使既有城市社会在特别行政区制度下进入新的发展阶段。',
+    impact:
+      '交接结束了葡萄牙在澳门长达四个多世纪的管治，此后澳门开放博彩经营权并依托内地客源实现经济高速增长，城市面貌与产业结构随之剧变。',
     sources: [
       ref(
         '澳门文化局 · 回归贺礼陈列馆',
@@ -1997,7 +2025,7 @@ export const modernWorldEvents: HistoryEvent[] = [
     coordinates: [-77.04, 38.9],
     importance: 4,
     summary:
-      '国际合作团队宣布取得人类基因组工作草图，长期测序、组装和数据共享工作获得一个重要阶段性结果。',
+      '国际人类基因组测序联盟与赛莱拉公司同步宣布完成人类基因组工作草图，覆盖了约九成常染色质DNA序列。',
     background:
       '人类基因组计划于1990年正式启动，实验室自动化、计算分析与跨国合作持续扩大可处理的数据规模。',
     details: [
@@ -2032,7 +2060,7 @@ export const modernWorldEvents: HistoryEvent[] = [
       '宣言于2000年9月8日获通过，后来千年发展目标的制定与监测是在此基础上的进一步安排；发表承诺不等于目标已经实现。',
     ],
     impact:
-      '宣言为21世纪初的国际发展合作提供框架，也使目标、指标、责任和实际成果成为持续评价的对象。',
+      '宣言随即细化为八项千年发展目标，引导2000至2015年间全球减贫、艾滋病防治与初等教育援助资金流向，成为后来可持续发展目标的前身。',
     sources: [
       ref(
         'United Nations · Millennium Declaration, Resolution 55/2',

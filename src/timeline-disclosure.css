@@ -1,0 +1,109 @@
+.atlas-app[data-timeline-compact='true'] {
+  --map-timeline-height: 46px;
+}
+.timeline .year-jump {
+  display: inline-flex;
+  align-items: center;
+}
+.timeline-disclosure,
+.timeline-compact-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 36px;
+  min-height: 30px;
+  padding: 0 5px;
+  border-radius: 5px;
+  white-space: nowrap;
+  color: var(--green);
+}
+.timeline-disclosure:hover,
+.timeline-compact-actions button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--green) 9%, var(--white));
+}
+.atlas-app[data-mobile-view] > .timeline.timeline-compact {
+  padding: 0 12px;
+  min-height: 0;
+}
+.timeline-compact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+.timeline-compact .timeline-disclosure,
+.timeline-compact-actions button {
+  min-height: 44px;
+  font-size: 12px;
+}
+.timeline-compact .timeline-disclosure strong {
+  color: var(--ink);
+  font: 600 18px var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.timeline-compact .timeline-disclosure span {
+  margin-left: 2px;
+}
+.timeline-compact-actions {
+  display: flex;
+  align-items: center;
+}
+.timeline-compact-actions button:disabled {
+  opacity: 0.45;
+}
+@media (max-width: 700px), (max-width: 1000px) and (max-height: 540px) {
+  .timeline .timeline-disclosure {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .atlas-app[data-mobile-view] > .timeline.timeline-compact {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media (max-width: 360px) {
+  .timeline .year-era-prefix {
+    display: none;
+  }
+  .timeline .timeline-top {
+    grid-template-columns: 64px minmax(0, 1fr) 136px;
+  }
+  .timeline .play-controls {
+    gap: 2px;
+  }
+  .timeline-compact-actions button {
+    padding-inline: 3px;
+  }
+}
+
+.timeline-fold-label {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .timeline-fold-label {
+    display: inline;
+    font-size: 12px;
+  }
+}
+@media (min-width: 560px) and (max-width: 1000px) and (max-height: 340px) and (orientation: landscape) {
+  .atlas-app[data-mobile-view]:not([data-topic-overview='true'])[data-visualization='map'] {
+    --mobile-timeline-height: calc(
+      var(--map-timeline-height, 100px) + env(safe-area-inset-bottom, 0px)
+    );
+  }
+  .timeline .time-rail {
+    height: 48px;
+  }
+  .timeline .rail-label {
+    height: 20px;
+    top: 18px;
+  }
+  .timeline .rail-label small {
+    display: none;
+  }
+  .timeline .time-ticks {
+    top: 39px;
+  }
+}

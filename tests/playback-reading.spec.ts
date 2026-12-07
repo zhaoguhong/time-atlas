@@ -1,4 +1,4 @@
-import { choosePeriod } from './timeline-helpers'
+import { choosePeriod, expandTimeline } from './timeline-helpers'
 import { expect, test } from '@playwright/test'
 
 test('names the current event, synchronizes reading, and keeps fixed reading across pause', async ({
@@ -50,10 +50,13 @@ test('retains unchanged city and polity DOM during year changes and delayed slic
   const blocked = new Promise<void>((resolve) => {
     release = resolve
   })
-  await page.route('**/data/maps/qing/10.geojson', async (route) => {
-    await blocked
-    await route.continue()
-  })
+  await page.route(
+    /\/(?:assets\/qing-1844-[\w-]+\.json|data\/generated\/map-windows\/qing-1844\.json)(?:\?.*)?$/,
+    async (route) => {
+      await blocked
+      await route.continue()
+    },
+  )
   await page.goto('/#year=1843')
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true', {
     timeout: 15000,
@@ -128,6 +131,7 @@ test('fits the civilization overview after mobile playback without accumulating 
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true', {
     timeout: 15000,
   })
+  await expandTimeline(page)
   await page.getByRole('button', { name: '播放时间', exact: true }).click()
   await expect(page.locator('.named-event.selected')).toHaveAttribute('data-visible', 'true')
   await page.getByRole('button', { name: '暂停时间播放', exact: true }).click()

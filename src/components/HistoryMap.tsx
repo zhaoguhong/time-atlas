@@ -29,16 +29,13 @@ import {
   eventDateRelation,
   formatEventDate,
   formatYear,
-  fromOrdinal,
   TERRITORY_MAX_YEAR,
-  periodAt,
-  toOrdinal,
 } from '../lib/history'
 import { groupMapEvents, intersects, type EventGroup } from '../lib/markers'
 import {
   activeMapFeatures,
   mapAttribution,
-  mapTerritorySlice,
+  mapTerritoryWindow,
   polityOrder,
   setModernIslandLand,
 } from '../lib/maps'
@@ -146,7 +143,7 @@ async function loadCollection(id: string | null): Promise<FeatureCollection> {
   const existing = pending.get(id)
   if (existing) return existing
   const request = (async () => {
-    const data = await fetchJson<FeatureCollection>(`${base}data/maps/${id}.geojson`, 30_000)
+    const data = await fetchJson<FeatureCollection>(id, 30_000)
     if (data.type !== 'FeatureCollection') throw new Error('Invalid map')
     cache.set(id, data)
     while (cache.size > 4) cache.delete(cache.keys().next().value!)
@@ -261,7 +258,7 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
   const [city, setCity] = useState<City | null>(null)
   const [collection, setCollection] = useState<FeatureCollection | null>(null)
   const [loadedPeriod, setLoadedPeriod] = useState<string | null>()
-  const slice = mapTerritorySlice(props.year)
+  const { url: slice, next: nextSliceYear } = mapTerritoryWindow(props.year)
   const modern = slice === null
   useEffect(() => {
     if (!ready && props.compareYear !== null && props.compareYear <= TERRITORY_MAX_YEAR)
@@ -870,15 +867,9 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
   }, [slice, reload])
 
   useEffect(() => {
-    if (!props.playing || modern) return
-    const period = periodAt(props.year)
-    const chunk = Math.floor((toOrdinal(props.year) - toOrdinal(period.from)) / 20)
-    const nextYear = fromOrdinal(
-      Math.min(toOrdinal(period.to) + 1, toOrdinal(period.from) + (chunk + 1) * 20),
-    )
-    if (nextYear <= TERRITORY_MAX_YEAR)
-      void loadCollection(mapTerritorySlice(nextYear)).catch(() => {})
-  }, [props.playing, slice, modern])
+    if (props.playing && nextSliceYear !== null)
+      void loadCollection(mapTerritoryWindow(nextSliceYear).url).catch(() => {})
+  }, [props.playing, nextSliceYear])
 
   useEffect(() => {
     const instance = map.current
@@ -916,9 +907,11 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
       const p = feature.properties
       // Keep unfamiliar small regional entities in the clickable map, without flooding the map with labels.
       if (p.area < 0.1) continue
-      const key = `${p.name}:${p.nameZh}:${p.label.join(',')}`
-      if (seenLabels.has(key)) continue
-      seenLabels.add(key)
+      const caption = `${p.nameZh}:${p.label.join(',')}`
+      if (seenLabels.has(caption)) continue
+      seenLabels.add(caption)
+      // Keep clicks bound to this source when an overlapping layer is hidden.
+      const key = `${p.name}:${caption}`
       const retained = previous.get(key)
       if (retained) {
         labels.current.push(retained)
@@ -927,6 +920,7 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
       }
       const element = document.createElement('button')
       element.className = `polity-label ${p.nameZh === p.name ? 'foreign' : p.area > 90 ? 'major' : ''}`
+      if (p.nameZh.length >= 7) element.classList.add('long-name')
       element.textContent = p.nameZh
       element.setAttribute('aria-label', `查看${p.nameZh}疆域资料`)
       element.addEventListener('click', () =>
@@ -1231,7 +1225,7 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
     setReferenceLoading(true)
     const referenceYear = props.compareYear
     current.current.onReferenceCoverage(referenceYear, 'loading')
-    void loadCollection(mapTerritorySlice(referenceYear))
+    void loadCollection(mapTerritoryWindow(referenceYear).url)
       .then((data) => {
         if (cancelled) return
         const features = activeMapFeatures(data.features as PolityFeature[], referenceYear)

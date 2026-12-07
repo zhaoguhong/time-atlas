@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,6 +9,8 @@ import {
   Minus,
   Plus,
   ChevronDown,
+  ChevronUp,
+  PanelBottomClose,
   X,
   BookOpen,
   Layers,
@@ -38,7 +40,11 @@ import {
   EVENT_YEAR_DURATION_MS,
 } from '../lib/playback'
 
+const noEvents: HistoryEvent[] = []
+
 interface Props {
+  compact: boolean
+  onToggleCompact: () => void
   historyPeriods?: Period[]
   year: number
   playing: boolean
@@ -79,10 +85,12 @@ interface Props {
   }
 }
 export default function Timeline({
+  compact,
+  onToggleCompact,
   historyPeriods,
   year,
   playing,
-  events,
+  events: timelineEvents,
   onYear,
   onJumpYear,
   onPlay,
@@ -102,6 +110,7 @@ export default function Timeline({
   playbackMode,
   onPlaybackMode,
 }: Props) {
+  const events = compact ? noEvents : timelineEvents
   const [overview, setOverview] = useState(false)
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(String(year))
@@ -109,6 +118,12 @@ export default function Timeline({
   const [width, setWidth] = useState(800)
   const [opened, setOpened] = useState<TimelineGroup | null>(null)
   const [optionsOpen, setOptionsOpen] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const restoreToggleFocus = useRef(false)
+  useLayoutEffect(() => {
+    if (restoreToggleFocus.current) toggleRef.current?.focus({ preventScroll: true })
+    restoreToggleFocus.current = false
+  }, [compact])
   const yearEditor = useRef<HTMLDivElement>(null)
   const yearTrigger = useRef<HTMLButtonElement>(null)
   const optionsRef = useRef<HTMLDivElement>(null)
@@ -174,7 +189,7 @@ export default function Timeline({
       ),
       behavior: 'auto',
     })
-  }, [period.id, width])
+  }, [period.id, width, compact])
   function closeMenu() {
     setOpened(null)
     menuTrigger.current?.focus()
@@ -184,10 +199,16 @@ export default function Timeline({
     const observer = new ResizeObserver((entries) => setWidth(entries[0].contentRect.width))
     observer.observe(railRef.current)
     return () => observer.disconnect()
-  }, [])
+  }, [compact])
   useEffect(() => {
     setOpened(null)
-  }, [year, overview])
+  }, [year, overview, compact])
+  useEffect(() => {
+    if (compact) {
+      setOptionsOpen(false)
+      setEditing(false)
+    }
+  }, [compact])
   useEffect(() => {
     if (!editing) return
     const outside = (event: PointerEvent) => {
@@ -252,6 +273,76 @@ export default function Timeline({
     closeYearEditor()
     onJumpYear(value)
   }
+  const toggle = (
+    <button
+      ref={toggleRef}
+      className="timeline-disclosure"
+      aria-label={compact ? `展开时间轴，${formatYear(year)}` : '收起时间轴'}
+      aria-expanded={!compact}
+      title={compact ? '展开时间轴' : '收起时间轴'}
+      onClick={() => {
+        restoreToggleFocus.current = true
+        onToggleCompact()
+      }}
+    >
+      {compact ? (
+        <>
+          <strong className="year-title">{compactYear(year)} 年</strong>
+          <span>时间轴</span>
+          <ChevronUp size={16} />
+        </>
+      ) : (
+        <>
+          <PanelBottomClose size={17} />
+          <span className="timeline-fold-label">收起</span>
+        </>
+      )}
+    </button>
+  )
+  if (compact) {
+    const stops = journey ?? topic
+    return (
+      <section className="timeline timeline-compact" aria-label="历史时间轴">
+        <div className="timeline-compact-row">
+          {toggle}
+          <div className="timeline-compact-actions">
+            {stops && (
+              <button
+                aria-label={journey ? '上一条人物行迹' : '专题上一章'}
+                disabled={!stops.canPrevious}
+                onClick={stops.onPrevious}
+              >
+                <ChevronLeft size={15} />
+                {journey ? '上一站' : '上一章'}
+              </button>
+            )}
+            {playing && (
+              <button
+                aria-label={topic ? '暂停专题播放' : '暂停时间播放'}
+                onClick={() => {
+                  onPlay()
+                  toggleRef.current?.focus({ preventScroll: true })
+                }}
+              >
+                <Pause size={16} />
+                暂停
+              </button>
+            )}
+            {stops && (
+              <button
+                aria-label={journey ? '下一条人物行迹' : '专题下一章'}
+                disabled={!stops.canNext}
+                onClick={stops.onNext}
+              >
+                {journey ? '下一站' : '下一章'}
+                <ChevronRight size={15} />
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
   return (
     <section className="timeline" aria-label="历史时间轴">
       <nav ref={dynastyRef} className="dynasty-strip" aria-label="历史时期导航">
@@ -305,12 +396,17 @@ export default function Timeline({
               }}
             >
               <span className="year-title">
-                {year < 0 && <small>公元前 </small>}
+                {year < 0 && (
+                  <small>
+                    <span className="year-era-prefix">公元</span>前{' '}
+                  </small>
+                )}
                 <strong>{Math.abs(year)}</strong>
                 <small> 年</small>
               </span>
               <ChevronDown className="year-jump-chevron" size={15} aria-hidden="true" />
             </button>
+            {toggle}
             {editing && (
               <form
                 id="timeline-year-jump"

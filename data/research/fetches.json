@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-25T04:32:11.154856+00:00",
+  "updatedAt": "2026-12-04T15:42:04.339363+00:00",
   "sources": [
     {
       "url": "https://1997-2001.state.gov/background_notes/southkorea_0006_bgn.html",
@@ -1252,6 +1252,90 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://commons.wikimedia.org/wiki/File:Constitution_de_la_colonie_fran%C3%A7aise_de_Saint-Domingue,_8_juillet_1801,_page_de_titre.png",
+      "resolvedUrl": "https://commons.wikimedia.org/wiki/File:Constitution_de_la_colonie_fran%C3%A7aise_de_Saint-Domingue%2C_8_juillet_1801%2C_page_de_titre.png",
+      "title": "图片来源 · 这部 1801 年的宪法把废除奴隶制写进条文，题名页上仍印着“法国殖民地”。从这几个字，可以看出制定宪法与后来宣布独立之间的距离。",
+      "retrievedAt": "2026-12-04T15:42:03.532445+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/a188f658e27a4a9de5577dec.html",
+      "textPath": "data/raw/research/a188f658e27a4a9de5577dec.txt",
+      "sha256": "799af2b1d1bd40688dabd4d4893d3fb9797d413087a50bf91daf6ee6ed37d5b2",
+      "textSha256": "90d3a71f0242eae3949bcbb1bfbb5146325bb818a05b6f756c11386c274ead6e",
+      "bytes": 110607,
+      "contentType": "text/html",
+      "revisionId": 1271318464,
+      "references": [
+        {
+          "kind": "topic",
+          "id": "constitutions-rights-and-participation"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
+      "resolvedUrl": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
+      "title": "图片来源 · 敦煌《金刚经》卷首。顺着展卷的方向，从右往左看，先遇见说法图，再读到经题和文字。原卷末尾留有 868 年的施印题记。",
+      "retrievedAt": "2026-12-04T15:42:03.225733+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/65240f8bed15ed3ec6343560.html",
+      "textPath": "data/raw/research/65240f8bed15ed3ec6343560.txt",
+      "sha256": "23971ee77a9eccbdc0d35f83a140e876c9d938ea0d183027bd0667e65e11fccf",
+      "textSha256": "231de80031981e22a7f3f3ba5be3003fcd6e92330026e890a9e2661ef2d9f455",
+      "bytes": 98179,
+      "contentType": "text/html",
+      "revisionId": 1164805443,
+      "references": [
+        {
+          "kind": "topic",
+          "id": "writing-and-knowledge"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pottery_workshop_-_technology_from_the_time_of_the_Ming_dynasty.jpg",
+      "resolvedUrl": "https://commons.wikimedia.org/wiki/File:Pottery_workshop_-_technology_from_the_time_of_the_Ming_dynasty.jpg",
+      "title": "图片来源 · 宋应星《天工开物·陶埏》里的作坊。两架陶车并排摆在屋檐下，往下看，地上排着带柄的壶和等待接合的零件。一把带柄的壶要经过好几双手。",
+      "retrievedAt": "2026-12-04T15:42:04.092421+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/9ab592807b08826049af3cab.html",
+      "textPath": "data/raw/research/9ab592807b08826049af3cab.txt",
+      "sha256": "17c38adae9665ba305ec82ae19fbd4ca36b4cf19ad0a2fcc03cafbbce79bf84a",
+      "textSha256": "239c15ad4ab86f819522b2e1a52386bdc81a88dbceaa1c29a87cb11beecbc1ce",
+      "bytes": 81100,
+      "contentType": "text/html",
+      "revisionId": 1040293938,
+      "references": [
+        {
+          "kind": "topic",
+          "id": "porcelain-world"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Qingtuiweizhaoshu.JPG",
+      "resolvedUrl": "https://commons.wikimedia.org/wiki/File:Qingtuiweizhaoshu.JPG",
+      "title": "图片来源 · 1912 年 2 月 12 日颁下的退位诏书仍用清朝纪年。诏书面世时，孙中山已经在南京就任临时大总统。",
+      "retrievedAt": "2026-12-04T15:42:04.337899+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/ec7b0fbd85a8838fbcfd4ee5.html",
+      "textPath": "data/raw/research/ec7b0fbd85a8838fbcfd4ee5.txt",
+      "sha256": "55fba12d79272917852401a355dd0bb7177945e8428081b81b4f5294d3e2cc2e",
+      "textSha256": "4532449f94129c9de4a6fbb5733f7df4b140f453d8eb5a23bba8fc86b9acdc36",
+      "bytes": 105954,
+      "contentType": "text/html",
+      "revisionId": 1179144494,
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xinhai-revolution"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://content.www.wellcomecollection.org/works/tjqq6j65",
       "resolvedUrl": "https://content.www.wellcomecollection.org/works/tjqq6j65",
       "title": "惠康收藏 · 南丁格尔在克里米亚战争期间致比特森的书信",
@@ -2437,6 +2521,18 @@
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://egazette.gov.in/WriteReadData/1949/E-2358-1949-0000-109779.pdf",
+      "title": "印度政府公报 · 1949 年 11 月 26 日制宪议会通过的宪法",
+      "attemptedAt": "2026-12-04T15:40:41.716170+00:00",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-india-constitution"
+        }
+      ]
     },
     {
       "url": "https://egymonuments.gov.eg/en/historical-periods/early-dynastic-period",
@@ -27586,6 +27682,27 @@
       ]
     },
     {
+      "url": "https://www.ndl.go.jp/constitution/e/etc/c01.html",
+      "resolvedUrl": "https://www.ndl.go.jp/constitution/e/etc/c01.html",
+      "title": "日本国立国会图书馆 · 日本国宪法",
+      "retrievedAt": "2026-12-04T15:40:41.490098+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/42f95609eb80739c8f6f531b.html",
+      "textPath": "data/raw/research/42f95609eb80739c8f6f531b.txt",
+      "sha256": "4c293546b1ac7e0e5bfaee39813dabcbc0f98641b0e8873c02b40021be11c559",
+      "textSha256": "e9702e5ec1dd577b8a49c0089cf27d28bb864a143b1d069307ed07d6d590a353",
+      "bytes": 45020,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-japan-constitution"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.ndl.go.jp/modern/e/cha2/description26.html",
       "resolvedUrl": "https://www.ndl.go.jp/modern/e/cha2/description26.html",
       "title": "日本国立国会图书馆 · Modern Japan in archives: Russo-Japanese War",
@@ -28577,6 +28694,27 @@
         {
           "kind": "event",
           "id": "depth-rontgen-xray"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=2&NoteId=157078&lang=1&reg=3",
+      "resolvedUrl": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=2&NoteId=157078&lang=1&reg=3",
+      "title": "印度政府新闻局 · 印度制宪议会与共和国的建立",
+      "retrievedAt": "2026-12-04T15:41:03.656493+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/6d5896416174901aea1b200b.html",
+      "textPath": "data/raw/research/6d5896416174901aea1b200b.txt",
+      "sha256": "e7d8ac612b9ff4c78837ea0ed46bab448428f75ce809ef36bbd1e23471354594",
+      "textSha256": "109466593e2e7b876b2f5c6c3852602c1adc85f52bda2f217e1b133cbb6ff1a3",
+      "bytes": 195366,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-india-constitution"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T04:33:02.176Z",
+  "generatedAt": "2026-12-04T15:42:34.917Z",
   "validation": {
     "allIntroductionsAndSources": true,
     "datesAndCoordinates": true,
@@ -49282,7 +49282,8 @@
           "note": "日本与印度分别在战败占领、独立分治的条件下制定制度安排；比较基本权利、政治代表和社会参与，不把相近年代写成相同过程。"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
+      "dateNote": "公布诏书末署 1946 年 11 月 3 日。第 100 条规定公布满六个月施行，即 1947 年 5 月 3 日。",
       "readingCharacters": 97
     },
     {
@@ -49754,7 +49755,8 @@
           "note": "印度宪法承诺普选与公民平等，南非1994年选举终结按种族排斥的全国选举秩序；比较法律框架、社会行动与持续存在的不平等。"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
+      "dateNote": "制宪议会于 1949 年 11 月 26 日通过宪法。1950 年 1 月 26 日是宪法的施行日，也是印度共和国成立之日。",
       "readingCharacters": 110
     },
     {
@@ -53718,7 +53720,7 @@
         "gama-outbound"
       ],
       "introductionCharacters": 258,
-      "readingCharacters": 2907,
+      "readingCharacters": 2934,
       "sourceCount": 42,
       "eventIds": [
         "zhangqian",
@@ -57487,6 +57489,58 @@
         {
           "kind": "topic",
           "id": "opium-wars"
+        }
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Constitution_de_la_colonie_fran%C3%A7aise_de_Saint-Domingue,_8_juillet_1801,_page_de_titre.png",
+      "title": "图片来源 · 这部 1801 年的宪法把废除奴隶制写进条文，题名页上仍印着“法国殖民地”。从这几个字，可以看出制定宪法与后来宣布独立之间的距离。",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-04T15:42:03.532445+00:00",
+      "sha256": "799af2b1d1bd40688dabd4d4893d3fb9797d413087a50bf91daf6ee6ed37d5b2",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "constitutions-rights-and-participation"
+        }
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
+      "title": "图片来源 · 敦煌《金刚经》卷首。顺着展卷的方向，从右往左看，先遇见说法图，再读到经题和文字。原卷末尾留有 868 年的施印题记。",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-04T15:42:03.225733+00:00",
+      "sha256": "23971ee77a9eccbdc0d35f83a140e876c9d938ea0d183027bd0667e65e11fccf",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "writing-and-knowledge"
+        }
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pottery_workshop_-_technology_from_the_time_of_the_Ming_dynasty.jpg",
+      "title": "图片来源 · 宋应星《天工开物·陶埏》里的作坊。两架陶车并排摆在屋檐下，往下看，地上排着带柄的壶和等待接合的零件。一把带柄的壶要经过好几双手。",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-04T15:42:04.092421+00:00",
+      "sha256": "17c38adae9665ba305ec82ae19fbd4ca36b4cf19ad0a2fcc03cafbbce79bf84a",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "porcelain-world"
+        }
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Qingtuiweizhaoshu.JPG",
+      "title": "图片来源 · 1912 年 2 月 12 日颁下的退位诏书仍用清朝纪年。诏书面世时，孙中山已经在南京就任临时大总统。",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-04T15:42:04.337899+00:00",
+      "sha256": "55fba12d79272917852401a355dd0bb7177945e8428081b81b4f5294d3e2cc2e",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xinhai-revolution"
         }
       ]
     },
@@ -77180,6 +77234,19 @@
       ]
     },
     {
+      "url": "https://www.ndl.go.jp/constitution/e/etc/c01.html",
+      "title": "日本国立国会图书馆 · 日本国宪法",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-04T15:40:41.490098+00:00",
+      "sha256": "4c293546b1ac7e0e5bfaee39813dabcbc0f98641b0e8873c02b40021be11c559",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-japan-constitution"
+        }
+      ]
+    },
+    {
       "url": "https://www.ndl.go.jp/modern/e/cha2/description26.html",
       "title": "日本国立国会图书馆 · Modern Japan in archives: Russo-Japanese War",
       "status": "retained-and-hash-verified",
@@ -77903,6 +77970,19 @@
         {
           "kind": "topic",
           "id": "west-asian-urban-worlds"
+        }
+      ]
+    },
+    {
+      "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=2&NoteId=157078&lang=1&reg=3",
+      "title": "印度政府新闻局 · 印度制宪议会与共和国的建立",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-04T15:41:03.656493+00:00",
+      "sha256": "e7d8ac612b9ff4c78837ea0ed46bab448428f75ce809ef36bbd1e23471354594",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-india-constitution"
         }
       ]
     },
@@ -94067,6 +94147,26 @@
       "sha256": "fd9555728930fac10a25ef3fafc4d5df4777e832704bf07b2e5481386387b909",
       "locator": "edition第1—7行、apparatus第7行。",
       "claim": "碑铭采用塞迦历604年，记载乘舟出行及人员集结；残缺的地名有不同释读。"
+    },
+    {
+      "kind": "event",
+      "id": "region-japan-constitution",
+      "url": "https://www.ndl.go.jp/constitution/e/etc/c01.html",
+      "reviewedOn": "2026-12-04",
+      "rawPath": "data/raw/research/42f95609eb80739c8f6f531b.html",
+      "sha256": "4c293546b1ac7e0e5bfaee39813dabcbc0f98641b0e8873c02b40021be11c559",
+      "locator": "公布诏书的落款及第 1、9、100 条。",
+      "claim": "1946 年 11 月 3 日公布，满六个月施行。第 1 条说明天皇的地位来自拥有主权的国民，第 9 条规定放弃以战争解决国际争端。"
+    },
+    {
+      "kind": "event",
+      "id": "region-india-constitution",
+      "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=2&NoteId=157078&lang=1&reg=3",
+      "reviewedOn": "2026-12-04",
+      "rawPath": "data/raw/research/6d5896416174901aea1b200b.html",
+      "sha256": "e7d8ac612b9ff4c78837ea0ed46bab448428f75ce809ef36bbd1e23471354594",
+      "locator": "制宪历程年表中 1949 年 11 月 26 日和 1950 年 1 月 26 日两项。",
+      "claim": "制宪议会于 1949 年 11 月 26 日通过宪法，1950 年 1 月 26 日印度成为共和国。"
     }
   ],
   "editorialGaps": [
