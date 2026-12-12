@@ -649,7 +649,7 @@ for (const [width, height] of [
   })
 }
 
-for (const width of [1440, 1024, 820, 701]) {
+for (const width of [1440, 1024, 1000, 820, 701]) {
   test(`pillar settings restores the existing reader at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 })
     await ready(page, 'year=-3800&span=926&scope=period')
@@ -864,8 +864,15 @@ test('switching out of active automatic browsing restores independent map playba
 test('dense window directory opens directly, pages and searches every event', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await ready(page, 'year=1900&span=100&scope=period')
-  const entry = page.getByRole('button', { name: '当前范围事件，458 件，打开目录' })
+  const total = events.filter(
+    (event) => event.year <= 1950 && (event.endYear ?? event.year) >= 1850,
+  ).length
+  const entry = page.getByRole('button', {
+    name: `当前范围事件，${total} 件，打开目录`,
+    exact: true,
+  })
   await expect(entry).toBeInViewport()
+  await expect(page.locator('.event-list-heading h3 span')).toHaveText(`${total} 件`)
   await expect(page.locator('.events-panel .event-card')).toHaveCount(40)
   await expect(page.locator('.pillar-card')).toHaveCount(32)
   await entry.focus()

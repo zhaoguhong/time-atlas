@@ -391,6 +391,9 @@
   .atlas-app:has(.journey-toolbar) {
     grid-template-columns: minmax(0, 1fr) 310px;
   }
+  .panel-tabs button {
+    padding-inline: 1px;
+  }
   .timeline {
     padding-inline: 12px;
   }

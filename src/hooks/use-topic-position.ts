@@ -1,13 +1,23 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
 
-export type TopicPosition = { block: string; offset: number }
+export type TopicPosition = {
+  block: string
+  offset: number
+  map?: { width: number; offsetPx: number }
+}
+
+const minVisibleHeight = 20
 
 export function topicPositionAt(article: HTMLElement, top: number): TopicPosition | null {
   for (const element of article.querySelectorAll<HTMLElement>('[data-article-block]')) {
     const box = element.getBoundingClientRect()
     const block = element.dataset.articleBlock
-    if (block && box.height && box.bottom > top + 20)
-      return { block, offset: (box.top - top) / box.height }
+    if (block && box.height && box.bottom > top + minVisibleHeight) {
+      const offsetPx = box.top - top
+      const position: TopicPosition = { block, offset: offsetPx / box.height }
+      if (block.startsWith('map-')) position.map = { width: box.width, offsetPx }
+      return position
+    }
   }
   return null
 }
@@ -47,15 +57,27 @@ export function useTopicPosition(
     // Restore after the parent navigation effect and responsive layout reset.
     const frame = requestAnimationFrame(() => {
       try {
-        const saved = initialPosition.current ?? JSON.parse(localStorage.getItem(key) ?? 'null')
+        const saved: TopicPosition | null =
+          initialPosition.current ?? JSON.parse(localStorage.getItem(key) ?? 'null')
         if (typeof saved?.block === 'string' && Number.isFinite(saved.offset)) {
           const block = [...article.querySelectorAll<HTMLElement>('[data-article-block]')].find(
             (element) => element.dataset.articleBlock === saved.block,
           )
           if (block) {
             const box = block.getBoundingClientRect()
-            panel.scrollTop +=
-              box.top - panel.getBoundingClientRect().top - saved.offset * box.height
+            // Lazy maps and their placeholders differ in height. Preserve the
+            // figure's top unless it reflowed or collapsed past the saved point.
+            const map = saved.map
+            const offsetPx =
+              saved.block.startsWith('map-') &&
+              map &&
+              Number.isFinite(map.width) &&
+              map.width === box.width &&
+              Number.isFinite(map.offsetPx) &&
+              map.offsetPx + box.height > minVisibleHeight
+                ? map.offsetPx
+                : saved.offset * box.height
+            panel.scrollTop += box.top - panel.getBoundingClientRect().top - offsetPx
           }
         }
       } catch {

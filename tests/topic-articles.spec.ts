@@ -2,6 +2,9 @@ import { expect, test } from '@playwright/test'
 import { articleSlugs } from '../src/data/article-slugs'
 import { setSheet } from './mobile-sheet-helpers'
 const articleCount = Object.keys(articleSlugs).length
+const creditTitle = '青苗钱与王安石变法：北宋国家为什么给农户放贷'
+const creditQuestion = '王安石为什么要在青黄不接时借钱给农户？'
+const creditLink = { name: `阅读专题：${creditTitle} · ${creditQuestion}`, exact: true }
 
 for (const [width, height] of [
   [1440, 900],
@@ -29,9 +32,7 @@ for (const [width, height] of [
     await expect(article).toContainText('元代大都为什么同时需要海运和内河')
     await page.goto('/topics/state-and-markets/')
     if (compact) await setSheet(page, 'reading')
-    await expect(page.locator('.topic-introduction h2')).toHaveText(
-      '青苗钱与王安石变法：北宋国家为什么给农户放贷',
-    )
+    await expect(page.locator('.topic-introduction h2')).toHaveText(creditTitle)
     await expect(article).toContainText('抑配摊派与朝堂大辩论：为什么好心办成恶政')
     await expect(page.locator('.topic-chapter-list li')).toHaveCount(0)
     await expect(page.getByRole('button', { name: '查看专题地点', exact: true })).toHaveCount(0)
@@ -52,9 +53,9 @@ for (const [width, height] of [
     const filter = page.getByLabel('专题分类')
     await filter.selectOption('国家与社会')
     await expect(page.locator('.tour-card')).toHaveCount(3)
-    await expect(page.locator('.tours-panel')).toContainText(
-      '青苗钱与王安石变法：北宋国家为什么给农户放贷',
-    )
+    const card = page.locator('.tours-panel').getByRole('link', creditLink)
+    await expect(card).toHaveAttribute('href', '/topics/state-and-markets/')
+    await expect(card.locator('.topic-directory-title')).toHaveText(creditQuestion)
     await filter.selectOption('全部')
     await expect(page.locator('.tour-card')).toHaveCount(articleCount)
   })
@@ -95,13 +96,9 @@ for (const viewport of [
       path: info.outputPath(`article-library-${viewport.width}.png`),
       fullPage: true,
     })
-    await page
-      .getByRole('link', {
-        name: '阅读专题：青苗钱与王安石变法：北宋国家为什么给农户放贷',
-        exact: true,
-      })
-      .click()
-    await expect(page.locator('.topic-introduction h2')).toContainText('青苗钱')
+    await library.getByRole('link', creditLink).click()
+    await expect(page).toHaveURL('/topics/state-and-markets/')
+    await expect(page.locator('.topic-introduction h2')).toHaveText(creditTitle)
     await page.getByRole('button', { name: '全部专题', exact: true }).click()
     await expect(search).toHaveValue('纸币')
     await search.fill('这里没有匹配的专题名称')
@@ -180,9 +177,14 @@ for (const viewport of [
     await expect(page.locator('.map-canvas')).toHaveAttribute('data-map-year', '-121')
     await page.getByRole('button', { name: '专题导读与目录', exact: true }).click()
     await expect(page.locator('.atlas-app')).toHaveAttribute('data-topic-reading', 'true')
+    await expect(
+      article.locator('[data-article-block="map-hexi-corridor"] .topic-inline-map'),
+    ).toBeVisible()
     await expect
-      .poll(() => panel.evaluate((element) => element.scrollTop))
-      .toBeGreaterThan(mapPosition - 5)
+      .poll(async () =>
+        Math.abs((await panel.evaluate((element) => element.scrollTop)) - mapPosition),
+      )
+      .toBeLessThan(5)
     await expect(mapStop).toBeInViewport()
     await page.screenshot({
       path: info.outputPath(`article-reader-${viewport.width}.png`),

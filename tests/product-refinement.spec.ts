@@ -476,6 +476,7 @@ for (const [width, height] of [
   }, info) => {
     const topic = tours.find((item) => item.id === 'disease-medicine-public-health')!
     const step = topic.steps.indexOf('modern-smallpox-eradication')
+    expect(step).toBeGreaterThanOrEqual(0)
     await page.setViewportSize({ width, height })
     await page.addInitScript(
       ({ topicId, step }) => {
@@ -500,7 +501,10 @@ for (const [width, height] of [
         .getByRole('button', { name: '历史专题', exact: true })
         .click()
     }
-    await page.locator('.tour-card').filter({ hasText: topic.name }).click()
+    const link = page.getByRole('link', { name: `阅读专题：${topic.name}` })
+    await expect(link).toHaveAttribute('href', '/topics/medicine-and-public-health/')
+    await link.click()
+    await expect(page.locator('.topic-introduction h2')).toHaveText(topic.name)
     await page.locator('#topic-events summary').click()
     await expect(page.locator('#topic-events details .topic-reading-help')).toContainText(
       '1950年后的史事可在时空柱中阅读',

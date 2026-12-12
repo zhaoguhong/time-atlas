@@ -97,7 +97,15 @@ for (const [width, height] of [
     await page.locator('.journey-node-list button').filter({ hasText: '登太室山' }).click()
     await expect(page.locator('.journey-active-card h4')).toHaveText('登太室山')
     await expect(page.locator('.journey-active-card .journey-location')).toContainText('1623')
-    await expect(page.locator('.map-canvas')).toHaveAttribute('data-map-year', '1623')
+    const canvas = page.locator('.map-canvas')
+    const years = page.getByLabel('选择行迹年份')
+    await expect(years).toHaveValue('1623')
+    await expect(canvas).toHaveAttribute('data-territory-coverage', 'geography')
+    if (width <= 700 || height <= 540) await setSheet(page, 'split')
+    await page.getByRole('button', { name: '显示疆域', exact: true }).click()
+    await expect(canvas).toHaveAttribute('data-map-year', '1623')
+    await expect(canvas).toHaveAttribute('data-territory-coverage', 'historical')
+    await reading(page)
     await page.locator('.journey-node-list button').filter({ hasText: '游悬空寺后登恒山' }).click()
     await expect(page.locator('.journey-active-card h4')).toHaveText('游悬空寺后登恒山')
     await expect(page.locator('.journey-active-card .journey-location')).toContainText('1633')
@@ -106,8 +114,15 @@ for (const [width, height] of [
       /徐霞客|%E5%BE%90/,
     )
     await expect(page).toHaveURL(/\/#/)
-    await expectExploration(page, { journey: 'xuxiake', point: 'xuxiake-hengshan' })
-    await expect(page.locator('.map-canvas')).toHaveAttribute('data-map-year', '1633')
+    await expectExploration(page, {
+      journey: 'xuxiake',
+      point: 'xuxiake-hengshan',
+      year: '1633',
+      journeyLayer: 'year',
+    })
+    await expect(years).toHaveValue('1633')
+    await expect(canvas).toHaveAttribute('data-map-year', '1633')
+    await expect(canvas).toHaveAttribute('data-territory-coverage', 'historical')
     await page.locator('.journey-active-card').scrollIntoViewIfNeeded()
     await noHorizontalOverflow(page)
     await page.screenshot({ path: info.outputPath(`xuxiake-record-${width}x${height}.png`) })

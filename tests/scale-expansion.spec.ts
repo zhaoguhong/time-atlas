@@ -55,7 +55,7 @@ for (const [width, height] of [
     await page.getByRole('button', { name: '返回地点', exact: true }).click()
     await expect(page.locator('.place-detail h2')).toHaveText('上海')
     await page.goto(
-      '/#visual=map&year=659&person=xuanzang&journey=xuanzang&point=xuanzang-record-yuhua-final',
+      '/#visual=map&year=659&person=xuanzang&journey=xuanzang&point=xuanzang-record-yuhua-final&journeyLayer=year',
     )
     if (width <= 700 || height <= 540) await setSheet(page, 'reading')
     await expect(page.locator('.journey-node-list button')).toHaveCount(
@@ -63,10 +63,16 @@ for (const [width, height] of [
     )
     await expect(page.locator('.journey-active-card h4')).toHaveText('移住玉华寺主持翻译')
     await expect(page.locator('.journey-active-card .journey-citation').first()).toBeAttached()
-    await expect(page.locator('.map-canvas')).toHaveAttribute('data-map-year', '659')
+    const canvas = page.locator('.map-canvas')
+    const years = page.getByLabel('选择行迹年份')
+    await expect(years).toHaveValue('659')
+    await expect(canvas).toHaveAttribute('data-map-year', '659')
+    await expect(canvas).toHaveAttribute('data-territory-coverage', 'historical')
     await page.locator('.journey-node-list button').filter({ hasText: '在玉华寺去世' }).click()
     await expect(page.locator('.journey-active-card h4')).toHaveText('在玉华寺去世')
-    await expect(page.locator('.map-canvas')).toHaveAttribute('data-map-year', '664')
+    await expect(years).toHaveValue('664')
+    await expect(canvas).toHaveAttribute('data-map-year', '664')
+    await expect(canvas).toHaveAttribute('data-territory-coverage', 'historical')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.screenshot({ path: info.outputPath(`expanded-journey-${width}.png`) })
   })
