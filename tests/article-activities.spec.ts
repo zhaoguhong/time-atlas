@@ -129,6 +129,10 @@ for (const width of [1366, 320]) {
         await expect(article.getByRole('status').getByRole('heading')).toHaveText(name)
       }
       await expect(map.getByRole('button')).toHaveCount(2)
+      // The hidden legend must stay inside the scrolling reader, even in WebKit.
+      expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(
+        true,
+      )
       await pick('敦煌以西')
       await expect(article.getByRole('status')).toContainText('烽燧')
       await article.getByRole('radio', { name: '正文里的消息' }).check()
