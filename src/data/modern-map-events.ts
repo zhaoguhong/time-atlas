@@ -191,6 +191,53 @@ export const modernMapEvents: HistoryEvent[] = [
     sources: [ref.southChinaSea, ref.taiping, ref.southChinaSeaCharts],
   },
   {
+    id: 'south-china-sea-names',
+    year: 1947,
+    dateLabel: '1947年',
+    dateNote:
+      '按内政部《南海诸岛新旧名称对照表》所署年份记载。1983年的标准地名表另列今名及渔民习用名。',
+    title: '内政部公布南海诸岛新旧名称对照表',
+    aliases: ['南海诸岛地名', '民主礁', '斯卡巴洛礁', '月牙岛', '黄岩岛'],
+    category: '文化',
+    themes: ['地理', '教育学术', '地图'],
+    region: 'china',
+    location: '南海诸岛 · 东沙岛与民主礁（今黄岩岛）',
+    coordinates: [116.73, 20.7],
+    placeIds: ['dongsha', 'huangyan'],
+    locationNote:
+      '以表中东沙岛为地名示例，民主礁在其南方。图点表示地名所指，不表示公文发布地或海域范围。',
+    importance: 3,
+    people: [],
+    summary:
+      '内政部刊列南海岛礁的新订名称和中外旧名。今天的黄岩岛在这张表里称民主礁，东沙岛一栏还收了月牙岛等旧名。',
+    background:
+      '中文地图和外文海图对同一岛礁常有不同写法。读旧图时，音译、渔民习用的称呼和后来公布的名称要分开辨认。',
+    impact: '表格把同一地点的几种名称排在一起，给不同时期、不同文字的地图提供了对读的依据。',
+    narrative: {
+      sections: [
+        {
+          paragraphs: [
+            '拿一张旧海图找今天的东沙岛，图上可能写着 Pratas I.。1947年内政部公布的《南海诸岛新旧名称对照表》，在“东沙岛”这一行同时列出这个外文名和蒲拉他士岛、月牙岛、月塘岛几个中文旧名。到了1983年，中国地名委员会公布部分标准地名时，东沙岛仍是标准名称，月牙岛则列入当地渔民习用名称一栏。',
+            '黄岩岛的情形又有不同。1935年的地名表用斯卡巴洛礁这一音译。1947年的对照表在旧名栏列出 Scarborough Reef，新订名称写作民主礁。1983年的表中，黄岩岛成为标准名称，民主礁仍作为副名列在下面。要在三张不同时期的地图上找这处岛礁，就得留意这几次改名。',
+          ],
+        },
+      ],
+    },
+    sources: [
+      {
+        title: '内政部 · 《南海诸岛新旧名称对照表》',
+        url: 'https://zh.wikisource.org/wiki/南海諸島新舊名稱對照表',
+        note: '民国三十六年表，东沙群岛东沙岛条、中沙群岛民主礁条。',
+      },
+      {
+        title: '中国地名委员会 · 我国南海诸岛部分标准地名',
+        url: 'https://www.fmprc.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/bhflfg/dtdmxgfl/202303/P020230313585088793886.pdf',
+        note: '1983年4月24日表，参见东沙岛与黄岩岛两行及渔民习用名称栏。',
+      },
+      ref.huangyanNames,
+    ],
+  },
+  {
     id: 'modern-first-cppcc',
     year: 1949,
     dateLabel: '1949年9月21—30日',

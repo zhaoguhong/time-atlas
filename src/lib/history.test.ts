@@ -31,6 +31,8 @@ describe('historical chronology', () => {
     expect(clampYear(-99999)).toBe(MIN_YEAR)
     expect(clampYear(9999)).toBe(MAX_YEAR)
     expect(clampYear(0)).toBe(1)
+    expect(clampYear(0.3)).toBe(1)
+    expect(clampYear(-0.3)).toBe(-1)
   })
   it('covers the entire navigation range with exactly one period per year', () => {
     for (let year = MIN_YEAR; year <= MAX_YEAR; year++) {

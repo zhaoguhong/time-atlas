@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import { setSheet } from './mobile-sheet-helpers'
@@ -10,6 +11,10 @@ const escape = (text: string) =>
 test('all generated record pages contain source text, sources, canonical metadata and sitemap entries', async () => {
   const routes = JSON.parse(await readFile('src/data/generated/reading-routes.json', 'utf8'))
   const sitemap = await readFile('dist/sitemap.xml', 'utf8')
+  const locations = new Set(
+    Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]),
+  )
+  // Keep each text and link check, without creating a browser trace step for every paragraph.
   for (const kind of ['events', 'people']) {
     const files = await readdir(`public/data/reading/${kind}`)
     expect(files.length).toBe(Object.keys(routes[kind]).length)
@@ -17,19 +22,21 @@ test('all generated record pages contain source text, sources, canonical metadat
       const record = JSON.parse(await readFile(`public/data/reading/${kind}/${file}`, 'utf8'))
       const path = `/${kind}/${routes[kind][record.id]}/`
       const html = await readFile(`dist${path}index.html`, 'utf8')
-      expect(html, path).toContain(`<h1>${escape(record.title ?? record.name)}</h1>`)
-      expect(html, path).toContain(`rel="canonical" href="https://history.zhaoguhong.com${path}"`)
-      expect(sitemap).toContain(`<loc>https://history.zhaoguhong.com${path}</loc>`)
+      const contains = (part: string) => assert.ok(html.includes(part), `${path} missing ${part}`)
+      contains(`<h1>${escape(record.title ?? record.name)}</h1>`)
+      contains(`rel="canonical" href="https://history.zhaoguhong.com${path}"`)
+      assert.ok(
+        locations.has(`https://history.zhaoguhong.com${path}`),
+        `Missing from sitemap: ${path}`,
+      )
       const paragraphs =
         kind === 'people'
           ? record.biography.split(/\n\s*\n/)
           : record.narrative
             ? record.narrative.sections.flatMap((s: { paragraphs: string[] }) => s.paragraphs)
             : [...(record.details ?? []), record.background, record.impact]
-      for (const paragraph of paragraphs.filter(Boolean))
-        expect(html, path).toContain(escape(paragraph))
-      for (const source of record.sources)
-        expect(html, path).toContain(`href="${escape(source.url)}"`)
+      for (const paragraph of paragraphs.filter(Boolean)) contains(escape(paragraph))
+      for (const source of record.sources) contains(`href="${escape(source.url)}"`)
     }
   }
 })
@@ -44,6 +51,12 @@ test('directories and sample pages work without JavaScript', async ({ browser, b
   }
   await page.goto('/people/li-bai/')
   await expect(page.locator('article h1')).toHaveText('李白')
+  const header = page.getByRole('banner')
+  const directory = header.getByRole('link', { name: '全站目录' })
+  await expect(directory).toBeHidden()
+  await header.locator('summary[aria-label="更多操作"]').click()
+  await directory.click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('山河纪全站目录')
   await page.goto('/events/battle-of-chibi/')
   await expect(page.locator('article h1')).toContainText('赤壁')
   await context.close()

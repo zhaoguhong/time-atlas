@@ -79,6 +79,8 @@ export interface Person {
   revision?: number | null
 }
 export interface JourneyNode {
+  /** Starts a separate documented journey after a gap in the itinerary. */
+  breakBefore?: boolean
   id: string
   year: number
   /** Order within the same year comes from the cited chronology, never spatial sorting. */
@@ -89,14 +91,17 @@ export interface JourneyNode {
   summary: string
   sources: Source[]
   dateNote?: string
+  dateApproximate?: boolean
   locationNote: string
 }
 export interface PersonJourney {
   personId: string
   introduction: string
+  stages?: { title: string; firstNode: string }[]
   nodes: JourneyNode[]
 }
 export interface JourneyView {
+  overview?: boolean
   personId: string
   name: string
   nodes: JourneyNode[]
@@ -177,6 +182,7 @@ export interface ArticleMap {
 /** An independent essay; events and geographic exploration are optional. */
 export interface ReadingArticle extends Omit<Tour, 'steps' | 'chapters' | 'article'> {
   cover?: Omit<ArticleMedia, 'afterParagraph'>
+  directorySection?: { question: string; paragraph: number }
   legacyIds?: string[]
   searchTerms?: string[]
   guideId?: string

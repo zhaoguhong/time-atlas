@@ -1,4 +1,5 @@
-import { readFile, stat } from 'node:fs/promises'
+import { readdir, readFile, stat } from 'node:fs/promises'
+import { posix } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { expect, test } from '@playwright/test'
 
@@ -10,8 +11,35 @@ const paths = [
   ['/places/changan/', '长安 / 西安'],
 ] as const
 
+test('publication keeps original map metadata and ships only unique runtime windows', async () => {
+  const original = JSON.parse(await readFile('public/data/provenance.json', 'utf8'))
+  const published = JSON.parse(await readFile('dist/data/provenance.json', 'utf8'))
+  const files = new Map<string, string>()
+  expect(published.epochs).toHaveLength(original.epochs.length)
+  for (const [index, epoch] of published.epochs.entries()) {
+    expect(epoch.id).toBe(original.epochs[index].id)
+    expect(epoch.sourceChunks).toEqual(original.epochs[index].chunks)
+    expect(epoch.chunks.length).toBeGreaterThanOrEqual(epoch.sourceChunks.length)
+    for (const { file, sha256 } of epoch.chunks) {
+      expect(file).toMatch(/\.json$/)
+      files.set(sha256, file)
+    }
+  }
+  const shipped = (await readdir('dist/data/maps', { recursive: true, withFileTypes: true }))
+    .filter((entry) => entry.isFile())
+    .map((entry) => posix.join(entry.parentPath.replaceAll('\\', '/'), entry.name))
+  expect(shipped.sort()).toEqual([...files.values()].map((file) => 'dist/data/maps/' + file).sort())
+  expect(await readdir('dist/assets')).not.toContainEqual(expect.stringMatching(/^qing-.*\.json$/))
+})
+
 test('publication reuses HTML records and no longer distributes duplicate reading JSON', async () => {
   await expect(stat('dist/data/reading')).rejects.toThrow()
+  const topic = await readFile('dist/topics/silk-road/index.html', 'utf8')
+  const body = topic.indexOf('</article>')
+  const data = topic.match(/<script id="reading-topic" type="application\/json">(.*?)<\/script>/s)!
+  expect(body).toBeGreaterThan(0)
+  expect(data.index).toBeGreaterThan(body)
+  expect(JSON.parse(data[1])).not.toHaveProperty('guides')
   for (const [path] of paths.slice(0, 2)) {
     const html = await readFile(`dist${path}index.html`, 'utf8')
     const payload = JSON.parse(
@@ -32,6 +60,7 @@ for (const viewport of [
   test(`light reading, optional atlas, storage and native navigation ${viewport.width}`, async ({
     page,
     baseURL,
+    browserName,
   }, info) => {
     await page.setViewportSize(viewport)
     const errors: string[] = []
@@ -45,7 +74,7 @@ for (const viewport of [
       await page.waitForLoadState('networkidle')
       expect(
         requests.filter((url) =>
-          /geojson|app-entry|maplibre|reading-catalog|reading\/.*json/.test(url),
+          /geojson|\/data\/maps\/|app-entry|maplibre|reading-catalog|reading\/.*json/.test(url),
         ),
       ).toEqual([])
       await expect(page.locator('canvas,.atlas-app')).toHaveCount(0)
@@ -68,7 +97,12 @@ for (const viewport of [
       'aria-pressed',
       'true',
     )
-    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+    // WebKit allows the click to write and only exposes a read permission.
+    await page
+      .context()
+      .grantPermissions(
+        browserName === 'webkit' ? ['clipboard-read'] : ['clipboard-read', 'clipboard-write'],
+      )
     await page.getByRole('button', { name: '分享', exact: true }).click()
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       new URL('/people/li-bai/', baseURL).href,
@@ -101,6 +135,9 @@ for (const viewport of [
     await expect(page.locator('.reader-body h1')).toHaveText('李白')
     await expectRestoredPosition()
     await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
+    // Reloading the map can start a native scroll to the top after first paint.
+    // The next visit must save the same position the reader initially restored.
+    expect(await savedPosition()).toBe(readingPosition)
     await expect(page.locator('.person-biography')).toBeVisible()
     await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
     const event = page.locator('.person-events a').first()
@@ -113,7 +150,13 @@ for (const viewport of [
     await expect(page.locator('.event-detail .reference-list')).toBeVisible()
     await page.goBack()
     await expect(page.locator('.person-detail h2')).toHaveText('李白字 太白')
-    await page.locator('.reader-return').click()
+    const header = page.getByRole('banner')
+    const reader = header.getByRole('link', { name: '打开独立阅读页', exact: true })
+    await expect(reader).toBeHidden()
+    await expect(page.getByText('专注阅读 · 关闭地图', { exact: true })).toHaveCount(0)
+    await header.getByRole('button', { name: '更多操作' }).click()
+    await expect(reader).toHaveAttribute('href', '/people/li-bai/')
+    await reader.click()
     await expect(page.locator('.reader-body h1')).toHaveText('李白')
     await expect(page.locator('canvas,.atlas-app')).toHaveCount(0)
     await expectRestoredPosition()
@@ -129,7 +172,10 @@ test('directory search and night mode remain small native enhancements', async (
   await page.goto('/people/')
   await page.getByLabel('查找本页记录').fill('李白 詩人')
   await expect(page.locator('.reader-body > ul > li:visible')).toHaveCount(1)
+  const more = page.locator('summary[aria-label="更多操作"]')
+  await more.click()
   await page.getByRole('button', { name: '切换日间与夜间模式' }).click()
+  await expect(more).toBeFocused()
   await expect(page.locator('html')).toHaveAttribute('data-color-mode', 'dark')
   await page.locator('.reader-body li:visible a').click()
   await expect(page.locator('.reader-body h1')).toHaveText('李白')
@@ -197,7 +243,9 @@ test('Silk Road maps render on entering the viewport and release their canvases'
   await page.waitForLoadState('networkidle')
   expect(
     requests.filter((url) =>
-      /geojson|maplibre|app-entry|HistoryMap|RouteMap|TopicInlineMap/.test(url),
+      /geojson|\/data\/maps\/|\/images\/terrain\/|maplibre|app-entry|HistoryMap|RouteMap|TopicInlineMap/.test(
+        url,
+      ),
     ),
   ).toEqual([])
   const scripts = new Set(
@@ -239,6 +287,8 @@ test('Silk Road maps render on entering the viewport and release their canvases'
   await expect(overview.locator('.topic-route-map')).toHaveAttribute('data-ready', 'true')
   await overview.locator('.topic-route-visibility').click()
   await expect(page.locator('canvas')).toHaveCount(0)
+  await page.locator('.letter-map').scrollIntoViewIfNeeded()
+  await expect(page.locator('.letter-relief image')).toHaveCount(12)
 })
 
 test('related topic events keep the canvas off until the reader requests it', async ({ page }) => {
@@ -252,7 +302,9 @@ test('related topic events keep the canvas off until the reader requests it', as
   await expect(page.locator('.event-detail h2')).toBeVisible()
   await page.waitForLoadState('networkidle')
   expect(
-    requests.filter((url) => /geojson|maplibre|HistoryMap|RouteMap|TopicInlineMap/.test(url)),
+    requests.filter((url) =>
+      /geojson|\/data\/maps\/|maplibre|HistoryMap|RouteMap|TopicInlineMap/.test(url),
+    ),
   ).toEqual([])
   await expect(page.locator('canvas')).toHaveCount(0)
   await page.goBack()
@@ -285,4 +337,84 @@ test('the workspace loads only the requested topic and can retry without leaving
   await expect(page).toHaveURL(/\/topics\/silk-road\/$/)
   expect(new Set(requests)).toEqual(new Set(['/topics/silk-road/']))
   await expect(page.locator('canvas')).toHaveCount(0)
+})
+
+for (const viewport of [
+  { width: 320, height: 568 },
+  { width: 844, height: 390 },
+]) {
+  test(
+    'compact record contents and share fallback stay reachable at ' + viewport.width,
+    async ({ page }) => {
+      await page.setViewportSize(viewport)
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined })
+      })
+      await page.goto('/people/su-shi/')
+      const menu = page.locator('.reader-contents-menu')
+      const toggle = menu.locator('summary')
+      await expect(toggle).toBeInViewport()
+      await page.getByRole('button', { name: '收藏', exact: true }).click()
+      await expect(page.getByRole('button', { name: '已收藏', exact: true })).toBeVisible()
+      const toolbar = page.locator('.reader-actions')
+      expect((await toolbar.boundingBox())!.height).toBeLessThan(70)
+      await toggle.click()
+      const link = menu.getByRole('link', { name: '相关事件' })
+      await expect(link).toBeInViewport()
+      await link.press('Escape')
+      await expect(toggle).toBeFocused()
+      await toggle.press('Enter')
+      await link.click()
+      await expect(link).toBeHidden()
+      const heading = page.getByRole('heading', { name: '相关事件', exact: true })
+      await expect(heading).toBeInViewport()
+      const bar = (await toolbar.boundingBox())!
+      expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(bar.y + bar.height)
+      const top = await page.evaluate(() => window.scrollY)
+      await page.getByRole('button', { name: '分享', exact: true }).click()
+      const message = page.locator('[data-reader-status]')
+      await expect(message).toContainText('/people/su-shi/')
+      await expect(message).toBeInViewport()
+      expect(await page.evaluate(() => window.scrollY)).toBe(top)
+      await page.keyboard.press('Escape')
+      await expect(message).toBeHidden()
+    },
+  )
+}
+
+test('home requests one catalog and keeps initial map scripts including the worker below 1 MiB', async ({
+  page,
+}, info) => {
+  const requests: string[] = []
+  page.on('request', (r) => requests.push(new URL(r.url()).pathname))
+  await page.goto('/')
+  await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
+  expect(requests.filter((path) => path.includes('reading-catalog-'))).toHaveLength(1)
+  const scripts = [...new Set(requests.filter((path) => path.endsWith('.js')))]
+  expect(scripts.some((path) => path.includes('maplibre-gl-worker'))).toBe(true)
+  const sizes = await Promise.all(
+    scripts.map(async (path) => gzipSync(await readFile('dist' + path)).byteLength),
+  )
+  const bytes = sizes.reduce((sum, size) => sum + size, 0)
+  await info.attach('map-initial-javascript', {
+    body: JSON.stringify({ bytes, scripts }),
+    contentType: 'application/json',
+  })
+  expect(bytes).toBeLessThanOrEqual(1024 * 1024)
+})
+
+test('a failed topic module keeps the static article usable and offers a working reload', async ({
+  page,
+}) => {
+  const module = /\/assets\/topic-entry-.*\.js$/
+  await page.route(module, (route) => route.abort())
+  await page.goto('/topics/silk-road/')
+  await expect(page.locator('.seo-content article')).toContainText('西域都护')
+  const retry = page.locator('[data-atlas-retry]')
+  await expect(retry).toBeInViewport()
+  await page.unroute(module)
+  await retry.click()
+  await expect(page.locator('.topic-introduction h2')).toBeVisible()
+  await expect(retry).toHaveCount(0)
 })

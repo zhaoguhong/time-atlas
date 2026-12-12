@@ -17,6 +17,8 @@ import {
 import { articleImageDetails } from '../data/article-image-details'
 import type { TopicProgress } from '../lib/reading-progress'
 import { articleUrl } from '../lib/article-url'
+import { linksToTracks, trackHrefForTopic } from '../lib/track-links'
+import TrackReadingLinks from './TrackReadingLinks'
 import { activityByTopic, formerActivityHeading } from '../data/article-activities'
 import { porcelainLab } from '../data/history-labs'
 import ArticleActivityFigure from './ArticleActivityFigure'
@@ -309,6 +311,10 @@ export default function TopicPanel({
         scrollTo('topic-film')
         return
       }
+      if (/^#topic-paragraph-\d+$/.test(location.hash)) {
+        scrollTo(location.hash.slice(1))
+        return
+      }
       if (location.hash !== '#topic-activity') return
       if (activity) openActivity(true)
       else if (formerActivityHeading[topic.id]) scrollTo('topic-activity')
@@ -388,12 +394,20 @@ export default function TopicPanel({
             </p>
           ))}
         </div>
+        <TrackReadingLinks
+          label="在地图上接着看"
+          links={linksToTracks('article', topic.id, import.meta.env.BASE_URL).filter(
+            (link) =>
+              !routes.length || link.href !== trackHrefForTopic(topic.id, import.meta.env.BASE_URL),
+          )}
+        />
         <TopicFilmPlayer key={'film-' + topic.id} topicId={topic.id} />
         {routes.length ? (
           <ArticleRouteFigure
             key={topic.id}
             silkRoad={topic.id === 'silk-road'}
             routes={routes}
+            trackHref={trackHrefForTopic(topic.id, import.meta.env.BASE_URL)}
             title={articleRouteLabels[topic.id] ?? '路线与地点总览'}
           />
         ) : null}

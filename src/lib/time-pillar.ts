@@ -79,6 +79,8 @@ export function pillarTicks(bottom: number, top: number, height: number) {
     [1, 2, 2.5, 5, 10].map((n) => Math.ceil(n * power)).find((n) => n >= rough) ?? power * 10
   const ticks: number[] = []
   for (let n = Math.ceil(fromOrdinal(bottom) / step) * step; n <= fromOrdinal(top); n += step) {
+    // At one-year intervals CE 1 already follows BCE 1. Wider grids need an era marker.
+    if (n === 0 && step === 1) continue
     const year = n === 0 ? 1 : n
     if (toOrdinal(year) >= bottom && toOrdinal(year) <= top) ticks.push(year)
   }
@@ -192,26 +194,17 @@ export function layoutPillarWindow(
     const cards: PillarCard[] = []
     const anchor = (e: PillarEntry) =>
       Math.max(0, Math.min(height, ((top - toOrdinal(e.year)) / (top - bottom)) * height))
-    const ranked = candidates
-      .map((event) => ({
-        event,
-        anchorY: anchor(event),
-        minimumDistance: Infinity,
-        baseScore:
-          Number(event.id === selectedId) * 10000 +
-          Number(featured?.has(event.id) ?? false) * 2000 +
-          event.importance * 200 +
-          Number(landmarks.has(event.id)) * 20,
-      }))
-      .sort(
-        ({ event: a }, { event: b }) =>
-          Number(b.id === selectedId) - Number(a.id === selectedId) ||
-          b.importance - a.importance ||
-          Number(landmarks.has(b.id)) - Number(landmarks.has(a.id)) ||
-          Math.abs(a.year - year) - Math.abs(b.year - year) ||
-          a.year - b.year ||
-          a.id.localeCompare(b.id),
-      )
+    const ranked = candidates.map((event) => ({
+      event,
+      anchorY: anchor(event),
+      distance: Math.abs(toOrdinal(event.year) - toOrdinal(year)),
+      minimumDistance: Infinity,
+      baseScore:
+        Number(event.id === selectedId) * 10000 +
+        Number(featured?.has(event.id) ?? false) * 2000 +
+        event.importance * 200 +
+        Number(landmarks.has(event.id)) * 20,
+    }))
     const capacity = Math.max(1, Math.floor((height + gap) / (cardHeight + gap)))
     // Scores only change when a card is accepted. Update the nearest anchor
     // incrementally and keep the existing ranking when a proposal is rejected.
@@ -220,9 +213,7 @@ export function layoutPillarWindow(
         baseScore + (cards.length ? (minimumDistance / height) * 80 : 0)
       ranked.sort(
         (a, b) =>
-          score(b) - score(a) ||
-          Math.abs(a.event.year - year) - Math.abs(b.event.year - year) ||
-          a.event.id.localeCompare(b.event.id),
+          score(b) - score(a) || a.distance - b.distance || a.event.id.localeCompare(b.event.id),
       )
     }
     sortRanked()
@@ -267,9 +258,16 @@ export function layoutPillarWindow(
     const chosen = new Set(cards.map((c) => c.event.id))
     for (const event of candidates) {
       if (chosen.has(event.id)) continue
-      const nearest = [...cards].sort(
-        (a, b) => Math.abs(anchor(event) - a.anchorY) - Math.abs(anchor(event) - b.anchorY),
-      )[0]
+      const y = anchor(event)
+      let nearest: PillarCard | undefined
+      let distance = Infinity
+      for (const card of cards) {
+        const delta = Math.abs(y - card.anchorY)
+        if (delta < distance) {
+          distance = delta
+          nearest = card
+        }
+      }
       nearest?.hidden.push(event)
     }
     result.push(...cards.sort((a, b) => a.y - b.y))

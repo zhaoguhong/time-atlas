@@ -1,0 +1,851 @@
+.track-workspace,
+.track-workspace-missing {
+  --route-paper: #fcfbf6;
+  --route-surface: #fffefa;
+  --route-ink: #293c33;
+  --route-muted: #57695f;
+  --route-line: #dbe0d6;
+  --route-accent: #345e48;
+  --route-soft: color-mix(in srgb, var(--route-accent) 7%, var(--route-paper));
+  min-width: 0;
+  min-height: 0;
+  color: var(--route-ink);
+  background: var(--route-paper);
+}
+.track-workspace[data-track-kind='voyages'] {
+  --route-accent: #22647b;
+}
+.track-workspace[data-track-kind='trade'] {
+  --route-accent: #865226;
+}
+:root[data-color-mode='dark'] .track-workspace {
+  --route-paper: #142427;
+  --route-surface: #1b2c30;
+  --route-ink: #e1e9e0;
+  --route-muted: #b2c0b6;
+  --route-line: #3b504d;
+  --route-accent: #a8d0af;
+}
+:root[data-color-mode='dark'] .track-workspace[data-track-kind='voyages'] {
+  --route-accent: #9cd3de;
+}
+:root[data-color-mode='dark'] .track-workspace[data-track-kind='trade'] {
+  --route-accent: #e8be87;
+}
+.track-workspace :where(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+}
+.track-workspace :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.track-workspace :where(button, a, select, summary):focus-visible {
+  outline: 2px solid var(--route-accent);
+  outline-offset: -2px;
+}
+.track-workspace :where(button, a, select, summary) {
+  touch-action: manipulation;
+}
+.track-workspace :where(button, select) {
+  font: inherit;
+}
+.track-workspace-date-note {
+  margin-top: 8px;
+  color: var(--route-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.track-workspace :where(button, a) {
+  color: inherit;
+  cursor: pointer;
+}
+.track-workspace :where(button) {
+  border: 0;
+  background: transparent;
+}
+.track-workspace button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.track-workspace-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  padding: 8px clamp(14px, 2.4vw, 32px);
+  border-bottom: 1px solid var(--route-line);
+  background: var(--route-surface);
+}
+.track-workspace-back,
+.track-workspace-reading-link,
+.track-workspace-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--route-accent);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.track-workspace-reading-link {
+  margin-inline-start: auto;
+}
+.track-workspace a:hover,
+.track-workspace-explore:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.track-workspace-identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+  border-inline-start: 1px solid var(--route-line);
+  padding-inline-start: 20px;
+}
+.track-workspace-identity > span {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--route-accent);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.track-workspace-identity h1 {
+  margin: 0;
+  color: var(--route-ink);
+  font: 600 clamp(20px, 2vw, 29px)/1.3 var(--serif, serif);
+}
+.track-workspace-navigation,
+.track-workspace-stepper,
+.track-workspace-map-date {
+  display: flex;
+  align-items: center;
+}
+.track-workspace-navigation {
+  min-height: 48px;
+  gap: 12px;
+  padding: 1px clamp(8px, 1.7vw, 24px);
+  border-top: 1px solid var(--route-line);
+  background: var(--route-surface);
+  font-size: 13px;
+}
+.track-workspace-navigation button,
+.track-workspace-station-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 4px;
+}
+.track-workspace-navigation button:enabled:hover,
+.track-workspace-station-bar button:hover {
+  background: var(--route-soft);
+}
+.track-workspace-stepper {
+  gap: 2px;
+}
+.track-workspace-stepper > span {
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.track-workspace-map-date {
+  gap: 5px;
+  margin-inline-start: auto;
+  font-size: 12px;
+  color: var(--route-muted);
+}
+.track-workspace-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 19px clamp(12px, 1.4vw, 22px) 26px;
+  border-inline-start: 1px solid var(--route-line);
+  background: var(--route-paper);
+  scrollbar-gutter: stable;
+}
+.track-workspace-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--route-line);
+}
+.track-workspace-panel-head h2 {
+  color: var(--route-ink);
+  font: 600 22px/1.45 var(--serif, serif);
+}
+.track-workspace-panel-head > span,
+.track-workspace-panel small {
+  color: var(--route-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.track-workspace-regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--route-line);
+}
+.track-workspace-regions button,
+.track-workspace-compare,
+.track-workspace-route-head button,
+.track-workspace-connections button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--route-accent);
+  font-size: 12px;
+}
+.track-workspace-regions button {
+  padding: 5px 8px;
+  border-radius: 5px;
+}
+.track-workspace-regions button[aria-pressed='true'],
+.track-workspace-regions button:hover {
+  background: var(--route-soft);
+  box-shadow: inset 0 -2px 0 var(--route-accent);
+}
+.track-workspace-pickers {
+  display: grid;
+  padding: 8px 0;
+  gap: 2px;
+}
+.track-workspace-picker,
+.track-workspace-year {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--route-muted);
+  font-size: 12px;
+}
+.track-workspace-picker > span,
+.track-workspace-year > span {
+  flex: none;
+}
+.track-workspace-picker select,
+.track-workspace-year select {
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 5px;
+  border: 1px solid var(--route-line);
+  color: var(--route-ink);
+  background: var(--route-surface);
+  font: inherit;
+  cursor: pointer;
+}
+.track-workspace-picker select {
+  flex: 1;
+  width: 0;
+  padding: 4px;
+}
+.track-workspace-compare {
+  justify-self: end;
+}
+.track-workspace-comparison {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 4px 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.track-workspace-comparison caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 0 0 8px;
+}
+.track-workspace-comparison button {
+  display: block;
+  margin: 2px 0;
+  min-height: 36px;
+  text-align: start;
+  color: var(--track-accent, var(--green));
+  text-decoration: underline;
+}
+.track-workspace-scope {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 8px;
+}
+.track-workspace-comparison :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+  padding: 7px 5px;
+  border-bottom: 1px solid var(--route-line);
+  overflow-wrap: anywhere;
+}
+.track-workspace-comparison th:first-child {
+  width: 15%;
+  font-weight: 500;
+}
+.track-workspace-comparison thead {
+  background: var(--route-soft);
+}
+.track-workspace-comparison i {
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.track-workspace-routes li {
+  border-bottom: 1px solid var(--route-line);
+}
+.track-workspace-routes button,
+.track-workspace-stops button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 4px;
+  text-align: start;
+}
+.track-workspace-routes button:hover,
+.track-workspace-stops button:hover,
+.track-workspace-stops button[aria-current] {
+  background: var(--route-soft);
+}
+.track-workspace-routes button > i,
+.track-workspace-route-head i {
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  flex: none;
+}
+.track-workspace-routes button > span,
+.track-workspace-stops button > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.track-workspace-routes button > span > span {
+  color: var(--route-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.track-workspace-routes strong,
+.track-workspace-stops strong {
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+.track-workspace-route-head {
+  padding: 10px 0 4px;
+}
+.track-workspace-route-head h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font: 600 17px/1.5 var(--serif, serif);
+}
+.track-workspace-route-head i {
+  align-self: flex-start;
+  margin-top: 11px;
+}
+.track-workspace-panel .track-detail-stop {
+  margin: 8px 0;
+  padding: 12px 14px 0;
+  border: 1px solid var(--route-line);
+  border-inline-start: 3px solid var(--route-accent);
+  border-radius: 4px;
+  background: var(--route-surface);
+}
+.track-detail-stop > p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--route-accent);
+  font-size: 12px;
+}
+.track-detail-stop :is(h2, h3) {
+  font: 600 21px/1.5 var(--serif, serif);
+  margin: 3px 0 7px;
+}
+.track-workspace-prose,
+.track-workspace-sources > p {
+  font-size: 14px;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+.track-workspace-connections {
+  display: grid;
+  margin-top: 8px;
+  font-size: 12px;
+}
+.track-workspace-connections button,
+.track-workspace-explore {
+  justify-content: flex-start;
+}
+.track-workspace-panel details > summary {
+  display: list-item;
+  padding: 12px 0;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--route-accent);
+  font-size: 13px;
+}
+.track-workspace-station-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+}
+.track-workspace-station-bar .track-workspace-list-toggle {
+  display: none;
+}
+.track-workspace-year {
+  margin-block: 4px;
+}
+.track-workspace-year select {
+  padding-inline: 8px;
+}
+.track-workspace-stops li {
+  border-top: 1px solid var(--route-line);
+}
+.track-workspace-stop-number {
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  height: 25px;
+  border: 1px solid var(--route-line);
+  border-radius: 50%;
+  font-size: 11px;
+  color: var(--route-accent);
+  font-variant-numeric: tabular-nums;
+}
+.track-workspace-stop-number:empty {
+  min-width: 7px;
+  height: 7px;
+  margin: 0 9px;
+  background: var(--route-accent);
+  border: 0;
+}
+.track-workspace-stops [aria-current] .track-workspace-stop-number {
+  background: var(--route-accent);
+  color: var(--route-surface);
+}
+.track-workspace-sources {
+  border-top: 1px solid var(--route-line);
+}
+.track-workspace .reference-list {
+  margin: 6px 0 12px;
+}
+.track-workspace-missing {
+  padding: 30px;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .track-workspace-heading {
+    gap: 6px;
+    padding: 2px 8px;
+  }
+  .track-workspace-back {
+    min-width: 44px;
+  }
+  .track-workspace-back > span {
+    display: none;
+  }
+  .track-workspace-identity {
+    padding-inline-start: 8px;
+  }
+  .track-workspace-identity > span {
+    font-size: 10px;
+  }
+  .track-workspace-identity h1 {
+    font-size: 20px;
+  }
+  .track-workspace-reading-link {
+    font-size: 12px;
+  }
+  .track-workspace-panel {
+    border-inline-start: 0;
+    border-top: 1px solid var(--route-line);
+    padding: 10px 14px 24px;
+  }
+  .track-workspace-panel-head {
+    padding-bottom: 5px;
+  }
+  .track-workspace-panel-head h2 {
+    font-size: 19px;
+  }
+  .track-workspace-station-bar .track-workspace-list-toggle {
+    display: inline-flex;
+    font-size: 13px;
+  }
+  .track-workspace-stops[data-list-open='false'] {
+    display: none;
+  }
+  .track-workspace-navigation {
+    gap: 4px;
+    min-height: 44px;
+  }
+  .track-workspace-stepper {
+    margin: auto;
+  }
+  .track-workspace-map-date {
+    margin: 0;
+  }
+  .track-workspace-year {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .track-workspace-heading {
+    padding-block: 0;
+  }
+  .track-workspace-identity {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+  .track-workspace-identity h1 {
+    font-size: 18px;
+  }
+  .track-workspace-panel {
+    padding: 8px 12px 20px;
+  }
+}
+.track-workspace-map-key {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid var(--route-line);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--route-surface) 93%, transparent);
+  color: var(--route-ink);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.track-workspace-map-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.track-workspace-map-key i {
+  display: inline-block;
+  flex: none;
+}
+.track-key-stop,
+.track-key-hub {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--route-accent);
+}
+.track-key-stop {
+  border-radius: 50%;
+  background: var(--route-accent);
+}
+.track-key-line,
+.track-key-return {
+  width: 14px;
+  border-top: 2px solid var(--route-accent);
+}
+.track-key-return {
+  border-top-style: dashed;
+}
+.track-workspace-navigation {
+  grid-row: 2;
+  grid-column: 1;
+}
+
+.track-workspace-legend {
+  position: relative;
+  margin-inline-start: auto;
+  color: var(--route-accent);
+}
+.track-workspace-legend summary {
+  display: list-item;
+  padding: 13px 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.track-workspace-navigation .track-workspace-map-date {
+  margin-inline-start: 0;
+}
+.track-workspace-connections small {
+  display: block;
+  text-align: start;
+}
+@media (max-width: 360px) {
+  .track-workspace-navigation {
+    padding-inline: 4px;
+    gap: 0;
+  }
+  .track-workspace-navigation .track-workspace-map-date > svg {
+    display: none;
+  }
+}
+.track-workspace-navigation button.track-workspace-map-date {
+  font-size: 12px;
+  padding-inline: 7px;
+  border-inline-start: 1px solid var(--route-line);
+  border-radius: 0;
+}
+.track-workspace-navigation button.track-workspace-map-date[aria-pressed='true'] {
+  color: var(--route-accent);
+}
+.track-workspace-routes li[data-detachment='true'] {
+  margin-inline-start: 17px;
+  border-inline-start: 2px solid var(--route-line);
+  padding-inline-start: 5px;
+}
+.track-workspace-links button {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 0;
+  text-align: start;
+  color: var(--route-accent);
+  font-size: 13px;
+}
+.track-workspace-links button > span {
+  font-size: 11px;
+  flex: none;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .track-workspace-panel[data-stop-selected='true'] {
+    display: flex;
+    flex-direction: column;
+  }
+  .track-workspace-panel[data-stop-selected='true'] > * {
+    flex: none;
+  }
+  .track-workspace-panel[data-stop-selected='true'] .track-detail-stop {
+    order: -1;
+    margin-top: 0;
+  }
+}
+
+.atlas-app[data-track-detail] {
+  --map-timeline-height: 0px;
+}
+.atlas-app[data-track-detail] .map-stage {
+  order: 1;
+}
+.track-workspace-navigation {
+  flex: none;
+  order: 2;
+}
+.atlas-app[data-track-detail] .story-panel .panel-scroll {
+  padding: 0;
+}
+.track-expand-reader {
+  position: absolute;
+  inset: auto 12px 60px auto;
+  z-index: 6;
+  min-height: 44px;
+  padding-inline: 12px;
+  background: var(--paper);
+  color: var(--green);
+}
+.atlas-app[data-track-detail][data-focus-mode='true'] .track-workspace-heading {
+  padding-inline-start: 64px;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .atlas-app[data-track-detail][data-mobile-view='split'] {
+    --sheet-height: calc(var(--sheet-space) * 0.46);
+  }
+}
+
+.track-station-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.track-workspace-panel .reader-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--route-muted);
+  border-radius: 5px;
+}
+.track-workspace-panel .reader-toggle:hover {
+  background: var(--route-soft);
+}
+.track-workspace-panel-head:has(.reader-toggle) > span {
+  margin-inline-start: auto;
+}
+.track-workspace-panel > .track-detail-stop:first-child {
+  margin-top: 0;
+}
+.track-detail-stop .track-station-context {
+  margin: 0 0 6px;
+  color: var(--route-muted);
+}
+
+.track-workspace-navigation {
+  position: relative;
+  z-index: 5;
+  container-type: inline-size;
+}
+.track-workspace-legend[open] summary {
+  font-weight: 700;
+}
+.track-workspace-map-key {
+  display: grid;
+  padding: 12px 14px;
+  gap: 7px;
+  background: var(--route-surface);
+  box-shadow: 0 4px 18px #18282326;
+  font-size: 13px;
+}
+.track-workspace-stepper strong {
+  font-size: 13px;
+  color: var(--route-accent);
+  white-space: nowrap;
+}
+.track-workspace-legend summary {
+  min-width: 44px;
+  white-space: nowrap;
+}
+.track-workspace-stepper .track-pause {
+  color: var(--route-accent);
+}
+.track-workspace-stepper .track-pause svg {
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--route-soft);
+}
+.track-workspace-navigation[data-playing='true'] .track-pause svg {
+  color: var(--route-surface);
+  background: var(--route-accent);
+}
+.track-playback {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0 14px;
+  padding-block: 5px;
+  color: var(--route-muted);
+  font-size: 13px;
+}
+.track-playback button {
+  min-height: 44px;
+  background: var(--route-accent);
+  color: var(--route-surface);
+  padding: 8px 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.track-playback span {
+  flex: 1;
+  min-width: 78px;
+}
+.track-playback small {
+  flex-basis: 100%;
+  line-height: 1.6;
+  font-size: 12px;
+}
+.track-playback select {
+  background: var(--route-surface);
+  color: var(--route-ink);
+  border: 1px solid var(--route-line);
+  border-radius: 6px;
+  min-height: 44px;
+  padding-inline: 6px;
+}
+.track-compare-tools {
+  margin-block: 10px 14px;
+  color: var(--route-ink);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.track-compare-tools [role='group'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 8px;
+}
+.track-compare-tools button {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 13px;
+  padding: 5px 9px;
+  color: var(--route-accent);
+  border-radius: 5px;
+}
+.track-compare-tools button:hover {
+  background: var(--route-soft);
+}
+.track-compare-tools button[aria-pressed='true'] {
+  background: var(--route-accent);
+  color: var(--route-surface);
+}
+@container (max-width:445px) {
+  .track-fit {
+    padding: 0;
+  }
+  .track-workspace-stepper {
+    gap: 0;
+  }
+  .track-workspace-stepper:has(strong) {
+    gap: 8px;
+  }
+  .track-workspace-stepper button {
+    padding-inline: 1px;
+  }
+  .track-workspace-stepper > span {
+    font-size: 12px;
+    min-width: 38px;
+    white-space: nowrap;
+  }
+  .track-workspace-map-date {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .track-workspace-navigation .track-workspace-map-date svg {
+    display: none;
+  }
+}
+@container (max-width:370px) {
+  .track-fit span {
+    display: none;
+  }
+  .track-workspace-stepper button {
+    min-width: 40px;
+  }
+  .track-workspace-map-date {
+    padding-inline: 2px !important;
+  }
+}
+@container (max-width:330px) {
+  .track-workspace-stepper button {
+    min-width: 36px;
+  }
+  .track-workspace-stepper:has(strong) span {
+    display: none;
+  }
+  .track-workspace-stepper .track-pause svg {
+    padding: 6px;
+  }
+  .track-workspace-navigation .track-workspace-map-date {
+    font-size: 11px;
+  }
+}

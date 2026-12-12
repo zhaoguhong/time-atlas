@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import {
   letterCollection,
   letterContext,
@@ -18,24 +18,47 @@ function northing(lat: number) {
 }
 const middle = northing(38.3)
 function Relief() {
+  const svg = useRef<SVGSVGElement>(null)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true)
+      return
+    }
+    // SVG images do not support native lazy loading. Keep the pins and the
+    // layout in place, and only fetch the tiles as the figure approaches.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '300px' },
+    )
+    observer.observe(svg.current!)
+    return () => observer.disconnect()
+  }, [])
   return (
     <svg
+      ref={svg}
       className="letter-relief"
       aria-hidden="true"
       viewBox={[west, middle - mapWidth / 2, mapWidth, mapWidth].join(' ')}
     >
-      {[10, 11, 12, 13].flatMap((x) =>
-        [5, 6, 7].map((y) => (
-          <image
-            key={x + '/' + y}
-            href={import.meta.env.BASE_URL + 'images/terrain/4/' + x + '/' + y + '.webp'}
-            x={x * tileSize}
-            y={y * tileSize}
-            width={tileSize + 0.25}
-            height={tileSize + 0.25}
-          />
-        )),
-      )}
+      {visible &&
+        [10, 11, 12, 13].flatMap((x) =>
+          [5, 6, 7].map((y) => (
+            <image
+              key={x + '/' + y}
+              href={import.meta.env.BASE_URL + 'images/terrain/4/' + x + '/' + y + '.webp'}
+              x={x * tileSize}
+              y={y * tileSize}
+              width={tileSize + 0.25}
+              height={tileSize + 0.25}
+            />
+          )),
+        )}
     </svg>
   )
 }

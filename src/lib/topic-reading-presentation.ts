@@ -26,7 +26,7 @@ const indexOnly: Record<string, readonly string[]> = {
 
 export const articleRouteLabels: Record<string, string> = {
   'silk-road': '丝路与远行路线图',
-  'age-of-exploration': '大航海的三条航线图',
+  'age-of-exploration': '大航海航线图',
   'buddhist-texts-and-networks': '玄奘与鉴真的行旅图',
 }
 

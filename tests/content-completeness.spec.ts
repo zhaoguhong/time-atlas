@@ -90,10 +90,10 @@ for (const [width, height] of [
     await page.goto('/#visual=map&year=1613&person=xuxiake')
     await reading(page)
     await expect(page.locator('.person-hero h2')).toContainText('徐霞客')
-    await expect(page.locator('.person-record-status')).toContainText('10 条行迹记录')
+    await expect(page.locator('.person-record-status')).toContainText('16 条行迹记录')
     await page.getByRole('button', { name: '在地图上看人物经历', exact: true }).click()
     await reading(page)
-    await expect(page.locator('.journey-node-list button')).toHaveCount(10)
+    await expect(page.locator('.journey-node-list button')).toHaveCount(16)
     await page.locator('.journey-node-list button').filter({ hasText: '登太室山' }).click()
     await expect(page.locator('.journey-active-card h4')).toHaveText('登太室山')
     await expect(page.locator('.journey-active-card .journey-location')).toContainText('1623')
@@ -105,7 +105,7 @@ for (const [width, height] of [
       'href',
       /徐霞客|%E5%BE%90/,
     )
-    await expect(page).toHaveURL(recordPath('people', 'xuxiake'))
+    await expect(page).toHaveURL(/\/#/)
     await expectExploration(page, { journey: 'xuxiake', point: 'xuxiake-hengshan' })
     await expect(page.locator('.map-canvas')).toHaveAttribute('data-map-year', '1633')
     await page.locator('.journey-active-card').scrollIntoViewIfNeeded()

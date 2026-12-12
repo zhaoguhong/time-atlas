@@ -31,6 +31,8 @@
   --line: #34484b;
   --night-raised: #21363b;
   --night-soft: #283f40;
+  --soft: var(--night-soft);
+  --warm-ink: #eac595;
   --map-attribution-bg: #17272df5;
   --map-attribution-ink: #c8ddbd;
   color: var(--ink);
@@ -102,7 +104,7 @@
   :is(.event-card-meta, .event-card-bottom, .event-detail-meta, .polity-facts, .tour-card-action) {
   color: #bbcec1;
 }
-:root[data-color-mode='dark'] .atlas-app .category-badge {
+:root[data-color-mode='dark'] .atlas-app .category-badge > span {
   filter: brightness(1.5) saturate(0.8);
 }
 :root[data-color-mode='dark'] .atlas-app .tour-card-art {
@@ -117,10 +119,8 @@
   :is(
     .topbar,
     .story-panel,
-    .period-sidebar,
     .timeline,
     .panel-footer,
-    .map-title,
     .info-dialog,
     .display-mode-dialog,
     .search-results,
@@ -144,7 +144,6 @@
     .place-directory > button,
     .archive-event-list > button,
     .period-brief,
-    .period-intro,
     .event-scope,
     .people-scope-note,
     .focus-info,
@@ -225,8 +224,6 @@
     .event-heading-meta,
     .detail-meta,
     .person-meta,
-    .map-context-date,
-    .map-context-scope,
     .reading-progress,
     .timeline-context-action,
     .source-attribution,
@@ -240,8 +237,6 @@
   :is(
     .icon-button:hover,
     .icon-button.active,
-    .period-button:hover,
-    .period-button.selected,
     .category-filters button.active,
     .event-scope button.active,
     .chapter-read[aria-pressed='true'],
@@ -253,7 +248,6 @@
     .rail-label.selected,
     .named-event.selected,
     .people-depth-filter button[aria-pressed='true'],
-    .mobile-workspace [aria-pressed='true'],
     .place-people button,
     .comparison-years button,
     .journey-step-controls button
@@ -337,7 +331,15 @@
 }
 :root[data-color-mode='dark']
   .atlas-app
-  :is(.pillar-primary, .display-mode-primary, .play-button, .tour-next) {
+  :is(
+    .pillar-primary,
+    .display-mode-primary,
+    .play-button,
+    .tour-next,
+    .journey-compact-play,
+    .journey-start button:first-child,
+    .journey-time-controls button[aria-pressed='true']
+  ) {
   background: #45664c;
   color: #f1f3e5;
 }
@@ -394,4 +396,29 @@
 }
 :root[data-color-mode='dark'] .atlas-app .pillar-settings span {
   color: inherit;
+}
+
+:root[data-color-mode='dark'] .atlas-app .journey-marker:not(.journey-overview-marker) {
+  color: var(--ink);
+  background: #20323a;
+  border-color: #8d90aa;
+}
+:root[data-color-mode='dark'] .atlas-app .journey-marker.selected {
+  background: #3b3327;
+  border-color: var(--warm-ink);
+}
+:root[data-color-mode='dark'] .atlas-app .journey-marker .journey-node-label > span {
+  color: var(--muted);
+}
+:root[data-color-mode='dark']
+  .atlas-app
+  .history-track-point[data-shared='true']:not([aria-pressed='true']) {
+  background: #f9f4df;
+  color: #283c34;
+}
+:root[data-color-mode='dark']
+  .atlas-app
+  :is(.track-playback button, .track-compare-tools button[aria-pressed='true']) {
+  color: var(--route-surface);
+  background: var(--route-accent);
 }

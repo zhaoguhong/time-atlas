@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
+import { packTerritories } from './map-windows.mjs'
 import {
   decodePack,
   encodePack,
@@ -100,4 +101,28 @@ test('refuses to restore through a symlink', async (t) => {
   await fs.symlink(path.join(root, 'elsewhere'), path.join(root, '.cache'), 'junction')
   await assert.rejects(prepareMaps(root), /Symlink/)
   assert.deepEqual(await fs.readdir(path.join(root, 'elsewhere')), [])
+})
+
+test('the runtime format only shares exact rings and rejects any coordinate precision loss', () => {
+  const ring = [
+    [-180, 1],
+    [179.9999, 0],
+    [1, -2],
+    [-180, 1],
+  ]
+  const pack = (...rings) =>
+    packTerritories(
+      rings.map((points, id) => ({
+        properties: { id },
+        geometry: { type: 'Polygon', coordinates: [points] },
+      })),
+    )
+  const data = JSON.parse(pack(ring, ring, [...ring].reverse()))
+  assert.equal(data.rings.length, 2)
+  assert.deepEqual(
+    data.records.map(([, shape]) => shape),
+    [[0], [0], [1]],
+  )
+  assert.throws(() => pack([[1.00001, 2]]), /not exactly representable/)
+  assert.throws(() => pack([[1, 2, 3]]), /longitude and latitude/)
 })

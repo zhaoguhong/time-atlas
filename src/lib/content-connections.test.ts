@@ -10,6 +10,29 @@ import { eventAtPlace, filterExploration, placeById } from './exploration'
 import { relatedReading } from './time-pillar'
 
 describe('curated reading connections', () => {
+  it('retains the roles, dates and locations of the reviewed historical records', () => {
+    expect(eventById.get('early-plus-wen-remove-punishment')?.people).toEqual(
+      expect.arrayContaining(['early-plus-person-chunyu-yi', 'early-plus-person-tiying']),
+    )
+    expect(eventById.get('xuanwu')?.peopleNotes?.q1285831).toContain('秦叔宝')
+    expect(eventById.get('dayan-calendar')?.peopleNotes?.q710705).toContain('去世')
+    expect(eventById.get('vietnam-war')?.dateNote).toContain('1954')
+    expect(eventById.get('world-hunminjeongeum')?.peopleNotes?.['region-person-sejong']).toContain(
+      '集贤殿',
+    )
+    for (const [city, event] of [
+      ['dali', 'mongols-enter-dali'],
+      ['ningbo', 'mingzhou-seat-sanjiangkou'],
+      ['quito', 'quito-colonial-city'],
+      ['lahore', 'lahore-shalamar-gardens'],
+      ['dongsha', 'south-china-sea-names'],
+      ['huangyan', 'south-china-sea-names'],
+      ['diaoyu', 'chen-kan-ryukyu-voyage'],
+    ]) {
+      expect(eventAtPlace(eventById.get(event)!, placeById.get(city)!)).toBe(true)
+    }
+  })
+
   it('links authors and translators to their works without confusing the two Lu Xuns', () => {
     for (const [eventId, personId] of [
       ['category-kumarajiva', 'q335293'],

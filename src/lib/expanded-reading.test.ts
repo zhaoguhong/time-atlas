@@ -63,7 +63,7 @@ describe('detailed historical and twentieth-century reading', () => {
       const journey = journeys.find((record) => record.personId === author.id)
       if (eventId === 'world-darwin') {
         expect(journey?.nodes[0]).toMatchObject({ year: 1831, kind: '出行' })
-        expect(journey?.nodes.at(-1)?.year).toBe(1835)
+        expect(journey?.nodes.at(-1)).toMatchObject({ year: 1836, id: 'darwin-beagle-falmouth' })
         expect(journey?.nodes.every((node) => node.year < event.year)).toBe(true)
       } else {
         expect(journey, name).toBeUndefined()

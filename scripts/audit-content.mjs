@@ -2,7 +2,7 @@ import { createServer } from 'vite'
 import { writeFile, readFile, mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
-import { snapshotWarnings } from './source-review.mjs'
+import { failedSourceSummary, snapshotWarnings } from './source-review.mjs'
 const args = new Set(process.argv.slice(2))
 for (const arg of args)
   assert(['--metadata-only', '--check'].includes(arg), `Unknown option: ${arg}`)
@@ -45,7 +45,13 @@ try {
   const { dynasties } = await server.ssrLoadModule('/src/data/dynasties.ts')
   const { worldPolities } = await server.ssrLoadModule('/src/data/world-polities.ts')
   const { journeys } = await server.ssrLoadModule('/src/data/journeys.ts')
+  const { silkNetworkRoutes } = await server.ssrLoadModule('/src/data/silk-network.ts')
+  const { teaHorseRoutes, manilaGalleonRoutes } = await server.ssrLoadModule(
+    '/src/data/tea-and-galleon-routes.ts',
+  )
+  const { canalNetworkRoutes } = await server.ssrLoadModule('/src/data/canal-network.ts')
   const { topicRoutes, topicRouteById } = await server.ssrLoadModule('/src/data/topic-routes.ts')
+  const { zhengRecordedPorts } = await server.ssrLoadModule('/src/data/zheng-he-ports.ts')
   const { periods } = await server.ssrLoadModule('/src/data/periods.ts')
   const { topicTours: tours } = await server.ssrLoadModule('/src/data/topics.ts')
   const { readingArticles, articleGuides } = await server.ssrLoadModule('/src/data/articles.ts')
@@ -187,10 +193,21 @@ try {
     assert(polity.mapNames.length && polity.sections?.length >= 1, polity.id)
     validateSources(polity)
   }
-  assert.equal(new Set(topicRoutes.map((route) => route.id)).size, topicRoutes.length)
-  for (const route of topicRoutes) {
+  const sourcedRoutes = [
+    ...topicRoutes,
+    ...zhengRecordedPorts,
+    ...silkNetworkRoutes,
+    ...canalNetworkRoutes,
+    ...teaHorseRoutes,
+    ...manilaGalleonRoutes,
+  ]
+  assert.equal(new Set(sourcedRoutes.map((route) => route.id)).size, sourcedRoutes.length)
+  for (const route of sourcedRoutes) {
     validateSources(route)
-    assert(route.name && route.period && route.note && route.stops.length > 1, route.id)
+    assert(
+      route.name && route.period && route.note && route.stops.length >= (route.portsOnly ? 1 : 2),
+      route.id,
+    )
     assert.equal(new Set(route.stops.map((stop) => stop.id)).size, route.stops.length)
     for (const stop of route.stops) {
       validateSources(stop)
@@ -657,6 +674,7 @@ try {
       references: source.references,
     })
   }
+  const sourceGaps = failedSourceSummary(sourceRecords, referenceCounts)
   if (!checkOnly) {
     await mkdir('data/research', { recursive: true })
     await writeFile(
@@ -764,6 +782,7 @@ try {
           })),
           sources: sourceRecords,
           snapshotReviewQueue,
+          sourceGaps,
           claimReviews,
           editorialGaps: personRecords.filter((person) =>
             ['no-linked-events', 'one-linked-event'].includes(person.coverage),
@@ -802,6 +821,7 @@ try {
     events: {
       total: events.length,
       world: events.filter((event) => eventRegion(event) !== 'china').length,
+      withoutLinkedPeople: events.filter((event) => event.people.length === 0).length,
       byRegion: Object.fromEntries(
         Object.keys(historyRegions).map((region) => [
           region,
@@ -931,6 +951,7 @@ try {
       unavailable: sourceRecords.filter((source) => source.status === 'recorded-cache-unavailable')
         .length,
       failed: sourceRecords.filter((source) => source.status === 'request-failed').length,
+      recordsWithSoleSourceFailed: sourceGaps.soleSourceRecords,
       detailedAudit: 'data/research/content-audit.json',
     },
     importUnresolved: snapshot.unresolved.map((name) => ({
@@ -954,6 +975,7 @@ try {
   console.log(
     `Source snapshots: ${report.sourceRetention.retained} verified, ${report.sourceRetention.unavailable} unavailable locally, ${report.sourceRetention.failed} recorded request failures; ${missingSnapshots} snapshot files not checked.`,
   )
+  console.log(`Sole-source records affected by failed requests: ${sourceGaps.soleSourceRecords}.`)
   console.log(
     'Snapshot review queue: ' +
       snapshotReviewQueue.length +

@@ -157,7 +157,7 @@
 .route-marker::after {
   content: '';
   position: absolute;
-  inset: -9px;
+  inset: calc(-1 * var(--route-hit-slop, 9px));
   border-radius: 50%;
 }
 .route-marker-overview {
@@ -496,6 +496,14 @@
   justify-content: space-between;
   gap: 4px 14px;
   padding: 0 16px 6px;
+}
+.topic-track-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green);
+  font-size: 13px;
+  text-underline-offset: 3px;
 }
 .topic-route-visibility {
   display: flex;

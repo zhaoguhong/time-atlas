@@ -8,6 +8,13 @@ import { bookUrl } from './sources'
 import { eventNarratives } from './event-narratives'
 
 const eventAliases: Record<string, string[]> = {
+  'modern-first-world-war': ['一战', 'WWI', 'WW1'],
+  'modern-second-world-war': ['二战', '第二次世界大战', 'WWII', 'WW2'],
+  'modern-oil-crisis': ['石油危机', '第一次石油危机', '1973年石油危机'],
+  'modern-great-depression': ['经济大危机', '世界经济危机'],
+  'exp-em-maastricht': ['马约', '欧盟', '欧洲联盟条约'],
+  'modern-treaties-rome': ['欧洲经济共同体'],
+  'region-asean': ['东南亚国家联盟', 'ASEAN'],
   'opium-war': ['第一次鸦片战争', '中英鸦片战争'],
   'second-opium': ['第二次鸦片战争', '英法联军之役'],
   'sino-japanese': ['甲午中日战争', '中日甲午战争', '日清战争'],
@@ -272,7 +279,6 @@ export function enrichEventReading(events: HistoryEvent[]): HistoryEvent[] {
     const source = primaryReferences[event.id]
     return {
       ...event,
-      aliases: eventAliases[event.id] ?? event.aliases,
       sources: source
         ? [{ title: `《${source[0]}》卷${source[1]}`, url: bookUrl(...source) }, ...event.sources]
         : event.sources,
@@ -289,6 +295,8 @@ export function enrichEventReading(events: HistoryEvent[]): HistoryEvent[] {
 
 /** Apply after regional collections are combined so world and modern articles participate. */
 export function enrichEventNarrative(event: HistoryEvent): HistoryEvent {
+  const aliases = eventAliases[event.id]
+  if (aliases) event = { ...event, aliases: [...new Set([...(event.aliases ?? []), ...aliases])] }
   const article = eventNarratives[event.id]
   return article
     ? {

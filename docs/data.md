@@ -66,6 +66,8 @@ Cliopatria 的 CC BY 4.0 署名、来源、许可链接及修改说明必须保�
 
 `src/lib/event-categories.test.ts` 检查映射 ID、重复项、跨类别筛选和目录一致性；不把这些检查当作史料核验。
 
+轨迹目录使用 `src/lib/track-atlas.ts` 编排合集，并从现有年谱提取人物活动地点。新增子路线时在 `src/lib/track-links.ts` 登记公开入口。有据可查的延伸阅读使用该文件的 `trackConnections` 维护，关系可以定位到合集、子路线或具体记录。构建会检查双方的稳定 ID。运行数据准备时，`prepare-reading.mjs` 生成轨迹所需的人名索引以及 `track-search.json`。全站搜索只读取合集和子路线的名称、检索词与稳定标识。站点图形仍按需加载。`track-previews.mjs` 将自然地理底图和收录坐标绘成目录小图。人物站点和可用于地图的年份来自原始年谱。航行及返航起点维护在 `src/data/topic-routes.ts`，分遣路线通过 `parentRouteId` 关联主航次。郑和第二至第六次采用 `zheng-he-ports.ts` 的到访记录，次序待考的港口用 `portsOnly` 禁止连线与编号。站点的简短日期和日期说明分别维护，约略年份在原年谱中显式标记。丝路专题保留文中讨论的路线，轨迹合集另外从 `src/data/silk-network.ts` 读取跨区域路段、各自适用时期与逐站出处。大运河从 `src/data/canal-network.ts` 读取隋唐通济渠、元代通惠河和明清漕运的代表站点。茶马古道收录清代川藏、滇藏与昌都至拉萨的代表路段，共同集散地复用坐标，设驿、建桥及设府以后的路段分别标注适用年代。茶路和马尼拉大帆船的东西航线维护在 `src/data/tea-and-galleon-routes.ts`。大帆船记录的是长期贸易航向，海上转向用绘图坐标表示。商路可从共同节点切换阅读路段，面板标明活动时期是否重合。
+
 ### 年谱与早期史的具体约束
 
 苏轼年谱参考[平顶山学院年谱](https://fns.pdsu.edu.cn/info/1062/1655.htm)，康熙参考[故宫生平与年表](https://www.dpm.org.cn/court/lineage/226256.html)，诸葛亮参考[《三国志》卷 35](https://zh.wikisource.org/wiki/三國志/卷35)。徐霞客按《徐霞客游记》各篇亲历记载整理，节点保留原历日期；跨篇延续的年份同时引用前篇纪年，不按现代月日直接换算。详细出处仍以每条记录为准。
@@ -86,9 +88,11 @@ Cliopatria 的 CC BY 4.0 署名、来源、许可链接及修改说明必须保�
 `npm run data:prepare` 用 Node.js 内置 Brotli 离线恢复并校验数据。`npm test` 和 `npm run data:check` 自动执行完整准备。`npm run dev` 和 `npm run build` 只还原网站用到的地图切片和自然地理图层。直接执行 `vite` 或 `vitest` 前须自行准备。
 
 - 完整时期归档还原到 `.cache/map-archives/`，用于审校与测试，不进入网站。
-- 浏览器切片还原到 `public/data/maps/`，自然地理图层还原到 `public/data/`。这些派生文件不入库，构建时纳入网站。
+- 原始二十年切片还原到 `public/data/maps/<分期>/*.geojson`，自然地理图层还原到 `public/data/`。这些派生文件不入库。
 - 已有正确文件不重写；缺失或损坏的派生文件从包恢复，压缩包本身损坏则报错。
-- 浏览器按需请求普通 GeoJSON 切片，使用有界缓存，不解压整包，也不依赖托管服务的 Brotli 支持。
+- [地图切片生成脚本](../scripts/map-windows.mjs)把超过 2 MiB 的二十年切片拆成五年窗口，其他切片保留原时间范围。每个窗口按原顺序保留与之相交的要素。相同的坐标环在窗口内只保存一次，编码结果完全相同的窗口共用文件。每个窗口都用[浏览器解码器](../src/lib/territory-codec.ts)还原后与原始要素逐项比对。
+- 运行文件使用 JSON。每个 `records` 条目依次保存原属性和环索引，Polygon 用一层数组，MultiPolygon 再按多边形分组。`rings` 使用 encoded polyline 编码，每个环从原点开始，按经度、纬度顺序记录差值。坐标乘以 10000 转为整数，除回去必须与原值严格相等，否则停止构建。
+- 发布时只复制清单列出的运行文件和自然地理图层。线上 `data/provenance.json` 的 `epochs[].chunks` 列出运行窗口及其 SHA-256，文件路径相对于 `data/maps/`。`sourceChunks` 保留原二十年切片的文件名、年代和哈希。核验原始 GeoJSON 时，用 `npm run data:prepare` 在本地还原，旧的 `data/maps/<分期>/*.geojson` 地址不再随站点发布。
 
 不要只修改还原后的 GeoJSON，下次准备数据会按包内容恢复。修改地图处理方式时，应重建并提交包、来源锁及对应清单。
 
@@ -138,11 +142,13 @@ npm run data:audit:ci
 
 `continuity-content.ts` 维护重点人物生涯与历史过程的补充节点、人物档案、角色说明及连续阅读专题；它的事件对读经 `content-connections.ts` 汇入，专题经 `topics.ts` 汇入，均复用稳定 ID。著述阶段与有争议的作品系年保留说明，事件关联不自动生成个人年谱。
 
+补充中国史与世界史事件的入口分别为 `historical-additions-china.ts` 和 `historical-additions-world.ts`。以城市为主线的史事在 `city-history.ts` 中用 `placeIds` 关联地点档案。航海见闻归入 `maritime-history.ts`，近现代地名表见 `modern-map-events.ts`。史料只记船行经过时，坐标仅指示沿途地标。新增事件须经 `content.ts` 汇总，检查已有记录、异名、当地纪年和日期区间。人物的决策、活动和身后影响各自注明。
+
 针对领域缺口补充的事件与人物位于 `completeness-events.ts`；新增内容仍按各自事实和来源确定篇幅，不以地区或分类数量相等为目标。`content-connections.ts` 汇总依据既有正文及出处补入的人物关系、附有阅读理由的事件对读，以及稳定的地点关联。中国与世界人物关系分别维护在 `content-connections-china.ts`、`content-connections-world.ts`，对读及问题导向的专题路径维护在 `connected-reading-paths.ts`。关系说明区分作者、后方决策、参战等角色，不从名字匹配自动增加人物关联；新增关系与各专题复用原事件 ID。
 
 较大批次的新增事件与人物按中国早期、中国近现代与欧洲、其他世界地区拆为 `expansion-china-early*.ts`、`expansion-europe-modern*.ts` 和 `expansion-world-regions*.ts`，定向补齐缺口的新增记录位于 `expansion-coverage-china.ts` 、`expansion-coverage-world.ts` 和 `expansion-coverage-regions.ts`，与上述批次一起经 `expansion-content.ts` 汇入。`expansion-kit.ts` 只转换编辑者显式提供的字段，不生成史实、正文、人物关系或旅行路线。事件仍须逐条提供有实际内容的独立介绍与可定位出处；范围记录保留纪年与地点说明。新增人物先对照既有姓名、别名与生卒，不因换一种拼写重复创建同一人。
 
-扩充的地点介绍、标签和别名集中在 `place-expansion.ts`；新增专题位于 `topic-expansion.ts`，复用稳定事件 ID。`journey-expansion.ts` 保存扩充的独立活动记录；`journey-literary.ts`、`journey-voyages.ts`、`journey-confucius.ts`、`journey-researchers.ts` 和 `journey-public-life.ts` 分别维护文人及官员、跨海活动、孔子周游、史家与博物学家、使节与公共事业人物的行迹，经 `journeys.ts` 统一汇入。资料仅覆盖一段生平时应在导读说明范围，不能称为完整年谱。跨海节点沿用记录先后的示意动画，连线不表示实际航线；郑和主船队与分遣船队的到访须分别核对，不能合并成个人足迹。
+扩充的地点介绍、标签和别名集中在 `place-expansion.ts`；新增专题位于 `topic-expansion.ts`，复用稳定事件 ID。`journey-expansion.ts` 保存扩充的独立活动记录；`journey-literary.ts`、`journey-voyages.ts`、`journey-confucius.ts`、`journey-researchers.ts` 和 `journey-public-life.ts` 分别维护文人及官员、跨海活动、孔子周游、史家与博物学家、使节与公共事业人物的行迹，经 `journeys.ts` 统一汇入。伊本·白图泰首次赴麦加朝觐及撒哈拉与马里选录维护在 `journey-battuta.ts`。资料仅覆盖一段生平时应在导读说明范围，不能称为完整年谱。跨海节点沿用记录先后的示意动画，连线不表示实际航线；郑和主船队与分遣船队的到访须分别核对，不能合并成个人足迹。
 
 事件可用 `placeIds` 明确关联一个或多个 `src/lib/exploration.ts` 中的地点档案。已填写时优先使用该字段，空数组表示明确不归入城市档案；尚未整理的旧记录继续按地名匹配。地点关联表达阅读关系，不证明所有人物到访，也不要求代表坐标落在每个相关城市。帝国名称、区域性传播和书中地名不能自动归入同名城市。北宋开封和日本首都都称「东京」，只写「东京」的北宋事件通过 `placeIds` 关联开封档案。地图城市标签的显示区间与建城、改名及政权首都纪年分别理解，地点正文及来源维护在 `place-reading.ts`。
 
@@ -152,7 +158,9 @@ npm run data:audit:ci
 
 `scripts/prepare-reading.mjs` 从 `src/data/content.ts` 导出轻量目录 `src/data/generated/reading-catalog.json`、事件来源索引 `src/data/generated/reading-sources.json`、公开路径映射 `src/data/generated/reading-routes.json`（也读取朝代、世界政权和地点目录） 和 `public/data/reading/` 下的完整事件／人物正文。另由同一准备过程生成 `src/data/generated/article-runtime.json`，预先完成专题归并并保留进度迁移所需的事件成员关系。这些运行生成物由 Git 忽略，在数据准备时自动生成。来源索引供时期与地点等聚合页面按需加载，不进入首屏目录。
 
-目录按列紧凑存储摘要、日期、检索和证据说明字段，省去重复字段名、空来源及与摘要相同的人物占位正文；构建脚本从 `src/data/catalog.ts` 读取目录，浏览器在打开画布时并行请求带内容哈希的目录 JSON 与交互代码。两端都通过 `src/data/expand-catalog.ts` 还原运行记录，保留缺失字段与明确未知生卒年的区别。正文保留完整原始记录与来源。文件名使用稳定的 ASCII 标识和内容哈希；目录仅保存哈希及必要的 ASCII 标识，运行时重建原有正文路径，不修改原始记录 ID。`src/lib/reading-catalog.test.ts` 检查完整记录、来源索引、哈希、路径和目录体积，浏览器请求由 `src/hooks/use-reading-record.ts` 管理。
+目录按列存储摘要、日期、检索和证据说明。高频重复文字在列内共用词表，缺失字段与明确未知的生卒年分开表示。`reading-links.json` 保存有序的记录 ID 和短路径，和目录共用 ID 顺序校验值。`reading-hashes.json` 仅用于开发和本地核验，按相同顺序记录正文哈希和必要的 ASCII 文件标识。生产浏览器直接按档案 URL 请求并缓存正文。`src/data/expand-catalog.ts` 负责还原记录，`src/lib/reading-catalog.test.ts` 和 `src/lib/record-url.test.ts` 将字段、来源、哈希和公开路径与权威输入逐项比对。
+
+专题页先输出可阅读的 HTML，再附上该篇交互所需的数据。旧进度迁移需要的全站导览索引由同一准备脚本生成到 `topic-guides.json`，随专题入口脚本加载，各篇共用。
 
 `scripts/reading-routes.mjs` 为人物姓名生成 ASCII 转写路径，为事件清理内部前缀并应用少量明确命名；同名路径使用记录 ID 区分，重复或不安全路径会中止数据准备。朝代、世界政权和地点采用简短 ASCII 名称；世界政权去除内部 `world-` 前缀，夏朝与西夏显式区分为 `xia` 与 `western-xia`。转写依赖只在构建阶段使用，客户端读取生成映射。`scripts/build-pages.mjs` 从权威记录输出人物、事件、专题、朝代、世界政权和地点 HTML、可抓取目录以及站点地图，保留正文、来源、年代与地点说明，不将简要人物记录扩写成传记。生产 HTML 还嵌入目录未包含的正文与来源字段，供地图工作区复用；`dist/data/reading/` 不再重复发布，`public/data/reading/` 继续用于开发与完整性校验。共享样式和压缩后的页面模板减少每篇页面的重复内容。生成物不可手改。
 
@@ -168,7 +176,9 @@ npm run data:audit:ci
 
 内容变更后的完整审校使用 `npm run data:audit`，要求已留存来源缓存存在且哈希一致，随后生成 `public/data/coverage.json` 和 `data/research/content-audit.json`，并从覆盖清单同步 README 的收录统计。`npm run data:docs` 可单独同步该统计区块，`data:audit:ci` 检查其一致性。覆盖清单中的 `events.byFilterCategory` 按实际筛选规则列出各类别的中外与地区分布；`periods[].byRegion` 和 `periods[].byFilterCategory` 分别列出各导航分期内的地区、主题数量，以事件起始年归入分期，不表示该分期的独有或完整历史。主题可交叉，不能将这些计数相加当作独立事件总量。失败抓取与成功快照分别记录；缓存缺失或损坏时不能当作完整审校通过。没有必要缓存的贡献者应说明限制，由持有缓存的维护者完成审校。
 
-`content-audit.json` 的 `snapshotReviewQueue` 列出已留存响应中的内容异常，包括 PDF 地址返回其他格式、仅有 JavaScript 提示或验证码。每条列出该 URL 是唯一登记出处的记录，便于先核查读者没有其他来源可读的条目。提示依赖本地已经验过哈希的字节，缓存缺失时沿用原有缺失统计。格式异常不会改变原请求状态，也不能单凭文件头判定文中事实。
+`content-audit.json` 中的 `sourceGaps` 按域名汇总当前引用中请求失败的地址数，另计只有一个登记出处且该请求失败的记录数。一个网址可被多条记录引用。自动抓取失败只说明本次未留存可用快照，浏览器访问结果和史实准确性需要分别核查。`coverage.json` 的 `events.withoutLinkedPeople` 只标出尚无具名人物关联的事件，群体活动或考古发现不要求强配个人。
+
+`content-audit.json` 的 `snapshotReviewQueue` 列出已留存响应中的内容异常，包括 PDF 地址返回其他格式、仅有 JavaScript 提示或验证码。另以 `pdf-text-unavailable` 标记保留了 PDF、但采集时缺少提取工具或未得到正文的记录。这类文本快照只含占位提示，即使哈希一致也不能当作原文。旧提示中提及的检索文件不一定包含相应文献，核读时应以原 PDF 的页码和内容为准。每条列出该 URL 是唯一登记出处的记录，便于先核查读者没有其他来源可读的条目。提示依赖本地已经验过哈希的字节，缓存缺失时沿用原有缺失统计。格式异常不会改变原请求状态，也不能单凭文件头判定文中事实。
 
 逐句核读结果另存 `data/research/claim-reviews.json`。每项注明记录、具体说法、卷次或段落、核读日期及所读版本的 URL、路径和哈希。添加证据时先确认读到正文，再把能支持该说法的定位写入权威内容的来源备注。若原入口返回验证码，可以保留原始响应与记录，同时补入可读版本；元数据审校不会自动增加逐句核读记录。
 
@@ -179,6 +189,8 @@ npm run data:audit:ci
 覆盖清单同时统计地点档案及标签、包含世界事件的专题数、专题引用的去重事件数，以及具备人工阅读关系和明确地点关联的事件数。专题章数与去重事件数不同；这些连接计数仅表示已有内容的组织程度。完整审校会检查地点介绍、来源和 `placeIds` 的有效性，并在审校清单保留各地点实际关联的事件 ID。
 
 `npm run data:references` 会请求参考网站并更新索引，可能耗时或遭拒绝访问，不是普通构建检查。原始参考资料通过 `scripts/collect-references.py` 留存。新抓取字节可能不同，不能替代旧快照后继续声称原哈希已验证。
+
+修复缓存文本可运行 `python3 scripts/collect-references.py --refresh-text <清单路径>`。清单沿用引用清单的 `sources` 数组，每项只需 `url`。此模式不访问网络，逐项核对原响应和原文本的哈希，保留两个原文件和原采集日期，内容有变化时另存文本并在请求历史中登记新旧路径与哈希。处理 PDF 时优先用 `pdftotext`，也可以用 `TIME_ATLAS_PDFTOTEXT` 指定接受 `-layout 输入文件 输出文件` 参数的本地工具。遇到缺少缓存、哈希不符或扫描页没有可提取文字时，保留原记录，命令以失败状态退出，其他条目可独立成功。随后重跑 `node scripts/index-research.mjs` 与 `npm run data:audit`，核查仍需人工辨读的条目。
 
 大批内容扩充时，可先生成仅包含新增 URL 的本地引用清单，再用 `python3 scripts/collect-references.py <清单路径> --attempts 1 --timeout 12` 集中请求，避免重复重试既有失败。默认最多尝试三次，每次以35秒为连接与读取的时间预算，逐块读取响应时检查总耗时。成功缓存按原版本与哈希复用。超时和其他失败继续保留记录。
 
@@ -193,6 +205,8 @@ npm run data:audit:ci
 
 请求记录中的 `retrievedAt` 是实际抓取时间，`lastCacheCheckAt` 是缓存检查时间，`attemptedAt` 是失败尝试时间。未知的旧时间保持未知，不能从文件修改时间倒推。检索应保留查询、提供方、实际时间与返回证据，失败和修正也应保留。
 
-若资料库将请求重定向到带临时签名的下载地址，公开记录在 `url` 保留引用入口，在 `resolvedUrl` 仅保留目标协议、主机和路径。核对下载版本时使用快照哈希。
+引用清单应填写稳定的公开地址。采集脚本在发起请求前检查清单，遇到含账号口令或已识别的临时签名参数的入口会停止。若资料库将请求重定向到带临时签名的下载地址，公开记录在 `url` 保留引用入口，在 `resolvedUrl` 仅保留目标协议、主机和路径。核对下载版本时使用快照哈希。
+
+新增的失败记录保留 HTTP 状态、错误类别、系统错误代号或本地校验原因，避免把本机绝对路径和远端返回的错误描述写入公开文件。原始失败响应仍留在本机，公开清单保留对应的相对路径与哈希。
 
 遵守 `.prettierignore`，不格式化原始快照、生成的来源清单或追加式请求历史。Git 忽略不代表可以删除：缓存是验证来源的证据。公开网站分发运行地图、项目编写的讲解和来源元数据，不分发下载的参考文章正文。

@@ -12,9 +12,31 @@ const ids = process.env.READING_PILOT
   ? ['opium-wars', 'silk-road']
   : articleGroups.map(([id]) => id)
 const routeArticles = [
-  { id: 'silk-road', routes: 5 },
-  { id: 'age-of-exploration', routes: 3 },
-  { id: 'buddhist-texts-and-networks', routes: 2 },
+  {
+    id: 'silk-road',
+    routes: [
+      'silk-north',
+      'silk-south',
+      'xuanzang-west',
+      'zheng-seventh',
+      'gama-outbound',
+      'zheng-first',
+      'zheng-mecca',
+    ],
+  },
+  {
+    id: 'age-of-exploration',
+    routes: [
+      'columbus-first',
+      'gama-outbound',
+      'first-circumnavigation',
+      'dias-cape',
+      'cabral-india',
+      'cabot-atlantic',
+      'cartier-lawrence',
+    ],
+  },
+  { id: 'buddhist-texts-and-networks', routes: ['xuanzang-west', 'ganjin-fifth', 'ganjin-sixth'] },
 ]
 
 function mapViewState(page: Page) {
@@ -135,7 +157,9 @@ for (const viewport of [
         await overview.getByRole('button', { name: '全部路线', exact: true }).click()
         await expect(landStop).toBeVisible()
       }
-      await expect(overview.locator('.topic-route-legend button')).toHaveCount(article.routes)
+      await expect(overview.locator('.topic-route-legend button')).toHaveCount(
+        article.routes.length,
+      )
       await expect(page.getByRole('dialog')).toHaveCount(0)
       await expect(page.locator('.map-canvas, .pillar-stage')).toHaveCount(0)
       const representedRoutes = await overview
@@ -143,7 +167,7 @@ for (const viewport of [
         .evaluateAll((markers) => [
           ...new Set(markers.map((marker) => marker.getAttribute('data-route-id'))),
         ])
-      expect(representedRoutes).toHaveLength(article.routes)
+      expect(representedRoutes.sort()).toEqual([...article.routes].sort())
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         viewport.width,
       )

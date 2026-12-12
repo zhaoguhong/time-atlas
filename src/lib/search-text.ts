@@ -9,22 +9,35 @@ function foldCharacters(value: string) {
       return [original, simplified]
     }),
   )
-  return Array.from(value, (char) => variants!.get(char) ?? char).join('')
+  // Most catalog fields contain no variant. Copy only the runs around replacements
+  // instead of allocating one array entry per character of every summary.
+  let result = ''
+  let start = 0
+  let index = 0
+  for (const char of value) {
+    const replacement = variants.get(char)
+    if (replacement) {
+      result += value.slice(start, index) + replacement
+      start = index + char.length
+    }
+    index += char.length
+  }
+  return start ? result + value.slice(start) : value
 }
 export function normalizeSearchText(value: string) {
   const text = value.normalize('NFKC').toLowerCase().replace(/\s+/g, '')
   return /\p{Script=Han}/u.test(text) ? foldCharacters(text) : text
 }
 export function prepareQuery(query: string) {
-  return {
-    text: normalizeSearchText(query),
-    terms: query.trim().split(/\s+/).filter(Boolean).map(normalizeSearchText),
-  }
+  const terms = query.trim().split(/\s+/).filter(Boolean).map(normalizeSearchText)
+  return { text: terms.join(''), terms }
 }
 export type SearchQuery = ReturnType<typeof prepareQuery>
 export function matchesFields(fields: string[], query: SearchQuery) {
   return (
+    !query.text ||
     fields.some((field) => field.includes(query.text)) ||
-    query.terms.every((term) => fields.some((field) => field.includes(term)))
+    (query.terms.length > 1 &&
+      query.terms.every((term) => fields.some((field) => field.includes(term))))
   )
 }

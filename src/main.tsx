@@ -1,6 +1,6 @@
 import { setupReader } from './reader'
 import { topicExperiments } from './data/topic-experiments'
-import { startAtlas } from './start-atlas'
+import { startAtlas, AtlasModuleError, offerReload } from './start-atlas'
 import './reader.css'
 
 const reader = document.querySelector<HTMLElement>('[data-static-reader]')
@@ -12,16 +12,77 @@ const experiment = Object.values(topicExperiments).find(
   ({ path: relative }) => path === `${import.meta.env.BASE_URL}${relative}`,
 )
 if (experiment)
-  void import('./topic-experiment-entry').then(({ mountExperiment }) => mountExperiment(experiment))
+  void import('./topic-experiment-entry')
+    .then(({ mountExperiment }) => mountExperiment(experiment))
+    .catch(offerReload)
 else if (reader) {
-  if (retryAtlasCanvas) void startAtlas().catch(() => setupReader(reader, startAtlas))
+  const resumeMap =
+    (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type ===
+      'back_forward' && history.state?.resumeMapRecord === path
+  if (retryAtlasCanvas || resumeMap) void startAtlas().catch(() => setupReader(reader, startAtlas))
   else setupReader(reader, startAtlas)
-} else if (topic) void import('./topic-entry').then(({ mountTopic }) => mountTopic(topic))
+} else if (topic)
+  void import('./topic-entry').then(({ mountTopic }) => mountTopic(topic)).catch(offerReload)
 else {
   async function launch() {
     try {
+      if (!history.state?.trackRecord) {
+        try {
+          const key = 'time-atlas:reader-to-track'
+          const origin = JSON.parse(sessionStorage.getItem(key) ?? 'null')
+          sessionStorage.removeItem(key)
+          if (
+            origin?.to === location.href &&
+            document.referrer &&
+            new URL(document.referrer).origin === location.origin &&
+            new URL(document.referrer).pathname === origin.from
+          ) {
+            history.replaceState(
+              { ...history.state, trackRecord: origin.from, fromStaticReader: true, trackSteps: 0 },
+              '',
+            )
+          }
+        } catch {
+          // Reading and browser navigation also work without storage.
+        }
+      }
+      const oldPerson = /^tracks\/person-([a-z0-9-]+)\/$/.exec(
+        path.slice(import.meta.env.BASE_URL.length),
+      )
+      if (oldPerson) {
+        const id = oldPerson[1]
+        const query = new URLSearchParams(location.search)
+        if (!query.get('route') || query.get('route') === 'life-' + id) {
+          const { journeyByPerson } = await import('./data/journeys')
+          const journey = journeyByPerson.get(id)
+          if (journey) {
+            const node = journey.nodes.find((entry) => entry.id === query.get('stop'))
+            const hash = new URLSearchParams({ person: id, journey: id })
+            if (node) {
+              hash.set('year', String(node.year))
+              hash.set('point', node.id)
+            } else hash.set('overview', '1')
+            const directory = import.meta.env.BASE_URL + 'tracks/'
+            const referrer = document.referrer ? new URL(document.referrer) : undefined
+            const fromDirectory =
+              referrer?.origin === location.origin &&
+              [directory, directory.slice(0, -1), directory + 'index.html'].includes(
+                referrer.pathname,
+              )
+            const state = fromDirectory
+              ? {
+                  ...history.state,
+                  trackDirectory: directory + referrer.search,
+                  trackDirectoryScroll: 0,
+                }
+              : history.state
+            history.replaceState(state, '', import.meta.env.BASE_URL + '#' + hash)
+          }
+        }
+      }
       await startAtlas()
-    } catch {
+    } catch (error) {
+      if (error instanceof AtlasModuleError) return offerReload()
       const root = document.getElementById('root')!
       const retry = document.createElement('button')
       retry.textContent = '地图未能加载，点击重试'
@@ -36,4 +97,8 @@ else {
     }
   }
   void launch()
+  // Start the engine alongside the catalog only for direct map visits.
+  // The canvas error boundary handles a failed import when React mounts it.
+  if (path === import.meta.env.BASE_URL && (!location.hash || /^#year=-?\d+$/.test(location.hash)))
+    void import('./components/HistoryMap').catch(() => {})
 }

@@ -34,7 +34,7 @@ export default function TopicDirectory({
 }: {
   topics: ArticleDirectoryEntry[]
   progress: ReadingProgress
-  onOpen: (id: string) => void
+  onOpen: (id: string, paragraph?: number) => void
   onResume: (id: string) => void
 }) {
   const [preferences, setPreferences] = useState(readTopicDirectoryPreferences)
@@ -56,10 +56,10 @@ export default function TopicDirectory({
     setPreferences((old) => ({ ...old, subject: next }))
   }
 
-  function openLink(event: MouseEvent<HTMLAnchorElement>, id: string) {
+  function openLink(event: MouseEvent<HTMLAnchorElement>, id: string, paragraph?: number) {
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    onOpen(id)
+    onOpen(id, paragraph)
   }
 
   function renderTopic(topic: ArticleDirectoryEntry) {
@@ -85,7 +85,7 @@ export default function TopicDirectory({
         <a
           href={articleUrl(topic.id)}
           className="tour-card"
-          aria-label={`阅读专题：${topic.name}`}
+          aria-label={`阅读专题：${topic.name} · ${topic.question ?? topic.name}`}
           onClick={(event) => openLink(event, topic.id)}
         >
           <span className="topic-directory-cover" aria-hidden="true">
@@ -122,7 +122,7 @@ export default function TopicDirectory({
                 <Clock3 size={12} />约 {reading.minutes} 分钟
               </span>
             </span>
-            <strong className="topic-directory-title">{topic.name}</strong>
+            <strong className="topic-directory-title">{topic.question ?? topic.name}</strong>
             <span className="topic-directory-description">{topic.description}</span>
             {saved && !!topic.relatedEventIds?.length && (
               <span className="topic-directory-progress">
@@ -139,6 +139,17 @@ export default function TopicDirectory({
             </span>
           </span>
         </a>
+        {topic.directorySection && (
+          <a
+            className="topic-directory-section-link"
+            onClick={(event) => openLink(event, topic.id, topic.directorySection?.paragraph)}
+            href={articleUrl(topic.id) + '#topic-paragraph-' + topic.directorySection.paragraph}
+          >
+            <span>选读章节</span>
+            {topic.directorySection.question}
+            <ArrowRight size={14} />
+          </a>
+        )}
       </article>
     )
   }

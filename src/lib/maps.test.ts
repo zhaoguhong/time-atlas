@@ -1,8 +1,10 @@
+import { deepStrictEqual } from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { PolityFeature } from '../types'
 import { fromOrdinal, toOrdinal } from './history'
 import provenance from '../../public/data/provenance.json'
+import { unpackTerritories } from './territory-codec'
 import { activeMapFeatures, polityOrder, mapTerritoryWindow } from './maps'
 
 const mapData = (id: string): PolityFeature[] =>
@@ -92,24 +94,26 @@ describe('historical map source corrections', () => {
   })
 })
 
-it('serves each dense five-year window with the exact source features and geometries', () => {
+it('resolves every window to the original features, in source order, without a year zero', () => {
   for (const epoch of provenance.epochs) {
-    for (const chunk of epoch.chunks.filter((item) => item.bytes > 2 * 1024 * 1024)) {
-      const full: PolityFeature[] = JSON.parse(
+    for (const chunk of epoch.chunks) {
+      const source: PolityFeature[] = JSON.parse(
         readFileSync('public/data/maps/' + chunk.file, 'utf8'),
       ).features
+      const span = chunk.bytes > 2 * 1024 * 1024 ? 5 : 20
       for (let year = chunk.from; year <= chunk.to;) {
         const { url, next } = mapTerritoryWindow(year)
-        const file = epoch.id + '-' + year + '.json'
-        expect(url).toContain(file)
-        const fine = JSON.parse(readFileSync('src/data/generated/map-windows/' + file, 'utf8'))
-        const until = fromOrdinal(Math.min(toOrdinal(chunk.to), toOrdinal(year) + 4))
-        expect(fine.features).toEqual(
-          full.filter(({ properties: p }) => p.from <= until && p.to >= year),
+        const until = fromOrdinal(Math.min(toOrdinal(chunk.to), toOrdinal(year) + span - 1))
+        const file = 'public' + url
+        const packed = JSON.parse(readFileSync(file, 'utf8'))
+        deepStrictEqual(
+          unpackTerritories(packed),
+          source.filter(({ properties: p }) => p.from <= until && p.to >= year),
+          file,
         )
         expect(mapTerritoryWindow(until).url).toBe(url)
         year = fromOrdinal(toOrdinal(until) + 1)
-        expect(next).toBe(year)
+        expect(next).toBe(year > provenance.range[1] ? null : year)
       }
     }
   }

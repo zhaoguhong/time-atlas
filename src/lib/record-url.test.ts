@@ -3,7 +3,15 @@ import { events, people } from '../data/catalog'
 import { dynasties } from '../data/dynasties'
 import { worldPolities } from '../data/world-polities'
 import { places } from './exploration'
+import routes from '../data/generated/reading-routes.json'
 import { dynastyUrl, placeUrl, eventUrl, personUrl, recordFromPath } from './record-url'
+
+test('compact paths match the full static route table', () => {
+  for (const [id, slug] of Object.entries(routes.events))
+    expect(eventUrl(id)).toBe(`/events/${slug}/`)
+  for (const [id, slug] of Object.entries(routes.people))
+    expect(personUrl(id)).toBe(`/people/${slug}/`)
+})
 
 test('every event and person has a unique ASCII route that resolves its stable record ID', () => {
   const paths = [...events.map((r) => eventUrl(r.id)), ...people.map((r) => personUrl(r.id))]

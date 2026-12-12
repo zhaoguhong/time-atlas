@@ -1,4 +1,3 @@
-import { eventUrl, personUrl } from '../lib/record-url'
 import { fetchRecordHtml } from '../lib/record-html'
 import { useEffect, useState } from 'react'
 import type { HistoryEvent, Person } from '../types'
@@ -34,7 +33,7 @@ async function load(path: string, id: string, index: Record) {
   const request = (async () => {
     const record = import.meta.env.DEV
       ? await fetchJson<Record>(`${import.meta.env.BASE_URL}${path}`)
-      : await fetchRecordHtml<Record>(path.includes('/events/') ? eventUrl(id) : personUrl(id))
+      : await fetchRecordHtml<Record>(path)
     if (record.id !== id || !Array.isArray(record.sources)) throw new Error('Invalid reading')
     cache.set(path, { ...index, ...record })
     // Full articles are optional; bound memory while exploring a large collection.

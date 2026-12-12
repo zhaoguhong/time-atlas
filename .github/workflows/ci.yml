@@ -26,10 +26,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: python3 -B scripts/test_collect_references.py
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e:smoke
       - run: npx playwright test --config playwright.seo.config.ts
       - run: npm run test:e2e:world -- --project chrome
+      - name: Check the public map build
+        run: |
+          npm run build:public
+          npm run test:e2e:smoke
 
   browser:
     name: ${{ matrix.suite }} ${{ matrix.shard }}/3

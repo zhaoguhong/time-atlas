@@ -3,6 +3,7 @@ import type { ArticleEssay } from './types'
 export const objectHistoryEssays: Record<string, ArticleEssay> = {
   'qiaopi-remittances': {
     name: '侨批：跨越重洋的银信怎样送进家门',
+    question: '华侨寄回的家书和汇款，怎样一起送到家人手里？',
     subject: '文明与生活',
     description:
       '古巴华侨黄宝世在信里追问上月三百元港银的下落，又新寄五百五十元作学费和家用。从一封家书出发，看见水客、代笔、侨批局与翻山送银的跨洋信用网。',
@@ -77,6 +78,7 @@ export const objectHistoryEssays: Record<string, ArticleEssay> = {
   },
   'nanhai-shipwreck': {
     name: '南海Ⅰ号：从一船南宋瓷货打捞海上丝路',
+    question: '南海Ⅰ号沉船里的一船瓷器，能告诉我们哪些买卖往来？',
     subject: '交通与交流',
     description:
       '一只墨书“癸卯”的德化瓷罐与“淳熙元宝”铜钱，将这艘南宋巨型福船的最早出航锁在1183年。拆箱十余万件船货，看清南宋水陆窑网、整体打捞与海底地层课。',
@@ -165,6 +167,7 @@ export const objectHistoryEssays: Record<string, ArticleEssay> = {
   },
   'buddhist-texts-and-networks': {
     name: '长安译场与东渡传戒：佛经怎样走进东亚',
+    question: '佛经到了长安怎样译成汉文，又怎样传往日本？',
     subject: '知识与文化',
     description:
       '从公元403年长安逍遥园里鸠摩罗什口宣梵本、姚兴手捧旧译核对，到玄奘留印十七年主持千卷新译，再到双目失明的鉴真六次东渡奈良授戒，看一部外来经典如何重塑东亚。',

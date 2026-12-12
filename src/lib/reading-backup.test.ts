@@ -15,3 +15,10 @@ it('round-trips stable event IDs across a reordered guide and merges without mov
   damaged.progress.topics.guide.readEventIds = 'a'
   expect(() => importReading(JSON.stringify(damaged), [])).toThrow()
 })
+
+it('uses the same address rules for imported and locally stored reading history', () => {
+  for (const hash of ['//invalid', '/\\', '/\t/invalid', 'invalid']) {
+    const saved = exportReading([], { topics: {}, recent: [{ key: 'x', title: 'x', hash }] }, [])
+    expect(() => importReading(saved, [])).toThrow('Invalid reading backup')
+  }
+})

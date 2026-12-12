@@ -5,8 +5,8 @@ test.use({ hasTouch: true })
 
 async function openDisplayMenu(page: Page) {
   const more = page.getByRole('button', { name: '更多操作', exact: true })
-  if ((await more.isVisible()) && (await more.getAttribute('aria-expanded')) !== 'true')
-    await more.click()
+  await expect(more).toBeVisible()
+  if ((await more.getAttribute('aria-expanded')) !== 'true') await more.click()
 }
 
 async function expectTouchTarget(control: Locator) {
@@ -72,7 +72,7 @@ for (const [width, height] of [
       originalMap.height,
       0,
     )
-    await expect(page).toHaveURL(/person=sushi/)
+    await expect(page).toHaveURL('/people/su-shi/')
     await expectNoOverflow(page)
     expect(errors).toEqual([])
   })
@@ -84,8 +84,8 @@ test('preserves a biography paragraph through focus mode and portrait-landscape 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/#year=1082&person=sushi')
   await setSheet(page, 'reading')
-  const paragraph = page.locator('.person-biography p').nth(2)
-  await expect(paragraph).toContainText('年谱')
+  const paragraph = page.locator('.person-biography p').filter({ hasText: '密州猎虎' })
+  await expect(paragraph).toBeAttached()
   await paragraph.evaluate((element) => {
     const panel = element.closest('.panel-scroll')!
     panel.scrollTop += element.getBoundingClientRect().top - panel.getBoundingClientRect().top - 20
@@ -113,7 +113,7 @@ test('preserves a biography paragraph through focus mode and portrait-landscape 
     await expect(page.locator('.atlas-app')).toHaveAttribute('data-mobile-view', 'reading')
     await expect(page.locator('.map-shell')).toBeHidden()
     await expect(page.locator('.year-title')).toContainText('1082')
-    await expect(page).toHaveURL(/person=sushi/)
+    await expect(page).toHaveURL('/people/su-shi/')
     await expect.poll(async () => Math.abs((await paragraphOffset()) - 20)).toBeLessThanOrEqual(64)
     await expectTouchTarget(page.getByRole('button', { name: '退出专注模式', exact: true }))
     await expect(page.locator('.timeline')).toBeInViewport({ ratio: 1 })
@@ -148,7 +148,7 @@ test('enters and exits native fullscreen through the Chrome controls', async ({
   await openDisplayMenu(page)
   await expect(page.getByRole('button', { name: '全屏浏览', exact: true })).toBeVisible()
   await expect(page.locator('.year-title')).toContainText('1082')
-  await expect(page).toHaveURL(/person=sushi/)
+  await expect(page).toHaveURL('/people/su-shi/')
 })
 
 for (const failure of ['unsupported', 'rejected'] as const) {
@@ -259,7 +259,7 @@ test('consumes an installation prompt once, handles cancellation and hides the i
   await openDisplayMenu(page)
   await expect(page.getByRole('button', { name: '添加到主屏幕', exact: true })).toHaveCount(0)
   await expect(page.locator('.year-title')).toContainText('1082')
-  await expect(page).toHaveURL(/person=sushi/)
+  await expect(page).toHaveURL('/people/su-shi/')
 })
 
 test('keeps display controls and reading usable on tablets and desktop', async ({ page }, info) => {

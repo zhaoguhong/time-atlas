@@ -134,11 +134,13 @@ test('mobile reading, topic navigation and journey activity labels stay usable',
   await page.getByRole('textbox', { name: '筛选朝代大事' }).fill('甲午')
   expect(await page.locator('.dynasty-chronology li').count()).toBeGreaterThanOrEqual(3)
   await openTopics(page)
-  await page.locator('.tour-card').filter({ hasText: '甲午战争：从朝鲜到威海' }).click()
+  await page.getByRole('link', { name: /清朝怎样学着建海军/ }).click()
   await expect(page.locator('.topic-introduction h2')).toBeInViewport()
+  await page.getByRole('button', { name: '查看专题地点' }).click()
+  await setSheet(page, 'reading')
   await page.getByRole('button', { name: '开始地图学习', exact: false }).click()
   await page.getByRole('button', { name: '专题下一章', exact: true }).click()
-  await expect(page.locator('.topic-chapter-context')).toContainText('第 2 / 7 章')
+  await expect(page.locator('.topic-chapter-context')).toContainText('第 2 / 31 章')
   await expect(page.locator('.event-detail h2')).toBeInViewport()
   await expect(page.locator('.event-detail > .detail-lead')).toBeInViewport({ ratio: 0.5 })
   await expect(page.locator('.topic-marker.selected[data-visible="true"]')).toBeVisible()
@@ -150,6 +152,7 @@ test('mobile reading, topic navigation and journey activity labels stay usable',
   await expect(page.locator('.person-biography p')).toHaveCount(3)
   await expect(page.locator('.tour-banner')).toHaveCount(0)
   await page.getByRole('button', { name: '在地图上看人物经历', exact: false }).click()
+  await page.locator('.journey-node-list button').first().click()
   await expect(page.locator('.journey-marker .journey-node-label').first()).toContainText(
     /出生|任职|居住|出行|到访|逝世/,
   )
@@ -205,7 +208,8 @@ test('keeps the current topic location visible in a short window and returns fro
   await expect(page.locator('.related-people a').filter({ hasText: '林则徐' })).toBeInViewport()
 })
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
+  if (info.tags.includes('@journey-clock')) await page.clock.install()
   await page.goto('/#year=230')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('三国')
   await expect(page.locator('.polity-label').filter({ hasText: '曹魏' })).toBeVisible({
@@ -428,10 +432,11 @@ test('renders sourced person journeys and distinguishes related events from pres
   await page.getByRole('combobox', { name: '搜索历史事件、人物或地名' }).fill('诸葛亮')
   await page.locator('.search-results button').filter({ hasText: '诸葛亮' }).first().click()
   await page.getByRole('button', { name: '在地图上看人物经历' }).click()
+  await expect(page.locator('.map-canvas')).toHaveAttribute('data-journey-overview', 'true')
+  await page.locator('.journey-node-list button').filter({ hasText: '驻五丈原' }).click()
   await expect(page.locator('.journey-toolbar')).toContainText('记录先后')
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-trail-rendered', 'true')
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-trail-arrows-rendered', 'true')
-  await page.locator('.journey-node-list button').filter({ hasText: '驻五丈原' }).click()
   await expect(page.locator('.journey-active-card h4')).toHaveText('驻五丈原、病逝军中')
   await expect(page).toHaveURL(/journey=zhugeliang/)
   await page.locator('.person-events a').filter({ hasText: '诸葛亮第一次北伐' }).click()
@@ -450,21 +455,26 @@ test('finds Su Shi by alias and preserves yearly journeys, same-year order and s
   await page.locator('.journey-node-list button').filter({ hasText: '到任湖州' }).click()
   await expect(page.locator('.journey-active-card h4')).toHaveText('到任湖州知州')
   await page.getByRole('button', { name: '下一条人物行迹' }).click()
+  await expect(page.locator('.journey-active-card h4')).toHaveText('在湖州任上被捕')
+  await page.getByRole('button', { name: '下一条人物行迹' }).click()
   await expect(page.locator('.journey-active-card h4')).toHaveText('乌台诗案中入狱')
-  await expect(page.locator('.year-title')).toContainText('1079')
+  await expect(page.getByLabel('选择行迹年份')).toHaveValue('1079')
   await page.getByRole('slider', { name: '拖动历史时间轴' }).fill('1079')
   await expect(page.locator('.journey-active-card h4')).toHaveText('抵达黄州贬所')
   await expect(page).toHaveURL(/journey=sushi/)
   await page.getByRole('slider', { name: '拖动历史时间轴' }).fill('1082')
-  await expect(page.locator('.journey-active-card')).toContainText('不能据此认定苏轼仍在该地')
+  await expect(page.locator('.journey-active-card .journey-gap')).toContainText(
+    /距观察年份\s*1\s*年/,
+  )
   await page.locator('.journey-node-list button').filter({ hasText: '抵达惠州' }).click()
-  await expect(page.locator('.year-title')).toContainText('1094')
+  await expect(page.getByLabel('选择行迹年份')).toHaveValue('1094')
   await expect(page.locator('.journey-active-card')).toContainText('未到任英州')
   await page.locator('.journey-node-list button').filter({ hasText: '渡海抵达儋州' }).click()
   await expect(page.locator('.journey-active-card')).toContainText('1097')
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-trail-arrows-rendered', 'true')
   await page.getByRole('button', { name: '查看人物行迹全貌' }).click()
-  await expect(page.locator('.journey-marker.selected[data-visible="true"]')).toBeVisible()
+  await expect(page.locator('.map-canvas')).toHaveAttribute('data-journey-overview', 'true')
+  await expect(page.locator('.journey-active-card')).toHaveCount(0)
   await page.locator('.journey-node-list button').filter({ hasText: '渡海抵达儋州' }).click()
   await expect.poll(async () => new URL(page.url()).hash).toContain('lat=19.75')
   await page.getByLabel('显示后续记录').check()
@@ -505,7 +515,7 @@ test('browses all people, finds literary aliases and keeps a retired journey una
   await page.getByRole('combobox', { name: '搜索历史事件、人物或地名' }).fill('柳宗元')
   await page.locator('.search-results button').filter({ hasText: '柳宗元' }).first().click()
   await expect(page.locator('.person-detail .detail-lead')).toContainText('永州')
-  await expect(page.locator('.person-record-status')).toContainText('尚未整理可绘制的年谱')
+  await expect(page.locator('.person-record-status')).toContainText('本版尚未整理逐年行迹图')
   await expect(page.getByRole('button', { name: '在地图上看人物经历' })).toHaveCount(0)
   await expect(page.locator('.reference-list a').first()).toHaveAttribute('href', /^https:/)
 })
@@ -585,62 +595,74 @@ test('fractional playback retains integer dates and skips year zero', async ({ p
   ).toBe(true)
 })
 
-test('animates every same-year journey record, pauses in place and resumes at another speed', async ({
-  page,
-}) => {
-  await page.goto('/#year=1057&person=sushi&journey=sushi&point=sushi-exam')
-  await expect(page.locator('.journey-active-card h4')).toContainText('同科及第')
-  const traveler = page.locator('.journey-traveler')
-  await expect(traveler).toBeVisible()
-  await page.getByRole('button', { name: '播放时间', exact: true }).click()
-  await expect(traveler).toHaveAttribute('data-playing', 'true')
-  await expect
-    .poll(async () => Number(await traveler.getAttribute('data-progress')))
-    .toBeGreaterThan(0.1)
-  await page.getByRole('button', { name: '暂停时间播放' }).click()
-  const progress = Number(await traveler.getAttribute('data-progress'))
-  const transform = await traveler.getAttribute('style')
-  await page.waitForTimeout(650)
-  expect(Number(await traveler.getAttribute('data-progress'))).toBeCloseTo(progress, 3)
-  expect(await traveler.getAttribute('style')).toBe(transform)
-  await page.getByRole('combobox', { name: '播放速度' }).selectOption('3')
-  await page.getByRole('button', { name: '播放时间', exact: true }).click()
-  await expect(page.locator('.journey-active-card h4')).toHaveText('返乡为母守丧')
-  await page.getByRole('button', { name: '暂停时间播放' }).click()
-  await expect(page.locator('.year-title')).toContainText('1057')
-  await expect(page).toHaveURL(/point=sushi-mourning/)
-})
+test(
+  'animates every same-year journey record, pauses in place and resumes at another speed',
+  { tag: '@journey-clock' },
+  async ({ page }) => {
+    await page.goto('/#year=1057&person=sushi&journey=sushi&point=sushi-exam')
+    await expect(page.locator('.journey-active-card h4')).toContainText('同科及第')
+    const traveler = page.locator('.journey-traveler')
+    await expect(traveler).toBeVisible()
+    await expect(page.locator('.map-canvas')).toHaveAttribute('data-trail-rendered', 'true')
+    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 1000)))
+    await page.getByRole('button', { name: '播放时间', exact: true }).click()
+    await expect(traveler).toHaveAttribute('data-playing', 'true')
+    await page.clock.runFor(800)
+    await expect
+      .poll(async () => Number(await traveler.getAttribute('data-progress')))
+      .toBeGreaterThan(0.1)
+    await page.getByRole('button', { name: '暂停时间播放' }).click()
+    const progress = Number(await traveler.getAttribute('data-progress'))
+    const transform = await traveler.getAttribute('style')
+    await page.clock.runFor(650)
+    expect(Number(await traveler.getAttribute('data-progress'))).toBeCloseTo(progress, 3)
+    expect(await traveler.getAttribute('style')).toBe(transform)
+    await page.getByRole('combobox', { name: '播放速度' }).selectOption('3')
+    await page.getByRole('button', { name: '播放时间', exact: true }).click()
+    await page.clock.runFor(1150)
+    await expect(page.locator('.journey-active-card h4')).toHaveText('返乡为母守丧')
+    await page.getByRole('button', { name: '暂停时间播放' }).click()
+    await expect(page.getByLabel('选择行迹年份')).toHaveValue('1057')
+    await expect(page).toHaveURL(/point=sushi-mourning/)
+  },
+)
 
-test('honors reduced motion while preserving journey progress and same-year record order', async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/#year=1057&person=sushi&journey=sushi&point=sushi-exam')
-  const traveler = page.locator('.journey-traveler')
-  await expect(traveler).toBeVisible()
-  await page.getByRole('button', { name: '播放时间', exact: true }).click()
-  await expect
-    .poll(async () => Number(await traveler.getAttribute('data-progress')))
-    .toBeGreaterThan(0.1)
-  const position = await traveler.getAttribute('style')
-  await page.waitForTimeout(350)
-  expect(await traveler.getAttribute('style')).toBe(position)
-  await page.getByRole('button', { name: '暂停时间播放' }).click()
-  expect(await traveler.getAttribute('style')).toBe(position)
-  const progress = await traveler.getAttribute('data-progress')
-  await page.waitForTimeout(250)
-  expect(await traveler.getAttribute('data-progress')).toBe(progress)
-  expect(
-    await page
-      .locator('.traveler-body')
-      .evaluate((element) => getComputedStyle(element).animationName),
-  ).toBe('none')
-  await page.getByRole('combobox', { name: '播放速度' }).selectOption('3')
-  await page.getByRole('button', { name: '播放时间', exact: true }).click()
-  await expect(page.locator('.journey-active-card h4')).toHaveText('返乡为母守丧')
-  await page.getByRole('button', { name: '暂停时间播放' }).click()
-  await expect(page.locator('.year-title')).toContainText('1057')
-})
+test(
+  'honors reduced motion while preserving journey progress and same-year record order',
+  { tag: '@journey-clock' },
+  async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/#year=1057&person=sushi&journey=sushi&point=sushi-exam')
+    const traveler = page.locator('.journey-traveler')
+    await expect(traveler).toBeVisible()
+    await expect(page.locator('.map-canvas')).toHaveAttribute('data-trail-rendered', 'true')
+    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 1000)))
+    await page.getByRole('button', { name: '播放时间', exact: true }).click()
+    await page.clock.runFor(800)
+    await expect
+      .poll(async () => Number(await traveler.getAttribute('data-progress')))
+      .toBeGreaterThan(0.1)
+    const position = await traveler.getAttribute('style')
+    await page.clock.runFor(350)
+    expect(await traveler.getAttribute('style')).toBe(position)
+    await page.getByRole('button', { name: '暂停时间播放' }).click()
+    expect(await traveler.getAttribute('style')).toBe(position)
+    const progress = await traveler.getAttribute('data-progress')
+    await page.clock.runFor(250)
+    expect(await traveler.getAttribute('data-progress')).toBe(progress)
+    expect(
+      await page
+        .locator('.traveler-body')
+        .evaluate((element) => getComputedStyle(element).animationName),
+    ).toBe('none')
+    await page.getByRole('combobox', { name: '播放速度' }).selectOption('3')
+    await page.getByRole('button', { name: '播放时间', exact: true }).click()
+    await page.clock.runFor(1150)
+    await expect(page.locator('.journey-active-card h4')).toHaveText('返乡为母守丧')
+    await page.getByRole('button', { name: '暂停时间播放' }).click()
+    await expect(page.getByLabel('选择行迹年份')).toHaveValue('1057')
+  },
+)
 
 test('replays from the last journey record and exposes expanded founder events with explanations', async ({
   page,
@@ -698,6 +720,7 @@ test('keeps the current journey location and record title visible on mobile whil
   await page.getByRole('combobox', { name: '搜索历史事件、人物或地名' }).fill('苏轼')
   await page.locator('.search-results button').filter({ hasText: '北宋文学家、书画家' }).click()
   await page.getByRole('button', { name: '在地图上看人物经历' }).click()
+  await page.locator('.journey-node-list button').first().click()
   await expandTimeline(page)
   const slider = page.getByRole('slider', { name: '拖动历史时间轴' })
   await expect(page.locator('.journey-marker.selected[data-visible="true"]')).toBeVisible()

@@ -117,9 +117,6 @@
   .atlas-app[data-mobile-view='map'] {
     grid-template-rows: 60px 42px minmax(0, 1fr) var(--mobile-timeline-height);
   }
-  .mobile-workspace button {
-    min-height: 38px;
-  }
   .timeline {
     padding: 5px 12px env(safe-area-inset-bottom, 0px);
   }
@@ -553,9 +550,6 @@
   .panel-tabs {
     gap: 18px;
   }
-  .panel-tab-note {
-    display: none;
-  }
   .panel-tabs button {
     min-height: 38px;
   }
@@ -621,11 +615,6 @@
 }
 .place-focus-label strong {
   font-size: 13px;
-}
-@media (min-width: 701px) and (max-width: 1000px) {
-  .panel-tab-note {
-    display: none;
-  }
 }
 
 @media (max-width: 700px), (max-width: 1000px) and (max-height: 540px) {

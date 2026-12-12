@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
 
 export type TopicPosition = { block: string; offset: number }
 
@@ -20,6 +20,10 @@ export function useTopicPosition(
   openingPosition?: TopicPosition | null,
 ) {
   const initialPosition = useRef(openingPosition)
+  const saveBeforeDetach = useRef<(() => void) | null>(null)
+  // Parent refs are attached after child layout effects. Read them in the
+  // passive effect but flush while the outgoing article is still connected.
+  useLayoutEffect(() => () => saveBeforeDetach.current?.(), [topicId, articleRef, panelRef])
   useEffect(() => {
     const panel = panelRef.current
     const article = articleRef.current
@@ -27,7 +31,10 @@ export function useTopicPosition(
     // Paragraph indices belong to a specific edition of an essay.
     const key = `time-atlas:topic-article:v8:${topicId}`
     let restored = false
+    let timer: ReturnType<typeof setTimeout> | undefined
     const save = () => {
+      clearTimeout(timer)
+      timer = undefined
       if (!restored || !panel.clientHeight || !article.isConnected) return
       try {
         const position =
@@ -57,12 +64,28 @@ export function useTopicPosition(
       initialPosition.current = null
       restored = true
     })
-    panel.addEventListener('scroll', save, { passive: true })
+    // Measure paragraph geometry once when scrolling settles. Layout cleanup
+    // flushes a pending scroll before React detaches the article on navigation.
+    const schedule = () => {
+      clearTimeout(timer)
+      timer = setTimeout(save, 120)
+    }
+    const flush = () => {
+      if (timer !== undefined) save()
+    }
+    const onVisibilityChange = () => {
+      if (document.hidden) flush()
+    }
+    saveBeforeDetach.current = flush
+    panel.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('pagehide', save)
+    document.addEventListener('visibilitychange', onVisibilityChange)
     return () => {
-      save()
+      saveBeforeDetach.current = null
+      clearTimeout(timer)
       cancelAnimationFrame(frame)
-      panel.removeEventListener('scroll', save)
+      panel.removeEventListener('scroll', schedule)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       window.removeEventListener('pagehide', save)
     }
   }, [topicId, articleRef, panelRef])

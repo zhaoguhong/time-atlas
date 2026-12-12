@@ -66,6 +66,11 @@ const eventMetadata: Record<
   string,
   Pick<HistoryEvent, 'dateLabel' | 'dateNote' | 'peopleNotes'>
 > = {
+  'fuchun-scroll': {
+    dateLabel: '1347年动笔，1350年题记',
+    dateNote:
+      '黄公望在至正十年（1350年）的题记中追述至正七年（1347年）开始作画，题记时仍打算续画。确切完稿时间未定。',
+  },
   qimin: {
     dateLabel: '约530—550年',
     dateNote:
@@ -86,6 +91,21 @@ const eventMetadata: Record<
   },
 }
 const external = {
+  '@fuchun-scroll': webSource(
+    '台北故宫博物院 · 元黄公望富春山居图卷（无用师卷）',
+    'https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1194',
+    '见本幅黄公望款识，记起笔、陆续增补及为无用师先行题记的经过。另见拖尾诸家题跋。',
+  ),
+  '@nizan-six-gentlemen': webSource(
+    '上海博物馆 · 元倪瓒六君子图轴',
+    'https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00000815',
+    '馆藏条目定年为至正五年（1345年），简介说明近景六株树与黄公望题诗的关系。',
+  ),
+  '@wangmeng-qingbian': webSource(
+    '上海博物馆 · 元王蒙青卞隐居图轴',
+    'https://www.shanghaimuseum.net/mu/asset2/20160713160842024/no3_01_04.html',
+    '见吴湖帆书画鉴藏展中的作品说明，绘吴兴卞山，纪年为至正二十六年（1366年）。',
+  ),
   '@songmo-study': webSource(
     '陈昭扬《宋人纪录中的金太祖诸子》',
     'https://www.his.ntnu.edu.tw/publish01/downloadfile.php?issue_id=7&paper_id=12',

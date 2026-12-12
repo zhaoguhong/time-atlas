@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
-import { journeys } from '../src/data/journeys'
+import { journeys, journeyByPerson } from '../src/data/journeys'
 import { readingSourceUrl } from '../src/lib/source-links'
 import { setSheet } from './mobile-sheet-helpers'
-import { expectExploration, recordPath } from './reading-url-helpers'
+import { expectExploration } from './reading-url-helpers'
 
 for (const [width, height] of [
   [1440, 900],
@@ -26,36 +26,49 @@ for (const [width, height] of [
       await expect(page.locator('.journey-active-card h4')).toHaveText(first.title)
       await expect(page.locator('.journey-node-list button')).toHaveCount(journey.nodes.length)
       await expect(page.locator('.person-journey > .journey-reading-note')).toContainText(
-        '真实道路或航线',
+        '虚线按记录先后',
       )
       await expect(page.locator('.journey-active-card .journey-citation').first()).toHaveAttribute(
         'href',
         readingSourceUrl(first.sources[0].url),
       )
-      await page.locator('.journey-step-controls button').filter({ hasText: '下一条' }).click()
+      await page.locator('.journey-step-controls button').filter({ hasText: '下一站' }).click()
       await expect(page.locator('.journey-active-card h4')).toHaveText(second.title)
-      await expect(page).toHaveURL(recordPath('people', journey.personId))
-      await expectExploration(page, { point: second.id })
-      await expect(page.locator('.map-canvas')).toHaveAttribute(
-        'data-map-year',
-        String(second.year),
-      )
+      await expect(page).toHaveURL(/\/#/)
+      await expectExploration(page, {
+        journey: journey.personId,
+        point: second.id,
+        year: String(second.year),
+      })
+      const map = page.locator('.map-canvas')
+      await expect(map).toHaveAttribute('data-territory-coverage', 'geography')
+      await expect(page.getByLabel('选择行迹年份')).toHaveValue(String(second.year))
       await page.locator('.journey-node-list button').last().click()
       await expect(page.locator('.journey-active-card h4')).toHaveText(last.title)
-      await expect(page.locator('.map-canvas')).toHaveAttribute('data-map-year', String(last.year))
+      await expect(page.getByLabel('选择行迹年份')).toHaveValue(String(last.year))
       if (width <= 700 || height <= 540) await setSheet(page, 'split')
       await page.getByRole('checkbox', { name: '显示后续记录' }).check()
+      await expect(map.locator('.journey-marker.selected[data-visible="true"]')).toBeVisible()
+      await expect(map).toHaveAttribute('data-trail-rendered', 'true')
+      await expect(map).toHaveAttribute('data-trail-arrows-rendered', 'true')
       await page.getByRole('button', { name: '查看人物行迹全貌' }).click()
-      await expect(page.locator('.map-canvas')).toHaveAttribute('data-trail-rendered', 'true')
-      await expect(page.locator('.map-canvas')).toHaveAttribute(
-        'data-trail-arrows-rendered',
-        'true',
-      )
-      await expect(page.locator('.journey-marker.selected[data-visible="true"]')).toBeVisible()
+      await expect(map).toHaveAttribute('data-journey-overview', 'true')
+      await expect(map).toHaveAttribute('data-territory-coverage', 'geography')
+      await expect(map).toHaveAttribute('data-trail-rendered', 'true')
+      await expect(map).toHaveAttribute('data-trail-arrows-rendered', 'true')
+      await expectExploration(page, { journey: journey.personId, overview: '1', point: null })
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       )
-      if (['xuanzang', 'zhenghe', 'confucius'].includes(journey.personId))
+      if (
+        [
+          'xuanzang',
+          'zhenghe',
+          'confucius',
+          'category-person-darwin',
+          'region-person-battuta',
+        ].includes(journey.personId)
+      )
         await page.screenshot({ path: info.outputPath(`${journey.personId}-${width}.png`) })
       expect(errors).toEqual([])
     })
@@ -77,19 +90,29 @@ test('person permalink exposes sourced activity records before opening the journ
   page,
 }) => {
   await page.goto('/people/su-shi/')
-  const entries = page.locator('.reader-body details').filter({ hasText: '38 条已核对行迹' })
+  const n = journeyByPerson.get('sushi')!.nodes.length
+  const entries = page.locator('.reader-body details').filter({ hasText: `${n} 条已核对行迹` })
   await entries.locator('summary').click()
-  await expect(entries.locator('ol > li')).toHaveCount(38)
+  await expect(entries.locator('ol > li')).toHaveCount(n)
   const huzhou = entries
     .locator('ol > li')
     .filter({ has: page.getByText('1079年 · 到任湖州知州', { exact: true }) })
-  await expect(huzhou.getByRole('link')).toHaveAttribute('href', /fns\.pdsu\.edu\.cn/)
+  await expect(huzhou.getByRole('link', { name: /平顶山学院/ })).toHaveAttribute(
+    'href',
+    /fns\.pdsu\.edu\.cn/,
+  )
   await expect(page.locator('canvas')).toHaveCount(0)
   await page.getByRole('button', { name: '在地图上看人物经历', exact: true }).click()
+  await expect(page.locator('.map-canvas')).toHaveAttribute('data-journey-overview', 'true')
+  await expectExploration(page, { journey: 'sushi', overview: '1', point: null })
+  await page.locator('.journey-node-list button').first().click()
   await expect(page.locator('.journey-active-card h4')).toHaveText('出生于眉山')
   await expect(page.getByRole('button', { name: '公元 1037 年，出生，出生于眉山' })).toBeVisible()
   await page.getByRole('checkbox', { name: '显示后续记录' }).check()
-  await page.getByRole('button', { name: '查看人物行迹全貌' }).click()
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-trail-rendered', 'true')
-  await expect(page).toHaveURL('/people/su-shi/')
+  await page.getByRole('button', { name: '查看人物行迹全貌' }).click()
+  await expect(page.locator('.map-canvas')).toHaveAttribute('data-journey-overview', 'true')
+  await expect(page.locator('.map-canvas')).toHaveAttribute('data-trail-rendered', 'true')
+  await expect(page).toHaveURL(/\/#/)
+  await expectExploration(page, { journey: 'sushi', year: '1037', overview: '1', point: null })
 })

@@ -3,6 +3,7 @@ import type { ArticleEssay } from './types'
 export const comparativeEssays: Record<string, ArticleEssay> = {
   'industry-transport-and-life': {
     name: '工业革命：一匹棉布怎样重构工厂、城市与大西洋',
+    question: '一匹棉布怎样把种植园、纺织厂和工业城市连在一起？',
     subject: '重大历史转折',
     description:
       '1861年大西洋彼岸的一场内战，半年后竟让英国兰开夏的棉纺厂成片熄火。从一柄飞梭、蒸汽厂房到美国南方棉田，追踪工业化怎样把全球锁进同一条供应链。',
@@ -133,6 +134,7 @@ export const comparativeEssays: Record<string, ArticleEssay> = {
   },
   'tax-money-markets': {
     name: '青苗钱与王安石变法：北宋国家为什么给农户放贷',
+    question: '王安石为什么要在青黄不接时借钱给农户？',
     subject: '国家与社会',
     description:
       '春耕缺粮借钱，秋收卖谷还债。1069年王安石把常平仓籴本变成官府低息贷款，为什么这笔看似两全其美的“青苗钱”，却演成了北宋朝野撕裂数十年的风暴？',
@@ -238,6 +240,7 @@ export const comparativeEssays: Record<string, ArticleEssay> = {
   },
   'grand-canal': {
     name: '大运河与北京城：江南漕粮怎样走完进京路',
+    question: '江南的漕粮要过哪些关口，才能送到北京？',
     subject: '国家与社会',
     description:
       '《元史》至元二十年的海运账上，启运与实到之间少了3878石粮。追踪江南稻米跨越江河湖海、闯过船闸运进北京的千年工程，看一条水道如何重塑帝国重心与沿河人间。',
@@ -355,6 +358,7 @@ export const comparativeEssays: Record<string, ArticleEssay> = {
   },
   'opium-wars': {
     name: '从五口通商到甲午海战：晚清如何学着建海军',
+    question: '从五口通商到甲午海战，清朝怎样学着建海军？',
     subject: '重大历史转折',
     description:
       '1869年，福州马尾船台滑下第一艘木壳蒸汽舰“万年清”。从鸦片战争的炮声、前后学堂五年交棒，到国产铁甲舰“平远”驶向黄海，看清晚清为何能造出军舰，却输掉了整场甲午海战。',
@@ -501,6 +505,7 @@ export const comparativeEssays: Record<string, ArticleEssay> = {
   },
   'xinhai-revolution': {
     name: '从四川保路到清帝退位：辛亥125天怎样终结帝制',
+    question: '四川的保路风潮怎样牵动武昌，最终走到清帝退位？',
     subject: '重大历史转折',
     description:
       '1911年5月的一纸铁路借款合同与“皇族内阁”，让四川股民、立宪议员与新军士兵在短短几个月里站在了清廷的对立面。复盘武昌枪响后125天内，二千年帝制为何轰然落幕。',
@@ -644,6 +649,7 @@ export const comparativeEssays: Record<string, ArticleEssay> = {
   },
   'mongol-conquests': {
     name: '一面银字牌与四大汗国：蒙古帝国怎样重连欧亚',
+    question: '蒙古帝国的驿站和牌符怎样让使者穿过欧亚大陆？',
     description:
       '大都会艺术博物馆藏着一面高18厘米的元代八思巴字嵌银铁牌。顺着这枚通行凭据，追踪铁木真如何改组草原铁骑、攻克欧亚名城，以及四大汗国与“站赤”驿网怎样重塑大陆联系。',
     subject: '重大历史转折',
@@ -812,6 +818,7 @@ export const comparativeEssays: Record<string, ArticleEssay> = {
   },
   'west-asian-urban-worlds': {
     name: '五千年前的城市密码：乌鲁克、摩亨佐达罗与卡拉尔',
+    question: '乌鲁克、摩亨佐达罗和卡拉尔怎样养活一座城的人？',
     subject: '文明与生活',
     description:
       '一块宽仅6.5厘米的乌鲁克谷物泥板、摩亨佐达罗700余口砖井与地下暗渠、秘鲁内陆古城里的太平洋鳀鱼骨——五千年前，相隔万里的人们怎样各自破解了“养活一座城”的难题？',
@@ -938,6 +945,7 @@ export const comparativeEssays: Record<string, ArticleEssay> = {
   },
   'writing-and-knowledge': {
     name: '从868年《金刚经》到雕版时代：书籍怎样改变知识传播',
+    question: '一本书刻成印版以后，谁能印、谁能读？',
     subject: '知识与文化',
     description:
       '1907年走出敦煌藏经洞的咸通九年《金刚经》，卷末短短十六字定格了公元868年的木刻技艺。从竹简抄本到雕版、活字与近代报刊，看书的形态如何一次次改写谁有资格读到知识。',
@@ -1053,6 +1061,7 @@ export const comparativeEssays: Record<string, ArticleEssay> = {
   },
   'disease-medicine-public-health': {
     name: '从牛痘到索马里最后一例：人类怎样终结天花',
+    question: '最后一例自然感染的天花消失前，人们怎样找到并截断传染？',
     subject: '文明与生活',
     description:
       '1977年10月，索马里厨师阿里·毛·马林发烧后两次被误诊，谁也没想到他竟是人类最后一位自然感染天花的病人。从黑死病、詹纳牛痘、伍连德东北抗疫到全球环形接种，回望公共卫生如何击败最致命的瘟疫。',

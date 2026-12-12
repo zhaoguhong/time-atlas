@@ -3,6 +3,7 @@ import type { ArticleEssay } from './types'
 export const focusedHistoryEssays: Record<string, ArticleEssay> = {
   'qin-unification': {
     name: '从里耶秦简到大一统：秦汉如何运转辽阔帝国',
+    question: '一枚里耶秦简，怎样留下秦朝治理一个县的痕迹？',
     subject: '国家与社会',
     description:
       '前220年，一份从洞庭郡发往迁陵县的公文走了二十五天。从里耶木简里的“报·重·追”出发，看秦汉大一统如何运转，又为何演化出清代“因俗而治”的疆域平衡。',
@@ -111,6 +112,7 @@ export const focusedHistoryEssays: Record<string, ArticleEssay> = {
   },
   'tang-turning-point': {
     name: '石壕村一夜与安史之乱：大唐帝国如何转折',
+    question: '安史之乱怎样改变了唐朝征兵和收税的办法？',
     subject: '重大历史转折',
     description:
       '759年春夜，石壕村门外的抓丁声里藏着邺城兵败与河阳告急。从《石壕吏》切入，回看盛唐如何因边镇坐大骤然倾覆，又如何在废墟上转向两税法与经济南移。',
@@ -204,6 +206,7 @@ export const focusedHistoryEssays: Record<string, ArticleEssay> = {
   },
   'constitutions-rights-and-participation': {
     name: '大西洋革命与海地独立：自由、奴隶制与宪法边界',
+    question: '种植园里的奴隶怎样争得自由，建立海地？',
     subject: '重大历史转折',
     description:
       '1791年圣多明各甘蔗园的冲天烈火，把巴黎《人权宣言》逼上最锋利的试金石。从杜桑·卢维杜尔的1801年宪法到1804年海地独立与1.5亿法郎赔款，看自由如何挣脱殖民与蓄奴边界。',
@@ -308,6 +311,7 @@ export const focusedHistoryEssays: Record<string, ArticleEssay> = {
   },
   'world-wars': {
     name: '一战余波与巴黎和会：山东权益怎样引爆五四',
+    question: '巴黎和会对山东权益的处置，为什么引发了五四运动？',
     subject: '重大历史转折',
     description:
       '1919年6月28日凡尔赛宫镜厅里，为中国留出的两张座椅始终空着。从1898年胶州湾与胶济铁路讲起，看山东权益交锋如何点燃五四怒潮，并折射出凡尔赛体系走向二战的深层裂痕。',
@@ -406,6 +410,7 @@ export const focusedHistoryEssays: Record<string, ArticleEssay> = {
   },
   'chinese-literature-and-performance': {
     name: '苏轼与赤壁：一座江崖怎样长成千年文学地标',
+    question: '苏轼笔下的黄州赤壁，怎样成了后人寻访的地方？',
     subject: '知识与文化',
     description:
       '1083年苏轼在信里留下“竟不知孰是？”的疑问。从乌台诗案后贬谪黄州，到1082年两度夜游赤壁，看一座并非古战场的赭红江崖如何凭两篇赋长成千年文学地标。',
@@ -483,6 +488,7 @@ export const focusedHistoryEssays: Record<string, ArticleEssay> = {
   },
   'observing-sky-measuring-position': {
     name: '船上正午，港口几点？从日影星盘到航海钟',
+    question: '怎样用船上的正午和出发港的时刻算出经度？',
     subject: '知识与文化',
     description:
       '1707年锡利群岛海难吞噬了近两千名水兵，也把“海上如何测经度”的死结推上议会桌面。从铜壶滴漏、也门星盘到哥白尼与牛顿，再看木匠约翰·哈里森如何用H4怀表攻克远洋定位难题。',

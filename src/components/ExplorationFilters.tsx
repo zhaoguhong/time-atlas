@@ -1,27 +1,184 @@
 import { useEffect, useState } from 'react'
+import { ArrowDown } from 'lucide-react'
+import { eventCategories as categories, type EventCategoryFilter } from '../lib/event-categories'
 import { places } from '../lib/exploration'
-import { compactYear, MAX_YEAR, MIN_YEAR } from '../lib/history'
-import type { ExplorationFilter, MapBounds } from '../types'
+import { compactYear, MAX_YEAR, MIN_YEAR, PILLAR_MAX_YEAR, scopeDescription } from '../lib/history'
+import type { EventScope, ExplorationFilter, MapBounds } from '../types'
 
-export default function ExplorationFilters({
-  value,
-  onChange,
-  bounds,
-  open,
-  onOpen,
-  maximum = MAX_YEAR,
-}: {
+interface RangeProps {
   value: ExplorationFilter
   onChange: (value: ExplorationFilter) => void
   bounds: MapBounds | null
   open: boolean
   onOpen: (value: boolean) => void
-  maximum?: number
+}
+
+export default function ExplorationFilters({
+  value: exploration,
+  bounds,
+  open,
+  onOpen,
+  onChange,
+  year,
+  visualization,
+  scope,
+  category,
+  count,
+  onCategory,
+  onScope,
+}: RangeProps & {
+  year: number
+  visualization: 'map' | 'pillar'
+  scope: EventScope
+  category: EventCategoryFilter
+  count: number
+  onCategory: (value: EventCategoryFilter) => void
+  onScope: (scope: EventScope) => void
 }) {
+  const maximum = visualization === 'pillar' ? PILLAR_MAX_YEAR : MAX_YEAR
+  const scopeOptions: [EventScope, string][] =
+    visualization === 'pillar'
+      ? [
+          ['period', '当前画布'],
+          ['nearby', '前后5年'],
+          ['year', '仅当年'],
+        ]
+      : [
+          ['year', '仅当年'],
+          ['nearby', '前后5年'],
+          ['period', '整个时期'],
+        ]
+  return (
+    <>
+      <div className="event-list-controls">
+        <div className="event-list-heading">
+          <h3>
+            {exploration.range
+              ? '自定时间段'
+              : scope === 'year'
+                ? '当年事件'
+                : scope === 'nearby'
+                  ? compactYear(year) + ' 年附近'
+                  : visualization === 'pillar'
+                    ? '当前画布'
+                    : '这一时期'}
+            <span>{count} 件</span>
+          </h3>
+        </div>
+        <div className="mobile-event-filters">
+          <select
+            aria-label="筛选事件时间范围"
+            value={exploration.range ? 'custom' : scope}
+            onChange={(event) => onScope(event.target.value as EventScope)}
+          >
+            {exploration.range && (
+              <option value="custom" disabled>
+                自定时间段
+              </option>
+            )}
+            {scopeOptions.map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="筛选事件类别"
+            value={category}
+            onChange={(event) => onCategory(event.target.value as EventCategoryFilter)}
+          >
+            {categories.map((item) => (
+              <option key={item} value={item}>
+                {item === '全部' ? '全部类别' : item}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="event-scope" role="group" aria-label="事件时间范围">
+          {scopeOptions.map(([value, label]) => (
+            <button
+              key={value}
+              aria-pressed={!exploration.range && scope === value}
+              className={!exploration.range && scope === value ? 'active' : ''}
+              onClick={() => onScope(value)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="category-filters" role="group" aria-label="事件类别">
+        {categories.map((item) => (
+          <button
+            key={item}
+            className={category === item ? 'active' : ''}
+            aria-pressed={category === item}
+            onClick={() => onCategory(item)}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+      <p className="list-description">
+        {exploration.range
+          ? `${compactYear(exploration.range[0])}—${compactYear(exploration.range[1])}年`
+          : visualization === 'pillar' && scope === 'period'
+            ? '当前时间范围内的全部已收录事件，画布仅展示部分节点'
+            : scopeDescription(year, scope, maximum)}{' '}
+        · {exploration.range || scope === 'period' ? '按时间顺序' : '距当前年份由近及远'}
+        <ArrowDown size={11} />
+      </p>
+      {visualization === 'map' && (
+        <div className="map-event-scope">
+          <button
+            aria-pressed={!!exploration.bounds}
+            disabled={!exploration.bounds && !bounds}
+            onClick={() =>
+              onChange({
+                ...exploration,
+                bounds: exploration.bounds ? null : bounds,
+                place: '',
+              })
+            }
+          >
+            {exploration.bounds ? '取消地图范围限制' : '只看当前地图范围'}
+          </button>
+          <small>
+            {exploration.bounds
+              ? '已固定选取范围；移动地图后可在“地点与时间段”重新选取。'
+              : exploration.place
+                ? '当前按所选地点筛选。'
+                : scope === 'nearby' && !exploration.range
+                  ? '“附近”指时间相近，地点不限。'
+                  : '当前显示各地史事。'}
+          </small>
+        </div>
+      )}
+      <PlaceAndRange
+        value={exploration}
+        onChange={onChange}
+        bounds={visualization === 'map' ? bounds : null}
+        open={open}
+        onOpen={onOpen}
+        maximum={maximum}
+      />
+    </>
+  )
+}
+
+function PlaceAndRange({
+  value,
+  onChange,
+  bounds,
+  open,
+  onOpen,
+  maximum,
+}: RangeProps & { maximum: number }) {
   const [from, setFrom] = useState(String(value.range?.[0] ?? ''))
   const [to, setTo] = useState(String(value.range?.[1] ?? ''))
   const [error, setError] = useState('')
   useEffect(() => {
+    setError('')
     setFrom(String(value.range?.[0] ?? ''))
     setTo(String(value.range?.[1] ?? ''))
   }, [value.range])
@@ -56,12 +213,14 @@ export default function ExplorationFilters({
             ))}
           </select>
         </label>
-        <button disabled={!bounds} onClick={() => onChange({ ...value, bounds, place: '' })}>
-          限定当前地图范围
-        </button>
+        {bounds && value.bounds && (
+          <button onClick={() => onChange({ ...value, bounds, place: '' })}>
+            按当前地图重新选取范围
+          </button>
+        )}
         {value.bounds && (
           <p>
-            已固定当前地理筛选范围；移动地图后可重新选取。
+            已限定地图范围。
             <button onClick={() => onChange({ ...value, bounds: null })}>取消范围</button>
           </p>
         )}

@@ -1,3 +1,4 @@
+import windowFiles from '../data/generated/map-windows/index.json'
 import type { PolityFeature, PolityProperties } from '../types'
 import type { FillLayerSpecification, Map as MapInstance } from 'maplibre-gl'
 import { worldPolityForMap } from '../data/world-polities'
@@ -10,24 +11,20 @@ export function mapTerritorySlice(year: number) {
   return `${period.id}/${Math.floor((toOrdinal(year) - toOrdinal(period.from)) / 20)}`
 }
 
-const windows = import.meta.glob<string>('../data/generated/map-windows/*.json', {
-  eager: true,
-  query: '?url&no-inline',
-  import: 'default',
-})
+const windows: Record<string, string[]> = windowFiles
 export function mapTerritoryWindow(year: number) {
   const slice = mapTerritorySlice(year)
   if (!slice) return { url: null, next: null }
   const period = periodAt(year)
   const offset = toOrdinal(year) - toOrdinal(period.from)
-  const start = fromOrdinal(toOrdinal(year) - (offset % 5))
-  const fine = windows[`../data/generated/map-windows/${period.id}-${start}.json`]
-  const span = fine ? 5 : 20
+  const files = windows[slice]
+  const span = files.length > 1 ? 5 : 20
+  const file = files[Math.floor((offset % 20) / span)]
   const next = fromOrdinal(
     Math.min(toOrdinal(period.to) + 1, toOrdinal(year) - (offset % span) + span),
   )
   return {
-    url: fine ?? `${import.meta.env.BASE_URL}data/maps/${slice}.geojson`,
+    url: `${import.meta.env.BASE_URL}data/maps/${file}`,
     next: next <= TERRITORY_MAX_YEAR ? next : null,
   }
 }

@@ -1,12 +1,4 @@
 /* Navigation and reading stay outside the map canvas. */
-.period-context-link {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  color: #7b8b6c;
-  font-size: 10px;
-  white-space: nowrap;
-}
 .timeline-period-select {
   max-width: 190px;
   border: 1px solid #dbe1d0;
@@ -129,9 +121,6 @@
     opacity: 0.2;
   }
 }
-.journey-toolbar > span {
-  font-size: 10px;
-}
 .person-events .person-event-summary {
   display: block;
   margin-top: 4px;
@@ -158,9 +147,6 @@
     grid-template-rows: 60px minmax(318px, 42dvh) minmax(190px, 1fr) 155px;
     min-height: 723px;
   }
-  .period-sidebar {
-    display: none;
-  }
   .map-shell {
     grid-row: 2;
   }
@@ -169,29 +155,6 @@
   }
   .timeline {
     grid-row: 4;
-  }
-  .map-title {
-    padding: 8px 14px 7px;
-  }
-  .map-title h1 {
-    margin: 0;
-    font-size: 20px;
-    letter-spacing: 0;
-  }
-  .map-heading-meta {
-    margin-top: 2px;
-    gap: 4px;
-  }
-  .map-heading-meta > p {
-    font-size: 8px;
-    max-width: calc(100% - 65px);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .period-context-link {
-    font-size: 8px;
-    margin-left: auto;
   }
   .timeline-top {
     flex-wrap: wrap;

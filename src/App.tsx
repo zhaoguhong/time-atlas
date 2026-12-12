@@ -1,13 +1,21 @@
+import { rememberTrackStop } from './lib/track-progress'
 import { visibleLocationNote } from './lib/editorial-notes'
 import ReadingBackup from './components/ReadingBackup'
 import { mergeReading } from './lib/reading-backup'
-import { createGlobalSearch } from './lib/global-search'
+import GlobalSearch from './components/GlobalSearch'
+import type { GlobalSearchResult } from './lib/global-search'
 import { useSearchShortcut } from './hooks/use-search-shortcut'
 import { kangxiViews } from './data/qing-rulers'
-import { personEra, personEraStops, personEraUrl, type PersonEraView } from './lib/person-era'
+import {
+  journeyEraLabel,
+  personEra,
+  personEraStops,
+  personEraUrl,
+  type PersonEraView,
+} from './lib/person-era'
 import { breadcrumbData } from './lib/seo'
 import { mapUrl } from './lib/map-url'
-import { useRecordPosition } from './hooks/use-record-position'
+import { restorePanelPosition, useRecordPosition } from './hooks/use-record-position'
 import ReadingLink from './components/ReadingLink'
 import { placeReading } from './data/place-reading'
 import {
@@ -26,16 +34,15 @@ import {
   siteBase,
 } from './lib/article-url'
 import { readingContextHash, saveReadingContext } from './lib/reading-context'
-import {
-  eventCategories as categories,
-  matchesEventCategory,
-  type EventCategoryFilter,
-} from './lib/event-categories'
+import { matchesEventCategory, type EventCategoryFilter } from './lib/event-categories'
 import { eventsAtYear } from './lib/current-events'
 import { formatEventDate, eventDateRelation } from './lib/history'
 import Sources from './components/Sources'
 import EventSources from './components/EventSources'
 import EventTopicPaths from './components/EventTopicPaths'
+import TrackReadingLinks from './components/TrackReadingLinks'
+import type { TrackMapView } from './components/TrackWorkspace'
+import { linksFromTrack, linksToTracks } from './lib/track-links'
 import { indexTopicPaths } from './lib/topic-paths'
 import {
   lazy,
@@ -48,7 +55,6 @@ import {
   useState,
 } from 'react'
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   Bookmark,
@@ -60,7 +66,6 @@ import {
   Info,
   Layers,
   MapPin,
-  Search,
   Share2,
   Sparkles,
   Route,
@@ -92,7 +97,11 @@ import {
 } from './lib/world-history'
 import { worldPolities, worldPolityById, worldPolityForMap } from './data/world-polities'
 import { Layers3, Map as MapIcon } from 'lucide-react'
+const emptyTrackEvents: HistoryEvent[] = []
 const TimePillar = lazy(() => import('./components/TimePillar'))
+import type { HistoryTrackLayer } from './hooks/use-history-track'
+const TrackWorkspace = lazy(() => import('./components/TrackWorkspace'))
+const TrackDirectory = lazy(() => import('./components/TrackDirectory'))
 import type { Camera } from './components/HistoryMap'
 const HistoryMap = lazy(() => import('./components/HistoryMap'))
 import Timeline from './components/Timeline'
@@ -106,12 +115,13 @@ import DynastyPanel, { DynastyIntroduction } from './components/DynastyPanel'
 import ReadingText from './components/ReadingText'
 import PersonFurtherReading from './components/PersonFurtherReading'
 import WorkspaceTopicPanel from './components/WorkspaceTopicPanel'
-import AtlasNavigation from './components/AtlasNavigation'
+import AtlasNavigation, { DirectoryMenuLink } from './components/AtlasNavigation'
 import type { TopicAction } from './lib/topic-action'
 import TopicDirectory from './components/TopicDirectory'
 import PlacePanel from './components/PlacePanel'
 import ComparisonPanel from './components/ComparisonPanel'
 import ExplorationFilters from './components/ExplorationFilters'
+import { useMapLayers } from './hooks/use-map-layers'
 import PagedEventList from './components/PagedEventList'
 import {
   places,
@@ -122,12 +132,10 @@ import {
   insideBounds,
 } from './lib/exploration'
 import { parseViewParams, useNavigationHistory, type NavigationView } from './lib/navigation'
-import {
-  readProgress,
-  writeProgress,
-  readingSelectionKey,
-  topicStepFromHash,
-} from './lib/reading-progress'
+import { readingSelectionKey, topicStepFromHash } from './lib/reading-progress'
+import { addRecent } from './lib/reading-storage'
+import { readingEntries, type ReadingEntry } from './lib/reading-destination'
+import { useReadingLibrary } from './hooks/use-reading-library'
 import { useReadingCatalog } from './data/catalog-context'
 import type { ReadingCatalog } from './data/expand-catalog'
 import { periods } from './data/periods'
@@ -157,6 +165,7 @@ import {
 import {
   activeJourneyNode,
   journeyEvents,
+  journeyEraEvents,
   matchesPerson,
   personFocusYear,
   visibleJourneyNodes,
@@ -188,7 +197,6 @@ import {
   MIN_YEAR,
   modernReadingPeriod,
   eventsInScope,
-  scopeDescription,
   parseHash,
   periodAt,
   readPreferences,
@@ -221,6 +229,57 @@ const categoryColors: Record<string, string> = {
   文化: '#7b809d',
   交流: '#9f8a55',
   社会: '#8b9a67',
+}
+
+const trackDirectoryUrl = siteBase + 'tracks/'
+const trackReturnKey = 'time-atlas:journey-directory-return'
+
+function isTrackDirectoryHref(href: unknown): href is string {
+  return (
+    typeof href === 'string' &&
+    (href === trackDirectoryUrl || href.startsWith(trackDirectoryUrl + '?'))
+  )
+}
+
+function initialTrackDirectory() {
+  const href = history.state?.trackDirectory
+  if (isTrackDirectoryHref(href))
+    return { href, scroll: Number(history.state?.trackDirectoryScroll) || 0 }
+  // The browser can restore the current address while dropping its native state.
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming
+  const personId = new URLSearchParams(location.hash.slice(1)).get('journey')
+  if (navigation?.type === 'reload' && personId) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(trackReturnKey) ?? 'null')
+      if (saved?.personId === personId && isTrackDirectoryHref(saved.href))
+        return { href: saved.href, scroll: Number(saved.scroll) || 0 }
+    } catch {
+      // Native history remains usable when storage is unavailable.
+    }
+  }
+  return { href: trackDirectoryUrl, scroll: 0 }
+}
+
+function cacheJourneyDirectory(
+  personId: string,
+  directory: ReturnType<typeof initialTrackDirectory>,
+) {
+  try {
+    sessionStorage.setItem(trackReturnKey, JSON.stringify({ personId, ...directory }))
+  } catch {
+    // The return link also uses native history.
+  }
+}
+
+/** null is the regular atlas, the empty slug is the track directory. */
+function trackPageFromPath(path = location.pathname) {
+  if (path === trackDirectoryUrl.slice(0, -1)) return ''
+  if (!path.startsWith(trackDirectoryUrl)) return null
+  const slug = path
+    .slice(trackDirectoryUrl.length)
+    .replace(/(?:^|\/)index\.html$/, '')
+    .replace(/\/$/, '')
+  return /^[a-z0-9-]*$/.test(slug) ? slug : null
 }
 
 function initialState({ personById, eventById }: ReadingCatalog) {
@@ -265,8 +324,21 @@ function initialState({ personById, eventById }: ReadingCatalog) {
   if (!view.mode && selection?.type === 'place') view.mode = 'places'
   const journey =
     hash.person && hash.journey === hash.person ? journeyByPerson.get(hash.person) : undefined
-  if (journey) year = Math.min(journey.nodes.at(-1)!.year, Math.max(journey.nodes[0].year, year))
-  else if (selection?.type === 'person' && hash.year === undefined)
+  const journeyLayer = new URLSearchParams(contextHash.slice(1)).get('journeyLayer')
+  const journeyLayerYear = Number(journeyLayer)
+  const legacyLayer = journey?.nodes.some(
+    (node) =>
+      node.year === journeyLayerYear && node.year <= TERRITORY_MAX_YEAR && !node.dateApproximate,
+  )
+  const trailTerritory = journeyLayer === 'year' || !!legacyLayer
+  if (journey) {
+    const requested = journey.nodes.find((node) => node.id === hash.point)
+    year =
+      legacyLayer && !requested
+        ? journeyLayerYear
+        : (hash.year ?? requested?.year ?? journey.nodes[0].year)
+    year = Math.min(journey.nodes.at(-1)!.year, Math.max(journey.nodes[0].year, year))
+  } else if (selection?.type === 'person' && hash.year === undefined)
     year = personFocusYear(
       personById.get(selection.id)!,
       year,
@@ -326,9 +398,8 @@ function initialState({ personById, eventById }: ReadingCatalog) {
       !selection &&
       !articleId &&
       !topic &&
-      view.visualization === 'pillar' &&
       (!view.mode || view.mode === 'events') &&
-      saved?.visualization === 'pillar' &&
+      saved?.visualization === view.visualization &&
       saved.mode === 'events' &&
       !saved.selection &&
       saved.year === year
@@ -349,7 +420,13 @@ function initialState({ personById, eventById }: ReadingCatalog) {
         ? hash.person
         : null,
     point: hash.point ?? null,
-    future: hash.future,
+    trailOverview:
+      !!journey &&
+      !hash.point &&
+      (new URLSearchParams(contextHash.slice(1)).get('overview') === '1' ||
+        hash.year === undefined),
+    future: new URLSearchParams(contextHash.slice(1)).get('future') !== '0',
+    trailTerritory,
     articleId,
     tour: topic ? { id: topic.id, step } : null,
   }
@@ -389,6 +466,19 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const [colorMode, toggleColorMode] = useColorMode()
   const catalog = useReadingCatalog()
   const { events, people, eventById, personById } = catalog
+  const [trackPage, setTrackPage] = useState(() => trackPageFromPath())
+  const [trackEntry, setTrackEntry] = useState(0)
+  const tracksActive = trackPage !== null
+  const [trackView, setTrackView] = useState<TrackMapView | null>(null)
+  const trackMap = trackView?.id === trackPage ? trackView : null
+  const leavingTracks = useRef(false)
+  function showAtlas() {
+    leavingTracks.current = true
+    setTrackPage(null)
+  }
+  const [directoryOnLoad] = useState(initialTrackDirectory)
+  const trackDirectory = useRef(directoryOnLoad)
+  const trackContext = useRef<{ year?: number; coordinates?: [number, number] }>({})
   const [initial] = useState(() => initialState(catalog))
   const [canvasEnabled, setCanvasEnabled] = useState(
     document.documentElement.dataset.atlasLaunch === 'map' ||
@@ -431,9 +521,10 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
           (initial.tour ? 'tours' : initial.selection?.type === 'person' ? 'people' : 'events')),
   )
   const [mobileView, setMobileView] = useState<'split' | 'map' | 'reading'>(
-    document.documentElement.dataset.atlasLaunch === 'map' || initial.trail
+    document.documentElement.dataset.atlasLaunch === 'map' || initial.trail || trackPage
       ? 'split'
       : (initial.recordView?.mobileView ??
+          (initial.sidebarView?.sidebarFirstEvent ? initial.sidebarView.mobileView : undefined) ??
           (initial.articleId ||
           !!recordFromPath(window.location.pathname) ||
           initial.tour?.step === -1 ||
@@ -453,9 +544,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       : initial.view.playbackMode,
   )
   const [archiveFilters, setArchiveFilters] = useState(initial.view.archiveFilters)
-  const [progress, setProgress] = useState(() =>
-    consolidateArticleProgress(readProgress(allTours), allTours, canonicalArticleId),
-  )
+  const { progress, updateProgress, bookmarks, updateBookmarks, toggleSaved } =
+    useReadingLibrary(allTours)
   const [moreOpen, setMoreOpen] = useState(false)
   const [timelinePreference, setTimelinePreference] = useState(initial.preferences.compactTimeline)
   const [timelineLayout] = useState(() =>
@@ -488,6 +578,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   }, [])
   const [trailPerson, setTrailPerson] = useState<string | null>(initial.trail)
   const [trailPoint, setTrailPoint] = useState<string | null>(initial.point)
+  const [trailOverview, setTrailOverview] = useState(initial.trailOverview)
+  const [trailTerritory, setTrailTerritory] = useState(initial.trailTerritory)
   const [showFutureJourney, setShowFutureJourney] = useState(initial.future)
   const [journeyResetToken, setJourneyResetToken] = useState(0)
   const [peopleRange, setPeopleRange] = useState<'period' | 'all'>('period')
@@ -498,8 +590,6 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const [dynastyRange, setDynastyRange] = useState<'period' | 'all'>('period')
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
-  const [searchLimit, setSearchLimit] = useState(12)
-  const [searchIndex, setSearchIndex] = useState(-1)
   const [playing, setPlaying] = useState(false)
   const [mapLoadState, setMapLoadState] = useState<'loading' | 'ready' | 'error'>('loading')
   const [readerCollapsed, setReaderCollapsed] = useState(false)
@@ -509,9 +599,6 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const [showCities, setShowCities] = useState(initial.view.cities ?? initial.preferences.cities)
   const [showEvents, setShowEvents] = useState(
     initial.view.events ?? (initial.tour ? true : initial.preferences.events),
-  )
-  const [bookmarks, setBookmarks] = useState(() =>
-    consolidateBookmarks(initial.preferences.bookmarks, canonicalArticleId),
   )
   const [polities, setPolities] = useState<PolityProperties[]>([])
   const individualLayerNames = useMemo(
@@ -545,14 +632,20 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const [initialCamera] = useState(readCamera)
   const previousJourneyNode = useRef<string | null>(
     initial.trail && initialCamera
-      ? `${initial.trail}:${activeJourneyNode(journeyByPerson.get(initial.trail)!.nodes, initial.year, initial.point)?.id}`
+      ? `${initial.trail}:${initial.trailOverview ? null : activeJourneyNode(journeyByPerson.get(initial.trail)!.nodes, initial.year, initial.point)?.id}`
       : null,
   )
-  const [layersOpen, setLayersOpen] = useState(false)
-  const mapToolsRef = useRef<HTMLDivElement>(null)
-  const layersPopoverRef = useRef<HTMLDivElement>(null)
+  const { layersOpen, setLayersOpen, mapToolsRef, layersPopoverRef } = useMapLayers(
+    mobileView,
+    focusMode,
+    readerCollapsed,
+  )
   const comparisonControlsRef = useRef<HTMLDivElement>(null)
   const [tourState, setTourState] = useState<TourState>(initial.tour)
+  const [articleParagraph, setArticleParagraph] = useState<number | undefined>(() => {
+    const match = /^#topic-paragraph-(\d+)$/.exec(location.hash)
+    return match ? Number(match[1]) : undefined
+  })
   const [articleId, setArticleId] = useState<string | null>(initial.articleId)
   const showRoutes = tourState?.id === 'silk-road'
   const [toast, setToast] = useState('')
@@ -560,12 +653,20 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const searchRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
-  const pendingScroll = useRef<number | null>(initial.sidebarView?.scrollTop ?? null)
+  const [trackPanel, setTrackPanel] = useState<HTMLDivElement | null>(null)
+  const bindReadingPanel = useCallback((node: HTMLDivElement | null) => {
+    panelRef.current = node
+    setTrackPanel(node)
+  }, [])
+  const pendingScroll = useRef<number | null>(
+    initial.recordView?.scrollTop ?? initial.sidebarView?.scrollTop ?? null,
+  )
   const changeMobileView = useCallback((view: 'map' | 'split' | 'reading') => {
     setMobileView(view)
     if (view === 'reading') setPlaying(false)
   }, [])
   const view: NavigationView = {
+    trackPage,
     canvasEnabled,
     visualization,
     pillarSide,
@@ -588,6 +689,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     topicEntrySelected,
     trailPerson,
     trailPoint,
+    trailOverview,
+    trailTerritory,
     showFutureJourney,
     showCities,
     showEvents,
@@ -603,62 +706,77 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     playbackMode,
     archiveFilters,
   }
-  const navigation = useNavigationHistory(view, panelRef, (previous) => {
-    setCanvasEnabled(previous.canvasEnabled ?? (!previous.articleId && previous.mode !== 'tours'))
-    pendingScroll.current = previous.scrollTop ?? 0
-    setSelection(previous.selection)
-    setMode(previous.mode)
-    setYear(
-      previous.visualization === 'pillar'
-        ? clampPillarYear(previous.year)
-        : clampYear(previous.year),
-    )
-    setVisualization(previous.visualization ?? 'map')
-    setPillarSide(previous.pillarSide ?? 'compare')
-    setPillarRegion(previous.pillarRegion ?? 'all')
-    setLifeId(previous.lifeId ?? null)
-    setLifeView(previous.lifeView ?? (previous.lifeOnly ? 'person' : 'era'))
-    setLifeStop(previous.lifeStop ?? '')
-    setPillarSpan(previous.pillarSpan ?? 600)
-    setScope(previous.scope)
-    setCategory(previous.category)
-    setExploration(previous.exploration)
-    setExplorationOpen(previous.explorationOpen ?? false)
-    setCamera(previous.camera)
-    setCompareYear(previous.compareYear)
-    setCompareDraft(String(previous.compareYear ?? 220))
-    const restoredArticle =
-      previous.articleId ??
-      (previous.tourState?.step === -1 && articleById.has(previous.tourState.id)
-        ? previous.tourState.id
-        : null)
-    setTourState(restoredArticle ? null : previous.tourState)
-    setArticleId(restoredArticle)
-    setTopicEntrySelected(
-      previous.topicEntrySelected ?? (previous.mode === 'tours' || !!previous.tourState),
-    )
-    setTrailPerson(previous.trailPerson)
-    setTrailPoint(previous.trailPoint)
-    setShowFutureJourney(previous.showFutureJourney)
-    setShowCities(previous.showCities)
-    setShowEvents(previous.showEvents)
-    setHiddenPolities(previous.hiddenPolities)
-    setMobileView(previous.mobileView)
-    setPeopleRange(previous.peopleRange)
-    setPeopleQuery(previous.peopleQuery)
-    setPeopleDepth(previous.peopleDepth)
-    setPeopleLimit(previous.peopleLimit)
-    setSidebarFirstEvent(previous.sidebarFirstEvent)
-    setDynastyRange(previous.dynastyRange)
-    setQuery(previous.query)
-    setPlaybackMode(previous.playbackMode)
-    setArchiveFilters(previous.archiveFilters ?? { query: '', period: 'all', allChanges: false })
-    setPlaying(false)
-    setPlaybackReading(false)
-    setReaderCollapsed(false)
-    setSearchOpen(false)
-    if (previous.camera) setFocus({ camera: previous.camera, token: Date.now() })
-  })
+  const navigation = useNavigationHistory(
+    view,
+    panelRef,
+    (previous) => {
+      leavingTracks.current = false
+      const restoredTrack = trackPageFromPath()
+      setTrackPage(restoredTrack)
+      if (restoredTrack !== null) {
+        setMobileView('split')
+        setReaderCollapsed(false)
+        return
+      }
+      setCanvasEnabled(previous.canvasEnabled ?? (!previous.articleId && previous.mode !== 'tours'))
+      pendingScroll.current = previous.scrollTop ?? 0
+      setSelection(previous.selection)
+      setMode(previous.mode)
+      setYear(
+        previous.visualization === 'pillar'
+          ? clampPillarYear(previous.year)
+          : clampYear(previous.year),
+      )
+      setVisualization(previous.visualization ?? 'map')
+      setPillarSide(previous.pillarSide ?? 'compare')
+      setPillarRegion(previous.pillarRegion ?? 'all')
+      setLifeId(previous.lifeId ?? null)
+      setLifeView(previous.lifeView ?? (previous.lifeOnly ? 'person' : 'era'))
+      setLifeStop(previous.lifeStop ?? '')
+      setPillarSpan(previous.pillarSpan ?? 600)
+      setScope(previous.scope)
+      setCategory(previous.category)
+      setExploration(previous.exploration)
+      setExplorationOpen(previous.explorationOpen ?? false)
+      setCamera(previous.camera)
+      setCompareYear(previous.compareYear)
+      setCompareDraft(String(previous.compareYear ?? 220))
+      const restoredArticle =
+        previous.articleId ??
+        (previous.tourState?.step === -1 && articleById.has(previous.tourState.id)
+          ? previous.tourState.id
+          : null)
+      setTourState(restoredArticle ? null : previous.tourState)
+      setArticleId(restoredArticle)
+      setTopicEntrySelected(
+        previous.topicEntrySelected ?? (previous.mode === 'tours' || !!previous.tourState),
+      )
+      setTrailPerson(previous.trailPerson)
+      setTrailPoint(previous.trailPoint)
+      setTrailOverview(!!previous.trailOverview)
+      setTrailTerritory(!!previous.trailTerritory)
+      setShowFutureJourney(previous.showFutureJourney)
+      setShowCities(previous.showCities)
+      setShowEvents(previous.showEvents)
+      setHiddenPolities(previous.hiddenPolities)
+      setMobileView(previous.mobileView)
+      setPeopleRange(previous.peopleRange)
+      setPeopleQuery(previous.peopleQuery)
+      setPeopleDepth(previous.peopleDepth)
+      setPeopleLimit(previous.peopleLimit)
+      setSidebarFirstEvent(previous.sidebarFirstEvent)
+      setDynastyRange(previous.dynastyRange)
+      setQuery(previous.query)
+      setPlaybackMode(previous.playbackMode)
+      setArchiveFilters(previous.archiveFilters ?? { query: '', period: 'all', allChanges: false })
+      setPlaying(false)
+      setPlaybackReading(false)
+      setReaderCollapsed(false)
+      setSearchOpen(false)
+      if (previous.camera) setFocus({ camera: previous.camera, token: Date.now() })
+    },
+    !tracksActive,
+  )
   const rememberView = navigation.remember
   const yearRef = useRef(year)
   yearRef.current = year
@@ -675,6 +793,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const referenceNote =
     compareYear === null ? '' : referenceDescription(compareYear, referenceCoverage)
   const period = periodAt(year)
+  const periodCourse = periodCourses.find((course) => course.id === `period-${period.id}`)
   // Side and world-region choices belong to the pillar. Map browsing always
   // includes both China and the rest of the world, even after a shared link.
   const historySide = visualization === 'pillar' ? pillarSide : 'compare'
@@ -743,33 +862,66 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     if (worldBrowsing && scope === 'period') return worldPeriodEvents(explorationEvents, year)
     return eventsInScope(explorationEvents, year, scope)
   }, [year, exploration, explorationEvents, scope, visualization, pillarSpan, worldBrowsing])
-  const scopeOptions: [EventScope, string][] =
-    visualization === 'pillar'
-      ? [
-          ['period', '当前画布'],
-          ['nearby', '前后5年'],
-          ['year', '仅当年'],
-        ]
-      : [
-          ['year', '仅当年'],
-          ['nearby', '前后5年'],
-          ['period', '整个时期'],
-        ]
   const currentYearEvents = useMemo(
     () => eventsAtYear(explorationEvents, year),
     [year, explorationEvents],
   )
   const personJourney = trailPerson ? journeyByPerson.get(trailPerson) : undefined
+  useEffect(() => {
+    if (trailPerson) cacheJourneyDirectory(trailPerson, trackDirectory.current)
+  }, [trailPerson])
   const trail = useMemo<JourneyView | null>(() => {
     if (!personJourney || !trailPerson) return null
     return {
       personId: trailPerson,
       name: personById.get(trailPerson)!.name,
       nodes: personJourney.nodes,
-      activeId: activeJourneyNode(personJourney.nodes, year, trailPoint)?.id ?? null,
+      activeId: trailOverview
+        ? null
+        : (activeJourneyNode(personJourney.nodes, year, trailPoint)?.id ?? null),
+      overview: trailOverview,
       showFuture: showFutureJourney,
     }
-  }, [personJourney, trailPerson, year, trailPoint, showFutureJourney])
+  }, [personJourney, trailPerson, year, trailPoint, trailOverview, showFutureJourney])
+  const activeJourneyRecord = trail?.nodes.find((node) => node.id === trail.activeId)
+  useEffect(() => {
+    if (!tracksActive && trailPerson && activeJourneyRecord)
+      rememberTrackStop('person-' + trailPerson, 'life-' + trailPerson, activeJourneyRecord.id)
+  }, [tracksActive, trailPerson, activeJourneyRecord])
+  const journeyTerritoryReason =
+    year > TERRITORY_MAX_YEAR
+      ? '暂无疆域资料'
+      : activeJourneyRecord?.dateApproximate && activeJourneyRecord.year === year
+        ? '本站纪年约略'
+        : ''
+  const journeyTerritoryYear = trail
+    ? trailTerritory && !journeyTerritoryReason
+      ? year
+      : null
+    : undefined
+  const journeyLayerStatus =
+    journeyTerritoryReason ||
+    (journeyTerritoryYear != null
+      ? mapLoadState === 'error'
+        ? '疆域载入失败'
+        : mapLoadState === 'loading'
+          ? '正在读取疆域'
+          : polities.length === 0
+            ? '暂无疆域资料'
+            : ''
+      : '')
+  const journeyMapLabel =
+    trail &&
+    (trail.overview
+      ? journeyEraLabel(personById.get(trail.personId)!, personJourney!)
+      : formatYear(year))
+  const journeyContext = useMemo(
+    () =>
+      trail && activeJourneyRecord
+        ? journeyEraEvents(events, trail.personId, year, activeJourneyRecord.location)
+        : null,
+    [events, trail?.personId, year, activeJourneyRecord],
+  )
   const trailTimelineEvents = useMemo(
     () => (trail ? journeyEvents(trail.nodes, trail.personId) : []),
     [trail],
@@ -851,21 +1003,20 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     selection?.type === 'polity'
       ? (dynastyForMap(selection.id, year) ?? worldPolityForMap(selection.id, year))
       : undefined
-  const search = useMemo(() => createGlobalSearch(catalog), [catalog])
-  const searchResults = useMemo(() => search(query), [search, query])
 
-  function chooseSearchResult(result: (typeof searchResults)[number]) {
+  function chooseSearchResult(result: GlobalSearchResult) {
+    if (result.type === 'track') {
+      openTrackPage(result.href)
+      return
+    }
+    if (tracksActive && result.type !== 'journey') showAtlas()
     if (result.type === 'view') window.location.assign(siteBase + result.hash)
     else if (result.type === 'rulers') {
       openDynasty(result.id)
       setMobileView('reading')
       requestAnimationFrame(() => document.getElementById('qing-rulers')?.focus())
-    } else if (result.type === 'journey') {
-      setArticleId(null)
-      setReaderCollapsed(false)
-      setPlaybackReading(false)
-      startTrail(result.id)
-    } else if (result.type === 'event') openEvent(result.id)
+    } else if (result.type === 'journey') startTrail(result.id, result.point)
+    else if (result.type === 'event') openEvent(result.id)
     else if (result.type === 'person') openPerson(result.id)
     else if (result.type === 'dynasty') openDynasty(result.id)
     else if (result.type === 'place') openPlace(result.id)
@@ -879,8 +1030,6 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setMode('events')
     }
 
-    setSearchOpen(false)
-    searchRef.current?.querySelector('input')?.blur()
     setMobileView((view) => (view === 'map' ? 'split' : view))
   }
 
@@ -894,15 +1043,14 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       ),
     [],
   )
-  const onCamera = useCallback(
-    (value: Camera) =>
-      setCamera((previous) =>
-        previous?.lng === value.lng && previous.lat === value.lat && previous.zoom === value.zoom
-          ? previous
-          : value,
-      ),
-    [],
-  )
+  const onCamera = useCallback((value: Camera) => {
+    if (trackPageFromPath() !== null) return
+    setCamera((previous) =>
+      previous?.lng === value.lng && previous.lat === value.lat && previous.zoom === value.zoom
+        ? previous
+        : value,
+    )
+  }, [])
   const changeYear = useCallback(
     (value: number) => {
       setCanvasEnabled(true)
@@ -944,7 +1092,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     [personJourney, changeYear],
   )
   function jumpTimelineYear(value: number, span?: number) {
-    if (value <= MAX_YEAR) {
+    if (personJourney || value <= MAX_YEAR) {
       navigateYear(value)
       return
     }
@@ -1004,7 +1152,156 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     },
     [rememberView, visualization, pillarSide, pillarRegion, category, exploration.range],
   )
+  function rememberTrackDirectory() {
+    if (trackPage !== '') return
+    const scroll = document.querySelector<HTMLElement>('.track-directory')?.scrollTop ?? 0
+    const href = location.pathname + location.search
+    trackDirectory.current = { href, scroll }
+    history.replaceState(
+      { ...history.state, trackDirectory: href, trackDirectoryScroll: scroll },
+      '',
+    )
+  }
+
+  function rememberTrackEntry(fromRecord: boolean) {
+    const source =
+      fromRecord &&
+      trackPage === null &&
+      !trailPerson &&
+      !articleId &&
+      selection &&
+      ['person', 'event', 'place'].includes(selection.type)
+        ? recordUrl(selection)
+        : null
+    if (source) history.replaceState({ ...history.state, resumeMapRecord: source }, '')
+    rememberView()
+    return source
+  }
+
+  function openTrackPage(href = trackDirectory.current.href) {
+    const next = new URL(href, location.href)
+    const slug = trackPageFromPath(next.pathname)
+    if (slug === null || (slug === trackPage && (!slug || next.href === location.href))) return
+    rememberTrackDirectory()
+    const origin = trackPage
+      ? {
+          href: history.state?.trackDirectory ?? trackDirectory.current.href,
+          scroll: history.state?.trackDirectoryScroll ?? trackDirectory.current.scroll,
+        }
+      : trackDirectory.current
+    const source = rememberTrackEntry(!!slug)
+    navigation.setUrl(next.href, true)
+    history.replaceState(
+      {
+        ...history.state,
+        trackDirectory: origin.href,
+        trackDirectoryScroll: origin.scroll,
+        trackRecord: source,
+        trackSteps: 0,
+      },
+      '',
+    )
+    leavingTracks.current = false
+    // A new global result can point to a different voyage of the same collection.
+    // pushState sends no popstate. Refresh the route controls, keeping the map mounted.
+    if (slug === trackPage) setTrackEntry((entry) => entry + 1)
+    setTrackPage(slug)
+    if (slug) {
+      setMobileView('split')
+      setReaderCollapsed(false)
+    }
+    trackContext.current = {}
+    setPlaying(false)
+    setPlaybackReading(false)
+    setSearchOpen(false)
+    setMoreOpen(false)
+    setLayersOpen(false)
+  }
+
+  function openTrackLink(event: React.MouseEvent<HTMLDivElement>) {
+    if (
+      event.defaultPrevented ||
+      event.button ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return
+    const link =
+      event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
+    if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return
+    const target = new URL(link.href)
+    if (target.origin !== location.origin) return
+    if (trackPageFromPath(target.pathname) !== null) {
+      event.preventDefault()
+      openTrackPage(target.href)
+      return
+    }
+    const linkParams = new URLSearchParams(target.hash.slice(1))
+    const journey = target.pathname === siteBase ? linkParams.get('journey') : null
+    if (journey && journeyByPerson.has(journey)) {
+      event.preventDefault()
+      startTrail(journey, linkParams.get('point'))
+      return
+    }
+    const relatedRecord = link.closest('.track-reading-links')
+      ? recordFromPath(target.pathname)
+      : null
+    if (
+      relatedRecord?.type === 'event' ||
+      relatedRecord?.type === 'person' ||
+      relatedRecord?.type === 'place'
+    ) {
+      event.preventDefault()
+      if (tracksActive) showAtlas()
+      if (relatedRecord.type === 'event') openEvent(relatedRecord.id)
+      else if (relatedRecord.type === 'person') openPerson(relatedRecord.id)
+      else openPlace(relatedRecord.id)
+      return
+    }
+    if (!tracksActive) return
+    const article = articleIdFromPath(target.pathname)
+    if (article && !target.hash) {
+      event.preventDefault()
+      showAtlas()
+      openArticle(article)
+    }
+  }
+  function leaveTrack(
+    visual: 'map' | 'pillar',
+    at = trackContext.current.year,
+    point = trackContext.current.coordinates,
+  ) {
+    rememberTrackDirectory()
+    rememberView()
+    showAtlas()
+    setVisualization(visual)
+    setCanvasEnabled(true)
+    setTopicEntrySelected(false)
+    setArticleId(null)
+    setTourState(null)
+    setMode('events')
+    setSelection(null)
+    setTrailPerson(null)
+    setLifeId(null)
+    setSearchOpen(false)
+    setLayersOpen(false)
+    setMoreOpen(false)
+    setMobileView('split')
+    setScope(readScopePreferences(initial.preferences.scope)[visual])
+    const nextYear = at ?? year
+    setYear(visual === 'map' ? clampYear(nextYear) : clampPillarYear(nextYear))
+    if (visual === 'map' && point) {
+      const nextCamera = { lng: point[0], lat: point[1], zoom: 4.2 }
+      setFocus({ camera: nextCamera, token: Date.now() })
+      setCamera(nextCamera)
+    } else if (camera) setFocus({ camera, token: Date.now() })
+    else setFocus(null)
+  }
   function switchVisualization(value: 'map' | 'pillar') {
+    if (tracksActive) return leaveTrack(value)
+    if (value === visualization && topicReading) rememberView()
     setCanvasEnabled(true)
     setTopicEntrySelected(false)
     if (topicReading) {
@@ -1020,6 +1317,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     const observation = navigation.previous
     rememberView()
     setPlaying(false)
+    setSidebarFirstEvent(undefined)
     setScope(readScopePreferences(initial.preferences.scope)[value])
     setVisualization(value)
     if (value === 'map') {
@@ -1207,10 +1505,26 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   function toggleBookmark(value: Selection) {
     const key = `${value.type}:${value.id}`
     const exists = bookmarks.includes(key)
-    setBookmarks(exists ? bookmarks.filter((item) => item !== key) : [...bookmarks, key])
-    setToast(exists ? '已从收藏中移除' : '已收藏，下次回来继续探索')
+    const saved = toggleSaved(key)
+    setToast(
+      !saved
+        ? '浏览器无法保存，收藏变更只在本页有效。'
+        : exists
+          ? '已从收藏中移除'
+          : '已收藏，下次回来继续探索',
+    )
   }
   function navigateMode(value: PanelMode) {
+    if (!tracksActive && value === 'tours' && topicReading && !readingArticle && !tour) {
+      setMoreOpen(false)
+      return
+    }
+    if (tracksActive) {
+      rememberTrackDirectory()
+      showAtlas()
+      setVisualization('map')
+      setCanvasEnabled(true)
+    }
     setArticleId(null)
     setTopicEntrySelected(value === 'tours')
     rememberView()
@@ -1286,7 +1600,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setSelection({ type: 'dynasty', id: archive ?? id })
     } else setMode('overview')
   }
-  function openArticle(id: string, remember = true) {
+  function openArticle(id: string, remember = true, paragraph?: number) {
+    setArticleParagraph(paragraph)
     const article = articleById.get(canonicalArticleId.get(id) ?? id)
     if (!article) return
     if (remember) rememberView()
@@ -1303,11 +1618,13 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setSearchOpen(false)
     setMoreOpen(false)
   }
-  function startTour(id: string) {
-    if (canonicalArticleId.has(id)) openArticle(id)
+  function startTour(id: string, paragraph?: number) {
+    if (canonicalArticleId.has(id)) openArticle(id, true, paragraph)
     else startMapTour(id)
   }
   function startMapTour(id: string, showCanvas = true) {
+    const item = allTours.find((value) => value.id === id)
+    if (!item) return
     setCanvasEnabled(showCanvas)
     setArticleId(null)
     setTopicEntrySelected(true)
@@ -1319,7 +1636,6 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setMobileView('reading')
     setPlaybackReading(false)
     setReaderCollapsed(false)
-    const item = allTours.find((value) => value.id === id)!
     if (item.chapters) {
       setSelection(null)
       setTrailPerson(null)
@@ -1390,33 +1706,25 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     navigateMode('events')
     setFocus({ region: 'china', token: Date.now() })
   }
-  function continueReading(hash: string) {
-    const address = new URL(hash, new URL(siteBase, window.location.origin))
-    const state = parseHash(address.hash),
-      shared = parseViewParams(address.hash)
-    const id = articleIdFromLegacyHash(address.hash) ?? articleIdFromPath(address.pathname)
-    const record = recordFromPath(address.pathname)
-    if (record?.type === 'event') openEvent(record.id)
-    else if (record?.type === 'person') openPerson(record.id)
-    else if (record?.type === 'dynasty') openDynasty(record.id)
-    else if (record?.type === 'place') openPlace(record.id)
-    else if (id && articleById.has(id)) {
-      openArticle(id)
-    } else if (state.tour) {
-      const topic = allTours.find((item) => item.id === state.tour)
-      const step =
-        !progress.topics[state.tour] && topic ? topicStepFromHash(topic, hash) : undefined
-      if (state.step === -1) startTour(state.tour)
-      else resumeTopic(state.tour, step)
-    } else if (state.event) openEvent(state.event)
-    else if (state.person) openPerson(state.person)
-    else if (state.dynasty) openDynasty(state.dynasty)
-    else if (shared.place) openPlace(shared.place)
+  function continueReading({ target }: ReadingEntry) {
+    const { id } = target
+    if (target.type === 'event') openEvent(id)
+    else if (target.type === 'person') openPerson(id)
+    else if (target.type === 'dynasty') openDynasty(id)
+    else if (target.type === 'place') openPlace(id)
+    else if (target.type === 'article') openArticle(id)
+    else if (target.type === 'guide') {
+      if (target.step === -1) startTour(id)
+      else resumeTopic(id, progress.topics[id] ? undefined : target.step)
+    }
   }
   function markChapterRead() {
     if (!tourState || tourState.step < 0) return
     const { id, step } = tourState
-    setProgress((old) => toggleArticleEventRead(old, allTours, canonicalArticleId, id, step))
+    if (
+      !updateProgress((old) => toggleArticleEventRead(old, allTours, canonicalArticleId, id, step))
+    )
+      setToast('浏览器无法保存，已读标记只在本页有效。')
   }
   function openTourChapter(step: number, remember = true) {
     if (!tour || !tourState) return
@@ -1475,11 +1783,13 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     if (tour.id === 'silk-road') setFocus({ region: 'silk', token: Date.now() })
   }
   function updateExploration(value: ExplorationFilter) {
+    setSidebarFirstEvent(undefined)
     setExploration(value)
     setPlaying(false)
     if (value.range && (year < value.range[0] || year > value.range[1])) setYear(value.range[0])
   }
   function updateScope(value: EventScope) {
+    setSidebarFirstEvent(undefined)
     setScope(value)
     setExploration((previous) => ({ ...previous, range: null }))
   }
@@ -1514,30 +1824,66 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setCompareYear(value)
     setCompareError('')
   }
-  function startTrail(id: string) {
+  function startTrail(id: string, point?: string | null) {
+    const journey = journeyByPerson.get(id)
+    if (!journey) return
+    const station = journey.nodes.find((node) => node.id === point)
+    if (tracksActive) {
+      rememberTrackDirectory()
+      showAtlas()
+    }
+    const source = rememberTrackEntry(true)
+    if (tracksActive) {
+      const { href, scroll } = trackDirectory.current
+      history.replaceState(
+        { ...history.state, trackDirectory: href, trackDirectoryScroll: scroll },
+        '',
+      )
+    }
+    if (source) history.replaceState({ ...history.state, trackRecord: source, trackSteps: 0 }, '')
+    cacheJourneyDirectory(id, trackDirectory.current)
     setCanvasEnabled(true)
-    rememberView()
+    setTopicEntrySelected(false)
+    setArticleId(null)
+    setPlaybackReading(false)
     setScope(readScopePreferences(initial.preferences.scope).map)
     setLifeId(null)
     setVisualization('map')
     setMobileView('split')
-    const journey = journeyByPerson.get(id)
-    if (!journey) return
     setTrailPerson(id)
+    setTrailOverview(!station)
+    setTrailTerritory(false)
+    setMode('people')
+    setReaderCollapsed(false)
     setSelection({ type: 'person', id })
-    setYear(Math.min(journey.nodes.at(-1)!.year, Math.max(journey.nodes[0].year, year)))
-    setTrailPoint(null)
-    setShowFutureJourney(false)
+    setYear(station?.year ?? journey.nodes[0].year)
+    setTrailPoint(station?.id ?? null)
+    setShowFutureJourney(true)
     setCompareYear(null)
     setLayersOpen(false)
+    setSearchOpen(false)
     setShowEvents(true)
     setPlaying(false)
     setTourState(null)
+    if (station) setFocus({ coordinates: station.coordinates, zoom: 4.1, token: Date.now() })
+    else if (trail?.personId === id && trail.overview) fitJourney()
+  }
+
+  function showJourneyOverview() {
+    if (!trail) return
+    if (trail.overview) {
+      fitJourney()
+      return
+    }
+    setPlaying(false)
+    setTrailPoint(null)
+    setTrailOverview(true)
   }
   function selectJourneyNode(id: string) {
     const node = personJourney?.nodes.find((node) => node.id === id)
     if (!node || !trailPerson) return
     setYear(node.year)
+    setTrailOverview(false)
     setTrailPoint(id)
     setJourneyResetToken((value) => value + 1)
     setPlaying(false)
@@ -1552,7 +1898,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   }
   function fitJourney() {
     if (!trail) return
-    const nodes = visibleJourneyNodes(trail)
+    const nodes = trail.nodes
     if (!nodes.length) return
     if (nodes.length === 1) {
       setFocus({ coordinates: nodes[0].coordinates, zoom: 4.1, token: Date.now() })
@@ -1595,7 +1941,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setPlaying((value) => !value)
       return
     }
-    if (!playing && trail && trail.activeId === trail.nodes.at(-1)!.id) {
+    if (!playing && trail && (trail.overview || trail.activeId === trail.nodes.at(-1)!.id)) {
+      setTrailOverview(false)
       setYear(trail.nodes[0].year)
       setTrailPoint(trail.nodes[0].id)
       setJourneyResetToken((value) => value + 1)
@@ -1637,17 +1984,21 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   ])
 
   useEffect(() => {
+    if (tracksActive) return
     writePreferences({
       compactTimeline: timelinePreference,
       scope: visualization === 'map' ? scope : readScopePreferences(initial.preferences.scope).map,
       year,
       cities: showCities,
       events: showEvents,
-      bookmarks,
     })
     writeScopePreference(visualization, scope, initial.preferences.scope)
-  }, [year, showCities, showEvents, bookmarks, scope, visualization, timelinePreference])
+  }, [year, showCities, showEvents, scope, visualization, timelinePreference])
   useEffect(() => {
+    // Browser history can move to a track URL before a pending map-camera
+    // effect finishes. Only an explicit departure may claim that URL.
+    if (tracksActive || (trackPageFromPath() !== null && !leavingTracks.current)) return
+    leavingTracks.current = false
     const params = new URLSearchParams({ year: String(year), scope })
     if (visualization === 'pillar') {
       params.set('visual', 'pillar')
@@ -1690,8 +2041,10 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     if (archiveFilters.allChanges) params.set('changes', '1')
     if (!articleId && trail) {
       params.set('journey', trail.personId)
+      if (trail.overview) params.set('overview', '1')
+      if (trailTerritory) params.set('journeyLayer', 'year')
       if (trail.activeId) params.set('point', trail.activeId)
-      if (showFutureJourney) params.set('future', '1')
+      if (!showFutureJourney) params.set('future', '0')
     }
     // Explicit reading/filter changes must survive an immediate reload. Camera
     // movement and playback can use the bounded writer without flooding WebKit.
@@ -1703,18 +2056,21 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       params.set('lat', String(camera.lat))
       params.set('zoom', String(camera.zoom))
     }
-    const path = articleId
-      ? articleUrl(articleId)
-      : recordUrl(selection)
-        ? recordUrl(selection)!
-        : mode === 'tours' && !tourState
-          ? topicDirectoryUrl
-          : siteBase
+    const path = trail
+      ? siteBase
+      : articleId
+        ? articleUrl(articleId)
+        : recordUrl(selection)
+          ? recordUrl(selection)!
+          : mode === 'tours' && !tourState
+            ? topicDirectoryUrl
+            : siteBase
     if (path !== siteBase) {
       saveReadingContext(path, `#${params}`)
       navigation.setUrl(path, true)
     } else navigation.setUrl(mapUrl(path, params), immediate || window.location.pathname !== path)
   }, [
+    tracksActive,
     year,
     visualization,
     pillarSide,
@@ -1728,6 +2084,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     scope,
     compareYear,
     trail,
+    trailTerritory,
     showFutureJourney,
     tourState,
     articleId,
@@ -1764,7 +2121,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     if (!key || !title) return
     const address = new URL(navigation.url())
     const hash = address.pathname + address.hash
-    setProgress((old) => ({
+    updateProgress((old) => ({
       topics:
         topic && tourState && tourState.step >= 0
           ? {
@@ -1772,11 +2129,12 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
               [topic.id]: { lastStep: tourState.step, read: old.topics[topic.id]?.read ?? [] },
             }
           : old.topics,
-      recent: [{ key, title, hash }, ...old.recent.filter((item) => item.key !== key)].slice(0, 12),
+      recent: addRecent(old.recent, { key, title, hash }),
     }))
-  }, [selection, tourState, articleId])
+  }, [selection, tourState, articleId, updateProgress])
   useEffect(() => {
     const article = articleId ? articleById.get(articleId) : undefined
+    if (tracksActive) return
     const record =
       selection?.type === 'event'
         ? eventById.get(selection.id)
@@ -1862,11 +2220,10 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         breadcrumbData(path, title.replace(/ · 山河纪$/, ''), new URL(siteBase, url).href),
       )
     } else breadcrumb?.remove()
-  }, [articleId, mode, tourState, selection])
-  useEffect(() => writeProgress(progress, allTours), [progress])
+  }, [articleId, mode, tourState, selection, tracksActive])
   useEffect(() => {
     function hashChanged() {
-      if (navigation.consumeHashChange()) return
+      if (navigation.consumeHashChange() || trackPageFromPath() !== null) return
       navigation.clear()
       setPlaybackReading(false)
       setReaderCollapsed(false)
@@ -1881,6 +2238,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setLifeView(next.view.lifeView)
       setLifeStop(next.view.lifeStop)
       setPillarSpan(next.view.pillarSpan)
+      setSidebarFirstEvent(undefined)
       setScope(next.scope)
       setCompareYear(next.compare)
       setCompareDraft(String(next.compare ?? 220))
@@ -1891,6 +2249,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setTopicEntrySelected(!!next.articleId || next.view.mode === 'tours' || !!next.tour)
       setTrailPerson(next.tour ? null : next.trail)
       setTrailPoint(next.point)
+      setTrailOverview(next.trailOverview)
+      setTrailTerritory(next.trailTerritory)
       setShowFutureJourney(next.future)
       setMode(
         next.articleId
@@ -1974,6 +2334,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     function keydown(event: KeyboardEvent) {
       const target = event.target as HTMLElement
       if (
+        tracksActive ||
         event.defaultPrevented ||
         event.isComposing ||
         event.metaKey ||
@@ -2003,7 +2364,15 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     }
     window.addEventListener('keydown', keydown)
     return () => window.removeEventListener('keydown', keydown)
-  }, [navigateYear, dialog, togglePlayback, visualization, topicReading, canvasEnabled])
+  }, [
+    navigateYear,
+    dialog,
+    togglePlayback,
+    visualization,
+    topicReading,
+    canvasEnabled,
+    tracksActive,
+  ])
   useEffect(() => {
     if (!toast) return
     const timeout = window.setTimeout(() => setToast(''), 3000)
@@ -2015,12 +2384,22 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     else if (!dialog && element?.open) element.close()
   }, [dialog])
   useLayoutEffect(() => {
-    panelRef.current?.scrollTo({ top: pendingScroll.current ?? 0 })
+    const top = pendingScroll.current ?? 0
     pendingScroll.current = null
-  }, [selection, mode, tourState?.id, tourState?.step, articleId])
+    return restorePanelPosition(panelRef.current, top)
+  }, [
+    selection,
+    mode,
+    tourState?.id,
+    tourState?.step,
+    articleId,
+    trackPage,
+    trackEntry,
+    trailPerson,
+  ])
   useRecordPosition(
     panelRef,
-    recordUrl(selection),
+    trackPage || trail ? null : recordUrl(selection),
     selection?.type === 'event'
       ? !!eventReading.record
       : selection?.type === 'person'
@@ -2046,143 +2425,12 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     if (key === previousJourneyNode.current) return
     previousJourneyNode.current = key
     const node = trail?.nodes.find((item) => item.id === trail.activeId)
-    if (node) {
+    if (trail?.overview) fitJourney()
+    else if (node) {
       if (!playing) setFocus({ coordinates: node.coordinates, zoom: 4.1, token: Date.now() })
       panelRef.current?.scrollTo({ top: 0 })
     }
-  }, [trail?.personId, trail?.activeId])
-  useEffect(() => {
-    const handler = (event: PointerEvent) => {
-      if (searchRef.current && !searchRef.current.contains(event.target as Node))
-        setSearchOpen(false)
-    }
-    document.addEventListener('pointerdown', handler)
-    return () => document.removeEventListener('pointerdown', handler)
-  }, [])
-
-  useEffect(() => {
-    const item = document.getElementById(`history-search-${searchIndex}`)
-    const container = item?.closest<HTMLElement>('.search-results')
-    if (!item || !container) return
-    if (item.offsetTop < container.scrollTop) container.scrollTop = item.offsetTop
-    else if (item.offsetTop + item.offsetHeight > container.scrollTop + container.clientHeight)
-      container.scrollTop = item.offsetTop + item.offsetHeight - container.clientHeight
-  }, [searchIndex])
-  useLayoutEffect(() => {
-    if (!layersOpen) return
-    const tools = mapToolsRef.current
-    const popover = layersPopoverRef.current
-    const app = tools?.closest<HTMLElement>('.atlas-app')
-    if (!tools || !popover || !app) return
-    const header = app.querySelector<HTMLElement>('.topbar')
-    const shell = tools.closest<HTMLElement>('.map-shell')
-    let frame: number | null = null
-    const position = () => {
-      const anchor = tools.getBoundingClientRect()
-      if (!anchor.width || !anchor.height) return
-      const compact = window.matchMedia(
-        '(max-width: 700px), (max-width: 1000px) and (max-height: 540px)',
-      ).matches
-      if (!compact) {
-        popover.removeAttribute('style')
-        popover.dataset.positioned = 'true'
-        popover.dataset.placement = 'above'
-        return
-      }
-      const viewport = window.visualViewport
-      const style = getComputedStyle(tools)
-      const safe = (side: string) =>
-        parseFloat(style.getPropertyValue(`--navigation-safe-${side}`)) || 0
-      const leftEdge = Math.max(viewport?.offsetLeft ?? 0, safe('left')) + 8
-      const rightEdge =
-        Math.min(
-          window.innerWidth - safe('right'),
-          (viewport?.offsetLeft ?? 0) + (viewport?.width ?? window.innerWidth),
-        ) - 8
-      const focusExit = app.querySelector<HTMLElement>('.focus-mode-exit')?.getBoundingClientRect()
-      const topEdge = Math.max(
-        (viewport?.offsetTop ?? 0) + safe('top') + 8,
-        (header?.getBoundingClientRect().bottom ?? 0) + 8,
-        (focusExit?.bottom ?? 0) + 8,
-      )
-      const bottomEdge =
-        Math.min(
-          window.innerHeight - safe('bottom'),
-          (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight),
-        ) - 8
-      const gap = 8
-      const above = Math.max(0, anchor.top - gap - topEdge)
-      const below = Math.max(0, bottomEdge - anchor.bottom - gap)
-      const right = Math.max(0, rightEdge - anchor.right - gap)
-      let width = Math.min(280, rightEdge - leftEdge)
-      let left = Math.max(leftEdge, Math.min(anchor.left, rightEdge - width))
-      let top = 'auto'
-      let bottom = `${window.innerHeight - anchor.top + gap}px`
-      let maxHeight = Math.min(430, above)
-      let placement = 'above'
-      if (above < 140 && right >= 218) {
-        width = Math.min(width, right)
-        left = anchor.right + gap
-        top = `${topEdge}px`
-        bottom = 'auto'
-        maxHeight = Math.min(430, bottomEdge - topEdge)
-        placement = 'right'
-      } else if (above < 140 && below > above) {
-        top = `${anchor.bottom + gap}px`
-        bottom = 'auto'
-        maxHeight = Math.min(430, below)
-        placement = 'below'
-      }
-      Object.assign(popover.style, {
-        left: `${left}px`,
-        top,
-        bottom,
-        width: `${Math.max(1, width)}px`,
-        maxHeight: `${Math.max(1, maxHeight)}px`,
-      })
-      popover.dataset.placement = placement
-      popover.dataset.positioned = 'true'
-    }
-    const schedule = () => {
-      if (frame !== null) return
-      frame = requestAnimationFrame(() => {
-        frame = null
-        position()
-      })
-    }
-    position()
-    const observer = new ResizeObserver(schedule)
-    for (const element of [tools, tools.parentElement, popover, header, shell, app])
-      if (element) observer.observe(element)
-    window.addEventListener('resize', schedule)
-    window.visualViewport?.addEventListener('resize', schedule)
-    window.visualViewport?.addEventListener('scroll', schedule)
-    return () => {
-      if (frame !== null) cancelAnimationFrame(frame)
-      observer.disconnect()
-      window.removeEventListener('resize', schedule)
-      window.visualViewport?.removeEventListener('resize', schedule)
-      window.visualViewport?.removeEventListener('scroll', schedule)
-    }
-  }, [layersOpen, mobileView, focusMode, readerCollapsed])
-  useEffect(() => {
-    if (!layersOpen) return
-    function closeLayers(event: PointerEvent | KeyboardEvent) {
-      if (
-        event instanceof KeyboardEvent
-          ? event.key === 'Escape'
-          : !(event.target as Element).closest('.layer-button-wrap')
-      )
-        setLayersOpen(false)
-    }
-    document.addEventListener('pointerdown', closeLayers)
-    document.addEventListener('keydown', closeLayers)
-    return () => {
-      document.removeEventListener('pointerdown', closeLayers)
-      document.removeEventListener('keydown', closeLayers)
-    }
-  }, [layersOpen])
-
+  }, [trail?.personId, trail?.activeId, trail?.overview])
   useEffect(() => {
     if (!moreOpen) return
     function close(event: PointerEvent | KeyboardEvent) {
@@ -2278,7 +2526,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         }}
       >
         <div className="event-card-meta">
-          <span className="category-badge" style={{ color: categoryColors[event.category] }}>
+          <span className="category-badge">
             <span style={{ background: categoryColors[event.category] }} />
             {event.category}
           </span>
@@ -2321,6 +2569,12 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         if (action.type === visualization) rememberView()
         switchVisualization(action.type)
         break
+      case 'tracks':
+        openTrackPage()
+        break
+      case 'topics':
+        navigateMode('tours')
+        break
       case 'explore':
         returnToExploration()
         break
@@ -2353,19 +2607,67 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     }
   }, [])
 
-  return (
+  const recordReturnPath = (trackPage || trailPerson) && history.state?.trackRecord
+  const returnRecord = typeof recordReturnPath === 'string' && recordFromPath(recordReturnPath)
+  function returnToTrackRecord() {
+    const steps = Number(history.state?.trackSteps) || 0
+    if (!steps && !history.state?.fromStaticReader && navigation.back()) return
+    history.go(-1 - steps)
+  }
+  const recordReturnLink = returnRecord && (
+    <a
+      className="track-record-return"
+      href={recordReturnPath}
+      onClick={(event) => {
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        returnToTrackRecord()
+      }}
+    >
+      <ArrowLeft size={16} />
+      返回
+      {returnRecord.type === 'person' ? '人物' : returnRecord.type === 'place' ? '地点' : '事件'}
+    </a>
+  )
+
+  const archiveTabsVisible = !trackPage || trackMap?.category === 'people'
+  const readerToggle = (
+    <button
+      className="reader-toggle"
+      aria-label="收起历史资料"
+      title={visualization === 'pillar' ? '收起历史资料，展开时空柱' : '收起历史资料，展开地图'}
+      aria-expanded="true"
+      onClick={() => {
+        setReaderCollapsed(true)
+        if (visualization === 'pillar')
+          requestAnimationFrame(() =>
+            document.querySelector<HTMLButtonElement>('.pillar-reader')?.focus(),
+          )
+      }}
+    >
+      <PanelRightClose size={17} />
+    </button>
+  )
+  const recentReading = useMemo(() => readingEntries(progress.recent, allTours), [progress.recent])
+  const latest = recentReading.find((entry) => entry.standalone)
+  const selectedRecordUrl = tracksActive ? null : recordUrl(selection)
+  const renderShell = (content: React.ReactNode) => (
     <div
       className="atlas-app"
+      onClick={openTrackLink}
+      data-track-detail={trackPage || undefined}
+      data-track-mode={trackPage === '' ? 'true' : undefined}
       data-mobile-view={mobileView}
       data-reader-collapsed={readerCollapsed}
-      data-timeline-compact={visualization === 'map' && compactTimeline}
+      data-timeline-compact={!tracksActive && visualization === 'map' && compactTimeline}
       data-focus-mode={focusMode}
-      data-visualization={visualization}
+      data-visualization={tracksActive ? 'map' : visualization}
       data-reading-detail={!!selection}
-      data-canvas-enabled={canvasEnabled}
-      data-topic-reading={topicReading || !canvasEnabled}
+      data-canvas-enabled={tracksActive || canvasEnabled}
+      data-topic-reading={!tracksActive && (topicReading || !canvasEnabled)}
       data-topic-overview={
-        topicReading || !canvasEnabled || (tour?.chapters && tourState?.step === -1)
+        !tracksActive &&
+        (topicReading || !canvasEnabled || (tour?.chapters && tourState?.step === -1))
       }
     >
       {focusMode && (
@@ -2382,152 +2684,36 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       <header className="topbar" inert={focusMode}>
         <AtlasNavigation
           base={siteBase}
-          visualization={!topicReading && canvasEnabled ? visualization : undefined}
-          topicsActive={topicEntrySelected && (mode === 'tours' || !!tour?.chapters)}
+          tracksActive={trackPage === ''}
+          visualization={
+            trackPage
+              ? 'map'
+              : !topicReading && canvasEnabled && !tracksActive
+                ? visualization
+                : undefined
+          }
+          topicsActive={
+            !tracksActive && topicEntrySelected && (mode === 'tours' || !!tour?.chapters)
+          }
           onHome={goHome}
+          onTracks={() =>
+            openTrackPage(
+              trackPage
+                ? (history.state?.trackDirectory ?? trackDirectory.current.href)
+                : trackDirectory.current.href,
+            )
+          }
           onVisualization={switchVisualization}
           onTopics={() => navigateMode('tours')}
         />
-        <div className="top-search" ref={searchRef} data-search-open={searchOpen}>
-          <Search size={16} />
-          <input
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={searchOpen}
-            aria-controls="history-search-options"
-            aria-activedescendant={
-              searchOpen && searchIndex >= 0 ? `history-search-${searchIndex}` : undefined
-            }
-            placeholder="搜人物、朝代、地点或年份…"
-            aria-label="搜索历史事件、人物或地名"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value)
-              setSearchOpen(true)
-              setSearchLimit(12)
-              setSearchIndex(-1)
-            }}
-            onFocus={() => setSearchOpen(true)}
-            onClick={() => setSearchOpen(true)}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') {
-                setSearchOpen(false)
-                event.currentTarget.blur()
-              }
-              if (event.nativeEvent.isComposing) return
-              if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-                event.preventDefault()
-                setSearchOpen(true)
-                setSearchIndex((index) =>
-                  Math.max(
-                    0,
-                    Math.min(
-                      Math.min(searchLimit, searchResults.length) - 1,
-                      index + (event.key === 'ArrowDown' ? 1 : -1),
-                    ),
-                  ),
-                )
-              }
-              if (event.key === 'Enter' && searchResults.length) {
-                event.preventDefault()
-                chooseSearchResult(searchResults[Math.max(0, searchIndex)])
-              }
-            }}
-          />
-          {query ? (
-            <button
-              className="search-clear"
-              aria-label="清空搜索"
-              onClick={() => {
-                setQuery('')
-                setSearchIndex(-1)
-                searchRef.current?.querySelector('input')?.focus()
-                setSearchOpen(false)
-              }}
-            >
-              <X size={15} />
-            </button>
-          ) : (
-            <kbd title="聚焦搜索">/</kbd>
-          )}
-          <button
-            className="search-dismiss"
-            onClick={(event) => {
-              setSearchOpen(false)
-              event.currentTarget.blur()
-            }}
-          >
-            取消搜索
-          </button>
-          {searchOpen && (
-            <div className="search-results" id="history-search-results">
-              <span className="eyebrow">
-                {query.trim() ? `找到 ${searchResults.length} 项结果` : '试着查一查'}
-              </span>
-              {searchResults.length === 0 ? (
-                <p className="search-empty">
-                  没有找到匹配的事件、人物、地点或专题，试试“赤壁”“苏轼”或“长安”。
-                </p>
-              ) : (
-                <div role="listbox" id="history-search-options" aria-label="历史搜索结果">
-                  {searchResults.slice(0, searchLimit).map((result, index) => (
-                    <button
-                      key={`${result.type}-${result.id}`}
-                      id={`history-search-${index}`}
-                      role="option"
-                      aria-selected={index === searchIndex}
-                      className={index === searchIndex ? 'search-active' : ''}
-                      onClick={() => chooseSearchResult(result)}
-                    >
-                      <span className="search-result-icon">
-                        {result.type === 'rulers' ? (
-                          <BookOpen size={16} />
-                        ) : result.type === 'journey' ? (
-                          <Route size={16} />
-                        ) : result.type === 'event' ? (
-                          <Flag size={16} />
-                        ) : result.type === 'person' ? (
-                          <Users size={16} />
-                        ) : (
-                          <MapPin size={16} />
-                        )}
-                      </span>
-                      <span>
-                        <strong>{result.title}</strong>
-                        <small>
-                          {
-                            {
-                              view: '探索',
-                              rulers: '皇帝名单',
-                              journey: '人物行迹',
-                              event: '事件',
-                              person: '人物',
-                              dynasty: '朝代',
-                              place: '地点',
-                              topic: '专题',
-                              year: '年份',
-                            }[result.type]
-                          }{' '}
-                          · {result.sub}
-                        </small>
-                        {'reason' in result && result.reason && <small>{result.reason}</small>}
-                      </span>
-                      <ChevronRight size={14} />
-                    </button>
-                  ))}
-                </div>
-              )}
-              {searchResults.length > searchLimit && (
-                <button
-                  className="search-more"
-                  onClick={() => setSearchLimit((count) => count + 24)}
-                >
-                  继续显示（余 {searchResults.length - searchLimit} 项）
-                </button>
-              )}
-            </div>
-          )}
-        </div>
+        <GlobalSearch
+          containerRef={searchRef}
+          query={query}
+          open={searchOpen}
+          onQuery={setQuery}
+          onOpen={setSearchOpen}
+          onChoose={chooseSearchResult}
+        />
         <button
           ref={moreButtonRef}
           className="header-more"
@@ -2538,6 +2724,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
           <MoreHorizontal size={21} />
         </button>
         <div className={`header-actions ${moreOpen ? 'mobile-open' : ''}`}>
+          <DirectoryMenuLink base={siteBase} onNavigate={() => setMoreOpen(false)} />
           <button
             className="icon-button navigation-menu-entry"
             aria-label="返回自由探索"
@@ -2572,6 +2759,21 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
             <PanelTopClose size={18} aria-hidden="true" />
           </button>
           <span className="menu-group-label">阅读与分享</span>
+          {selectedRecordUrl && (
+            <a
+              className="icon-button"
+              href={selectedRecordUrl}
+              aria-label="打开独立阅读页"
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                event.preventDefault()
+                setMoreOpen(false)
+                window.location.replace(selectedRecordUrl)
+              }}
+            >
+              <BookOpen size={18} aria-hidden="true" />
+            </a>
+          )}
           <button
             className={`icon-button ${mode === 'saved' ? 'active' : ''}`}
             title="我的阅读：收藏与最近浏览"
@@ -2623,8 +2825,299 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         </button>
       </header>
 
+      {content}
+      {toast && (
+        <div className="toast" role="status">
+          <Check size={15} />
+          {toast}
+        </div>
+      )}
+      <dialog
+        aria-labelledby="info-dialog-title"
+        ref={dialogRef}
+        className="info-dialog"
+        onCancel={() => setDialog(null)}
+        onClose={() => moreButtonRef.current?.focus()}
+        onClick={(event) => {
+          if (event.target === dialogRef.current) setDialog(null)
+        }}
+      >
+        <button
+          className="dialog-close icon-button"
+          aria-label="关闭对话框"
+          onClick={() => setDialog(null)}
+        >
+          <X size={20} />
+        </button>
+        {dialog === 'share' ? (
+          <>
+            <span className="eyebrow">山河纪 · 分享此刻</span>
+            <h2 id="info-dialog-title">让朋友看到这段历史</h2>
+            <p>复制下面的链接，包含年份、当前档案、探索模式、筛选条件与视野。</p>
+            <input
+              readOnly
+              value={navigation.url()}
+              aria-label="分享链接"
+              onFocus={(event) => event.target.select()}
+            />
+          </>
+        ) : (
+          <>
+            <span className="eyebrow">山河纪 · TIME ATLAS</span>
+            <h2 id="info-dialog-title">每一次探索，都有出处</h2>
+            <p className="dialog-intro">
+              在地图上读历史，在时间中看山河。这是一份以中国历史为主、持续整理的交互历史地图。地图来源与内容参考分开标注，帮助你理解资料所能支持的范围。
+            </p>
+            <a
+              className="open-source-link"
+              href={projectRepositoryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <GitHubIcon size={16} />
+              <span>项目已开源 · 查看 GitHub</span>
+              <ExternalLink size={13} />
+            </a>
+            <div className="source-grid">
+              <a
+                href="https://github.com/Seshat-Global-History-Databank/cliopatria"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Compass size={20} />
+                <strong>Cliopatria / Seshat</strong>
+                <small>历史疆域 · CC BY 4.0</small>
+                <p>保留原始适用区间；全球地图按20年分片加载，边界为近似重建。</p>
+                <ExternalLink size={14} />
+              </a>
+              <a
+                href="https://www.naturalearthdata.com/about/terms-of-use/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Globe2 size={20} />
+                <strong>Natural Earth</strong>
+                <small>自然地理背景 · 公有领域</small>
+                <p>海岸线、河流与湖泊为现代地理参照，不是古代自然地理复原。</p>
+                <ExternalLink size={14} />
+              </a>
+              <a href="https://zh.wikisource.org/" target="_blank" rel="noopener noreferrer">
+                <BookOpen size={20} />
+                <strong>原典与参考文献</strong>
+                <small>事件与人物 · 原创中文介绍</small>
+                <p>资料整理稿，参考《史记》《三国志》等原典及百科文献，尚未经逐条专家审定。</p>
+                <ExternalLink size={14} />
+              </a>
+              <a
+                href="https://www.wikidata.org/wiki/Wikidata:Licensing"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Users size={20} />
+                <strong>Wikidata 人物资料</strong>
+                <small>结构化身份与生卒年 · CC0</small>
+                <p>保存实体版本与来源快照，区分基础人物档案和已核对年谱；不补猜未知年份。</p>
+                <ExternalLink size={14} />
+              </a>
+              <a
+                href="https://www.dpm.org.cn/court/lineage/226256.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Route size={20} />
+                <strong>人物年谱与本人行迹</strong>
+                <small>故宫、苏轼年谱、三国志</small>
+                <p>箭头表示所选记录的先后，省略中间行程。相关战场或谈判地点不证明本人到访。</p>
+                <ExternalLink size={14} />
+              </a>
+              <a
+                href="https://whc.unesco.org/en/list/1442/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Route size={20} />
+                <strong>UNESCO 丝绸之路</strong>
+                <small>专题历史联系与节点参考</small>
+                <p>图示连接主要历史节点与交流脉络，具体细节可逐站展开阅读。</p>
+                <ExternalLink size={14} />
+              </a>
+            </div>
+            <p className="coverage-note">
+              当前收录 {dynasties.length} 个中国朝代与政权档案、{journeyByPerson.size} 份详细行迹。
+              {people.filter((person) => person.recordKind === 'curated').length}{' '}
+              份人物档案有编辑介绍。 简介不等于完整传记，年谱仍按史料逐人核对。
+            </p>
+            <p className="source-attribution">
+              疆域资料：Cliopatria / Seshat，数据编辑 Ed Chalstrey、James Bennett、Erin Mutch
+              及项目贡献者。改编说明见处理记录；采用{' '}
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CC BY 4.0
+              </a>
+              。
+            </p>
+            <div className="dialog-note">
+              <Info size={17} />
+              <div>
+                <strong>如何阅读这张地图</strong>
+                <p>
+                  时间轴分期用于导航，不等于每个政权的确切存续期。部分地区尚无合适资料，缺少图层不表示无人居住或没有历史。生卒年、日期与地点的争议在相关档案中注明。
+                </p>
+              </div>
+            </div>
+            <div className="dialog-stats">
+              <span>
+                <strong>{events.length}</strong>历史事件
+              </span>
+              <span>
+                <strong>{people.length}</strong>人物档案
+              </span>
+              <span>
+                <strong>{readingArticles.length}</strong>专题文章
+              </span>
+              <span>
+                <strong>{periods.length}</strong>历史时期
+              </span>
+            </div>
+            <a
+              className="provenance-link"
+              href={`${import.meta.env.BASE_URL}data/provenance.json`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              查看数据版本与处理记录
+              <ExternalLink size={13} />
+            </a>
+            <a
+              className="provenance-link"
+              href={`${import.meta.env.BASE_URL}data/content-provenance.json`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              人物来源快照与版本 <ExternalLink size={13} />
+            </a>
+            <a
+              className="provenance-link"
+              href={`${import.meta.env.BASE_URL}data/coverage.json`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              查看资料覆盖核对 <ExternalLink size={13} />
+            </a>
+            <a
+              className="provenance-link"
+              href={`${import.meta.env.BASE_URL}data/research-index.json`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              参考资料抓取时间与来源索引 <ExternalLink size={13} />
+            </a>
+          </>
+        )}
+      </dialog>
+    </div>
+  )
+  function renderHistoryMap(track?: HistoryTrackLayer, mapYear?: number) {
+    if (track) {
+      const route = track.routes.find((item) => item.id === track.activeRouteId)
+      const station = route?.stops[track.selected]
+      trackContext.current = { year: station?.year, coordinates: station?.coordinates }
+    }
+    return (
+      <HistoryMap
+        colorMode={colorMode}
+        track={track}
+        wrapLongitude
+        year={clampYear(mapYear ?? year)}
+        journeyTerritoryYear={track ? undefined : journeyTerritoryYear}
+        events={track ? emptyTrackEvents : mapEvents}
+        showCities={!track && showCities}
+        showEvents={!track && showEvents}
+        showRoutes={showRoutes}
+        hiddenPolities={hiddenPolities}
+        selection={selection}
+        focus={focus}
+        initialCamera={camera ?? initialCamera}
+        onSelect={(next) => {
+          if (!track) return selectMap(next)
+          const dest = recordUrl(next)
+          if (dest) window.location.assign(dest)
+          else if (next.type === 'polity' && mapYear !== undefined)
+            window.location.assign(
+              siteBase + '#' + new URLSearchParams({ year: String(mapYear), polity: next.id }),
+            )
+        }}
+        onPolities={onPolities}
+        onLoadState={setMapLoadState}
+        onReferenceCoverage={onReferenceCoverage}
+        onBounds={setMapBounds}
+        onCamera={onCamera}
+        compareYear={compareYear}
+        trail={trail}
+        topicSteps={tour?.chapters ? tour.steps : undefined}
+        journeyResetToken={journeyResetToken}
+        playing={playing}
+        speed={speed}
+        followSpotlight={playing || liveReading}
+        spotlightId={
+          !trail && !tour
+            ? selection?.type === 'event' && !playing && !playbackReading
+              ? selection.id
+              : currentYearEvents[0]?.id
+            : undefined
+        }
+        onJourneyArrival={(id) => {
+          const node = personJourney?.nodes.find((item) => item.id === id)
+          if (!node) return
+          setYear(node.year)
+          setTrailPoint(node.id)
+          if (node.id === personJourney?.nodes.at(-1)?.id) setPlaying(false)
+        }}
+        onJourneyNode={selectJourneyNode}
+      />
+    )
+  }
+  if (trackPage === '')
+    return renderShell(
+      <CanvasBoundary onRetry={reloadCanvas}>
+        <Suspense
+          fallback={
+            <p className="track-launch-status" role="status">
+              正在打开轨迹…
+            </p>
+          }
+        >
+          <TrackDirectory />
+        </Suspense>
+      </CanvasBoundary>,
+    )
+  return renderShell(
+    <>
       <main className="map-shell">
-        {visualization === 'pillar' && focusMode && (
+        {trackPage && readerCollapsed && (
+          <button className="track-expand-reader" onClick={() => setReaderCollapsed(false)}>
+            展开轨迹资料
+          </button>
+        )}
+        {trackPage && (
+          <CanvasBoundary onRetry={reloadCanvas}>
+            <Suspense fallback={<p role="status">正在打开轨迹…</p>}>
+              <TrackWorkspace
+                key={trackEntry}
+                slug={trackPage}
+                panel={trackPanel}
+                returnLink={recordReturnLink}
+                readerToggle={readerToggle}
+                onLayer={setTrackView}
+                onExplore={(at, point) => leaveTrack('map', at, point)}
+              />
+            </Suspense>
+          </CanvasBoundary>
+        )}
+        {!trackPage && visualization === 'pillar' && focusMode && (
           <div
             className="visualization-switch pillar-focus-navigation"
             role="group"
@@ -2636,48 +3129,77 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
             </button>
           </div>
         )}
-        <h1 className="map-heading">
-          {tour?.name ?? trail?.name ?? selectedPlace?.name ?? period.name} · {formatYear(year)}
-        </h1>
-        {trail && (
+        {!trackPage && (
+          <h1 className="map-heading">
+            {tour?.name ?? trail?.name ?? selectedPlace?.name ?? period.name} ·{' '}
+            {trail?.overview ? '生平行迹' : formatYear(year)}
+          </h1>
+        )}
+        {!trackPage && trail && (
           <div className="journey-toolbar">
-            <span>方向箭头 · 记录先后，省略中间行程</span>
-            <button aria-label="查看人物行迹全貌" onClick={fitJourney}>
-              <Route size={14} />
-              行迹全貌
-            </button>
-            <label>
-              <input
-                type="checkbox"
-                checked={showFutureJourney}
-                onChange={(event) => setShowFutureJourney(event.target.checked)}
-              />
-              显示后续记录
-            </label>
-            <button
-              aria-label="结束人物轨迹"
-              onClick={() => {
-                setTrailPerson(null)
-                setTrailPoint(null)
-                setPlaying(false)
-              }}
-            >
-              <X size={14} />
-              <span>结束行迹</span>
-            </button>
+            <div className="journey-map-context">
+              {recordReturnLink || (
+                <a
+                  className="journey-directory-link"
+                  href={trackDirectory.current.href}
+                  aria-label="返回轨迹目录"
+                  title="返回轨迹目录"
+                >
+                  <ArrowLeft size={16} aria-hidden="true" />
+                </a>
+              )}
+              <strong>{trail.name}行迹</strong>
+              {journeyMapLabel && <span>{journeyMapLabel}</span>}
+              <small className="journey-map-note">虚线表示记录先后</small>
+            </div>
+            <div className="journey-map-actions">
+              <button aria-label="查看人物行迹全貌" onClick={showJourneyOverview}>
+                <Route size={14} />
+                看全程
+              </button>
+              {!trail.overview && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={showFutureJourney}
+                    onChange={(event) => setShowFutureJourney(event.target.checked)}
+                  />
+                  <span>显示后续记录</span>
+                </label>
+              )}
+              <button
+                aria-label="结束人物轨迹"
+                title="结束行迹"
+                onClick={() => {
+                  if (recordReturnLink) {
+                    returnToTrackRecord()
+                    return
+                  }
+                  setTrailPerson(null)
+                  setTrailPoint(null)
+                  setPlaying(false)
+                }}
+              >
+                <X size={14} />
+                <span>结束行迹</span>
+              </button>
+            </div>
           </div>
         )}
-        {visualization === 'map' && selectedEvent && selectedEvent.year > MAX_YEAR && (
-          <div className="map-context-note" role="note" aria-label="地图年代说明">
-            <Info size={16} aria-hidden="true" />
-            <span>
-              地点参照 · 事件 {selectedEvent.year} 年 / 地图 {year} 年
-            </span>
-          </div>
-        )}
+        {!trackPage &&
+          visualization === 'map' &&
+          selectedEvent &&
+          selectedEvent.year > MAX_YEAR && (
+            <div className="map-context-note" role="note" aria-label="地图年代说明">
+              <Info size={16} aria-hidden="true" />
+              <span>
+                地点参照 · 事件 {selectedEvent.year} 年 / 地图 {year} 年
+              </span>
+            </div>
+          )}
         <div className="map-stage">
-          {!topicReading && canvasEnabled && (
-            <CanvasBoundary key={visualization} onRetry={reloadCanvas}>
+          {(trackPage || (!topicReading && canvasEnabled)) && (
+            <CanvasBoundary key={trackPage ? 'map' : visualization} onRetry={reloadCanvas}>
               <Suspense
                 fallback={
                   <div className="map-loading" role="status">
@@ -2685,7 +3207,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                   </div>
                 }
               >
-                {visualization === 'pillar' ? (
+                {!trackPage && visualization === 'pillar' ? (
                   <TimePillar
                     lifePerson={lifePerson}
                     lifeStop={lifeStop}
@@ -2716,6 +3238,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                       setTrailPerson(null)
                       setSelection(null)
                       setMode('events')
+                      setSidebarFirstEvent(undefined)
                       setScope('period')
                       setCategory('全部')
                       setExploration(emptyExploration)
@@ -2743,6 +3266,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                     allCategoryEvents={allCategoryEvents}
                     hasSpatialFilter={!!exploration.place || !!exploration.bounds}
                     onClearSpatial={() => {
+                      setSidebarFirstEvent(undefined)
                       setExploration((old) => ({ ...old, place: '', bounds: null }))
                       setPlaying(false)
                     }}
@@ -2771,18 +3295,22 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                       setPillarSpan(span)
                     }}
                     onSide={(value) => {
+                      setSidebarFirstEvent(undefined)
                       setPillarSide(value)
                       setPlaying(false)
                     }}
                     onRegion={(value) => {
+                      setSidebarFirstEvent(undefined)
                       setPillarRegion(value)
                       setPlaying(false)
                     }}
                     onCategory={(value) => {
+                      setSidebarFirstEvent(undefined)
                       setCategory(value)
                       setPlaying(false)
                     }}
                     onRange={(range) => {
+                      setSidebarFirstEvent(undefined)
                       setExploration((old) => ({ ...old, range }))
                       setPlaying(false)
                     }}
@@ -2799,52 +3327,15 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                     }}
                   />
                 ) : (
-                  <HistoryMap
-                    colorMode={colorMode}
-                    wrapLongitude
-                    year={clampYear(year)}
-                    events={mapEvents}
-                    showCities={showCities}
-                    showEvents={showEvents}
-                    showRoutes={showRoutes}
-                    hiddenPolities={hiddenPolities}
-                    selection={selection}
-                    focus={focus}
-                    initialCamera={camera ?? initialCamera}
-                    onSelect={selectMap}
-                    onPolities={onPolities}
-                    onLoadState={setMapLoadState}
-                    onReferenceCoverage={onReferenceCoverage}
-                    onBounds={setMapBounds}
-                    onCamera={onCamera}
-                    compareYear={compareYear}
-                    trail={trail}
-                    topicSteps={tour?.chapters ? tour.steps : undefined}
-                    journeyResetToken={journeyResetToken}
-                    playing={playing}
-                    speed={speed}
-                    followSpotlight={playing || liveReading}
-                    spotlightId={
-                      !trail && !tour
-                        ? selection?.type === 'event' && !playing && !playbackReading
-                          ? selection.id
-                          : currentYearEvents[0]?.id
-                        : undefined
-                    }
-                    onJourneyArrival={(id) => {
-                      const node = personJourney?.nodes.find((item) => item.id === id)
-                      if (!node) return
-                      setYear(node.year)
-                      setTrailPoint(node.id)
-                      if (node.id === personJourney?.nodes.at(-1)?.id) setPlaying(false)
-                    }}
-                    onJourneyNode={selectJourneyNode}
-                  />
+                  renderHistoryMap(
+                    trackPage ? trackMap?.layer : undefined,
+                    trackPage ? trackMap?.year : undefined,
+                  )
                 )}
               </Suspense>
             </CanvasBoundary>
           )}
-          {visualization === 'map' && compareYear !== null && (
+          {!trackPage && visualization === 'map' && compareYear !== null && (
             <div className="comparison-controls" ref={comparisonControlsRef}>
               <form
                 onSubmit={(event) => {
@@ -2889,7 +3380,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
               )}
             </div>
           )}
-          {tourState && tour && (
+          {!trackPage && tourState && tour && (
             <div className="tour-banner">
               <span className="tour-number">
                 {tourState.step < 0 ? '导读' : String(tourState.step + 1).padStart(2, '0')}
@@ -2927,228 +3418,212 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
               />
             </div>
           )}
-          <div className="map-bottom-left">
-            <div className="map-tools-row" ref={mapToolsRef}>
-              <div className="layer-button-wrap">
-                <button
-                  className={`layers-button ${layersOpen ? 'active' : ''}`}
-                  onClick={() => setLayersOpen((v) => !v)}
-                  aria-expanded={layersOpen}
-                >
-                  <Layers size={16} />
-                  地图图层
-                  <ChevronRight size={12} />
-                </button>
-                {layersOpen && (
-                  <div className="layers-popover" ref={layersPopoverRef}>
-                    <span className="eyebrow">地图图层</span>
-                    {[
-                      ['历史事件', showEvents, () => setShowEvents((v) => !v)],
-                      ['城市与都城', showCities, () => setShowCities((v) => !v)],
-                    ].map(([label, active, toggle]) => (
-                      <button
-                        key={String(label)}
-                        role="switch"
-                        aria-checked={Boolean(active)}
-                        onClick={toggle as () => void}
-                      >
-                        <span>{label as string}</span>
-                        <span className={`switch ${active ? 'on' : ''}`}>
-                          <i />
-                        </span>
-                      </button>
-                    ))}
-                    <small>✦ 表示本版收录的都城</small>
-                    <div className="layer-polities" aria-label="全部政权图层">
-                      {polities.map((item) => (
+          {!trackPage && (
+            <div className="map-bottom-left">
+              <div className="map-tools-row" ref={mapToolsRef}>
+                <div className="layer-button-wrap">
+                  <button
+                    className={`layers-button ${layersOpen ? 'active' : ''}`}
+                    onClick={() => setLayersOpen((v) => !v)}
+                    aria-expanded={layersOpen}
+                    aria-controls={layersOpen ? 'map-layers' : undefined}
+                  >
+                    <Layers size={16} />
+                    地图图层
+                    <ChevronRight size={12} />
+                  </button>
+                  {layersOpen && (
+                    <div
+                      id="map-layers"
+                      role="group"
+                      aria-label="地图图层"
+                      className="layers-popover"
+                      ref={layersPopoverRef}
+                    >
+                      <span className="eyebrow">地图图层</span>
+                      {[
+                        ['历史事件', showEvents, () => setShowEvents((v) => !v)],
+                        ['城市与都城', showCities, () => setShowCities((v) => !v)],
+                      ].map(([label, active, toggle]) => (
                         <button
-                          key={item.name}
-                          aria-pressed={!hiddenPolities.includes(item.name)}
-                          onClick={() =>
-                            setHiddenPolities((items) =>
-                              items.includes(item.name)
-                                ? items.filter((name) => name !== item.name)
-                                : [...items, item.name],
-                            )
-                          }
+                          key={String(label)}
+                          role="switch"
+                          aria-checked={Boolean(active)}
+                          onClick={toggle as () => void}
                         >
-                          <span>
-                            <i style={{ background: item.color }} />
-                            {layerCaption(item)}
+                          <span>{label as string}</span>
+                          <span className={`switch ${active ? 'on' : ''}`}>
+                            <i />
                           </span>
-                          {!hiddenPolities.includes(item.name) && <Check size={13} />}
                         </button>
                       ))}
+                      <small>✦ 表示本版收录的都城</small>
+                      <div className="layer-polities" aria-label="全部政权图层">
+                        {polities.map((item) => (
+                          <button
+                            key={item.name}
+                            aria-pressed={!hiddenPolities.includes(item.name)}
+                            onClick={() =>
+                              setHiddenPolities((items) =>
+                                items.includes(item.name)
+                                  ? items.filter((name) => name !== item.name)
+                                  : [...items, item.name],
+                              )
+                            }
+                          >
+                            <span>
+                              <i style={{ background: item.color }} />
+                              {layerCaption(item)}
+                            </span>
+                            {!hiddenPolities.includes(item.name) && <Check size={13} />}
+                          </button>
+                        ))}
+                      </div>
                     </div>
+                  )}
+                </div>
+                {visualization === 'map' && focusMode && (
+                  <div
+                    className="visualization-switch map-mode-shortcut"
+                    role="group"
+                    aria-label="画布模式切换"
+                  >
+                    <button onClick={() => switchVisualization('pillar')} title="切换到时空柱">
+                      <Layers3 size={15} />
+                      <span>时空柱</span>
+                      <ArrowRight size={14} />
+                    </button>
                   </div>
                 )}
               </div>
-              {visualization === 'map' && focusMode && (
-                <div
-                  className="visualization-switch map-mode-shortcut"
-                  role="group"
-                  aria-label="画布模式切换"
-                >
-                  <button onClick={() => switchVisualization('pillar')} title="切换到时空柱">
-                    <Layers3 size={15} />
-                    <span>时空柱</span>
-                    <ArrowRight size={14} />
-                  </button>
-                </div>
-              )}
+              <div className="map-legend" aria-label="政权图例" hidden={trail?.overview}>
+                {(year <= TERRITORY_MAX_YEAR ? polities : [])
+                  .filter((item) => !mapBounds || insideBounds(item.label, mapBounds))
+                  .sort((a, b) =>
+                    worldBrowsing
+                      ? Number(!!worldPolityForMap(b.name, year)) -
+                          Number(!!worldPolityForMap(a.name, year)) || b.area - a.area
+                      : 0,
+                  )
+                  .filter((item) => item.nameZh !== item.name || item.area > 90)
+                  .slice(0, 7)
+                  .map((item) => (
+                    <button
+                      key={item.name}
+                      className={hiddenPolities.includes(item.name) ? 'hidden-polity' : ''}
+                      aria-pressed={!hiddenPolities.includes(item.name)}
+                      title={`显示或隐藏 ${layerCaption(item)}`}
+                      onClick={() =>
+                        setHiddenPolities((items) =>
+                          items.includes(item.name)
+                            ? items.filter((name) => name !== item.name)
+                            : [...items, item.name],
+                        )
+                      }
+                    >
+                      <span style={{ background: item.color }} />
+                      {layerCaption(item)}
+                    </button>
+                  ))}
+                {(year > TERRITORY_MAX_YEAR || polities.length === 0) && (
+                  <span className="legend-empty">
+                    {mapLoadState === 'loading'
+                      ? '正在读取地图资料'
+                      : mapLoadState === 'error'
+                        ? '地图资料加载失败，可在地图中重试'
+                        : year > TERRITORY_MAX_YEAR
+                          ? '地点与事件 · 疆界待补'
+                          : '这一年暂无可用疆域轮廓。'}
+                  </span>
+                )}
+              </div>
             </div>
-            <div className="map-legend" aria-label="政权图例">
-              {(year <= TERRITORY_MAX_YEAR ? polities : [])
-                .filter((item) => !mapBounds || insideBounds(item.label, mapBounds))
-                .sort((a, b) =>
-                  worldBrowsing
-                    ? Number(!!worldPolityForMap(b.name, year)) -
-                        Number(!!worldPolityForMap(a.name, year)) || b.area - a.area
-                    : 0,
-                )
-                .filter((item) => item.nameZh !== item.name || item.area > 90)
-                .slice(0, 7)
-                .map((item) => (
-                  <button
-                    key={item.name}
-                    className={hiddenPolities.includes(item.name) ? 'hidden-polity' : ''}
-                    aria-pressed={!hiddenPolities.includes(item.name)}
-                    title={`显示或隐藏 ${layerCaption(item)}`}
-                    onClick={() =>
-                      setHiddenPolities((items) =>
-                        items.includes(item.name)
-                          ? items.filter((name) => name !== item.name)
-                          : [...items, item.name],
-                      )
-                    }
-                  >
-                    <span style={{ background: item.color }} />
-                    {layerCaption(item)}
-                  </button>
-                ))}
-              {(year > TERRITORY_MAX_YEAR || polities.length === 0) && (
-                <span className="legend-empty">
-                  {mapLoadState === 'loading'
-                    ? '正在读取地图资料'
-                    : mapLoadState === 'error'
-                      ? '地图资料加载失败，可在地图中重试'
-                      : year > TERRITORY_MAX_YEAR
-                        ? '地点与事件 · 疆界待补'
-                        : '这一年暂无可用疆域轮廓。'}
-                </span>
-              )}
-            </div>
-          </div>
+          )}
         </div>
       </main>
 
-      {!selection &&
+      {!tracksActive &&
+        visualization === 'map' &&
+        !playing &&
+        !focusMode &&
+        year >= -475 &&
+        year <= TERRITORY_MAX_YEAR &&
+        compareYear === null &&
+        !selection &&
         !lifeId &&
         !articleId &&
         !tourState &&
         mode === 'events' &&
-        progress.recent.find(
-          (item) =>
-            articleIdFromPath(new URL(item.hash, window.location.href).pathname) ||
-            recordFromPath(new URL(item.hash, window.location.href).pathname),
-        ) &&
-        (() => {
-          const latest = progress.recent.find(
-            (item) =>
-              articleIdFromPath(new URL(item.hash, window.location.href).pathname) ||
-              recordFromPath(new URL(item.hash, window.location.href).pathname),
-          )!
-          return (
-            <a className="home-resume" href={latest.hash}>
-              <span>继续上次阅读</span>
-              <strong>{latest.title}</strong>
-              <ArrowRight size={16} />
-            </a>
-          )
-        })()}
+        latest && (
+          <a className="home-resume" href={latest.hash}>
+            <span>继续上次阅读</span>
+            <strong>{latest.title}</strong>
+            <ArrowRight size={16} />
+          </a>
+        )}
 
       <aside
         className="story-panel"
-        role={topicReading || !canvasEnabled ? 'main' : undefined}
+        role={!trackPage && (topicReading || !canvasEnabled) ? 'main' : undefined}
         aria-label="历史内容"
       >
-        {recordUrl(selection) && (
-          <a
-            className="reader-return"
-            href={recordUrl(selection)!}
-            onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-              event.preventDefault()
-              window.location.replace(recordUrl(selection)!)
-            }}
-          >
-            {canvasEnabled ? '专注阅读 · 关闭地图' : '打开独立阅读页'}
-          </a>
-        )}
         <MobileSheetHandle
           view={mobileView}
           title={
+            (trackPage ? trackMap?.sheetTitle : undefined) ??
             selectedEvent?.title ??
             selectedPerson?.name ??
             selectedPlace?.name ??
             selectedDynasty?.name ??
             selectedPolity?.nameZh ??
             tour?.name ??
-            '历史资料'
+            (mode === 'events' && visualization === 'map'
+              ? `${exploration.range ? '所选时段' : period.short} · ${filteredEvents.length} 件史事`
+              : '历史资料')
           }
           panelRef={panelRef}
           onView={changeMobileView}
         />
-        <div className="panel-toolbar">
-          <div className="panel-tabs">
-            <button
-              className={displayedPanel === 'events' ? 'active' : ''}
-              onClick={() => navigateMode('events')}
-            >
-              <Flag size={14} />
-              事件
-            </button>
-            <button
-              className={displayedPanel === 'people' ? 'active' : ''}
-              onClick={() => navigateMode('people')}
-            >
-              <Users size={14} />
-              人物
-            </button>
-            <button
-              className={displayedPanel === 'dynasties' ? 'active' : ''}
-              onClick={() => navigateMode('dynasties')}
-            >
-              <BookOpen size={14} />
-              {worldBrowsing ? '政权' : '朝代'}
-            </button>
-            <button
-              className={displayedPanel === 'places' ? 'active' : ''}
-              onClick={() => navigateMode('places')}
-            >
-              <MapPin size={14} />
-              地点
-            </button>
+        {archiveTabsVisible && (
+          <div className="panel-toolbar">
+            <div className="panel-tabs">
+              <button
+                className={!trackPage && displayedPanel === 'events' ? 'active' : ''}
+                aria-pressed={!trackPage && displayedPanel === 'events'}
+                onClick={() => navigateMode('events')}
+              >
+                <Flag size={14} />
+                事件
+              </button>
+              <button
+                className={!trackPage && displayedPanel === 'people' ? 'active' : ''}
+                aria-pressed={!trackPage && displayedPanel === 'people'}
+                onClick={() => navigateMode('people')}
+              >
+                <Users size={14} />
+                人物
+              </button>
+              <button
+                className={!trackPage && displayedPanel === 'dynasties' ? 'active' : ''}
+                aria-pressed={!trackPage && displayedPanel === 'dynasties'}
+                onClick={() => navigateMode('dynasties')}
+              >
+                <BookOpen size={14} />
+                {worldBrowsing ? '政权' : '朝代'}
+              </button>
+              <button
+                className={!trackPage && displayedPanel === 'places' ? 'active' : ''}
+                aria-pressed={!trackPage && displayedPanel === 'places'}
+                onClick={() => navigateMode('places')}
+              >
+                <MapPin size={14} />
+                地点
+              </button>
+            </div>
+            {readerToggle}
           </div>
-          <button
-            className="reader-toggle"
-            aria-label="收起历史资料"
-            title={
-              visualization === 'pillar' ? '收起历史资料，展开时空柱' : '收起历史资料，展开地图'
-            }
-            aria-expanded="true"
-            onClick={() => {
-              setReaderCollapsed(true)
-              if (visualization === 'pillar')
-                requestAnimationFrame(() =>
-                  document.querySelector<HTMLButtonElement>('.pillar-reader')?.focus(),
-                )
-            }}
-          >
-            <PanelRightClose size={17} />
-          </button>
-        </div>
-        {playbackReading && !trail && !tour && (
+        )}
+        {!trackPage && playbackReading && !trail && !tour && (
           <div className="playback-reading-toggle">
             <span>{followYear ? '随年份阅读' : '已固定阅读'}</span>
             <button
@@ -3168,10 +3643,10 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         <div
           id="history-reading-content"
           className="panel-scroll"
-          ref={panelRef}
-          onScroll={navigation.save}
+          ref={bindReadingPanel}
+          onScroll={trackPage ? undefined : navigation.save}
         >
-          {liveReading ? (
+          {trackPage ? null : liveReading ? (
             <section className="live-reading" aria-label="当前年份的历史事件">
               <span className="eyebrow">
                 {playing ? '正在播放' : '已暂停'} · {formatYear(year)}
@@ -3211,21 +3686,23 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                 <div className="detail-navigation">
                   <button onClick={back}>
                     <ArrowLeft size={14} />
-                    {navigation.previous?.selection?.type === 'dynasty'
-                      ? '返回朝代'
-                      : navigation.previous?.selection?.type === 'person'
-                        ? '返回人物'
-                        : navigation.previous?.selection?.type === 'event'
-                          ? '返回事件'
-                          : navigation.previous?.selection?.type === 'place'
-                            ? '返回地点'
-                            : navigation.previous?.mode === 'saved'
-                              ? '返回收藏'
-                              : navigation.previous?.mode === 'comparison'
-                                ? '返回对比'
-                                : tour?.chapters
-                                  ? '返回专题'
-                                  : '返回列表'}
+                    {navigation.previous?.trailPerson
+                      ? `返回${personById.get(navigation.previous.trailPerson)?.name ?? '人物'}行迹`
+                      : navigation.previous?.selection?.type === 'dynasty'
+                        ? '返回朝代'
+                        : navigation.previous?.selection?.type === 'person'
+                          ? '返回人物'
+                          : navigation.previous?.selection?.type === 'event'
+                            ? '返回事件'
+                            : navigation.previous?.selection?.type === 'place'
+                              ? '返回地点'
+                              : navigation.previous?.mode === 'saved'
+                                ? '返回收藏'
+                                : navigation.previous?.mode === 'comparison'
+                                  ? '返回对比'
+                                  : tour?.chapters
+                                    ? '返回专题'
+                                    : '返回列表'}
                   </button>
                   <div>{selection.type !== 'polity' && saveButton(selection)}</div>
                 </div>
@@ -3233,6 +3710,11 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
               {readingArticle ? (
                 <WorkspaceTopicPanel
                   key={readingArticle.id}
+                  openingPosition={
+                    articleParagraph === undefined
+                      ? undefined
+                      : { block: 'heading-' + articleParagraph, offset: 2 }
+                  }
                   topic={readingArticle}
                   eventById={eventById}
                   onEvent={openTopicEvent}
@@ -3255,10 +3737,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                   }}
                   bookmarked={bookmarks.includes(`topic:${readingArticle.id}`)}
                   onBookmark={() => {
-                    const key = `topic:${readingArticle.id}`
-                    setBookmarks((old) =>
-                      old.includes(key) ? old.filter((item) => item !== key) : [...old, key],
-                    )
+                    if (!toggleSaved(`topic:${readingArticle.id}`))
+                      setToast('浏览器无法保存，收藏变更只在本页有效。')
                   }}
                   onShare={share}
                   onMapOverview={
@@ -3294,29 +3774,36 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                   </button>
                 </article>
               ) : selectedPlace ? (
-                <PlacePanel
-                  key={selectedPlace.id}
-                  place={selectedPlace}
-                  period={archiveFilters.period}
-                  onPeriod={(period) => setArchiveFilters((old) => ({ ...old, period }))}
-                  events={events}
-                  people={personById}
-                  journeys={[...journeyByPerson.values()]}
-                  onEvent={openEvent}
-                  onPerson={(id) => openPerson(id, { type: 'place', id: selectedPlace.id })}
-                  onLocate={() => {
-                    setCanvasEnabled(true)
-                    setMobileView('split')
-                    setFocus({ coordinates: selectedPlace.coordinates, zoom: 5, token: Date.now() })
-                  }}
-                />
+                <>
+                  <PlacePanel
+                    key={selectedPlace.id}
+                    place={selectedPlace}
+                    period={archiveFilters.period}
+                    onPeriod={(period) => setArchiveFilters((old) => ({ ...old, period }))}
+                    events={events}
+                    people={personById}
+                    journeys={[...journeyByPerson.values()]}
+                    onEvent={openEvent}
+                    onPerson={(id) => openPerson(id, { type: 'place', id: selectedPlace.id })}
+                    onLocate={() => {
+                      setCanvasEnabled(true)
+                      setMobileView('split')
+                      setFocus({
+                        coordinates: selectedPlace.coordinates,
+                        zoom: 5,
+                        token: Date.now(),
+                      })
+                    }}
+                  />
+                  <TrackReadingLinks
+                    label="从这里看轨迹"
+                    links={linksToTracks('place', selectedPlace.id, siteBase)}
+                  />
+                </>
               ) : selectedEvent ? (
                 <article className="event-detail">
                   <div className="detail-kicker">
-                    <span
-                      className="category-badge"
-                      style={{ color: categoryColors[selectedEvent.category] }}
-                    >
+                    <span className="category-badge">
                       <span style={{ background: categoryColors[selectedEvent.category] }} />
                       {selectedEvent.category}
                     </span>
@@ -3465,6 +3952,10 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                     activeTopicId={tour?.id}
                     onRead={resumeTopic}
                   />
+                  <TrackReadingLinks
+                    label="在地图上接着看"
+                    links={linksToTracks('event', selectedEvent.id, siteBase)}
+                  />
                   {relatedEvents.length > 0 && (
                     <section className="event-relations" aria-labelledby="event-relations-heading">
                       <h3 id="event-relations-heading">相关事件</h3>
@@ -3573,7 +4064,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                         {view.title} · {view.sub} <ArrowRight size={14} />
                       </a>
                     ))}
-                  {selectedEra && (
+                  {selectedEra && !trail && (
                     <a
                       className="outline-action person-era-action"
                       href={personEraUrl(siteBase, selectedPerson.id, selectedEra)}
@@ -3584,6 +4075,10 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                   {trail?.personId !== selectedPerson.id && (
                     <PersonFurtherReading person={selectedPerson} />
                   )}
+                  <TrackReadingLinks
+                    label="相关航程"
+                    links={linksToTracks('person', selectedPerson.id, siteBase)}
+                  />
                   {journeyByPerson.has(selectedPerson.id) &&
                   !(trail?.personId === selectedPerson.id) ? (
                     <>
@@ -3614,7 +4109,32 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                       year={year}
                       onNode={selectJourneyNode}
                       onStep={stepJourney}
+                      onPlay={togglePlayback}
+                      context={journeyContext}
+                      onEvent={openEvent}
+                      onOverview={showJourneyOverview}
                       furtherReading={<PersonFurtherReading person={selectedPerson} />}
+                      relatedTrackReading={
+                        <TrackReadingLinks
+                          label="沿行迹接着读"
+                          links={linksFromTrack('person-' + trail.personId, siteBase, (type, id) =>
+                            recordUrl({ type, id })!,
+                          )}
+                        />
+                      }
+                      relatedStopReading={
+                        trail.activeId && (
+                          <TrackReadingLinks
+                            label="从这一站接着读"
+                            links={linksFromTrack(
+                              'person-' + trail.personId,
+                              siteBase,
+                              (type, id) => recordUrl({ type, id })!,
+                              trail.activeId,
+                            )}
+                          />
+                        )
+                      }
                     />
                   )}
                   <div className="person-events">
@@ -3835,8 +4355,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                   )}
                   <div className="overview-heading">
                     <h3>沿着关键节点学习</h3>
-                    {period.from <= MAX_YEAR && (
-                      <button onClick={() => startTour(`period-${period.id}`)}>
+                    {periodCourse && (
+                      <button onClick={() => startTour(periodCourse.id)}>
                         从开篇学习
                         <ArrowRight size={13} />
                       </button>
@@ -3881,9 +4401,9 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                   <section className="resume-reading">
                     <h3>继续阅读</h3>
                     <p>记录保存在当前浏览器，继续阅读可回到专题的上次章节。</p>
-                    {progress.recent.length ? (
-                      progress.recent.map((item) => (
-                        <button key={item.key} onClick={() => continueReading(item.hash)}>
+                    {recentReading.length ? (
+                      recentReading.map((item) => (
+                        <button key={item.key} onClick={() => continueReading(item)}>
                           {item.title}
                           <ArrowRight size={14} />
                         </button>
@@ -4010,13 +4530,13 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                             return false
                         }
                       })
-                      setBookmarks((old) => [...new Set([...old, ...known])])
+                      const saved = updateBookmarks((old) => [...new Set([...old, ...known])])
                       const imported = consolidateArticleProgress(
                         backup.progress,
                         allTours,
                         canonicalArticleId,
                       )
-                      setProgress((old) => mergeReading(old, imported))
+                      return updateProgress((old) => mergeReading(old, imported)) && saved
                     }}
                   />
                 </div>
@@ -4241,13 +4761,15 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                         <span>{period.name}概览</span>
                         <ChevronRight size={13} />
                       </button>
-                      <button
-                        className="begin-learning"
-                        onClick={() => startTour(`period-${period.id}`)}
-                      >
-                        从开篇学习
-                        <ArrowRight size={13} />
-                      </button>
+                      {periodCourse && (
+                        <button
+                          className="begin-learning"
+                          onClick={() => startTour(periodCourse.id)}
+                        >
+                          从开篇学习
+                          <ArrowRight size={13} />
+                        </button>
+                      )}
                     </div>
                   )}
                   {worldBrowsing && (
@@ -4265,134 +4787,30 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                       </button>
                     </section>
                   )}
-                  <div className="event-list-controls">
-                    <div className="event-list-heading">
-                      <h3>
-                        {exploration.range
-                          ? '自定时间段'
-                          : scope === 'year'
-                            ? '当年事件'
-                            : scope === 'nearby'
-                              ? '当前年份附近'
-                              : visualization === 'pillar'
-                                ? '当前画布'
-                                : '这一时期'}
-                        <span>{filteredEvents.length} 件</span>
-                      </h3>
-                    </div>
-                    <div className="mobile-event-filters">
-                      <select
-                        aria-label="筛选事件时间范围"
-                        value={exploration.range ? 'custom' : scope}
-                        onChange={(event) => updateScope(event.target.value as EventScope)}
-                      >
-                        {exploration.range && (
-                          <option value="custom" disabled>
-                            自定时间段
-                          </option>
-                        )}
-                        {scopeOptions.map(([value, label]) => (
-                          <option key={value} value={value}>
-                            {label}
-                          </option>
-                        ))}
-                      </select>
-                      <select
-                        aria-label="筛选事件类别"
-                        value={category}
-                        onChange={(event) => setCategory(event.target.value as EventCategoryFilter)}
-                      >
-                        {categories.map((item) => (
-                          <option key={item} value={item}>
-                            {item === '全部' ? '全部类别' : item}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="event-scope" aria-label="事件时间范围">
-                      {scopeOptions.map(([value, label]) => (
-                        <button
-                          key={value}
-                          aria-pressed={!exploration.range && scope === value}
-                          className={!exploration.range && scope === value ? 'active' : ''}
-                          onClick={() => updateScope(value)}
-                        >
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="category-filters" aria-label="事件类别">
-                    {categories.map((item) => (
-                      <button
-                        key={item}
-                        className={category === item ? 'active' : ''}
-                        aria-pressed={category === item}
-                        onClick={() => setCategory(item)}
-                      >
-                        {item}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="list-description">
-                    {exploration.range
-                      ? `${compactYear(exploration.range[0])}—${compactYear(exploration.range[1])}年`
-                      : visualization === 'pillar' && scope === 'period'
-                        ? '当前时间范围内的全部已收录事件，画布仅展示部分节点'
-                        : worldBrowsing && scope === 'period'
-                          ? `${worldPeriod.name} · ${compactYear(worldPeriod.from)}—${compactYear(worldPeriod.to)}年`
-                          : scopeDescription(
-                              year,
-                              scope,
-                              visualization === 'pillar' ? PILLAR_MAX_YEAR : MAX_YEAR,
-                            )}{' '}
-                    ·{' '}
-                    {exploration.range || scope === 'period' ? '按时间顺序' : '距当前年份由近及远'}
-                    <ArrowDown size={11} />
-                  </p>
-                  {visualization === 'map' && (
-                    <div className="map-event-scope">
-                      <button
-                        aria-pressed={!!exploration.bounds}
-                        disabled={!exploration.bounds && !mapBounds}
-                        onClick={() =>
-                          updateExploration({
-                            ...exploration,
-                            bounds: exploration.bounds ? null : mapBounds,
-                            place: '',
-                          })
-                        }
-                      >
-                        {exploration.bounds ? '取消地图范围限制' : '只看当前地图范围'}
-                      </button>
-                      <small>
-                        {exploration.bounds
-                          ? '已固定选取范围；移动地图后可在“地点与时间段”重新选取。'
-                          : exploration.place
-                            ? '当前按所选地点筛选。'
-                            : '尚未限定地图范围；“附近”指时间相近。'}
-                      </small>
-                    </div>
-                  )}
                   <ExplorationFilters
+                    count={filteredEvents.length}
+                    visualization={visualization}
+                    scope={scope}
+                    onScope={updateScope}
+                    year={year}
+                    category={category}
+                    onCategory={(value) => {
+                      setSidebarFirstEvent(undefined)
+                      setCategory(value)
+                    }}
                     value={exploration}
                     open={explorationOpen}
                     onOpen={setExplorationOpen}
                     onChange={updateExploration}
                     bounds={mapBounds}
-                    maximum={visualization === 'pillar' ? PILLAR_MAX_YEAR : MAX_YEAR}
                   />
                   {filteredEvents.length ? (
-                    visualization === 'pillar' ? (
-                      <PagedEventList
-                        events={filteredEvents}
-                        firstId={sidebarFirstEvent}
-                        onPage={setSidebarFirstEvent}
-                        renderEvent={eventCard}
-                      />
-                    ) : (
-                      filteredEvents.map(eventCard)
-                    )
+                    <PagedEventList
+                      events={filteredEvents}
+                      firstId={sidebarFirstEvent}
+                      onPage={setSidebarFirstEvent}
+                      renderEvent={eventCard}
+                    />
                   ) : (
                     <div className="empty-state">
                       <Flag size={30} strokeWidth={1} />
@@ -4413,6 +4831,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                       <button
                         className="outline-action"
                         onClick={() => {
+                          setSidebarFirstEvent(undefined)
                           setScope('period')
                           setCategory('全部')
                           setExploration(emptyExploration)
@@ -4443,7 +4862,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         </div>
       </aside>
 
-      {visualization === 'pillar' ? (
+      {trackPage ? null : visualization === 'pillar' ? (
         <section className="timeline" aria-hidden="true" inert />
       ) : (
         <Timeline
@@ -4492,6 +4911,10 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
             trail
               ? {
                   name: trail.name,
+                  territory: trailTerritory,
+                  territoryDisabled: !!journeyTerritoryReason,
+                  layerStatus: journeyLayerStatus,
+                  onToggleTerritory: () => setTrailTerritory(!trailTerritory),
                   from: trail.nodes[0].year,
                   to: trail.nodes.at(-1)!.year,
                   canPrevious: trail.nodes.findIndex((node) => node.id === trail.activeId) > 0,
@@ -4505,198 +4928,6 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
           }
         />
       )}
-      {toast && (
-        <div className="toast" role="status">
-          <Check size={15} />
-          {toast}
-        </div>
-      )}
-      <dialog
-        aria-labelledby="info-dialog-title"
-        ref={dialogRef}
-        className="info-dialog"
-        onCancel={() => setDialog(null)}
-        onClose={() => moreButtonRef.current?.focus()}
-        onClick={(event) => {
-          if (event.target === dialogRef.current) setDialog(null)
-        }}
-      >
-        <button
-          className="dialog-close icon-button"
-          aria-label="关闭对话框"
-          onClick={() => setDialog(null)}
-        >
-          <X size={20} />
-        </button>
-        {dialog === 'share' ? (
-          <>
-            <span className="eyebrow">山河纪 · 分享此刻</span>
-            <h2 id="info-dialog-title">让朋友看到这段历史</h2>
-            <p>复制下面的链接，包含年份、当前档案、探索模式、筛选条件与视野。</p>
-            <input
-              readOnly
-              value={navigation.url()}
-              aria-label="分享链接"
-              onFocus={(event) => event.target.select()}
-            />
-          </>
-        ) : (
-          <>
-            <span className="eyebrow">山河纪 · TIME ATLAS</span>
-            <h2 id="info-dialog-title">每一次探索，都有出处</h2>
-            <p className="dialog-intro">
-              在地图上读历史，在时间中看山河。这是一份以中国历史为主、持续整理的交互历史地图。地图来源与内容参考分开标注，帮助你理解资料所能支持的范围。
-            </p>
-            <a
-              className="open-source-link"
-              href={projectRepositoryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <GitHubIcon size={16} />
-              <span>项目已开源 · 查看 GitHub</span>
-              <ExternalLink size={13} />
-            </a>
-            <div className="source-grid">
-              <a
-                href="https://github.com/Seshat-Global-History-Databank/cliopatria"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Compass size={20} />
-                <strong>Cliopatria / Seshat</strong>
-                <small>历史疆域 · CC BY 4.0</small>
-                <p>保留原始适用区间；全球地图按20年分片加载，边界为近似重建。</p>
-                <ExternalLink size={14} />
-              </a>
-              <a
-                href="https://www.naturalearthdata.com/about/terms-of-use/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Globe2 size={20} />
-                <strong>Natural Earth</strong>
-                <small>自然地理背景 · 公有领域</small>
-                <p>海岸线、河流与湖泊为现代地理参照，不是古代自然地理复原。</p>
-                <ExternalLink size={14} />
-              </a>
-              <a href="https://zh.wikisource.org/" target="_blank" rel="noopener noreferrer">
-                <BookOpen size={20} />
-                <strong>原典与参考文献</strong>
-                <small>事件与人物 · 原创中文介绍</small>
-                <p>资料整理稿，参考《史记》《三国志》等原典及百科文献，尚未经逐条专家审定。</p>
-                <ExternalLink size={14} />
-              </a>
-              <a
-                href="https://www.wikidata.org/wiki/Wikidata:Licensing"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Users size={20} />
-                <strong>Wikidata 人物资料</strong>
-                <small>结构化身份与生卒年 · CC0</small>
-                <p>保存实体版本与来源快照，区分基础人物档案和已核对年谱；不补猜未知年份。</p>
-                <ExternalLink size={14} />
-              </a>
-              <a
-                href="https://www.dpm.org.cn/court/lineage/226256.html"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Route size={20} />
-                <strong>人物年谱与本人行迹</strong>
-                <small>故宫、苏轼年谱、三国志</small>
-                <p>箭头表示所选记录的先后，省略中间行程。相关战场或谈判地点不证明本人到访。</p>
-                <ExternalLink size={14} />
-              </a>
-              <a
-                href="https://whc.unesco.org/en/list/1442/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Route size={20} />
-                <strong>UNESCO 丝绸之路</strong>
-                <small>专题历史联系与节点参考</small>
-                <p>图示连接主要历史节点与交流脉络，具体细节可逐站展开阅读。</p>
-                <ExternalLink size={14} />
-              </a>
-            </div>
-            <p className="coverage-note">
-              当前收录 {dynasties.length} 个中国朝代与政权档案、{journeyByPerson.size} 份详细行迹。
-              {people.filter((person) => person.recordKind === 'curated').length}{' '}
-              份人物档案有编辑介绍。 简介不等于完整传记，年谱仍按史料逐人核对。
-            </p>
-            <p className="source-attribution">
-              疆域资料：Cliopatria / Seshat，数据编辑 Ed Chalstrey、James Bennett、Erin Mutch
-              及项目贡献者。改编说明见处理记录；采用{' '}
-              <a
-                href="https://creativecommons.org/licenses/by/4.0/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                CC BY 4.0
-              </a>
-              。
-            </p>
-            <div className="dialog-note">
-              <Info size={17} />
-              <div>
-                <strong>如何阅读这张地图</strong>
-                <p>
-                  时间轴分期用于导航，不等于每个政权的确切存续期。部分地区尚无合适资料，缺少图层不表示无人居住或没有历史。生卒年、日期与地点的争议在相关档案中注明。
-                </p>
-              </div>
-            </div>
-            <div className="dialog-stats">
-              <span>
-                <strong>{events.length}</strong>历史事件
-              </span>
-              <span>
-                <strong>{people.length}</strong>人物档案
-              </span>
-              <span>
-                <strong>{readingArticles.length}</strong>专题文章
-              </span>
-              <span>
-                <strong>{periods.length}</strong>历史时期
-              </span>
-            </div>
-            <a
-              className="provenance-link"
-              href={`${import.meta.env.BASE_URL}data/provenance.json`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              查看数据版本与处理记录
-              <ExternalLink size={13} />
-            </a>
-            <a
-              className="provenance-link"
-              href={`${import.meta.env.BASE_URL}data/content-provenance.json`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              人物来源快照与版本 <ExternalLink size={13} />
-            </a>
-            <a
-              className="provenance-link"
-              href={`${import.meta.env.BASE_URL}data/coverage.json`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              查看资料覆盖核对 <ExternalLink size={13} />
-            </a>
-            <a
-              className="provenance-link"
-              href={`${import.meta.env.BASE_URL}data/research-index.json`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              参考资料抓取时间与来源索引 <ExternalLink size={13} />
-            </a>
-          </>
-        )}
-      </dialog>
-    </div>
+    </>,
   )
 }

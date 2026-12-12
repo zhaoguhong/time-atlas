@@ -17,14 +17,14 @@
   flex-shrink: 0;
 }
 .atlas-app .header-view-switch,
-.atlas-app .main-nav :is(button, .header-directory) {
+.atlas-app .main-nav :is(button, .header-tracks) {
   display: flex;
   align-items: center;
 }
 .atlas-app .header-view-switch {
   gap: 4px;
 }
-.atlas-app .main-nav :is(button, .header-directory) {
+.atlas-app .main-nav :is(button, .header-tracks) {
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
@@ -32,12 +32,12 @@
   gap: 6px;
   border-radius: 7px;
   color: var(--header-nav-text);
-  font-size: 12px;
+  font-size: clamp(12px, 1vw, 14px);
   font-weight: 500;
   white-space: nowrap;
 }
 @media (hover: hover) {
-  .atlas-app .main-nav :is(button, .header-directory):hover {
+  .atlas-app .main-nav :is(button, .header-tracks):hover {
     background: var(--header-nav-hover);
   }
 }
@@ -45,7 +45,7 @@
   background: var(--header-nav-bg);
   color: var(--green);
 }
-.atlas-app .main-nav [aria-current='true'] {
+.atlas-app .main-nav [aria-current] {
   color: var(--green);
   box-shadow: inset 0 0 0 1px var(--header-nav-line);
 }
@@ -55,7 +55,7 @@
   --header-nav-line: #63816e;
   --header-nav-text: #c9ddca;
 }
-.atlas-app .main-nav :is(button, .header-directory):focus-visible,
+.atlas-app .main-nav :is(button, .header-tracks):focus-visible,
 .atlas-app .visualization-switch button:focus-visible {
   outline: 2px solid #367c9b;
   outline-offset: -2px;
@@ -203,16 +203,20 @@
   }
 }
 
-.atlas-app .header-directory {
+.atlas-app .header-tracks {
   text-decoration: none;
 }
-@media (max-width: 960px) {
-  .atlas-app .directory-label-prefix {
-    display: none;
+@media (min-width: 701px) and (max-width: 1050px) {
+  .atlas-app .topbar {
+    gap: 8px;
   }
-}
-@media (min-width: 701px) and (max-width: 740px) {
-  .atlas-app .main-nav .header-directory svg {
-    display: none;
+  .atlas-app .topbar .brand {
+    min-width: auto;
+  }
+  .atlas-app .topbar .main-nav {
+    gap: 2px;
+  }
+  .atlas-app .main-nav :is(button, a) {
+    padding-inline: 6px;
   }
 }

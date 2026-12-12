@@ -1,6 +1,10 @@
 // These links use the existing event and person records and their cited sources.
 // They describe specific roles, not inferred attendance or new journey records.
 export const worldPersonEventConnections: Record<string, Record<string, string>> = {
+  'world-hunminjeongeum': {
+    'region-person-sejong':
+      '朝鲜世宗于1443年完成新文字的创制，三年后颁布《训民正音》。书中解释用法、列举实例的《解例》由集贤殿学者撰写。',
+  },
   'world-nz-suffrage': {
     'region-person-sheppard':
       '谢泼德参与组织跨地区联署，把请愿送到议会。签署选举法属于随后展开的立法程序。',

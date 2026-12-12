@@ -9,6 +9,7 @@ import {
   visibleJourneyNodes,
 } from './journeys'
 import type { JourneyView } from '../types'
+import { journeyEraLabel } from './person-era'
 
 function view(id: string, year: number, point: string | null = null, future = false): JourneyView {
   const journey = journeyByPerson.get(id)!
@@ -21,6 +22,22 @@ function view(id: string, year: number, point: string | null = null, future = fa
   }
 }
 describe('evidence-based person journeys', () => {
+  it('labels the whole documented life without using the map year', () => {
+    expect(journeyEraLabel(personById.get('sushi')!, journeyByPerson.get('sushi')!)).toBe('北宋')
+    expect(journeyEraLabel(personById.get('liqingzhao')!, journeyByPerson.get('liqingzhao')!)).toBe(
+      '北宋至南宋',
+    )
+    expect(journeyEraLabel(personById.get('confucius')!, journeyByPerson.get('confucius')!)).toBe(
+      '春秋',
+    )
+    expect(
+      journeyEraLabel(
+        personById.get('category-person-darwin')!,
+        journeyByPerson.get('category-person-darwin')!,
+      ),
+    ).toBe('欧洲 · 十九世纪')
+  })
+
   it('includes the requested journeys and retires only Liu Zongyuan’s playable trail', () => {
     for (const id of ['libai', 'liqingzhao', 'q714061', 'linzexu', 'confucius', 'zhenghe'])
       expect(journeyByPerson.has(id), id).toBe(true)
@@ -68,6 +85,7 @@ describe('evidence-based person journeys', () => {
     const nodes = journeyByPerson.get('sushi')!.nodes
     expect(nodes.filter((node) => node.year === 1079).map((node) => node.id)).toEqual([
       'sushi-huzhou',
+      'sushi-arrest',
       'sushi-prison',
     ])
     expect(activeJourneyNode(nodes, 1079, 'sushi-huzhou')?.location).toContain('湖州')
@@ -90,11 +108,29 @@ describe('evidence-based person journeys', () => {
       for (const segment of journeySegments(v).features) {
         const from = journey.nodes.find((node) => node.id === segment.properties!.fromId)!
         const to = journey.nodes.find((node) => node.id === segment.properties!.toId)!
-        expect(segment.geometry.coordinates).toEqual([from.coordinates, to.coordinates])
+        if (Math.abs(from.coordinates[0] - to.coordinates[0]) <= 180)
+          expect(segment.geometry.coordinates).toEqual([from.coordinates, to.coordinates])
+        else {
+          const [start, end] = segment.geometry.coordinates
+          expect(Math.abs(start[0] - end[0])).toBeLessThanOrEqual(180)
+          expect(Math.abs(start[0]) === 180 || Math.abs(end[0]) === 180).toBe(true)
+        }
         expect(from.year).toBeLessThanOrEqual(to.year)
         expect(from.coordinates).not.toEqual(to.coordinates)
       }
     }
+  })
+  it('connects every distinct pair of recorded places in overview', () => {
+    const v = { ...view('sushi', 1037), activeId: null, overview: true }
+    const linked = journeySegments(v).features.map(({ properties }) => properties!.toId)
+    expect(linked).toEqual(
+      v.nodes
+        .slice(1)
+        .filter((node, i) =>
+          node.coordinates.some((value, axis) => value !== v.nodes[i].coordinates[axis]),
+        )
+        .map((node) => node.id),
+    )
   })
   it('does not disclose future journey records until explicitly enabled', () => {
     expect(journeySegments(view('kangxi', 1661)).features).toEqual([])

@@ -121,6 +121,7 @@ export const readingArticles: ReadingArticle[] = articleGroups.map(([id, ...alia
   if (!essay) throw new Error(`Missing authored essay: ${id}`)
   const guide = guideById.get(id)
   const paragraphs: string[] = []
+  let directorySection: ReadingArticle['directorySection']
   const headings: Record<number, string> = {}
   const mapStops: NonNullable<ReadingArticle['article']['mapStops']> = []
   const maps: NonNullable<ReadingArticle['article']['maps']> = []
@@ -128,6 +129,8 @@ export const readingArticles: ReadingArticle[] = articleGroups.map(([id, ...alia
   const visuals = articleVisuals[id] ?? []
   for (const section of essay.sections) {
     const sectionStart = paragraphs.length
+    if (section.directoryQuestion)
+      directorySection = { question: section.directoryQuestion, paragraph: sectionStart }
     headings[sectionStart] = section.title
     paragraphs.push(...section.paragraphs)
     const afterParagraph = paragraphs.length - 1
@@ -147,6 +150,8 @@ export const readingArticles: ReadingArticle[] = articleGroups.map(([id, ...alia
   return {
     id,
     legacyIds: aliases.slice(),
+    question: essay.question,
+    directorySection,
     cover: {
       id: id + '-poster',
       src: filmPreview(id, 0),
@@ -164,6 +169,7 @@ export const readingArticles: ReadingArticle[] = articleGroups.map(([id, ...alia
         return { id: other, name: articleEssays[other].name }
       }),
     searchTerms: [
+      ...(directorySection ? [directorySection.question] : []),
       ...(focusedEditionTitles[id] ? [focusedEditionTitles[id]] : []),
       ...(recentArticleTitles[id] ? [recentArticleTitles[id]] : []),
       ...[id, ...aliases].flatMap((key) =>

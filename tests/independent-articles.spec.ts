@@ -76,9 +76,7 @@ for (const viewport of viewports) {
     await page.locator('.main-nav').getByRole('button', { name: '历史专题', exact: true }).click()
     await expect(page.locator('.topic-directory')).toBeVisible()
     await expect(mainMap).toHaveCount(0)
-    await page
-      .getByRole('link', { name: '阅读专题：船上正午，港口几点？从日影星盘到航海钟', exact: true })
-      .click()
+    await page.getByRole('link', { name: /怎样用船上的正午和出发港的时刻算出经度/ }).click()
     await expect(page.locator('.topic-introduction h2')).toHaveText(
       '船上正午，港口几点？从日影星盘到航海钟',
     )

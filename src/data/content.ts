@@ -1,3 +1,7 @@
+import { historicalAdditionsChina } from './historical-additions-china'
+import { historicalAdditionsWorld } from './historical-additions-world'
+import { cityHistory } from './city-history'
+import { maritimeHistory } from './maritime-history'
 import { continuityEvents, continuityPeople } from './continuity-content'
 import { enrichCatalogReading } from './catalog-reading'
 import { connectEventReading } from './content-connections'
@@ -2163,6 +2167,10 @@ export const events: HistoryEvent[] = linkExpandedPersonEvents(
     completenessEvents,
     continuityEvents,
     newExpandedEvents,
+    cityHistory,
+    maritimeHistory,
+    historicalAdditionsChina,
+    historicalAdditionsWorld,
   )
   .map(enrichEventNarrative)
   .map((event) => {

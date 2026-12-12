@@ -1,7 +1,9 @@
 import { eventUrl, personUrl } from './record-url'
 import type { HistoryEvent, Person, PersonJourney } from '../types'
-import { compactYear, fromOrdinal, MIN_YEAR, PILLAR_MAX_YEAR, toOrdinal } from './history'
+import { compactYear, fromOrdinal, MIN_YEAR, periodAt, PILLAR_MAX_YEAR, toOrdinal } from './history'
 import { clampSpan } from './time-pillar'
+import { dynastyById } from '../data/dynasties'
+import { periods } from '../data/periods'
 
 export function personEra(person: Person, journey?: PersonJourney) {
   const known = [
@@ -24,6 +26,26 @@ export function personEra(person: Person, journey?: PersonJourney) {
 
 export type PersonEraView = 'era' | 'person' | 'chronology'
 export type PersonEra = NonNullable<ReturnType<typeof personEra>>
+
+const dynastySeries: Record<string, string[]> = {
+  han: ['western-han', 'xin', 'eastern-han'],
+  song: ['northern-song', 'southern-song'],
+}
+
+export function journeyEraLabel(person: Person, journey: PersonJourney) {
+  const era = personEra(person, journey)
+  if (!era || !periods.some(({ id }) => id === person.era)) return person.era ?? era?.dates
+  const first = periodAt(era.from)
+  const last = periodAt(era.to)
+  if (first.id !== last.id) return `${first.name}至${last.name}`
+
+  const names = (dynastySeries[first.id] ?? [])
+    .map((id) => dynastyById.get(id)!)
+    .filter(({ from, to }) => from <= era.to && to >= era.from)
+    .map(({ name }) => name)
+  return names.length ? names.join('至') : first.name
+}
+
 export function personEraUrl(base: string, id: string, era: PersonEra) {
   const params = new URLSearchParams({
     visual: 'pillar',

@@ -1,3 +1,4 @@
+import { prepareTrackPreviews } from './track-previews.mjs'
 import { buildReadingRoutes } from './reading-routes.mjs'
 import { createHash } from 'node:crypto'
 import { constants } from 'node:fs'
@@ -28,9 +29,24 @@ export function compactColumns(records) {
   return Object.fromEntries(
     fields.map((field) => {
       const values = records.map((record) => record[field] ?? null)
-      if (records.every((record) => record[field] !== undefined)) return [field, values]
+      const dense = records.every((record) => record[field] !== undefined)
       const nulls = records.flatMap((record, index) => (record[field] === null ? [index] : []))
-      return [field, { values, ...(nulls.length ? { nulls } : {}) }]
+      const plain = dense ? values : { values, ...(nulls.length ? { nulls } : {}) }
+      // Intern repeated evidence notes and labels, never numbers or mutable objects.
+      const present = values.filter((value) => value !== null)
+      if (present.length < 64 || !present.every((value) => typeof value === 'string'))
+        return [field, plain]
+      const dictionary = [...new Set(present)]
+      if (dictionary.length * 2 > present.length) return [field, plain]
+      const indices = new Map(dictionary.map((value, i) => [value, i]))
+      return [
+        field,
+        {
+          dictionary,
+          values: values.map((value) => (value === null ? null : indices.get(value))),
+          ...(nulls.length ? { nulls } : {}),
+        },
+      ]
     }),
   )
 }
@@ -117,11 +133,53 @@ async function prepareReading({ catalogOnly }) {
     const { dynasties } = await server.ssrLoadModule('/src/data/dynasties.ts')
     const { worldPolities } = await server.ssrLoadModule('/src/data/world-polities.ts')
     const { places } = await server.ssrLoadModule('/src/lib/exploration.ts')
+    const routes = buildReadingRoutes(events, people, dynasties, worldPolities, places)
     await writeChanged(
       resolve(root, 'src/data/generated/reading-routes.json'),
-      JSON.stringify(buildReadingRoutes(events, people, dynasties, worldPolities, places)),
+      JSON.stringify(routes),
+    )
+    // The browser shares one ordered set of IDs between routes and catalog columns.
+    // Most event slugs are suffixes of the ID. Keep every other slug verbatim.
+    const eventIds = events.map(({ id }) => id)
+    const personIds = people.map(({ id }) => id)
+    const order = sha256(JSON.stringify([eventIds, personIds]))
+    await writeChanged(
+      resolve(root, 'src/data/generated/reading-links.json'),
+      JSON.stringify({
+        order,
+        eventIds,
+        personIds,
+        events: eventIds.map((id) => {
+          const slug = routes.events[id]
+          return id.endsWith(slug) ? id.length - slug.length : slug
+        }),
+        people: personIds.map((id) => routes.people[id]),
+        dynasties: routes.dynasties,
+        polities: routes.polities,
+        places: routes.places,
+      }),
+    )
+    const { journeyByPerson } = await server.ssrLoadModule('/src/data/journeys.ts')
+    const trackPeople = people
+      .filter((person) => journeyByPerson.has(person.id))
+      .map((person) => ({
+        id: person.id,
+        name: person.name,
+        aliases: [...new Set([person.courtesy, ...(person.aliases ?? [])].filter(Boolean))],
+        slug: routes.people[person.id],
+      }))
+    await writeChanged(
+      resolve(root, 'src/data/generated/track-people.json'),
+      JSON.stringify(trackPeople),
+    )
+    await prepareTrackPreviews(root, server, writeChanged)
+    const { trackSearchDirectory } = await server.ssrLoadModule('/src/lib/track-atlas.ts')
+    await writeChanged(
+      resolve(root, 'src/data/generated/track-search.json'),
+      JSON.stringify(trackSearchDirectory()),
     )
     const catalog = { events: [], people: [] }
+    const hashes = { order, events: [], people: [], fileIds: {} }
     const activePaths = new Set()
     for (const [kind, records] of Object.entries({ events, people })) {
       for (const record of records) {
@@ -134,9 +192,11 @@ async function prepareReading({ catalogOnly }) {
           await writeChanged(resolve(root, 'public', readingPath), text)
           activePaths.add(readingPath)
         }
-        const index = { ...record, readingHash: hash }
+        hashes[kind].push(hash)
+        if (fileId !== record.id) hashes.fileIds[record.id] = fileId
+        const index = { ...record }
+        delete index.id
         delete index.sources
-        if (fileId !== record.id) index.readingId = fileId
         if (kind === 'events') {
           delete index.background
           delete index.impact
@@ -154,8 +214,13 @@ async function prepareReading({ catalogOnly }) {
       JSON.stringify(Object.fromEntries(events.map((event) => [event.id, event.sources]))),
     )
     await writeChanged(
+      resolve(root, 'src/data/generated/reading-hashes.json'),
+      JSON.stringify(hashes),
+    )
+    await writeChanged(
       resolve(root, 'src/data/generated/reading-catalog.json'),
       JSON.stringify({
+        order,
         events: compactColumns(catalog.events),
         people: compactColumns(catalog.people),
       }),
@@ -175,6 +240,7 @@ async function prepareReading({ catalogOnly }) {
       name: topic.name,
       description: topic.description,
       question: topic.question,
+      directorySection: topic.directorySection,
       subject: topic.subject,
       color: topic.color,
       icon: topic.icon,
@@ -205,6 +271,17 @@ async function prepareReading({ catalogOnly }) {
       )
     }
     await writeChanged(resolve(root, 'src/data/generated/article-runtime.json'), articleJson)
+    // Independent topic pages share the same guide memberships for migrating reading progress.
+    const { periodCourses } = await server.ssrLoadModule('/src/data/learning.ts')
+    const topicGuides = [...articleTourCatalog, ...periodCourses].map(({ id, name, steps }) => ({
+      id,
+      name,
+      steps,
+    }))
+    await writeChanged(
+      resolve(root, 'src/data/generated/topic-guides.json'),
+      JSON.stringify(topicGuides),
+    )
     // Publish both indexes only after all active articles exist, then retain obsolete
     // versions outside public so incremental builds cannot distribute old prose.
     if (catalogOnly) {

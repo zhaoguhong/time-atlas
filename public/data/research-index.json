@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-04T15:42:31.314Z",
-  "totalSourceLinks": 3891,
-  "referenceDocuments": 2239,
-  "successfulSnapshots": 1483,
+  "generatedAt": "2026-12-12T03:57:25.477Z",
+  "totalSourceLinks": 4008,
+  "referenceDocuments": 2356,
+  "successfulSnapshots": 1633,
   "unavailable": [
     {
       "url": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553500140?login=false",
@@ -30,6 +30,11 @@
       "error": "HTTP Error 403: Forbidden"
     },
     {
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/cold-war-politics/vietnamese-struggle",
+      "attemptedAt": "2026-12-12T03:29:43.340440+00:00",
+      "error": "The read operation timed out"
+    },
+    {
       "url": "https://archive.artic.edu/benin/oba/",
       "attemptedAt": "2026-10-23T06:46:45.885981+00:00",
       "error": "HTTP Error 403: Forbidden"
@@ -55,11 +60,6 @@
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
     },
     {
-      "url": "https://collection.nam.ac.uk/detail.php?acc=1978-07-8-35",
-      "attemptedAt": "2026-10-25T16:48:41.787364+00:00",
-      "error": "The read operation timed out"
-    },
-    {
       "url": "https://collection.sciencemuseumgroup.org.uk/documents/aa110050516/union-patriotic-envelope-no-2-cotton-is-king",
       "attemptedAt": "2026-11-18T17:36:43.726227+00:00",
       "error": "HTTP Error 403: Forbidden"
@@ -77,6 +77,11 @@
     {
       "url": "https://digitalarchive.npm.gov.tw/Antique/Content?Dept=U&uid=9499",
       "attemptedAt": "2026-10-25T16:49:51.563532+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1194",
+      "attemptedAt": "2026-12-12T03:51:23.978123+00:00",
       "error": "HTTP Error 403: Forbidden"
     },
     {
@@ -110,11 +115,6 @@
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
     },
     {
-      "url": "https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/grievances-and-demands-the-twelve-articles-of-the-swabian-peasants-february-27-march-1-1525",
-      "attemptedAt": "2026-11-18T16:19:58.491766+00:00",
-      "error": "<urlopen error _ssl.c:993: The handshake operation timed out>"
-    },
-    {
       "url": "https://ggzl.dpm.org.cn/app/api/app/exhibitionListPc/681",
       "attemptedAt": "2026-10-07T07:11:22.393274+00:00",
       "error": "IncompleteRead(81500 bytes read)"
@@ -127,6 +127,11 @@
     {
       "url": "https://guides.loc.gov/chronicling-america-telephone-invention",
       "attemptedAt": "2026-10-25T17:16:25.526585+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://guides.loc.gov/world-of-1898/cuba",
+      "attemptedAt": "2026-12-12T03:27:07.747230+00:00",
       "error": "HTTP Error 403: Forbidden"
     },
     {
@@ -160,6 +165,11 @@
       "error": "HTTP Error 403: Forbidden"
     },
     {
+      "url": "https://idp.bl.uk/collection/A141F9841B0B4BE1BDDA4FE6E2265948/",
+      "attemptedAt": "2026-12-09T15:52:34.161386+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
       "url": "https://idp.bl.uk/discover/learning/buddhism-on-the-silk-roads/articles/buddhism-on-the-ground/buddhist-texts-the-diamond-sutra/",
       "attemptedAt": "2026-11-18T17:36:46.640190+00:00",
       "error": "HTTP Error 403: Forbidden"
@@ -182,6 +192,11 @@
     {
       "url": "https://journals.ncl.edu.tw/files/%E9%A6%AC%E7%91%AE%E6%95%99%E6%8E%88%E6%91%98%E8%A6%81.pdf",
       "attemptedAt": "2026-11-19T17:28:20.172873+00:00",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+    },
+    {
+      "url": "https://journals.sagepub.com/doi/10.1177/03075133241273454",
+      "attemptedAt": "2026-12-09T15:54:05.005927+00:00",
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
     },
     {
@@ -215,6 +230,11 @@
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
     },
     {
+      "url": "https://ncca.gov.ph/about-culture-and-arts/in-focus/philippines-gateway-to-the-orient-from-legazpi-to-malaspina/",
+      "attemptedAt": "2026-12-10T15:59:56.365168+00:00",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+    },
+    {
       "url": "https://nzhistory.govt.nz/black-saturday-nz-police-open-fire-on-mau-protestors-in-apia-nine-samoans-killed",
       "attemptedAt": "2026-11-20T05:48:48.928844+00:00",
       "error": "HTTP Error 403: Forbidden"
@@ -240,6 +260,11 @@
       "error": "HTTP Error 403: Forbidden"
     },
     {
+      "url": "https://nzhistory.govt.nz/war/vietnam-war",
+      "attemptedAt": "2026-12-12T03:27:17.160812+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
       "url": "https://nzhistory.govt.nz/womens-suffrage-day",
       "attemptedAt": "2026-11-18T17:36:49.526091+00:00",
       "error": "HTTP Error 403: Forbidden"
@@ -260,13 +285,18 @@
       "error": "HTTP Error 403: Forbidden"
     },
     {
+      "url": "https://ostiaantica.cultura.gov.it/en/sites/imperial-harbours-of-claudius-and-trajan/",
+      "attemptedAt": "2026-12-09T15:54:32.887884+00:00",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+    },
+    {
       "url": "https://repositori.kemendikdasmen.go.id/7287/1/Peeradaban%20Masa%20Lalu%20Sumatera%20Selatan.pdf",
       "attemptedAt": "2026-11-25T04:30:24.710104+00:00",
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
     },
     {
       "url": "https://repositori.kemendikdasmen.go.id/9924/",
-      "attemptedAt": "2026-11-18T17:37:24.651224+00:00",
+      "attemptedAt": "2026-12-12T03:30:02.843810+00:00",
       "error": "<urlopen error _ssl.c:993: The handshake operation timed out>"
     },
     {
@@ -290,8 +320,18 @@
       "error": "HTTP Error 403: Forbidden"
     },
     {
+      "url": "https://society.people.com.cn/n1/2018/0707/c1008-30132311.html",
+      "attemptedAt": "2026-12-10T16:19:28.298495+00:00",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'society.people.com.cn'. (_ssl.c:1010)>"
+    },
+    {
       "url": "https://teara.govt.nz/en/biographies/2m30/mangakahia-meri-te-tai/print",
       "attemptedAt": "2026-11-19T17:25:37.913547+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://tile.loc.gov/storage-services/master/frd/copr/Vietnam.pdf",
+      "attemptedAt": "2026-12-12T03:27:18.825222+00:00",
       "error": "HTTP Error 403: Forbidden"
     },
     {
@@ -310,6 +350,11 @@
       "error": "HTTP Error 403: Forbidden"
     },
     {
+      "url": "https://tile.loc.gov/storage-services/service/ll/llglrdppub/2019669095/2019669095.pdf",
+      "attemptedAt": "2026-12-12T03:27:19.803468+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
       "url": "https://tolstoymuseum.ru/news/2025/09/25/80115/",
       "attemptedAt": "2026-10-25T17:17:18.318193+00:00",
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
@@ -320,9 +365,14 @@
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://whc.unesco.org/en/list/1349/",
-      "attemptedAt": "2026-11-02T17:22:05.226201+00:00",
-      "error": "The read operation timed out"
+      "url": "https://whc.unesco.org/archive/2023/whc23-45com-inf8B1-en.pdf",
+      "attemptedAt": "2026-12-12T03:30:43.195945+00:00",
+      "error": "Reference response exceeded the request timeout"
+    },
+    {
+      "url": "https://whc.unesco.org/document/226090",
+      "attemptedAt": "2026-12-12T03:31:04.219712+00:00",
+      "error": "Reference response exceeded the request timeout"
     },
     {
       "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220824_4277457.shtml",
@@ -331,8 +381,13 @@
     },
     {
       "url": "https://wp.stu.ca/worldhistory/wp-content/uploads/sites/4/2015/07/Constitution-dHaiti-1801-French.pdf",
-      "attemptedAt": "2026-11-18T17:42:29.668528+00:00",
+      "attemptedAt": "2026-12-12T03:30:22.215574+00:00",
       "error": "<urlopen error _ssl.c:993: The handshake operation timed out>"
+    },
+    {
+      "url": "https://www.academia.edu/104792306/Yuanshi_Annals_benji_%E6%9C%AC%E7%B4%80_for_Shizu_%E4%B8%96%E7%A5%96_Qubilai_Qaan_Part_One_birth_to_1259",
+      "attemptedAt": "2026-12-12T03:36:14.575118+00:00",
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "url": "https://www.amsterdam.nl/stadsarchief/stukken/handel/omwisselen/",
@@ -2876,7 +2931,7 @@
     },
     {
       "url": "https://www.canada.ca/en/canadian-heritage/campaigns/canada-day/about.html",
-      "attemptedAt": "2026-10-23T06:52:35.110439+00:00",
+      "attemptedAt": "2026-12-12T03:30:22.728386+00:00",
       "error": "The read operation timed out"
     },
     {
@@ -2901,13 +2956,18 @@
     },
     {
       "url": "https://www.edu.cn/jiao_yu_fa_lv_766/20060303/t20060303_165119.shtml",
-      "attemptedAt": "2026-11-18T17:37:56.143305+00:00",
+      "attemptedAt": "2026-12-12T03:30:42.264213+00:00",
       "error": "The read operation timed out"
     },
     {
       "url": "https://www.gc.cuny.edu/saul-kripke-center/about-saul-kripke-center",
       "attemptedAt": "2026-10-25T17:24:06.994189+00:00",
       "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.heritage.nf.ca/articles/exploration/cabot-1497.php",
+      "attemptedAt": "2026-12-12T03:30:42.059685+00:00",
+      "error": "<urlopen error _ssl.c:993: The handshake operation timed out>"
     },
     {
       "url": "https://www.imf.org/external/about/timeline/index.htm",
@@ -3050,8 +3110,18 @@
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
+      "url": "https://www.metmuseum.org/art/collection/search/42710",
+      "attemptedAt": "2026-12-09T15:53:12.823615+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
       "url": "https://www.metmuseum.org/art/collection/search/444408",
       "attemptedAt": "2026-11-14T03:21:50.671659+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/446207",
+      "attemptedAt": "2026-12-09T15:53:15.626999+00:00",
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
@@ -3080,8 +3150,18 @@
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
+      "url": "https://www.metmuseum.org/art/collection/search/72769",
+      "attemptedAt": "2026-12-09T15:53:16.841564+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
       "url": "https://www.metmuseum.org/art/collection/search/728348",
       "attemptedAt": "2026-11-14T03:21:51.252059+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/75816",
+      "attemptedAt": "2026-12-09T15:53:18.657750+00:00",
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
@@ -3096,7 +3176,7 @@
     },
     {
       "url": "https://www.metmuseum.org/essays/geometric-art-in-ancient-greece",
-      "attemptedAt": "2026-10-25T17:15:36.988024+00:00",
+      "attemptedAt": "2026-12-12T03:30:52.176344+00:00",
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
@@ -3135,6 +3215,11 @@
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
+      "url": "https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815",
+      "attemptedAt": "2026-12-10T15:57:51.739447+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
       "url": "https://www.metmuseum.org/essays/the-origins-of-writing",
       "attemptedAt": "2026-11-18T17:37:30.137806+00:00",
       "error": "HTTP Error 429: Too Many Requests"
@@ -3142,6 +3227,11 @@
     {
       "url": "https://www.metmuseum.org/essays/the-seleucid-empire-323-64-b-c",
       "attemptedAt": "2026-10-23T06:54:18.445130+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "url": "https://www.metmuseum.org/essays/trade-between-the-romans-and-the-empires-of-asia",
+      "attemptedAt": "2026-12-09T15:54:33.256768+00:00",
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
@@ -3226,7 +3316,7 @@
     },
     {
       "url": "https://www.naa.gov.au/explore-collection/first-australians/other-resources-about-first-australians/1967-referendum",
-      "attemptedAt": "2026-11-20T03:34:37.703690+00:00",
+      "attemptedAt": "2026-12-12T03:31:10.897732+00:00",
       "error": "The read operation timed out"
     },
     {
@@ -3330,6 +3420,11 @@
       "error": "<urlopen error [SSL: BAD_ECPOINT] bad ecpoint (_ssl.c:1010)>"
     },
     {
+      "url": "https://www.tibetology.ac.cn/2022-10/24/content_42146908.htm",
+      "attemptedAt": "2026-12-10T16:18:53.850120+00:00",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.tibetology.ac.cn'. (_ssl.c:1010)>"
+    },
+    {
       "url": "https://www.toureiffel.paris/en/news/130-years/1889-2019-130-years-amazement",
       "attemptedAt": "2026-10-25T16:52:11.472991+00:00",
       "error": "HTTP Error 403: Forbidden"
@@ -3337,6 +3432,16 @@
     {
       "url": "https://www.unhcr.org/publications/final-act-united-nations-conference-plenipotentiaries-status-refugees-and-stateless",
       "attemptedAt": "2026-10-25T17:24:39.369205+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.unrwa.org/where-we-work/jordan/baqaa-camp",
+      "attemptedAt": "2026-12-12T03:27:22.036120+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0703/3025964.html",
+      "attemptedAt": "2026-12-10T16:22:42.326911+00:00",
       "error": "HTTP Error 403: Forbidden"
     },
     {
@@ -3356,48 +3461,13 @@
     },
     {
       "url": "https://zh.wikisource.org/wiki/三國史記",
-      "attemptedAt": "2026-11-01T16:49:36.810644+00:00",
-      "error": "<urlopen error [Errno 1] Operation not permitted>"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/中說",
-      "attemptedAt": "2026-11-02T17:53:36.159503+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/元氏長慶集/卷24",
-      "attemptedAt": "2026-11-02T17:53:29.063256+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/全唐詩/卷114",
-      "attemptedAt": "2026-11-02T17:53:36.939151+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
+      "attemptedAt": "2026-12-12T03:31:31.754915+00:00",
+      "error": "Reference response exceeded the request timeout"
     },
     {
       "url": "https://zh.wikisource.org/wiki/全唐詩/卷117",
-      "attemptedAt": "2026-11-02T17:53:36.899440+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/全唐詩/卷129",
-      "attemptedAt": "2026-11-02T17:53:37.456448+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/全唐詩/卷133",
-      "attemptedAt": "2026-11-02T17:53:37.624989+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/全唐詩/卷144",
-      "attemptedAt": "2026-11-02T17:53:37.296352+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/全唐詩/卷268",
-      "attemptedAt": "2026-11-02T17:53:38.583554+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
+      "attemptedAt": "2026-12-12T03:32:17.090438+00:00",
+      "error": "<urlopen error _ssl.c:993: The handshake operation timed out>"
     },
     {
       "url": "https://zh.wikisource.org/wiki/切韻",
@@ -3405,48 +3475,8 @@
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://zh.wikisource.org/wiki/南唐二主詞",
-      "attemptedAt": "2026-11-02T17:53:35.396937+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/唐六典/卷1",
-      "attemptedAt": "2026-11-02T17:53:14.660889+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/唐六典/卷5",
-      "attemptedAt": "2026-11-18T17:37:48.258413+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/唐律疏議/卷1",
-      "attemptedAt": "2026-11-02T17:53:09.807562+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/唐才子傳/卷10",
-      "attemptedAt": "2026-11-02T17:53:39.690977+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
       "url": "https://zh.wikisource.org/wiki/四元玉鑑",
       "attemptedAt": "2026-11-02T17:52:59.482822+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/圖畫見聞志/卷2",
-      "attemptedAt": "2026-11-02T17:53:35.769658+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/圖繪寶鑑/卷4",
-      "attemptedAt": "2026-11-02T17:52:51.085982+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/圖繪寶鑑/卷5",
-      "attemptedAt": "2026-11-02T17:52:58.368175+00:00",
       "error": "HTTP Error 404: Not Found"
     },
     {
@@ -3455,48 +3485,8 @@
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://zh.wikisource.org/wiki/太平廣記/卷419",
-      "attemptedAt": "2026-11-02T17:53:31.715164+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/太平廣記/卷475",
-      "attemptedAt": "2026-11-02T17:53:30.903388+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/太平廣記/卷484",
-      "attemptedAt": "2026-11-02T17:53:31.002730+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/太平廣記/卷488",
-      "attemptedAt": "2026-11-02T17:53:29.985654+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/太平廣記/卷82",
-      "attemptedAt": "2026-11-02T17:53:32.337246+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/宋高僧傳/卷15",
-      "attemptedAt": "2026-11-02T17:53:38.750690+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
       "url": "https://zh.wikisource.org/wiki/宣和書譜/卷19",
       "attemptedAt": "2026-11-02T17:53:27.016046+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/宣和畫譜/卷11",
-      "attemptedAt": "2026-11-02T17:53:35.029974+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/宣和畫譜/卷6",
-      "attemptedAt": "2026-11-02T17:53:34.580815+00:00",
       "error": "HTTP Error 404: Not Found"
     },
     {
@@ -3515,38 +3505,8 @@
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://zh.wikisource.org/wiki/新儀象法要",
-      "attemptedAt": "2026-11-02T17:52:42.742228+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/新唐書/卷54",
-      "attemptedAt": "2026-11-02T17:53:17.409312+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
       "url": "https://zh.wikisource.org/wiki/斷腸集",
       "attemptedAt": "2026-11-02T17:53:04.199770+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/日本後紀",
-      "attemptedAt": "2026-11-01T16:49:36.840774+00:00",
-      "error": "<urlopen error [Errno 1] Operation not permitted>"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/昌黎先生集/卷12",
-      "attemptedAt": "2026-11-02T17:53:28.205495+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/書斷/卷1",
-      "attemptedAt": "2026-11-02T17:53:27.127164+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/李賀歌詩編/卷1",
-      "attemptedAt": "2026-11-02T17:53:31.882132+00:00",
       "error": "HTTP Error 404: Not Found"
     },
     {
@@ -3560,63 +3520,8 @@
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://zh.wikisource.org/wiki/東京夢華錄/卷1",
-      "attemptedAt": "2026-11-02T17:52:43.905277+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/松陵集",
-      "attemptedAt": "2026-11-02T17:53:32.991973+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/松雪齋集",
-      "attemptedAt": "2026-11-02T17:52:57.102269+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/柳河東集/卷29",
-      "attemptedAt": "2026-11-02T17:53:29.986737+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/梧桐雨",
-      "attemptedAt": "2026-11-02T17:52:31.144962+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
       "url": "https://zh.wikisource.org/wiki/樂府雅詞",
       "attemptedAt": "2026-11-02T17:53:04.281026+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/樊川文集/卷1",
-      "attemptedAt": "2026-11-02T17:53:30.905904+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷1",
-      "attemptedAt": "2026-11-02T17:53:27.366570+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷10",
-      "attemptedAt": "2026-11-02T17:53:28.038791+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷3",
-      "attemptedAt": "2026-11-02T17:53:13.455030+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷9",
-      "attemptedAt": "2026-11-02T17:53:27.782290+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/漢宮秋",
-      "attemptedAt": "2026-11-02T17:52:30.934677+00:00",
       "error": "HTTP Error 404: Not Found"
     },
     {
@@ -3635,11 +3540,6 @@
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://zh.wikisource.org/wiki/白氏長慶集/卷3",
-      "attemptedAt": "2026-11-02T17:53:29.065075+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
       "url": "https://zh.wikisource.org/wiki/白石道人歌曲",
       "attemptedAt": "2026-11-02T17:52:32.756396+00:00",
       "error": "HTTP Error 404: Not Found"
@@ -3650,58 +3550,13 @@
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://zh.wikisource.org/wiki/石林燕語/卷8",
-      "attemptedAt": "2026-11-02T17:52:55.460589+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
       "url": "https://zh.wikisource.org/wiki/算學啓蒙",
       "attemptedAt": "2026-11-02T17:52:59.081234+00:00",
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://zh.wikisource.org/wiki/續日本紀",
-      "attemptedAt": "2026-11-01T16:49:36.840859+00:00",
-      "error": "<urlopen error [Errno 1] Operation not permitted>"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/續高僧傳/卷4",
-      "attemptedAt": "2026-11-02T17:53:10.708079+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
       "url": "https://zh.wikisource.org/wiki/自敘帖",
       "attemptedAt": "2026-11-02T17:53:26.368222+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/舊唐書/卷148",
-      "attemptedAt": "2026-11-02T17:53:39.097718+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/舊唐書/卷187下",
-      "attemptedAt": "2026-11-02T17:53:37.996724+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/舊唐書/卷72",
-      "attemptedAt": "2026-11-02T17:53:36.563564+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/舊唐書/卷91",
-      "attemptedAt": "2026-11-02T17:53:36.605129+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/茶經/卷1",
-      "attemptedAt": "2026-11-02T17:53:20.706786+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/蘆川歸來集",
-      "attemptedAt": "2026-11-02T17:53:04.985890+00:00",
       "error": "HTTP Error 404: Not Found"
     },
     {
@@ -3725,21 +3580,6 @@
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://zh.wikisource.org/wiki/通典/卷15",
-      "attemptedAt": "2026-11-02T17:53:05.761685+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/通典/卷21",
-      "attemptedAt": "2026-11-02T17:53:12.856589+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/通典/卷34",
-      "attemptedAt": "2026-11-18T17:37:54.468124+00:00",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
       "url": "https://zh.wikisource.org/wiki/銅人腧穴鍼灸圖經",
       "attemptedAt": "2026-11-02T17:52:39.942507+00:00",
       "error": "HTTP Error 404: Not Found"
@@ -3753,11 +3593,6 @@
       "url": "https://zh.wikisource.org/wiki/陳伯玉文集",
       "attemptedAt": "2026-11-02T17:53:23.244415+00:00",
       "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/隋書/卷41",
-      "attemptedAt": "2026-11-02T17:53:36.198547+00:00",
-      "error": "HTTP Error 429: Too many requests (f061ab2)"
     },
     {
       "url": "https://zh.wikisource.org/wiki/集韻",
@@ -3854,6 +3689,19 @@
       "revisionId": null
     },
     {
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/cold-war-politics/vietnamese-struggle",
+      "title": "澳大利亚退伍军人事务部 · Vietnamese struggle",
+      "error": "The read operation timed out",
+      "attemptedAt": "2026-12-12T03:29:43.340440+00:00"
+    },
+    {
+      "url": "https://apnaorg.com/books/english/history-of-civilizations-of-central-asia-vol-2/history-of-civilizations-of-central-asia-vol-2.pdf#page=236",
+      "title": "马雍、孙毓棠《匈奴及汉代的西域》",
+      "retrievedAt": "2026-12-12T03:29:31.105742+00:00",
+      "sha256": "b1a3839b4016c645d000e029398b5a13a658c9726a33fd45710f405f95d58353",
+      "revisionId": null
+    },
+    {
       "url": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/703982e8-be07-4f7a-9265-b11e0121c461",
       "title": "苏格兰历史环境局 · 斯卡拉布雷价值评估（2024）",
       "retrievedAt": "2026-10-07T06:45:25.796637+00:00",
@@ -3878,6 +3726,13 @@
       "title": "陕西师范大学档案馆 · 《风追司马 史记千秋》",
       "retrievedAt": "2026-11-19T17:25:23.170363+00:00",
       "sha256": "0b921a33c20229372ac93fcb83594c979197ce1545d836d3b2dc99134e8858c2",
+      "revisionId": null
+    },
+    {
+      "url": "https://archivos.juridicas.unam.mx/www/bjv/libros/12/5625/49.pdf",
+      "title": "墨西哥国立自治大学法学研究所文库 · Plan de Ayala（原文）",
+      "retrievedAt": "2026-12-12T03:34:13.856231+00:00",
+      "sha256": "b9138bab3971899e9c53a26e93c1f71df778009f199e5a6d4bcb3c19f74704ad",
       "revisionId": null
     },
     {
@@ -3918,6 +3773,13 @@
       "title": "耶鲁法学院 Avalon Project · 1864年《日内瓦公约》全文",
       "retrievedAt": "2026-11-25T04:30:05.717606+00:00",
       "sha256": "73f81ceb3b63b6b76244da0d458a3b4ae2acfe01181d8f6478eae2e5d602c911",
+      "revisionId": null
+    },
+    {
+      "url": "https://avalon.law.yale.edu/imt/partiv.asp",
+      "title": "耶鲁大学法律图书馆 Avalon Project · 《凡尔赛条约》第156—158条原文",
+      "retrievedAt": "2026-12-09T15:52:19.808891+00:00",
+      "sha256": "9a92d6ae59105531acf15af2e65ab546bf3d9f620214c53f6ce2d3d88a1493b7",
       "revisionId": null
     },
     {
@@ -4069,8 +3931,9 @@
     {
       "url": "https://collection.nam.ac.uk/detail.php?acc=1978-07-8-35",
       "title": "National Army Museum · Gold Coast Regiment Company arriving in Kumasi",
-      "error": "The read operation timed out",
-      "attemptedAt": "2026-10-25T16:48:41.787364+00:00"
+      "retrievedAt": "2026-12-12T03:29:27.755113+00:00",
+      "sha256": "49a4d6ab3cf64e581cc6aa05a1992d92450746d842bcd005c8993c4a955c7ac6",
+      "revisionId": null
     },
     {
       "url": "https://collection.sciencemuseumgroup.org.uk/documents/aa110050516/union-patriotic-envelope-no-2-cotton-is-king",
@@ -4157,6 +4020,55 @@
       "revisionId": null
     },
     {
+      "url": "https://commons.wikimedia.org/wiki/File:%E9%87%8C%E8%80%B6%E7%A7%A6%E7%B0%A1.jpg",
+      "title": "图片来源 · 湖南龙山里耶出土的秦代木简实物。两千多年前洞庭郡与迁陵县之间关于征役、户籍与公文收发的日常往来，正是写在这样的窄长木牍上。",
+      "retrievedAt": "2026-12-09T15:52:19.251636+00:00",
+      "sha256": "e2cddbaffa5713eddbdafc7b6d2d3f281f9b90ae89ca2b954f8310aa97657a8b",
+      "revisionId": 1251243208
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1957_map_of_Victoria_Harbour_by_the_British_War_Office.jpg",
+      "title": "图片来源 · 1957年维多利亚港地图局部。香港作为连接美洲、南洋与闽粤侨乡的金融枢纽，无数华侨汇款像黄宝世托付给“世赞”的港银一样，在这里完成结汇与分拨。",
+      "retrievedAt": "2026-12-09T15:52:18.524640+00:00",
+      "sha256": "4e1504b9e40268eac56da68a2c3c5dfb301a6f1aaea59dacb30cf7035c9190c7",
+      "revisionId": 1060004728
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:20251011_Bluish-white_glazed_bowls_with_incised_floral_design,_Yi_Kiln_in_the_Maritime_Silk_Road_Museum_of_Guangdong.jpg",
+      "title": "图片来源 · 广东海上丝绸之路博物馆展出的南海Ⅰ号义窑青白釉碗。规格高度统一的大宗批量瓷器，见证了十二世纪面向海外市场的外向型窑业规模。",
+      "retrievedAt": "2026-12-09T15:52:20.256029+00:00",
+      "sha256": "125eaad9d2c828bb843fe0028377fb1f3a7bc4065e503f2c56d1001ec9f11547",
+      "revisionId": 1099228198
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:20251011_Concretion_of_large_jar_nested_small_ceramics_in_the_Maritime_Silk_Road_Museum_of_Guangdong.jpg",
+      "title": "图片来源 · 南海Ⅰ号出水的大罐套小件凝结物。南宋海商把碗盘精细码放进厚胎大罐，既省出宝贵舱容，又能充当防撞缓冲的古代“集装箱”。",
+      "retrievedAt": "2026-12-09T15:52:21.363790+00:00",
+      "sha256": "81cf3a6e68987d94e9d8b5d8dc343594e3858685b3ec109198bf2ef8342a810b",
+      "revisionId": 1099180422
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Chinese_protestors_march_against_the_Treaty_of_Versailles_(May_4,_1919).jpg",
+      "title": "图片来源 · 1919年5月4日北京游行学生旧照。巴黎和会将德国山东权益转交日本的消息传回国内，迅速汇成席卷学界、商界与工界的全国拒签浪潮。",
+      "retrievedAt": "2026-12-09T15:52:21.327716+00:00",
+      "sha256": "62a8ca68e0919d7d6038445858ae08109a0b1f70f09783e800699ae92e3702e2",
+      "revisionId": 1123561018
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Chronometer-MnM_13_NA_2-IMG_6382.JPG",
+      "title": "图片来源 · 装在防震木盒内的历史航海观测表。哈里森造出 H4 证明机械表能扛住风浪温差，但直到后继表匠简化结构并实现量产，精准经度才真正普及全球航运。",
+      "retrievedAt": "2026-12-09T15:52:21.958668+00:00",
+      "sha256": "0606f13a6518d64d2a2bb0d6407b007479d95041b4dca0c9942ad9e0c6136eef",
+      "revisionId": 1092915420
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cloves.JPG",
+      "title": "图片来源 · 晒干的丁香花蕾。1522年仅存的“维多利亚号”从马鲁古香料群岛载回约二十六吨丁香，单船货值便覆盖了整支五船环球舰队的庞大成本。",
+      "retrievedAt": "2026-12-09T15:52:22.406707+00:00",
+      "sha256": "9920d3222ac2b52dbd7f69a7d87d1184c9befb19436296eaff0ec295149d95bb",
+      "revisionId": 1284747265
+    },
+    {
       "url": "https://commons.wikimedia.org/wiki/File:Constitution_de_la_colonie_fran%C3%A7aise_de_Saint-Domingue,_8_juillet_1801,_page_de_titre.png",
       "title": "图片来源 · 这部 1801 年的宪法把废除奴隶制写进条文，题名页上仍印着“法国殖民地”。从这几个字，可以看出制定宪法与后来宣布独立之间的距离。",
       "retrievedAt": "2026-12-04T15:42:03.532445+00:00",
@@ -4164,11 +4076,60 @@
       "revisionId": 1271318464
     },
     {
+      "url": "https://commons.wikimedia.org/wiki/File:Druck_Augsburger_Reichsfrieden.jpg",
+      "title": "图片来源 · 1555年《奥格斯堡帝国和约》印本。这份帝国法令正式承认天主教与路德宗共存，确立了“谁的领地，谁的宗教”与异教臣民变产迁居权。",
+      "retrievedAt": "2026-12-09T15:52:22.287264+00:00",
+      "sha256": "5f276197cbb43205300162b19d6d5c71db3047644e2a653ba98bde86a0e53c4e",
+      "revisionId": 1092412176
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Dufu.jpg",
+      "title": "图片来源 · 清宫旧藏杜甫像（后世肖像）。759年春相州兵败后，杜甫自洛阳返华州途中夜宿石壕村，听见门外捉丁哭号，写下《石壕吏》等“三吏”“三别”。",
+      "retrievedAt": "2026-12-09T15:52:23.530468+00:00",
+      "sha256": "b9eef91c80ed338f28a2a95e2bb8ab8ef8d0e6ea51522a626cc9ea73c05dfef2",
+      "revisionId": 1023443895
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Foochow_Arsenal.jpg",
+      "title": "图片来源 · 晚清福州马尾船政旧影。沿闽江一字排开的船台、铁厂、绘事院与前后学堂，曾是东亚规模最大的近代造船与海军教育基地。",
+      "retrievedAt": "2026-12-09T15:52:23.305166+00:00",
+      "sha256": "256d0b4e5f40ec5f8249cbf5d613e443a8777ac54fddaaf0582f2ed566862ab2",
+      "revisionId": 1307284004
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Havana_-_air_view_(cropped).jpg",
+      "title": "图片来源 · 二十世纪哈瓦那旧影。大批华侨远渡重洋在此谋生，黄宝世正是在古巴提笔写信，将省吃俭用攒下的港银经香港转寄闽粤故里。",
+      "retrievedAt": "2026-12-09T15:52:24.616823+00:00",
+      "sha256": "9687c454197eaba6e6efc40518a387df5123fec6332426575b5ff4e06fc667f6",
+      "revisionId": 1294573003
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Chinese_Government_5_%25_Hukuang_Railways_Gold_Loan_1911.JPG",
+      "title": "图片来源 · 1911年《湖广铁路借款债券》实物。清廷强收川汉、粤汉商办铁路国有并向四国银行团举债，瞬间点燃了席卷四川全省的保路风潮。",
+      "retrievedAt": "2026-12-09T15:52:24.408441+00:00",
+      "sha256": "8496574ce5ebeb6cff46773cf9fe914342878e5d37983d56afb40d5ab3d796f3",
+      "revisionId": 643669257
+    },
+    {
       "url": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
       "title": "图片来源 · 敦煌《金刚经》卷首。顺着展卷的方向，从右往左看，先遇见说法图，再读到经题和文字。原卷末尾留有 868 年的施印题记。",
       "retrievedAt": "2026-12-04T15:42:03.225733+00:00",
       "sha256": "23971ee77a9eccbdc0d35f83a140e876c9d938ea0d183027bd0667e65e11fccf",
       "revisionId": 1164805443
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mohenjo-daro-2010.jpg",
+      "title": "图片来源 · 摩亨佐达罗遗址的烧砖街区。距今四千五百年前，这里的居民已使用尺寸统一的窑烧砖砌筑房屋、水井与连通全城的地下排污暗渠。",
+      "retrievedAt": "2026-12-09T15:52:24.580022+00:00",
+      "sha256": "63214d89737b53fce0926a120f00d06d2156035d763f9fdf18b7cdbca1d5aea6",
+      "revisionId": 1184915373
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:On_the_levee,_New_Orleans,_La._LCCN2003679650.jpg",
+      "title": "图片来源 · 美国新奥尔良河堤边堆积如山的原棉包（约1903年旧影）。兰开夏轰鸣的纱锭与大西洋对岸的棉花码头紧紧咬合，一旦港口封锁，整个工业带立刻停摆。",
+      "retrievedAt": "2026-12-09T15:52:27.096241+00:00",
+      "sha256": "d02ea147fbe3d4132549a4640320b2fb5b1156538aabd1f3bb5cdeacab21d3c0",
+      "revisionId": 1131907494
     },
     {
       "url": "https://commons.wikimedia.org/wiki/File:Pottery_workshop_-_technology_from_the_time_of_the_Ming_dynasty.jpg",
@@ -4183,6 +4144,27 @@
       "retrievedAt": "2026-12-04T15:42:04.337899+00:00",
       "sha256": "55fba12d79272917852401a355dd0bb7177945e8428081b81b4f5294d3e2cc2e",
       "revisionId": 1179144494
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Shantung_ry_409_(1922).png",
+      "title": "图片来源 · 1922年胶济铁路机车实景。从1898年德国筑路、1914年日军强占到1922年华盛顿会议有偿赎回，这条近四百公里的钢轨贯穿了半部近代山东外交史。",
+      "retrievedAt": "2026-12-09T15:52:26.940090+00:00",
+      "sha256": "6ece5537ad2bbc152053864559687d565565753e8a8e358b19c0d9e43a299ffa",
+      "revisionId": 1200334237
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Titelblatt_12_Artikel.jpg",
+      "title": "图片来源 · 1525年施瓦本农民《十二条款》初版印本封面。借助活字印刷小册子，村社自主选聘牧师、恢复林木放牧权与废除农奴制的诉求在数周内传遍德意志南部。",
+      "retrievedAt": "2026-12-09T15:52:26.151179+00:00",
+      "sha256": "665ca979806bb3afd6fee354747babde0a7a5dab6d957e5cb6c4928eb6261721",
+      "revisionId": 1035504648
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Vue_du_cap_Fran%C3%A7ais_et_du_Nvr_La_Marie_S%C3%A9raphique_de_Nantes_(cropped).jpg",
+      "title": "图片来源 · 十八世纪圣多明各法兰西角港口与法国奴隶船画作。全岛源源不断输往欧洲的蔗糖与咖啡，建立在近五十万被奴役非洲人的酷烈劳作之上。",
+      "retrievedAt": "2026-12-09T15:52:28.107160+00:00",
+      "sha256": "8aa13f157850060382632e606b451f931cc299609812e5f8684046f02c02df9f",
+      "revisionId": 1255292223
     },
     {
       "url": "https://content.www.wellcomecollection.org/works/tjqq6j65",
@@ -4210,6 +4192,13 @@
       "title": "湖南省文史研究馆 · 民族英雄林则徐的湖湘缘",
       "retrievedAt": "2026-11-04T16:19:03.239634+00:00",
       "sha256": "35f405392fdf4aec858882d4660a5e7a2c2c0c77033e37f380c5aed898cc6c90",
+      "revisionId": null
+    },
+    {
+      "url": "https://cssn.cn/kgxc/kgxc_kgsb/202207/t20220728_5431452.shtml",
+      "title": "张德芳《汉简中的敦煌郡》",
+      "retrievedAt": "2026-12-10T16:18:08.105496+00:00",
+      "sha256": "e5233afedf55f9f77786f5844653b9e126fe6c98e0bc0103b82c3c4a4a3b8789",
       "revisionId": null
     },
     {
@@ -4261,6 +4250,13 @@
       "revisionId": null
     },
     {
+      "url": "https://darwin-online.org.uk/content/contentblock?basepage=1&itemID=F272&viewtype=text",
+      "title": "达尔文《火山岛地质观察》第一章",
+      "retrievedAt": "2026-12-10T16:18:51.969364+00:00",
+      "sha256": "0ebb5e14254348ded496a0d9c50c3f7844f890e1ec81eb8c63cf4b550d26abdf",
+      "revisionId": null
+    },
+    {
       "url": "https://darwin-online.org.uk/converted/Ancillary/Rookmaaker_Beagle_Itinerary_A575.html",
       "title": "Darwin Online · Kees Rookmaaker 整理的达尔文航行日程",
       "retrievedAt": "2026-11-19T17:25:24.198876+00:00",
@@ -4272,6 +4268,13 @@
       "title": "华盛顿大学 · Daniel C. Waugh, The Mongols",
       "retrievedAt": "2026-11-13T16:19:39.547121+00:00",
       "sha256": "d9c556c5988f1a82e0e9f6ebd0b7ba81f6926257e87457b772d93ceed7efbec4",
+      "revisionId": null
+    },
+    {
+      "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+      "title": "《厄立特里亚海航行记》",
+      "retrievedAt": "2026-12-09T15:52:29.568732+00:00",
+      "sha256": "666d55641b4d58a6b47ccd3c7cc3c00180eecef369b5be5ba3f90080ca00fa20",
       "revisionId": null
     },
     {
@@ -4293,6 +4296,13 @@
       "title": "重庆市地方志办公室 · 重庆谈判期间的毛泽东",
       "retrievedAt": "2026-11-20T04:53:36.240211+00:00",
       "sha256": "d37a2fa7118d4cc32bc8590196af3fe68f9f979a4489401c6a0fa1e6bf4f13cb",
+      "revisionId": null
+    },
+    {
+      "url": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202607/t20260729_15868981.html",
+      "title": "重庆地方志 · 杜甫与夔州",
+      "retrievedAt": "2026-12-10T16:18:07.806141+00:00",
+      "sha256": "0b457f7a79c63037d54d473d4d7032fca59a8a5ffb05b05abb3aab82fdc58545",
       "revisionId": null
     },
     {
@@ -4371,6 +4381,12 @@
       "retrievedAt": "2026-11-01T15:20:08.326107+00:00",
       "sha256": "4f601c0d57d88abab56c0ce428a3ec415ef19a7a2accf656d1bf58209d2ad078",
       "revisionId": null
+    },
+    {
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1194",
+      "title": "台北故宫博物院 · 元黄公望富春山居图卷（无用师卷）",
+      "error": "HTTP Error 403: Forbidden",
+      "attemptedAt": "2026-12-12T03:51:23.978123+00:00"
     },
     {
       "url": "https://digitallibrary.un.org/record/229464",
@@ -4527,10 +4543,31 @@
       "revisionId": null
     },
     {
+      "url": "https://epaper.beiww.com/pc/con/202507/27/c64308.html",
+      "title": "高富华《茶路上的“小路茶”》",
+      "retrievedAt": "2026-12-10T15:57:46.133657+00:00",
+      "sha256": "597954446faa46541d862091d86aeb1eb0bc09fda67bc1b533b664aa601e78fc",
+      "revisionId": null
+    },
+    {
+      "url": "https://etheses.whiterose.ac.uk/id/eprint/21945/1/S.%20Bonnerjee%20PhD%20Thesis.pdf#page=69",
+      "title": "南丁格尔致 Sidney Herbert 信，1854年11月25日",
+      "retrievedAt": "2026-12-10T16:18:22.155887+00:00",
+      "sha256": "97f5b02e21507a87c5c55d7e08348cae708126a8abe384b0e6ecaaa5b4ccd64c",
+      "revisionId": null
+    },
+    {
       "url": "https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/natural-selection/",
       "title": "加州大学古生物博物馆 · Understanding Evolution: Natural Selection",
       "retrievedAt": "2026-11-01T09:34:36.612040+00:00",
       "sha256": "d75fe4f36d1116fa0885c9f87d6c385019e6d09bc8c2028cb081c6a80aacbc3c",
+      "revisionId": null
+    },
+    {
+      "url": "https://exploration.marinersmuseum.org/subject/pedro-alvares-cabral/",
+      "title": "航海博物馆 · Pedro Álvares Cabral",
+      "retrievedAt": "2026-12-10T15:36:35.732355+00:00",
+      "sha256": "bf90d37d7e280ed1e85131f382e724ae73b13f992da72ced10340ce428f13765",
       "revisionId": null
     },
     {
@@ -4565,8 +4602,9 @@
     {
       "url": "https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/grievances-and-demands-the-twelve-articles-of-the-swabian-peasants-february-27-march-1-1525",
       "title": "德国史文献与图像 · 施瓦本农民《十二条款》（1525年）",
-      "error": "<urlopen error _ssl.c:993: The handshake operation timed out>",
-      "attemptedAt": "2026-11-18T16:19:58.491766+00:00"
+      "retrievedAt": "2026-12-12T03:29:48.040877+00:00",
+      "sha256": "cd5bd58c902b9f3f7aaed19b2f48a696949c09d3a5caba95d31fd796bad16405",
+      "revisionId": null
     },
     {
       "url": "https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/the-religious-peace-of-augsburg-september-25-1555",
@@ -4591,6 +4629,13 @@
       "revisionId": null
     },
     {
+      "url": "https://gttyjjd.swun.edu.cn/__local/4/B6/B5/C9B9FF78F2A08EEB4E9E08C810C_30FC607D_1E18BD.pdf",
+      "title": "何雄浪、沈艺璐《文化视角下茶马古道促进各民族交往交流交融的研究》",
+      "retrievedAt": "2026-12-10T16:18:11.207960+00:00",
+      "sha256": "e64000bf758f4b3337777d98de6765329f7180428c3fe1b9b2badaf0854d360f",
+      "revisionId": null
+    },
+    {
       "url": "https://guides.loc.gov/chronicling-america-brooklyn-bridge",
       "title": "美国国会图书馆 · Brooklyn Bridge, Fanfare and Fatalities",
       "error": "HTTP Error 403: Forbidden",
@@ -4601,6 +4646,12 @@
       "title": "Library of Congress · Invention of the Telephone",
       "error": "HTTP Error 403: Forbidden",
       "attemptedAt": "2026-10-25T17:16:25.526585+00:00"
+    },
+    {
+      "url": "https://guides.loc.gov/world-of-1898/cuba",
+      "title": "美国国会图书馆 · World of 1898, Cuban Perspective",
+      "error": "HTTP Error 403: Forbidden",
+      "attemptedAt": "2026-12-12T03:27:07.747230+00:00"
     },
     {
       "url": "https://gwh.pku.edu.cn/info/1159/1222.htm",
@@ -4777,10 +4828,38 @@
       "revisionId": null
     },
     {
+      "url": "https://history.state.gov/milestones/1961-1968/arab-israeli-war-1967",
+      "title": "美国国务院历史办公室 · The 1967 Arab-Israeli War",
+      "retrievedAt": "2026-12-12T03:27:06.275234+00:00",
+      "sha256": "1071721a8e2a0e63670b77b531ec48e4603a4e3bad080334977e35ee292fe3af",
+      "revisionId": null
+    },
+    {
+      "url": "https://history.state.gov/milestones/1961-1968/congo-decolonization",
+      "title": "美国国务院历史办公室 · The Congo, Decolonization, and the Cold War, 1960–1965",
+      "retrievedAt": "2026-12-12T03:27:07.478834+00:00",
+      "sha256": "ff3cbd5abd72c816343fe2e92477e75d36b960ccbcf5168b83879da58eb6f5d5",
+      "revisionId": null
+    },
+    {
       "url": "https://history.state.gov/milestones/1961-1968/cuban-missile-crisis",
       "title": "U.S. Office of the Historian · The Cuban Missile Crisis, October 1962",
       "retrievedAt": "2026-10-25T17:23:05.808045+00:00",
       "sha256": "4b2ff5e24c81fb53860b1e258632d35c3e527a42bd0fdbb3cc5628d9c0a4945c",
+      "revisionId": null
+    },
+    {
+      "url": "https://history.state.gov/milestones/1961-1968/tet",
+      "title": "美国国务院历史办公室 · The Tet Offensive, 1968",
+      "retrievedAt": "2026-12-12T03:34:12.336853+00:00",
+      "sha256": "fc36e39c58f3ebc7943333333bc8084f2d30cd19265b568b22fcbd1937e1836e",
+      "revisionId": null
+    },
+    {
+      "url": "https://history.state.gov/milestones/1969-1976/ending-vietnam",
+      "title": "美国国务院历史办公室 · Ending the Vietnam War, 1969–1973",
+      "retrievedAt": "2026-12-12T03:27:08.619597+00:00",
+      "sha256": "fd2ada45d125173ab6bc35a9bf46374abaf42f03135e3b7779654831b4b36ced",
       "revisionId": null
     },
     {
@@ -4898,6 +4977,12 @@
       "attemptedAt": "2026-11-18T16:19:33.004698+00:00"
     },
     {
+      "url": "https://idp.bl.uk/collection/A141F9841B0B4BE1BDDA4FE6E2265948/",
+      "title": "图片来源 · 约公元313—314年的粟特古信札第二号。这封寄往撒马尔罕的商信停留在敦煌以西的烽燧遗址里，却为后人定格了西晋末年洛阳战乱与绿洲商网的真实脉搏。",
+      "error": "HTTP Error 403: Forbidden",
+      "attemptedAt": "2026-12-09T15:52:34.161386+00:00"
+    },
+    {
       "url": "https://idp.bl.uk/discover/learning/buddhism-on-the-silk-roads/articles/buddhism-on-the-ground/buddhist-texts-the-diamond-sutra/",
       "title": "英国图书馆国际敦煌项目 · Buddhist texts: The Diamond Sutra（868年题记、王玠与印制）",
       "error": "HTTP Error 403: Forbidden",
@@ -4949,6 +5034,27 @@
       "title": "International Committee of the Red Cross · Geneva Convention, 22 August 1864",
       "retrievedAt": "2026-10-25T16:46:46.256607+00:00",
       "sha256": "f916fda1c7a23aee640f5b6fe9f832fa69562a42959c3791a717bad914a918f0",
+      "revisionId": null
+    },
+    {
+      "url": "https://ijaps.usm.my/wp-content/uploads/2015/01/IJAPS-111-2015-Art.-3-53-83.pdf",
+      "title": "Efren B. Isorena · Maritime Disasters in Spanish Philippines: The Manila-Acapulco Galleons",
+      "retrievedAt": "2026-12-10T15:57:50.679213+00:00",
+      "sha256": "39a4fa21a8ee6b00f19f1cb04deb1dd33f0f3999a9432de2d4f2fc1f4bbafc15",
+      "revisionId": null
+    },
+    {
+      "url": "https://ijaps.usm.my/wp-content/uploads/2021/07/IJAPS172_Art6-135-168.pdf",
+      "title": "Jeffery 等 · Underwater Cultural Heritage in the Pacific",
+      "retrievedAt": "2026-12-10T16:00:37.319745+00:00",
+      "sha256": "6bd1f511977b24a799b26108df812bb544de403fb89905ac85dd38e551ad71e9",
+      "revisionId": null
+    },
+    {
+      "url": "https://image.mfa.go.th/mfa/0/4OJCTby7gE/The_Quest_for_Thai-US_Alliance_Apichart_Chinwanno.pdf",
+      "title": "泰国外交部国际研究中心 · Apichart Chinwanno, The Quest for Thai-US Alliance",
+      "retrievedAt": "2026-12-12T03:27:08.935997+00:00",
+      "sha256": "9befb8e3b1360fe80d2c360a57f34cb259ffccc5ca4e6c8edea2fa17335c6007",
       "revisionId": null
     },
     {
@@ -5035,6 +5141,12 @@
       "attemptedAt": "2026-11-19T17:28:20.172873+00:00"
     },
     {
+      "url": "https://journals.sagepub.com/doi/10.1177/03075133241273454",
+      "title": "Brandon McDonald · 罗马时代埃及东部沙漠",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+      "attemptedAt": "2026-12-09T15:54:05.005927+00:00"
+    },
+    {
       "url": "https://kalliope.staatsbibliothek-berlin.de/ead?ead.id=DE-2060-BE-71-471226",
       "title": "Kalliope · Goethe- und Schiller-Archiv · Zarathustra IV",
       "retrievedAt": "2026-10-25T16:50:42.027446+00:00",
@@ -5086,6 +5198,20 @@
       "title": "日本国文学研究资料馆 · 古今和歌集",
       "retrievedAt": "2026-10-25T16:50:44.342476+00:00",
       "sha256": "16091724e1fa55f40b990ca1748a6f5fcf60a97844075c5ddd7ed4e595a7af30",
+      "revisionId": null
+    },
+    {
+      "url": "https://lugares.inah.gob.mx/es/pagina-de-elemento/2447",
+      "title": "墨西哥国家人类学与历史研究所 · Plan de Ayala, bandera del zapatismo",
+      "retrievedAt": "2026-12-12T03:27:16.177871+00:00",
+      "sha256": "6ecd8c9bb157f7c6ff1f50ed921534c92925f1b0180d0d9f9bdbccf881bdcfb0",
+      "revisionId": null
+    },
+    {
+      "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/ea551380d4a34c4a802abb548d7affee",
+      "title": "商务部老字号数字博物馆《下关沱茶》",
+      "retrievedAt": "2026-12-10T16:18:50.246289+00:00",
+      "sha256": "a2f6c59eb27afc05a9f9e406d5c22a75c87164d8ef1f3dac8a8cc7c2be8c3367",
       "revisionId": null
     },
     {
@@ -5280,10 +5406,23 @@
       "attemptedAt": "2026-10-25T17:16:53.064052+00:00"
     },
     {
+      "url": "https://ncca.gov.ph/about-culture-and-arts/in-focus/philippines-gateway-to-the-orient-from-legazpi-to-malaspina/",
+      "title": "菲律宾国家文化艺术委员会 · Philippines: Gateway to the Orient",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+      "attemptedAt": "2026-12-10T15:59:56.365168+00:00"
+    },
+    {
       "url": "https://ndlsearch.ndl.go.jp/books/R100000039-I2975553",
       "title": "日本国立国会图书馆 · 宗教論集 第1（宗教とは何か）",
       "retrievedAt": "2026-10-25T17:23:13.248082+00:00",
       "sha256": "52796f1a7bfe2e081a93a4094e404e23e64ebd89dcf43753f016a356e49252c0",
+      "revisionId": null
+    },
+    {
+      "url": "https://news.cctv.com/2026/02/21/ARTII6NUEHncdkZkKDDuE1me260221.shtml",
+      "title": "央视《从马背到铁轨：茶马古道迎新生》",
+      "retrievedAt": "2026-12-10T16:22:39.825432+00:00",
+      "sha256": "23a9df462240aa055466110749afbc266a715f3f4a5d3313da21b53f689314cf",
       "revisionId": null
     },
     {
@@ -5359,6 +5498,12 @@
       "title": "新西兰文化与遗产部 · Signing the treaty",
       "error": "HTTP Error 403: Forbidden",
       "attemptedAt": "2026-10-22T08:49:41.615339+00:00"
+    },
+    {
+      "url": "https://nzhistory.govt.nz/war/vietnam-war",
+      "title": "新西兰文化与遗产部 · The Vietnam War",
+      "error": "HTTP Error 403: Forbidden",
+      "attemptedAt": "2026-12-12T03:27:17.160812+00:00"
     },
     {
       "url": "https://nzhistory.govt.nz/womens-suffrage-day",
@@ -5854,6 +5999,12 @@
       "revisionId": null
     },
     {
+      "url": "https://ostiaantica.cultura.gov.it/en/sites/imperial-harbours-of-claudius-and-trajan/",
+      "title": "奥斯蒂亚古城考古公园 · 克劳狄与图拉真皇港",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+      "attemptedAt": "2026-12-09T15:54:32.887884+00:00"
+    },
+    {
       "url": "https://oumnh.ox.ac.uk/learn-marie-curie",
       "title": "Oxford University Museum of Natural History · Marie Curie",
       "retrievedAt": "2026-10-25T17:38:02.257865+00:00",
@@ -5882,6 +6033,20 @@
       "revisionId": null
     },
     {
+      "url": "https://parks.canada.ca/lhn-nhs/qc/cartierbrebeuf/culture/histoire-history/evenement-event/cartier/b",
+      "title": "加拿大公园局 · 第二次航行",
+      "retrievedAt": "2026-12-10T15:36:36.255850+00:00",
+      "sha256": "a7bba38ab497a3e5c31ba7673f89f44985f10efb3cba727dfd0fa14ca76f3801",
+      "revisionId": null
+    },
+    {
+      "url": "https://parks.canada.ca/lhn-nhs/qc/cartierbrebeuf/culture/histoire-history/evenement-event/cartier/c",
+      "title": "加拿大公园局 · 1535至1536年越冬",
+      "retrievedAt": "2026-12-10T15:36:36.144111+00:00",
+      "sha256": "b4f19c3b6d9361287db4ba84e81979f4e5d33cf0a03d0a49189db6d13d889723",
+      "revisionId": null
+    },
+    {
       "url": "https://parliament.gov.to/en/about-parliament/history",
       "title": "汤加议会 · 议会史",
       "retrievedAt": "2026-11-20T03:34:14.691646+00:00",
@@ -5903,6 +6068,13 @@
       "revisionId": null
     },
     {
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/16B*.html",
+      "title": "斯特拉波《地理志》卷十六第二章",
+      "retrievedAt": "2026-12-09T15:52:39.921931+00:00",
+      "sha256": "0cf8f942010f0f07e9e4242881e972833b64849bbf1fa4d3ca7c3fe06baa3459",
+      "revisionId": null
+    },
+    {
       "url": "https://ph.china-embassy.gov.cn/chn/zgxw/201206/t20120608_1221827.htm",
       "title": "中国驻菲律宾大使馆 · 黄岩岛主权属于中国",
       "retrievedAt": "2026-11-20T15:10:11.521389+00:00",
@@ -5921,6 +6093,13 @@
       "title": "菲律宾国家历史委员会 · The Philippine National Flag 历史标记",
       "retrievedAt": "2026-10-23T06:46:37.037512+00:00",
       "sha256": "ce61999c59ab02ccbed17e99c5daeaa68a2d7c71269ac94694e645cea5b7850f",
+      "revisionId": null
+    },
+    {
+      "url": "https://philsacra.ust.edu.ph/admin/downloadarticle?id=3F7E9953A75C8C2305A34250B5515A92",
+      "title": "Francisco Mallari · 圣哈辛托港与出洋船只",
+      "retrievedAt": "2026-12-10T16:18:12.992749+00:00",
+      "sha256": "7f8de6b26b7602a7fbcf7bc8fb8aebaf4ff092a01e743d8b090529ede2b36aa8",
       "revisionId": null
     },
     {
@@ -6574,7 +6753,7 @@
       "url": "https://repositori.kemendikdasmen.go.id/9924/",
       "title": "印度尼西亚教育文化部文献库 · Nagarakertagama dan Trowulan",
       "error": "<urlopen error _ssl.c:993: The handshake operation timed out>",
-      "attemptedAt": "2026-11-18T17:37:24.651224+00:00"
+      "attemptedAt": "2026-12-12T03:30:02.843810+00:00"
     },
     {
       "url": "https://research.un.org/en/docs/uncharter/intro",
@@ -6643,6 +6822,13 @@
       "title": "北京大学《儒藏》中心 · 《明夷待访录》等五种",
       "retrievedAt": "2026-10-25T16:51:35.926641+00:00",
       "sha256": "8c2156e5f9df8db5f3ac1c653fb69bce46b12114948fa9e8a3b06a634492c7f2",
+      "revisionId": null
+    },
+    {
+      "url": "https://sahistory.org.za/people/bartolomeu-dias",
+      "title": "南非历史在线 · Bartolomeu Dias",
+      "retrievedAt": "2026-12-10T15:36:55.052187+00:00",
+      "sha256": "69614c5dce637cad940c114a77a589207133edb79615208f94e4a746783c1ded",
       "revisionId": null
     },
     {
@@ -6781,6 +6967,12 @@
       "attemptedAt": "2026-10-25T17:16:44.113792+00:00"
     },
     {
+      "url": "https://society.people.com.cn/n1/2018/0707/c1008-30132311.html",
+      "title": "《人民日报》· 走出历史 又见花开",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'society.people.com.cn'. (_ssl.c:1010)>",
+      "attemptedAt": "2026-12-10T16:19:28.298495+00:00"
+    },
+    {
       "url": "https://soundingchina.fas.harvard.edu/chinaobj6.html",
       "title": "Harvard University · Sounding China: Score of Peony Pavilion",
       "retrievedAt": "2026-10-25T17:15:30.165843+00:00",
@@ -6797,6 +6989,14 @@
       "revisionId": null
     },
     {
+      "url": "https://sourcebooks.fordham.edu/source/1354-ibnbattuta.asp",
+      "title": "伊本·白图泰《游记》· H. A. R. Gibb 英译选段",
+      "retrievedAt": "2026-12-09T16:57:03.539362+00:00",
+      "lastCacheCheckAt": "2026-12-10T15:36:36.190605+00:00",
+      "sha256": "91ffcc637a9e696a30c02695129195d971c922f348cda48ae99fcbbd1a33ce69",
+      "revisionId": null
+    },
+    {
       "url": "https://sourcebooks.web.fordham.edu/source/yarmuk.asp",
       "title": "Fordham University · Al-Baladhuri: The Battle of the Yarmuk",
       "retrievedAt": "2026-10-25T16:46:09.423970+00:00",
@@ -6808,6 +7008,20 @@
       "title": "Krishnamurti Foundation Trust · About Us",
       "retrievedAt": "2026-10-25T17:23:50.785233+00:00",
       "sha256": "b9291d0be460de655e9ea4a065b818a00e1e22958bbf596281b7d47e23520607",
+      "revisionId": null
+    },
+    {
+      "url": "https://sunology.yatsen.gov.tw/detail/793b953d3a86b2f829a5d6959c0aa861/?seq=6",
+      "title": "《中华民国临时约法》·《国父全集》第九册，第280—285页",
+      "retrievedAt": "2026-11-13T16:19:51.664447+00:00",
+      "sha256": "22315c59f1d7db9da8e04da05827631b019907c67efff775f39f97e034fb938e",
+      "revisionId": null
+    },
+    {
+      "url": "https://sys.cufe.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbnewsid=1525&wbtreeid=1054",
+      "title": "中国商业史学会《茶马古道》",
+      "retrievedAt": "2026-12-10T16:18:11.602539+00:00",
+      "sha256": "93177895c4dad58235c55f1de3ec92091bb915159f3556400eb23b766c719a89",
       "revisionId": null
     },
     {
@@ -6831,6 +7045,12 @@
       "attemptedAt": "2026-11-19T17:25:37.913547+00:00"
     },
     {
+      "url": "https://tile.loc.gov/storage-services/master/frd/copr/Vietnam.pdf",
+      "title": "美国国会图书馆联邦研究部 · Country Profile: Vietnam（2005年）",
+      "error": "HTTP Error 403: Forbidden",
+      "attemptedAt": "2026-12-12T03:27:18.825222+00:00"
+    },
+    {
       "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ru/russiacountrystu00curt/russiacountrystu00curt.pdf",
       "title": "美国国会图书馆 · 俄罗斯国别研究（历史章节）",
       "error": "HTTP Error 403: Forbidden",
@@ -6847,6 +7067,12 @@
       "title": "美国国会图书馆法律图书馆 · Civic Education Models: Turkey",
       "error": "HTTP Error 403: Forbidden",
       "attemptedAt": "2026-10-23T06:50:45.703705+00:00"
+    },
+    {
+      "url": "https://tile.loc.gov/storage-services/service/ll/llglrdppub/2019669095/2019669095.pdf",
+      "title": "美国国会图书馆法律图书馆 · Introduction to the Constitution of the Socialist Republic of Vietnam",
+      "error": "HTTP Error 403: Forbidden",
+      "attemptedAt": "2026-12-12T03:27:19.803468+00:00"
     },
     {
       "url": "https://tolstoymuseum.ru/news/2025/09/25/80115/",
@@ -6921,6 +7147,13 @@
       "revisionId": null
     },
     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC403-312001067223-4960_%E6%A0%A1%E6%98%8E%E9%88%94%E6%9C%AC%E7%80%9B%E6%B6%AF%E5%8B%9D%E8%A6%BD.pdf#page=67",
+      "title": "马欢《瀛涯胜览》校明钞本 · 天方国",
+      "retrievedAt": "2026-12-12T03:29:49.657414+00:00",
+      "sha256": "984e7f69ec5bec8ce990c341cee3bdbd9db62cf3cdb990f0dc1494d067c4f742",
+      "revisionId": null
+    },
+    {
       "url": "https://uw.manifoldapp.org/system/resource/c/8/6/c86ddb44-a6ad-42f4-b7c7-b9e4f10754f1/attachment/e15c37e39a88fbda9cd4c2e24ff49311.pdf",
       "title": "University of Washington Press · Symptoms of an Unruly Age",
       "error": "HTTP Error 404: Not Found",
@@ -6960,6 +7193,19 @@
       "retrievedAt": "2026-11-19T17:25:48.703661+00:00",
       "sha256": "a8d78f433d2cffa00166ce8775ae6c09e841dc839d43d4610de7b89398007f43",
       "revisionId": null
+    },
+    {
+      "url": "https://whc.unesco.org/archive/2014/whc14-38com-inf8B1-en.pdf#page=170",
+      "title": "ICOMOS · 《大运河》申遗评估，第109—112页",
+      "retrievedAt": "2026-12-09T16:57:06.229977+00:00",
+      "sha256": "a8d78f433d2cffa00166ce8775ae6c09e841dc839d43d4610de7b89398007f43",
+      "revisionId": null
+    },
+    {
+      "url": "https://whc.unesco.org/archive/2023/whc23-45com-inf8B1-en.pdf",
+      "title": "ICOMOS · 泽拉夫尚—卡拉库姆走廊评估（2023）",
+      "error": "Reference response exceeded the request timeout",
+      "attemptedAt": "2026-12-12T03:30:43.195945+00:00"
     },
     {
       "url": "https://whc.unesco.org/archive/advisory_body_evaluation/250bis.pdf",
@@ -7003,6 +7249,12 @@
       "retrievedAt": "2026-11-19T17:25:49.843867+00:00",
       "sha256": "657a100be29b28ebdf37e6dd304a3211650a34f7282cf93e8c81c059f21d5341",
       "revisionId": null
+    },
+    {
+      "url": "https://whc.unesco.org/document/226090",
+      "title": "ICOMOS · 费尔干纳—锡尔河走廊评估",
+      "error": "Reference response exceeded the request timeout",
+      "attemptedAt": "2026-12-12T03:31:04.219712+00:00"
     },
     {
       "url": "https://whc.unesco.org/en/decisions/8394",
@@ -7110,8 +7362,9 @@
     {
       "url": "https://whc.unesco.org/en/list/1349/",
       "title": "UNESCO · 阿姆斯特丹运河区",
-      "error": "The read operation timed out",
-      "attemptedAt": "2026-11-02T17:22:05.226201+00:00"
+      "retrievedAt": "2026-12-12T03:30:05.791323+00:00",
+      "sha256": "d0f8d884a44f2f4a9a74806b675aba70a6ca15b8aa71b1986780cd8262079dea",
+      "revisionId": null
     },
     {
       "url": "https://whc.unesco.org/en/list/138/",
@@ -7157,6 +7410,13 @@
       "retrievedAt": "2026-10-06T15:43:24.003794+00:00",
       "lastCacheCheckAt": "2026-10-06T16:20:22.931246+00:00",
       "sha256": "04a7e4e7186586c53c63421d493f2d58f629e1abafea42b00332c9b3afc61101",
+      "revisionId": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1443/maps/",
+      "title": "UNESCO · 大运河世界遗产点位与地图",
+      "retrievedAt": "2026-12-09T16:57:01.583696+00:00",
+      "sha256": "4a9cde15e458fd0121b29c80321391854bb2691ace4700face6ac516e0b5987f",
       "revisionId": null
     },
     {
@@ -7216,6 +7476,13 @@
       "title": "UNESCO · 多拉维拉：哈拉帕文明古城",
       "retrievedAt": "2026-10-06T18:33:47.169995+00:00",
       "sha256": "3361c1b005fa0f86a5b972f7c4323f481aebc0269537b16f481399f2bf80cc9f",
+      "revisionId": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1675/",
+      "title": "UNESCO 世界遗产 · 泽拉夫尚—卡拉库姆走廊",
+      "retrievedAt": "2026-12-09T15:53:01.286571+00:00",
+      "sha256": "e924a77609c7baf8cfcd8624bf58a3058ae9e25281bf5410be5cbf1b42f0a46d",
       "revisionId": null
     },
     {
@@ -7544,6 +7811,13 @@
       "revisionId": null
     },
     {
+      "url": "https://whc.unesco.org/en/tentativelists/6793",
+      "title": "吉尔吉斯斯坦提交 UNESCO 的费尔干纳—锡尔河走廊说明",
+      "retrievedAt": "2026-12-09T15:53:02.017938+00:00",
+      "sha256": "2a36fb55562163af7fe42e242831c28dcdf5f045a0503e292b7501191bc9e0a8",
+      "revisionId": null
+    },
+    {
       "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220824_4277457.shtml",
       "title": "湖北省文旅厅 · 李时珍纪念馆所述本草纲目编撰与出版",
       "error": "HTTP Error 412: Precondition Failed",
@@ -7560,7 +7834,7 @@
       "url": "https://wp.stu.ca/worldhistory/wp-content/uploads/sites/4/2015/07/Constitution-dHaiti-1801-French.pdf",
       "title": "圣多明各1801年宪法，法文文本另本",
       "error": "<urlopen error _ssl.c:993: The handshake operation timed out>",
-      "attemptedAt": "2026-11-18T17:42:29.668528+00:00"
+      "attemptedAt": "2026-12-12T03:30:22.215574+00:00"
     },
     {
       "url": "https://wwj.beijing.gov.cn/bjww/362771/362778/364359/",
@@ -7599,6 +7873,12 @@
       "revisionId": null
     },
     {
+      "url": "https://www.academia.edu/104792306/Yuanshi_Annals_benji_%E6%9C%AC%E7%B4%80_for_Shizu_%E4%B8%96%E7%A5%96_Qubilai_Qaan_Part_One_birth_to_1259",
+      "title": "Geoff Humble 译 · 《元史》世祖本纪第一部分",
+      "error": "HTTP Error 403: Forbidden",
+      "attemptedAt": "2026-12-12T03:36:14.575118+00:00"
+    },
+    {
       "url": "https://www.alhambra-patronato.es/en/discover/alhambra-y-generalife/history",
       "title": "阿尔罕布拉宫管理委员会 · History",
       "retrievedAt": "2026-10-23T06:50:18.818968+00:00",
@@ -7610,6 +7890,27 @@
       "title": "Stadsarchief Amsterdam · Omwisselen",
       "error": "HTTP Error 403: Forbidden",
       "attemptedAt": "2026-10-25T17:16:36.453723+00:00"
+    },
+    {
+      "url": "https://www.ancientportsantiques.com/ancient-sailing/modelling-mediterranean-ancient-sailing-routes/",
+      "title": "Ancient Ports · 古代地中海航路研究",
+      "retrievedAt": "2026-12-09T15:53:05.951115+00:00",
+      "sha256": "fbbd96feff180e8f3914ba49ba9d60fcd3ec364f208331a9af7c73951e5c78f1",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/MedNavigationRoutes/ORBIS-Scheidel2012.pdf",
+      "title": "Scheidel 等 · ORBIS 罗马交通模型",
+      "retrievedAt": "2026-12-09T15:53:30.841650+00:00",
+      "sha256": "e235266e0f531187a18115f47605d3c79fc3efd9bd6da36dcbcd2b9d14788e51",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/RedSea/Aydhab-Peacock2008.pdf#page=6",
+      "title": "D. 和 A. Peacock · 艾扎卜古港调查",
+      "retrievedAt": "2026-12-10T16:18:15.041911+00:00",
+      "sha256": "0e7bc35a8b4698631b9d56fb719e681057f8653b9d076ca1047e1a686cffa3ff",
+      "revisionId": null
     },
     {
       "url": "https://www.aps.org/funding-recognition/historic-sites/nbs",
@@ -10882,10 +11183,17 @@
       "revisionId": null
     },
     {
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2736CF75BA700D965FAA934381F261EC/9781107012684c1_12-50.pdf/merchants_of_an_imperial_trade.pdf",
+      "title": "剑桥大学出版社 · Merchants of an Imperial Trade",
+      "retrievedAt": "2026-12-09T15:53:13.598333+00:00",
+      "sha256": "53e0241e4801b0ec3580a7022b1d8804d2e2c08849d025ac5f914eab8d01a005",
+      "revisionId": null
+    },
+    {
       "url": "https://www.canada.ca/en/canadian-heritage/campaigns/canada-day/about.html",
       "title": "加拿大政府 · The history of Canada Day",
       "error": "The read operation timed out",
-      "attemptedAt": "2026-10-23T06:52:35.110439+00:00"
+      "attemptedAt": "2026-12-12T03:30:22.728386+00:00"
     },
     {
       "url": "https://www.carnavalet.paris.fr/le-nouveau-parcours",
@@ -11128,6 +11436,13 @@
       "revisionId": null
     },
     {
+      "url": "https://www.cnmuseum.com/cn/category/2509/0378-1.htm",
+      "title": "舒瑜《“茶马古道”器物文化研究报告》· 中国民族博物馆",
+      "retrievedAt": "2026-12-10T16:18:13.497961+00:00",
+      "sha256": "b4ba728a70df21f7fad71777d1aed0ad00ec8f020f9e49347a6a7a30962f0296",
+      "revisionId": null
+    },
+    {
       "url": "https://www.cnsa.gov.cn/n6758968/n6758972/c6798659/content.html",
       "title": "国家航天局 · 1970年4月24日，长征一号运载火箭成功发射东方红一号",
       "retrievedAt": "2026-11-02T15:56:05.030321+00:00",
@@ -11344,6 +11659,13 @@
       "revisionId": null
     },
     {
+      "url": "https://www.dpm.org.cn/collection/paint/228301.html",
+      "title": "故宫博物院 · 王翚等《康熙南巡图》卷",
+      "retrievedAt": "2026-12-10T16:18:14.056461+00:00",
+      "sha256": "d615eb540a4d5392ad5359094ca6efa1a05fb7cca3f0fc3ce397e205d99b710e",
+      "revisionId": null
+    },
+    {
       "url": "https://www.dpm.org.cn/collection/paint/228354.html",
       "title": "故宫博物院 · 王希孟千里江山图卷",
       "retrievedAt": "2026-11-02T17:52:43.095802+00:00",
@@ -11525,7 +11847,7 @@
       "url": "https://www.edu.cn/jiao_yu_fa_lv_766/20060303/t20060303_165119.shtml",
       "title": "中国教育和科研计算机网 · 中华人民共和国义务教育法（1986年）",
       "error": "The read operation timed out",
-      "attemptedAt": "2026-11-18T17:37:56.143305+00:00"
+      "attemptedAt": "2026-12-12T03:30:42.264213+00:00"
     },
     {
       "url": "https://www.eisenhowerlibrary.gov/research/online-documents/korean-war",
@@ -11598,6 +11920,13 @@
       "revisionId": null
     },
     {
+      "url": "https://www.fmprc.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/bhflfg/dtdmxgfl/202303/P020230313585088793886.pdf",
+      "title": "中国地名委员会 · 我国南海诸岛部分标准地名",
+      "retrievedAt": "2026-12-12T03:43:58.358121+00:00",
+      "sha256": "1abfc58a1dadec42f257d9386158f7e186d6e6727a8f241490f9e6652a52e5e3",
+      "revisionId": null
+    },
+    {
       "url": "https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/dnzt_674981/qtzt/twwt/zylswj/202206/t20220606_10699034.html",
       "title": "外交部 · 《开罗宣言》",
       "retrievedAt": "2026-11-20T04:19:51.324067+00:00",
@@ -11639,6 +11968,13 @@
       "retrievedAt": "2026-10-08T18:03:11.747620+00:00",
       "lastCacheCheckAt": "2026-10-08T18:12:49.636790+00:00",
       "sha256": "469f65b254811bcc934b6abe4ae79f14c365e695547731efd1edac17ad447d98",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.ganzitv.com/cms/a/179039734/content",
+      "title": "甘孜州广播电视台 · 川藏茶马古道经泸定到拉萨至南亚",
+      "retrievedAt": "2026-12-10T16:18:14.521641+00:00",
+      "sha256": "b24d8bcba23e6957e1ae5582092954eb358c90c2b6c7279226c7f1b7f884f225",
       "revisionId": null
     },
     {
@@ -11718,6 +12054,27 @@
       "revisionId": null
     },
     {
+      "url": "https://www.guampedia.com/navigation-and-cargo-of-the-manila-galleons/",
+      "title": "Guampedia · Navigation and Cargo of the Manila Galleons",
+      "retrievedAt": "2026-12-10T15:59:48.667144+00:00",
+      "sha256": "8dc3608983357ea73bd2a771fe436c9bef767a6d7b2b6ffebd8b7fdc68e50250",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.guampedia.com/stops-along-the-manila-galleon-trade-route/",
+      "title": "Guampedia · Stops Along the Manila Galleon Trade Route",
+      "retrievedAt": "2026-12-10T15:57:49.930665+00:00",
+      "sha256": "42ebca6fc23ab3d6c3e19145ea7d21f28d8204f5fe82fc389d760b25f66d62f3",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.gushiwen.cn/shiwenv_c3871ddb3215.aspx",
+      "title": "王守仁《何陋轩记》",
+      "retrievedAt": "2026-12-10T16:18:14.953800+00:00",
+      "sha256": "3b20f44ab55914c51318822b8305cf1d70b6c47e5a6c6cfda0c42496a12bd8a9",
+      "revisionId": null
+    },
+    {
       "url": "https://www.gutenberg.de/en/microsite/gutenberg/zeit/zeitleiste_gutenberg",
       "title": "美因茨古腾堡博物馆 · Gutenberg and his time in data（作坊与资金）",
       "retrievedAt": "2026-11-01T09:32:09.675994+00:00",
@@ -11787,6 +12144,13 @@
       "revisionId": null
     },
     {
+      "url": "https://www.haishu.gov.cn/art/2023/6/6/art_1229100495_58981935.html",
+      "title": "宁波市海曙区人民政府 · 海曙建置小史",
+      "retrievedAt": "2026-12-12T03:26:43.323487+00:00",
+      "sha256": "05d3b5449592c3798cfc23fbb6a78ee5ea6f35d503e02b7175109f732baed55d",
+      "revisionId": null
+    },
+    {
       "url": "https://www.harvard.edu/about/history/timeline/",
       "title": "Harvard University · History timeline",
       "retrievedAt": "2026-10-25T17:16:26.575843+00:00",
@@ -11815,6 +12179,12 @@
       "retrievedAt": "2026-11-02T15:57:27.182343+00:00",
       "sha256": "2f1e1a74d5ad5bc27ece793ce37ddce6b9c6beebebccedcd6fa7dd5485b39556",
       "revisionId": null
+    },
+    {
+      "url": "https://www.heritage.nf.ca/articles/exploration/cabot-1497.php",
+      "title": "纽芬兰与拉布拉多历史资料 · John Cabot’s Voyage of 1497",
+      "error": "<urlopen error _ssl.c:993: The handshake operation timed out>",
+      "attemptedAt": "2026-12-12T03:30:42.059685+00:00"
     },
     {
       "url": "https://www.hgm.at/en/visit-our-museums/museum-of-military-history/exhibitions/franz-joseph-hall",
@@ -11861,6 +12231,13 @@
       "revisionId": null
     },
     {
+      "url": "https://www.ifao.egnet.net/anisl/51/5",
+      "title": "Hadrien Collet · 伊本·白图泰的马里旅行叙事",
+      "retrievedAt": "2026-12-09T16:57:06.301084+00:00",
+      "sha256": "d8e07c00c91bf6823e96a4830c446af213eb14397951310039cc799c56364a05",
+      "revisionId": null
+    },
+    {
       "url": "https://www.ign.es/web/resources/expo/madrid2019/VueltaMundo_web.pdf",
       "title": "西班牙国家地理研究所：环球航行图",
       "retrievedAt": "2026-11-06T03:24:28.022246+00:00",
@@ -11876,6 +12253,13 @@
       "revisionId": null
     },
     {
+      "url": "https://www.ihchina.cn/project_details/14626/",
+      "title": "中国非物质文化遗产网 · 下关沱茶制作技艺",
+      "retrievedAt": "2026-12-10T16:18:50.824423+00:00",
+      "sha256": "79ee554dcf68717d7d3083e8c444ec556e4d0eaa5473bf7700ab4871e0008be6",
+      "revisionId": null
+    },
+    {
       "url": "https://www.imf.org/external/about/timeline/index.htm",
       "title": "International Monetary Fund · The IMF in History",
       "error": "HTTP Error 403: Forbidden",
@@ -11886,6 +12270,13 @@
       "title": "香港政府新闻公报 · 1997年7月1日",
       "retrievedAt": "2026-10-25T17:33:16.663634+00:00",
       "sha256": "c2401b9e443f825da975c6ba9de5dfff40a0001cbf2e4ed2b0d03d349bddcb18",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/bactria/bactria-i-pre-islamic-period/",
+      "title": "《伊朗百科全书》· Bactria i. Pre-Islamic Period",
+      "retrievedAt": "2026-12-09T15:53:09.499421+00:00",
+      "sha256": "0d595f3130f348f3a445e47ced1745a401d5f0468bc7e3ce3236b54c258e476e",
       "revisionId": null
     },
     {
@@ -11927,6 +12318,13 @@
       "title": "英国帝国战争博物馆 · 敦刻尔克撤退资料",
       "error": "HTTP Error 403: Forbidden",
       "attemptedAt": "2026-11-20T05:48:53.196439+00:00"
+    },
+    {
+      "url": "https://www.jianpincn.com/skwx_jp/ImgDetail.aspx?ID=313023",
+      "title": "社会科学文献出版社 · 川藏南路的粮台",
+      "retrievedAt": "2026-12-10T16:22:40.019930+00:00",
+      "sha256": "60c2a9dcb6ec43994fee148c0a4d9d5a3b323ad62ec23cccbcf8bf8ee44931a0",
+      "revisionId": null
     },
     {
       "url": "https://www.jinshasitemuseum.com/node/174",
@@ -12152,10 +12550,22 @@
       "attemptedAt": "2026-11-14T03:21:50.631592+00:00"
     },
     {
+      "url": "https://www.metmuseum.org/art/collection/search/42710",
+      "title": "图片来源 · 公元528年北魏七十人合立造像碑。佛经在长安译场化作流畅汉语后，迅速经由造像结社、讲经法会渗入北方村社与家庭的日常生活。",
+      "error": "HTTP Error 429: Too Many Requests",
+      "attemptedAt": "2026-12-09T15:53:12.823615+00:00"
+    },
+    {
       "url": "https://www.metmuseum.org/art/collection/search/444408",
       "title": "图片来源 · 也门1291年星盘。观察者须把天体位置与刻度、计算配合使用；它能帮助理解“测量需要器具与知识”，不能把它误作解决海上经度问题的航海钟。",
       "error": "HTTP Error 429: Too Many Requests",
       "attemptedAt": "2026-11-14T03:21:50.671659+00:00"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/446207",
+      "title": "图片来源 · 13世纪末伊儿汗国（今伊朗）宫殿釉陶砖上的中国凤凰。跨洲统治将中原织锦、瓷器纹样与波斯釉陶工艺直接焊在了同一个审美圈里。",
+      "error": "HTTP Error 429: Too Many Requests",
+      "attemptedAt": "2026-12-09T15:53:15.626999+00:00"
     },
     {
       "url": "https://www.metmuseum.org/art/collection/search/447109",
@@ -12188,10 +12598,22 @@
       "attemptedAt": "2026-11-14T03:21:51.168346+00:00"
     },
     {
+      "url": "https://www.metmuseum.org/art/collection/search/72769",
+      "title": "图片来源 · 元代承南宋画稿《耕获图》局部。秋收新谷集中上市时往往谷贱伤农，折钱归还青苗本息的农户，不得不在粮价最低谷抛出更多粮食。",
+      "error": "HTTP Error 429: Too Many Requests",
+      "attemptedAt": "2026-12-09T15:53:16.841564+00:00"
+    },
+    {
       "url": "https://www.metmuseum.org/art/collection/search/728348",
       "title": "图片来源 · 费利斯·比托拍摄的恭亲王奕訢，1860年。照片保留相册装裱；馆藏英文题名中的“Emperor of China”有误，奕訢并非皇帝。人物照片与当时外交安排应分开核对。",
       "error": "HTTP Error 429: Too Many Requests",
       "attemptedAt": "2026-11-14T03:21:51.252059+00:00"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/75816",
+      "title": "图片来源 · 北宋铜钱实物（徽宗朝崇宁通宝，晚于熙宁变法数十年）。北宋商品货币高度活跃，青苗法与免役法将国家财政进一步推向货币化周转。",
+      "error": "HTTP Error 429: Too Many Requests",
+      "attemptedAt": "2026-12-09T15:53:18.657750+00:00"
     },
     {
       "url": "https://www.metmuseum.org/art/collection/search/853977",
@@ -12207,9 +12629,9 @@
     },
     {
       "url": "https://www.metmuseum.org/essays/geometric-art-in-ancient-greece",
-      "title": "The Metropolitan Museum of Art · Geometric Art in Ancient Greece",
+      "title": "大都会艺术博物馆 · Geometric Art in Ancient Greece（史诗、英雄记忆与几何时代）",
       "error": "HTTP Error 429: Too Many Requests",
-      "attemptedAt": "2026-10-25T17:15:36.988024+00:00"
+      "attemptedAt": "2026-12-12T03:30:52.176344+00:00"
     },
     {
       "url": "https://www.metmuseum.org/essays/hagia-sophia-532-37",
@@ -12254,6 +12676,12 @@
       "attemptedAt": "2026-11-13T16:19:53.006013+00:00"
     },
     {
+      "url": "https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815",
+      "title": "大都会艺术博物馆 · The Manila Galleon Trade (1565–1815)",
+      "error": "HTTP Error 429: Too Many Requests",
+      "attemptedAt": "2026-12-10T15:57:51.739447+00:00"
+    },
+    {
       "url": "https://www.metmuseum.org/essays/the-origins-of-writing",
       "title": "大都会艺术博物馆 · The Origins of Writing（记账、表意符号与语音化）",
       "error": "HTTP Error 429: Too Many Requests",
@@ -12264,6 +12692,12 @@
       "title": "大都会艺术博物馆 · 塞琉古帝国",
       "error": "HTTP Error 429: Too Many Requests",
       "attemptedAt": "2026-10-23T06:54:18.445130+00:00"
+    },
+    {
+      "url": "https://www.metmuseum.org/essays/trade-between-the-romans-and-the-empires-of-asia",
+      "title": "大都会艺术博物馆 · 罗马与亚洲诸国的贸易",
+      "error": "HTTP Error 429: Too Many Requests",
+      "attemptedAt": "2026-12-09T15:54:33.256768+00:00"
     },
     {
       "url": "https://www.metmuseum.org/essays/uruk-the-first-city",
@@ -12450,7 +12884,7 @@
       "url": "https://www.naa.gov.au/explore-collection/first-australians/other-resources-about-first-australians/1967-referendum",
       "title": "澳大利亚国家档案馆 · The 1967 Referendum",
       "error": "The read operation timed out",
-      "attemptedAt": "2026-11-20T03:34:37.703690+00:00"
+      "attemptedAt": "2026-12-12T03:31:10.897732+00:00"
     },
     {
       "url": "https://www.nam.ac.uk/explore/battle-waterloo",
@@ -12859,6 +13293,13 @@
       "revisionId": null
     },
     {
+      "url": "https://www.nps.gov/thingstodo/discover-the-nathan-and-mary-johnson-properties.htm",
+      "title": "美国国家公园管理局 · 约翰逊夫妇故居",
+      "retrievedAt": "2026-12-10T16:18:17.465720+00:00",
+      "sha256": "2ce36b3caa6b1ce437e38a7954ada6d7c2483a10a51fc682a8ed17f814865a8b",
+      "revisionId": null
+    },
+    {
       "url": "https://www.nps.gov/wrbr/learn/historyculture/thefirstflight.htm",
       "title": "美国国家公园管理局 · 1903 The First Flight",
       "retrievedAt": "2026-10-22T08:38:33.155521+00:00",
@@ -12943,6 +13384,20 @@
       "revisionId": null
     },
     {
+      "url": "https://www.pbs.org/latino-americans/es/timeline/index.html",
+      "title": "美国公共广播电视公司 · Latino Americans, Cronología",
+      "retrievedAt": "2026-12-12T03:34:17.008628+00:00",
+      "sha256": "e0d4b7624d525ebc89137e58346000db45ea6684fdbf343890690491000ce003",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.peds.gov.cn/zx_nr.asp?id=6826",
+      "title": "《方志里的普洱》· 普洱名字的来历",
+      "retrievedAt": "2026-12-10T16:22:43.455946+00:00",
+      "sha256": "37ee341662fb84531c3e5280052ba88a1a53412af916a8d3f69e13bbbc304b68",
+      "revisionId": null
+    },
+    {
       "url": "https://www.persee.fr/doc/cea_0008-0055_1982_num_22_87_3380",
       "title": "John K. Thornton · 刚果王国约1390—1678年的社会结构",
       "retrievedAt": "2026-10-23T06:54:41.816286+00:00",
@@ -12983,6 +13438,13 @@
       "title": "盘龙城 · 考古与机构资料",
       "retrievedAt": "2026-11-02T17:52:28.441911+00:00",
       "sha256": "0758df49d4345f0d6feccd43aa4abe0a3af1a8e9d40a8c6db159cd2abbeb8931",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.prdculture.org.cn/prdculture/wzwhyc/201506/2c4e5cd20bb34a97bd912c95f17e5897.shtml",
+      "title": "珠江文化 · 虎门销烟池旧址",
+      "retrievedAt": "2026-12-10T16:18:15.449424+00:00",
+      "sha256": "4e11f814aa32aa50d50f549e142e0118184fcfc26bb3f8a551abedc3305abef9",
       "revisionId": null
     },
     {
@@ -13191,6 +13653,20 @@
       "revisionId": null
     },
     {
+      "url": "https://www.shanghaimuseum.net/mu/asset2/20160713160842024/no3_01_04.html",
+      "title": "上海博物馆 · 元王蒙青卞隐居图轴",
+      "retrievedAt": "2026-12-12T03:51:21.277845+00:00",
+      "sha256": "ad13e440e53f87d6c149ff012976e36af79763373ef866f86d90be3b7f0c3b9c",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00000815",
+      "title": "上海博物馆 · 元倪瓒六君子图轴",
+      "retrievedAt": "2026-12-12T03:51:21.758347+00:00",
+      "sha256": "57396342fe741512c266e76c1be0a53c34a405d6065bb1e78498e6eb0e935fb0",
+      "revisionId": null
+    },
+    {
       "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/P00002782",
       "title": "上海博物馆 · 瑞鹤图卷赵佶",
       "retrievedAt": "2026-11-02T17:52:43.019565+00:00",
@@ -13307,6 +13783,19 @@
       "retrievedAt": "2026-11-19T17:30:52.260666+00:00",
       "sha256": "914c1c77aa012a7186c4fd0ffd7ff7573382a217dca46b3496cfdf984bccf1db",
       "revisionId": null
+    },
+    {
+      "url": "https://www.tianmen.gov.cn/csly/cwh/201611/t20161130_1932216.shtml",
+      "title": "《茶马古道·普洱茶》· 普洱茶区与明清外销道路",
+      "retrievedAt": "2026-12-10T16:18:16.076770+00:00",
+      "sha256": "b01d475f05e1921d0d8dc153ad9b990e11a6d8e8c434aa2494ff5da70c28268e",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.tibetology.ac.cn/2022-10/24/content_42146908.htm",
+      "title": "中国藏学研究中心《清朝官员自川入藏，走的什么路线？》",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.tibetology.ac.cn'. (_ssl.c:1010)>",
+      "attemptedAt": "2026-12-10T16:18:53.850120+00:00"
     },
     {
       "url": "https://www.tnm.jp/common/fckeditor/editor/filemanager/connectors/php/transfer.php?file=%2FPublications%2Fuid000276_E4BBA4E5928C33E5B9B4E5BAA6E38080E69DB1E4BAACE59BBDE7AB8BE58D9AE789A9E9A4A8E69687E58C96E8B2A1E4BFAEE79086E5A0B1E5918AE69BB8E3808032332E706466",
@@ -13480,6 +13969,12 @@
       "revisionId": null
     },
     {
+      "url": "https://www.unrwa.org/where-we-work/jordan/baqaa-camp",
+      "title": "联合国近东巴勒斯坦难民救济和工程处 · Baqa’a Camp",
+      "error": "HTTP Error 403: Forbidden",
+      "attemptedAt": "2026-12-12T03:27:22.036120+00:00"
+    },
+    {
       "url": "https://www.usbr.gov/lc/hooverdam/history/articles/chrono.html",
       "title": "U.S. Bureau of Reclamation · Hoover Dam chronology",
       "retrievedAt": "2026-10-25T17:24:35.650537+00:00",
@@ -13568,6 +14063,13 @@
       "revisionId": null
     },
     {
+      "url": "https://www.wti.ac.cn/wti/zhls/7351.jhtml",
+      "title": "中国航海博物馆 · 郑和航行与海上丝绸之路",
+      "retrievedAt": "2026-12-10T07:11:47.801794+00:00",
+      "sha256": "988a56e9e72b3352bb9b30c1b313a2e299f1805cd4e6b21f525580602fb304d7",
+      "revisionId": null
+    },
+    {
       "url": "https://www.wto.org/english/docs_e/legal_e/legalexplgatt1947_e.htm",
       "title": "World Trade Organization · GATT 1947 and GATT 1994",
       "retrievedAt": "2026-10-25T17:24:37.054429+00:00",
@@ -13625,11 +14127,24 @@
       "revisionId": null
     },
     {
+      "url": "https://www.yadsfz.org.cn/news/dsfz_0701/2021122/2917.html",
+      "title": "雅安党史方志网《荥经茶马古道》",
+      "retrievedAt": "2026-12-10T15:57:50.229528+00:00",
+      "sha256": "8340627137ed6a320281e5586eacf3e33ff416a659ff1b9750a06663c49698b5",
+      "revisionId": null
+    },
+    {
       "url": "https://www.yjhl.gov.cn/zwgk_142802/zjxx_142915/202107/t20210731_2973574.html",
       "title": "朱开沟 · 考古与机构资料",
       "retrievedAt": "2026-11-02T17:52:28.864393+00:00",
       "sha256": "5ae177c1744622ca28f8fa898962c07a89cc0e5cfd6282be1b1f4fdc5cbdb8b0",
       "revisionId": null
+    },
+    {
+      "url": "https://www.ynxc.gov.cn/html/2025/focus_0703/3025964.html",
+      "title": "《云南日报》· 沙溪寺登村的古集市",
+      "error": "HTTP Error 403: Forbidden",
+      "attemptedAt": "2026-12-10T16:22:42.326911+00:00"
     },
     {
       "url": "https://www.zhangye.gov.cn/lyj/dzdt/shyzl/202404/t20240410_1215842_ghb.html",
@@ -13711,6 +14226,20 @@
       "revisionId": null
     },
     {
+      "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=18267",
+      "title": "图片来源 · 1977年根除天花行动中的逐户查访现场。相比守在医院等病人上门，带着病例照片挨家敲门搜寻并立即“环形接种”，才是最终扼死病毒的关键战术。",
+      "retrievedAt": "2026-12-09T15:53:21.918680+00:00",
+      "sha256": "701c5e46218b04793c6bb506f30cc6ec8455405ba531c7d69350273aeb1d3d34",
+      "revisionId": null
+    },
+    {
+      "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=7079",
+      "title": "图片来源 · 1980年5月，三位曾先后领衔天花根除计划的美国疾控中心专家举起宣告胜利的报纸。从最后一例自然感染到全球正式签字，人类又耐心搜寻核查了整整两年。",
+      "retrievedAt": "2026-12-09T15:53:23.372432+00:00",
+      "sha256": "340e67213dbab3ada606dad3bc864d1719da97b305b09b9bbabd33476f97785b",
+      "revisionId": null
+    },
+    {
       "url": "https://wwws.loc.gov/exhibits/bibles/the-gutenberg-bible.html",
       "title": "美国国会图书馆 · The Gutenberg Bible（工艺与约1455年印本）",
       "retrievedAt": "2026-11-18T17:37:43.710092+00:00",
@@ -13744,6 +14273,13 @@
       "title": "西安市纪委 · 林则徐荷戈西戍",
       "retrievedAt": "2026-11-04T16:12:47.754844+00:00",
       "sha256": "3ec0b3cd3d8d7482ec4b42b47085b42e62305bbe033905a5164df0aa93125373",
+      "revisionId": null
+    },
+    {
+      "url": "https://xiaobao.nju.edu.cn/dc/1d/c18185a318493/page.htm",
+      "title": "南京大学 · 世界航海史上的壮举：郑和下西洋",
+      "retrievedAt": "2026-12-10T07:11:47.580435+00:00",
+      "sha256": "70387af6470929298e1b4623413f802df0d037294e19a20667139453fda67429",
       "revisionId": null
     },
     {
@@ -13799,8 +14335,8 @@
     {
       "url": "https://zh.wikisource.org/wiki/三國史記",
       "title": "《三國史記》· 高句丽本纪",
-      "error": "<urlopen error [Errno 1] Operation not permitted>",
-      "attemptedAt": "2026-11-01T16:49:36.810644+00:00"
+      "error": "Reference response exceeded the request timeout",
+      "attemptedAt": "2026-12-12T03:31:31.754915+00:00"
     },
     {
       "url": "https://zh.wikisource.org/wiki/三國志",
@@ -14046,8 +14582,9 @@
     {
       "url": "https://zh.wikisource.org/wiki/中說",
       "title": "《中說》",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:36.159503+00:00"
+      "retrievedAt": "2026-12-12T03:31:43.187268+00:00",
+      "sha256": "3684fab139b7e580b46bb1cea30f4d5b5fb90ecc4dafcfe8fd29fa21657659f6",
+      "revisionId": 1488989
     },
     {
       "url": "https://zh.wikisource.org/wiki/九成宮醴泉銘",
@@ -14079,6 +14616,13 @@
       "lastCacheCheckAt": "2026-10-08T18:12:49.649839+00:00",
       "sha256": "4b32f699f2208af16b6514b8030bc30c785b7ad5b381aed901643e8a924bfefe",
       "revisionId": 1340427
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/使琉球錄_(1534年)",
+      "title": "陈侃《使琉球录》",
+      "retrievedAt": "2026-12-12T03:43:59.357279+00:00",
+      "sha256": "ecbac6f2073251702b148c5dbe7d5db9dd343653d6ed710eda06141457548562",
+      "revisionId": 2607764
     },
     {
       "url": "https://zh.wikisource.org/wiki/備急千金要方/序",
@@ -14196,11 +14740,25 @@
       "revisionId": 1814439
     },
     {
+      "url": "https://zh.wikisource.org/wiki/元史/卷052",
+      "title": "《元史》卷五十二《历志一·授时历议》",
+      "retrievedAt": "2026-12-09T15:53:24.730989+00:00",
+      "sha256": "50be47bb62cf53e2c5a3d7bf71d2e1bbf3c05aa97d52048fbd2277d7e6b4da3b",
+      "revisionId": 2155596
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/元史/卷064",
       "title": "《元史》卷64",
       "retrievedAt": "2026-10-06T15:43:35.076427+00:00",
       "lastCacheCheckAt": "2026-10-06T16:20:32.867966+00:00",
       "sha256": "fa584d7ef7470f25ed10152c2953d9c11137b26076e1377d888d7813c66c4760",
+      "revisionId": 1959787
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/元史/卷064#通惠河",
+      "title": "《元史》卷六十四《河渠一·通惠河》",
+      "retrievedAt": "2026-12-09T16:57:04.754287+00:00",
+      "sha256": "4ec7cca21db8af01437b760d7f2ce684f95bfc5cffb28077388b810884a4f169",
       "revisionId": 1959787
     },
     {
@@ -14259,16 +14817,18 @@
       "revisionId": 2638642
     },
     {
-      "url": "https://zh.wikisource.org/wiki/元氏長慶集/卷24",
+      "url": "https://zh.wikisource.org/wiki/元氏長慶集_(四庫全書本)/卷24",
       "title": "《元氏長慶集》卷24",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:29.063256+00:00"
+      "retrievedAt": "2026-12-12T03:35:26.405094+00:00",
+      "sha256": "3fa8669707ec7421707429400481702e7330708c0b81821d6fa32cba591a6043",
+      "revisionId": 763454
     },
     {
       "url": "https://zh.wikisource.org/wiki/全唐詩/卷114",
       "title": "《全唐詩》卷114",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:36.939151+00:00"
+      "retrievedAt": "2026-12-12T03:31:57.270038+00:00",
+      "sha256": "4849f2a57dbdccf6401e90a2fba6dd567521954f9da90f5644727d22392ee38e",
+      "revisionId": 1614297
     },
     {
       "url": "https://zh.wikisource.org/wiki/全唐詩/卷115",
@@ -14280,32 +14840,36 @@
     {
       "url": "https://zh.wikisource.org/wiki/全唐詩/卷117",
       "title": "《全唐詩》卷117",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:36.899440+00:00"
+      "error": "<urlopen error _ssl.c:993: The handshake operation timed out>",
+      "attemptedAt": "2026-12-12T03:32:17.090438+00:00"
     },
     {
       "url": "https://zh.wikisource.org/wiki/全唐詩/卷129",
       "title": "《全唐詩》卷129",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:37.456448+00:00"
+      "retrievedAt": "2026-12-12T03:32:35.093308+00:00",
+      "sha256": "706ad9ee81ddc813e590cf28d01c64eac526b59fe3137520f9410160a911161e",
+      "revisionId": 1614452
     },
     {
       "url": "https://zh.wikisource.org/wiki/全唐詩/卷133",
       "title": "《全唐詩》卷133",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:37.624989+00:00"
+      "retrievedAt": "2026-12-12T03:32:50.051380+00:00",
+      "sha256": "385b0e1dd2841a80c65a3d3af9036474916fecc66d05693188a5bb217a350bce",
+      "revisionId": 1614456
     },
     {
       "url": "https://zh.wikisource.org/wiki/全唐詩/卷144",
       "title": "《全唐詩》卷144",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:37.296352+00:00"
+      "retrievedAt": "2026-12-12T03:32:53.924188+00:00",
+      "sha256": "31aceb934d43b0c2adce0f9f24a30bd97b9fe09381715a8142a3aaab75601aa0",
+      "revisionId": 1614470
     },
     {
       "url": "https://zh.wikisource.org/wiki/全唐詩/卷268",
       "title": "《全唐詩》卷268",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:38.583554+00:00"
+      "retrievedAt": "2026-12-12T03:32:57.210154+00:00",
+      "sha256": "2bf3f6643e947fa5463d053adfaa8e1834c3c24b8b6e63319fe9a350b15ed2d8",
+      "revisionId": 1614545
     },
     {
       "url": "https://zh.wikisource.org/wiki/全唐詩/卷292",
@@ -14382,8 +14946,9 @@
     {
       "url": "https://zh.wikisource.org/wiki/南唐二主詞",
       "title": "《南唐二主詞》",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:35.396937+00:00"
+      "retrievedAt": "2026-12-12T03:33:26.706112+00:00",
+      "sha256": "3e5dce9c4ce5a16fed433d35977b46eb8f89cbcb9fb295dc58be2f982644ca5c",
+      "revisionId": 2491985
     },
     {
       "url": "https://zh.wikisource.org/wiki/南村輟耕錄",
@@ -14391,6 +14956,13 @@
       "retrievedAt": "2026-11-02T17:52:30.121751+00:00",
       "sha256": "b91d70c68d6bacf065daeb3eb8fe1a923565d18f0eb84a3dc3edde77e8a61d8d",
       "revisionId": 2316173
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/南海諸島新舊名稱對照表",
+      "title": "内政部 · 《南海诸岛新旧名称对照表》",
+      "retrievedAt": "2026-12-12T03:43:59.209539+00:00",
+      "sha256": "cbd01eb1b9275d380a81367b39e0dc68cf607ecaaf0eeb043b66176c7bbd052a",
+      "revisionId": 2553028
     },
     {
       "url": "https://zh.wikisource.org/wiki/南齊書",
@@ -15058,10 +15630,18 @@
       "revisionId": 3656893
     },
     {
-      "url": "https://zh.wikisource.org/wiki/唐六典/卷1",
+      "url": "https://zh.wikisource.org/wiki/唐六典/卷01",
       "title": "《唐六典》卷1",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:14.660889+00:00"
+      "retrievedAt": "2026-12-12T03:34:16.387189+00:00",
+      "sha256": "60c84381742aa7801dbb2be3d5d33c12b61e8c3454f9fa6b078c5f41e2c7af96",
+      "revisionId": 1146813
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/唐六典/卷05",
+      "title": "《唐六典》卷5",
+      "retrievedAt": "2026-12-12T03:34:20.202045+00:00",
+      "sha256": "6a84c7597b808af5060accd99caf09a1d5652e6189f87db27bbdece86b5857a8",
+      "revisionId": 2604210
     },
     {
       "url": "https://zh.wikisource.org/wiki/唐六典/卷20",
@@ -15069,12 +15649,6 @@
       "retrievedAt": "2026-11-02T17:53:18.237270+00:00",
       "sha256": "bec8f07e8187d928bcbafdaa7a12091aa0343bcc4cb09b6eab6629caaf035deb",
       "revisionId": 7904625
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/唐六典/卷5",
-      "title": "《唐六典》卷5",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-18T17:37:48.258413+00:00"
     },
     {
       "url": "https://zh.wikisource.org/wiki/唐大和上東征傳",
@@ -15085,16 +15659,32 @@
       "revisionId": 1542163
     },
     {
-      "url": "https://zh.wikisource.org/wiki/唐律疏議/卷1",
+      "url": "https://zh.wikisource.org/wiki/唐律疏議/卷第一",
       "title": "《唐律疏議》卷1",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:09.807562+00:00"
+      "retrievedAt": "2026-12-12T03:35:26.693854+00:00",
+      "sha256": "bf0d76de0159469702a63af0295e63bbc8bb2a92e7311b4b2f27b555f858b69d",
+      "revisionId": 1463340
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/唐律疏議/卷第十",
+      "title": "《唐律疏議》卷10",
+      "retrievedAt": "2026-12-12T03:51:22.127056+00:00",
+      "sha256": "5f84018c7c61ab34a1692195d09f33c1f5d95a3659295de5d013049db8ce29bd",
+      "revisionId": 1469049
     },
     {
       "url": "https://zh.wikisource.org/wiki/唐才子傳/卷10",
       "title": "《唐才子傳》卷10",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:39.690977+00:00"
+      "retrievedAt": "2026-12-12T03:32:59.886431+00:00",
+      "sha256": "f565b2482694374bc19a6751102158ae273471273d1171a9ee3e432f93252fb7",
+      "revisionId": 2674025
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/唐明皇秋夜梧桐雨",
+      "title": "《梧桐雨》",
+      "retrievedAt": "2026-12-12T03:35:26.041231+00:00",
+      "sha256": "83db8a8695eb2bbdccb0183128761428eedc684e415c382d7e44b7834cb71d16",
+      "revisionId": 2116728
     },
     {
       "url": "https://zh.wikisource.org/wiki/唐會要",
@@ -15110,22 +15700,25 @@
       "attemptedAt": "2026-11-02T17:52:59.482822+00:00"
     },
     {
-      "url": "https://zh.wikisource.org/wiki/圖畫見聞志/卷2",
+      "url": "https://zh.wikisource.org/wiki/圖畫見聞誌/卷二",
       "title": "《圖畫見聞志》卷2",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:35.769658+00:00"
+      "retrievedAt": "2026-12-12T03:34:19.657901+00:00",
+      "sha256": "31e87fcb97a72108d3cdeec13ef5e6d5a6d7ecf583a94195df01df2bda42d51d",
+      "revisionId": 850119
     },
     {
-      "url": "https://zh.wikisource.org/wiki/圖繪寶鑑/卷4",
+      "url": "https://zh.wikisource.org/wiki/圖繪寳鑑_(四庫全書本)/卷4",
       "title": "《圖繪寶鑑》卷4",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:52:51.085982+00:00"
+      "retrievedAt": "2026-12-12T03:34:23.426512+00:00",
+      "sha256": "889b1b3456e5b377988e103030cffc8bc72e9f501a19089557b2cba3be7db171",
+      "revisionId": 773170
     },
     {
-      "url": "https://zh.wikisource.org/wiki/圖繪寶鑑/卷5",
+      "url": "https://zh.wikisource.org/wiki/圖繪寳鑑_(四庫全書本)/卷5",
       "title": "《圖繪寶鑑》卷5",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:52:58.368175+00:00"
+      "retrievedAt": "2026-12-12T03:34:22.919759+00:00",
+      "sha256": "078c0a2217e3f6bb81ab38944e991810d739a6fbf62f834bae8a908cb5801cc7",
+      "revisionId": 773173
     },
     {
       "url": "https://zh.wikisource.org/wiki/墨子/公輸",
@@ -15309,34 +15902,39 @@
       "revisionId": 2390961
     },
     {
-      "url": "https://zh.wikisource.org/wiki/太平廣記/卷419",
-      "title": "《太平廣記》卷419",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:31.715164+00:00"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/太平廣記/卷475",
-      "title": "《太平廣記》卷475",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:30.903388+00:00"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/太平廣記/卷484",
-      "title": "《太平廣記》卷484",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:31.002730+00:00"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/太平廣記/卷488",
-      "title": "《太平廣記》卷488",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:29.985654+00:00"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/太平廣記/卷82",
+      "url": "https://zh.wikisource.org/wiki/太平廣記/卷第082",
       "title": "《太平廣記》卷82",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:32.337246+00:00"
+      "retrievedAt": "2026-12-12T03:34:26.067990+00:00",
+      "sha256": "910495053318eb228b70833ed6ed1c13e525b1232ee9d73499512d9111120010",
+      "revisionId": 1518064
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/太平廣記/卷第419",
+      "title": "《太平廣記》卷419",
+      "retrievedAt": "2026-12-12T03:34:25.816392+00:00",
+      "sha256": "84eff1f89874221e4414e60d92ee0890e950aac2287f138ffc9f7e4808f58b09",
+      "revisionId": 812419
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/太平廣記/卷第475",
+      "title": "《太平廣記》卷475",
+      "retrievedAt": "2026-12-12T03:34:28.460621+00:00",
+      "sha256": "069f3ffebca64462cb2b6c2dea57b6c01f948dc11dab6c204fbf6d589c383a7e",
+      "revisionId": 2269437
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/太平廣記/卷第484",
+      "title": "《太平廣記》卷484",
+      "retrievedAt": "2026-12-12T03:34:28.502537+00:00",
+      "sha256": "e9c8180e2434b95163036caa4023ed1b9cc42a53aeb7818f9393ac1fda5486a7",
+      "revisionId": 1510116
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/太平廣記/卷第488",
+      "title": "《太平廣記》卷488",
+      "retrievedAt": "2026-12-12T03:34:31.039214+00:00",
+      "sha256": "e78c6de7bb5224888cf9565a901b416728f92166a1b7278f90b5cc3eac4af522",
+      "revisionId": 1510122
     },
     {
       "url": "https://zh.wikisource.org/wiki/太平御覽",
@@ -15767,8 +16365,9 @@
     {
       "url": "https://zh.wikisource.org/wiki/宋高僧傳/卷15",
       "title": "《宋高僧傳》卷15",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:38.750690+00:00"
+      "retrievedAt": "2026-12-12T03:33:30.219526+00:00",
+      "sha256": "667ab0833b5a066b3504856720a10697ba2f5f3880152c5b7c4405d2ce97a2a6",
+      "revisionId": 12943868
     },
     {
       "url": "https://zh.wikisource.org/wiki/宣和奉使高麗圖經",
@@ -15798,16 +16397,18 @@
       "revisionId": 1610997
     },
     {
-      "url": "https://zh.wikisource.org/wiki/宣和畫譜/卷11",
-      "title": "《宣和畫譜》卷11",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:35.029974+00:00"
+      "url": "https://zh.wikisource.org/wiki/宣和畫譜/卷六",
+      "title": "《宣和畫譜》卷6",
+      "retrievedAt": "2026-12-12T03:34:31.486270+00:00",
+      "sha256": "8a4efb301f301d5161f16144b08e0c6b1e2a8dc55e715ce6b0218fe152c75bbe",
+      "revisionId": 1448622
     },
     {
-      "url": "https://zh.wikisource.org/wiki/宣和畫譜/卷6",
-      "title": "《宣和畫譜》卷6",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:34.580815+00:00"
+      "url": "https://zh.wikisource.org/wiki/宣和畫譜/卷十一",
+      "title": "《宣和畫譜》卷11",
+      "retrievedAt": "2026-12-12T03:37:24.693948+00:00",
+      "sha256": "6f54cea12711d92e6cc9f05f9105427f69d4ba51a58ac78f90be29b4efc046fe",
+      "revisionId": 1448626
     },
     {
       "url": "https://zh.wikisource.org/wiki/容齋隨筆",
@@ -16113,6 +16714,34 @@
       "revisionId": 1489336
     },
     {
+      "url": "https://zh.wikisource.org/wiki/徐霞客遊記/楚遊日記",
+      "title": "《徐霞客游记》· 楚遊日記 · 衡山西路，龙潭、大龙寺与马迹桥一段",
+      "retrievedAt": "2026-12-10T07:11:48.509708+00:00",
+      "sha256": "ae3057132b70f2d9c9df603adce716ba039e9eafbea8debe7d0f4067c50a83d9",
+      "revisionId": 5304425
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/徐霞客遊記/浙遊日記",
+      "title": "《徐霞客游记》· 浙遊日記 · 丙子九月十九至二十一日",
+      "retrievedAt": "2026-12-10T07:11:49.224158+00:00",
+      "sha256": "67ec6fb1d56ada960a691657f439453e8684214836ec63088de1b1393617dace",
+      "revisionId": 490648
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/徐霞客遊記/滇遊日記十二",
+      "title": "《徐霞客游记》· 滇遊日記十二 · 二十二日，灵山一会坊至悉檀寺一段",
+      "retrievedAt": "2026-12-10T07:11:48.846683+00:00",
+      "sha256": "1eb3b1fb62c6f0eb30cb9da87bc011ec3eeb40aa326cfeff2d00d39bf2a72df7",
+      "revisionId": 877345
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/徐霞客遊記/粵西遊日記一",
+      "title": "《徐霞客游记》· 粵西遊日記一 · 十一日，东江门至龙隐一段",
+      "retrievedAt": "2026-12-10T07:11:51.596646+00:00",
+      "sha256": "05a1a69378377ed00c820c58f2bbd728cb659adf930885fe809e7a76f5c46ce7",
+      "revisionId": 2157624
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/徐霞客遊記/遊五台山日記",
       "title": "《徐霞客游记》· 遊五台山日記 · 八月初六、初七日",
       "retrievedAt": "2026-11-02T15:58:12.109884+00:00",
@@ -16167,6 +16796,13 @@
       "retrievedAt": "2026-11-02T15:58:18.485455+00:00",
       "sha256": "74e36b75b4762ee2c7c8f981e10b524e3893e9c6dd4893588efc1440b2346541",
       "revisionId": 877070
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/徐霞客遊記/黔遊日記一",
+      "title": "《徐霞客游记》· 黔遊日記一 · 二十三日，白水铺、白虹桥与望水亭一段",
+      "retrievedAt": "2026-12-10T07:11:49.743802+00:00",
+      "sha256": "6627f673e8a3e9eee510d9ebb6c4615949f7a3d0a4ac56f1e6b98bad1a5f7a56",
+      "revisionId": 2539915
     },
     {
       "url": "https://zh.wikisource.org/wiki/抱朴子",
@@ -16261,10 +16897,11 @@
       "sha256": "76fc7e2f3f1b4d2135ff9aaa5ee736878b425ebbbe527f8c16da68efe6e3bf61"
     },
     {
-      "url": "https://zh.wikisource.org/wiki/新儀象法要",
+      "url": "https://zh.wikisource.org/wiki/新儀象法要_(四庫全書本)/全覽",
       "title": "《新儀象法要》",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:52:42.742228+00:00"
+      "retrievedAt": "2026-12-12T03:35:27.071583+00:00",
+      "sha256": "e74f3d0792196bd16f1e57d0942ade85d4b460ff685905749f70f78d138d6045",
+      "revisionId": 624788
     },
     {
       "url": "https://zh.wikisource.org/wiki/新唐書",
@@ -16281,6 +16918,13 @@
       "lastCacheCheckAt": "2026-11-18T17:37:49.919918+00:00",
       "sha256": "a7c9985cf31eab7732c82f34965de851c65a61abb972c0b2a4e376d8c147eed2",
       "revisionId": 2017601
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/新唐書/卷054",
+      "title": "《新唐書》卷54",
+      "retrievedAt": "2026-12-12T03:34:33.562677+00:00",
+      "sha256": "b93eb3f9706b2d7fe72330cbf867fbf6693f0ba341d6ed781d5e70a44123fc03",
+      "revisionId": 2017604
     },
     {
       "url": "https://zh.wikisource.org/wiki/新唐書/卷119",
@@ -16326,12 +16970,6 @@
       "revisionId": 2612253
     },
     {
-      "url": "https://zh.wikisource.org/wiki/新唐書/卷54",
-      "title": "《新唐書》卷54",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:17.409312+00:00"
-    },
-    {
       "url": "https://zh.wikisource.org/wiki/新唐書/卷83",
       "title": "《新唐書》卷83",
       "retrievedAt": "2026-11-02T17:53:40.827730+00:00",
@@ -16347,14 +16985,16 @@
     {
       "url": "https://zh.wikisource.org/wiki/日本後紀",
       "title": "《日本後紀》· 迁都平安京相关纪事",
-      "error": "<urlopen error [Errno 1] Operation not permitted>",
-      "attemptedAt": "2026-11-01T16:49:36.840774+00:00"
+      "retrievedAt": "2026-12-12T03:33:02.826835+00:00",
+      "sha256": "a3ff7ed9da37a8f07fb306722265e803c5f91ab99afff4f99799ef5623807dcb",
+      "revisionId": 7911288
     },
     {
-      "url": "https://zh.wikisource.org/wiki/昌黎先生集/卷12",
+      "url": "https://zh.wikisource.org/wiki/昌黎先生集/卷十二",
       "title": "《昌黎先生集》卷12",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:28.205495+00:00"
+      "retrievedAt": "2026-12-12T03:34:34.008736+00:00",
+      "sha256": "958d86f5d81c360506eae28610bc5eb9b41b12fd27e159500f7187196e454506",
+      "revisionId": 1614601
     },
     {
       "url": "https://zh.wikisource.org/wiki/明史",
@@ -16567,6 +17207,13 @@
       "lastCacheCheckAt": "2026-10-06T16:20:39.198890+00:00",
       "sha256": "3c61580bbef431cf0aee9d90d22a603a14ab4246b5f05ec7dad4f6611f8cf2cd",
       "revisionId": 2626206
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/明史/卷85",
+      "title": "《明史》卷八十五《河渠三·运河上》",
+      "retrievedAt": "2026-12-09T15:53:25.582668+00:00",
+      "sha256": "a7ce12ce8dd6219d76431d5cfda2d738089b8d3f15dd551f207361c8b41ffcf9",
+      "revisionId": 2603503
     },
     {
       "url": "https://zh.wikisource.org/wiki/明夷待訪錄",
@@ -16846,10 +17493,11 @@
       "revisionId": 1743970
     },
     {
-      "url": "https://zh.wikisource.org/wiki/書斷/卷1",
+      "url": "https://zh.wikisource.org/wiki/書斷/卷上",
       "title": "《書斷》卷1",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:27.127164+00:00"
+      "retrievedAt": "2026-12-12T03:34:37.065222+00:00",
+      "sha256": "3840ada574be93ff09b6803e82718bc2455ce1a7b8df7e09d0765ab353c65480",
+      "revisionId": 1495999
     },
     {
       "url": "https://zh.wikisource.org/wiki/書譜",
@@ -16866,10 +17514,11 @@
       "revisionId": 361942
     },
     {
-      "url": "https://zh.wikisource.org/wiki/李賀歌詩編/卷1",
+      "url": "https://zh.wikisource.org/wiki/李賀歌詩編/卷第一",
       "title": "《李賀歌詩編》卷1",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:31.882132+00:00"
+      "retrievedAt": "2026-12-12T03:34:36.883659+00:00",
+      "sha256": "484ee9f2bb77d8f29784d3989ac63f664e9363a8e3965678e7c17ac38aa7b94c",
+      "revisionId": 2063286
     },
     {
       "url": "https://zh.wikisource.org/wiki/杜工部集/卷17",
@@ -16891,10 +17540,11 @@
       "revisionId": 2503718
     },
     {
-      "url": "https://zh.wikisource.org/wiki/東京夢華錄/卷1",
+      "url": "https://zh.wikisource.org/wiki/東京夢華錄/卷一",
       "title": "《東京夢華錄》卷1",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:52:43.905277+00:00"
+      "retrievedAt": "2026-12-12T03:34:39.548959+00:00",
+      "sha256": "b1d848a8d542a9fd0ffb59fbea925a44555dcc97fea4e1642fcf79d6102c37e1",
+      "revisionId": 854041
     },
     {
       "url": "https://zh.wikisource.org/wiki/松漠紀聞",
@@ -16904,22 +17554,25 @@
       "revisionId": 5783468
     },
     {
-      "url": "https://zh.wikisource.org/wiki/松陵集",
+      "url": "https://zh.wikisource.org/wiki/松陵集_(四庫全書本)/全覽",
       "title": "《松陵集》",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:32.991973+00:00"
+      "retrievedAt": "2026-12-12T03:35:27.415063+00:00",
+      "sha256": "477d5719be0ac61c54c0740f78ac259954de5ac77b095c253dfae80700af0bf9",
+      "revisionId": 676642
     },
     {
-      "url": "https://zh.wikisource.org/wiki/松雪齋集",
+      "url": "https://zh.wikisource.org/wiki/松雪齋集_(四庫全書本)/全覽",
       "title": "《松雪齋集》",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:52:57.102269+00:00"
+      "retrievedAt": "2026-12-12T03:35:27.879663+00:00",
+      "sha256": "c8470589a8b28383c785eeada7b721fad10df289306ca24b43bfa2456c64833a",
+      "revisionId": 722184
     },
     {
-      "url": "https://zh.wikisource.org/wiki/柳河東集/卷29",
+      "url": "https://zh.wikisource.org/wiki/柳河東全集_(蔣之翹輯注)/卷29",
       "title": "《柳河東集》卷29",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:29.986737+00:00"
+      "retrievedAt": "2026-12-12T03:35:28.189014+00:00",
+      "sha256": "e81adb60c99b2bee1f832d4e3598a6eb4b0a5f1cbb275f77010315206c47e417",
+      "revisionId": 2521132
     },
     {
       "url": "https://zh.wikisource.org/wiki/格致餘論",
@@ -17016,12 +17669,6 @@
       "revisionId": 1531129
     },
     {
-      "url": "https://zh.wikisource.org/wiki/梧桐雨",
-      "title": "《梧桐雨》",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:52:31.144962+00:00"
-    },
-    {
       "url": "https://zh.wikisource.org/wiki/楚辭章句/卷01",
       "title": "王逸《楚辞章句》卷一 · 离骚经序及章句",
       "retrievedAt": "2026-11-20T03:34:40.619343+00:00",
@@ -17035,10 +17682,11 @@
       "attemptedAt": "2026-11-02T17:53:04.281026+00:00"
     },
     {
-      "url": "https://zh.wikisource.org/wiki/樊川文集/卷1",
+      "url": "https://zh.wikisource.org/wiki/樊川文集_(四庫全書本)/卷01",
       "title": "《樊川文集》卷1",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:30.905904+00:00"
+      "retrievedAt": "2026-12-12T03:35:28.188347+00:00",
+      "sha256": "12a285f90457877b78eb73375abff3cb1c7d9c5950c59a6cb087e306b748ce26",
+      "revisionId": 718920
     },
     {
       "url": "https://zh.wikisource.org/wiki/橘錄",
@@ -17070,28 +17718,32 @@
       "revisionId": 2291648
     },
     {
-      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷1",
+      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷第一",
       "title": "《歷代名畫記》卷1",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:27.366570+00:00"
+      "retrievedAt": "2026-12-12T03:34:39.899035+00:00",
+      "sha256": "8f3630e299cc49adb9f413074bd17bf21f18b46622a5b9f60fab4ba13f0be009",
+      "revisionId": 2369381
     },
     {
-      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷10",
-      "title": "《歷代名畫記》卷10",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:28.038791+00:00"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷3",
+      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷第三",
       "title": "《歷代名畫記》卷3",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:13.455030+00:00"
+      "retrievedAt": "2026-12-12T03:34:43.253542+00:00",
+      "sha256": "72c663f06ea7cf93d113d2f73de6e911f34d4e86fb5cbc53ecb37599bc4d4414",
+      "revisionId": 2369582
     },
     {
-      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷9",
+      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷第九",
       "title": "《歷代名畫記》卷9",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:27.782290+00:00"
+      "retrievedAt": "2026-12-12T03:34:43.312532+00:00",
+      "sha256": "59e0b8619269a8391a1f69b9119663fd026bd578f24ec147f6e6babcb63a85a8",
+      "revisionId": 2369990
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/歷代名畫記/卷第十",
+      "title": "《歷代名畫記》卷10",
+      "retrievedAt": "2026-12-12T03:34:46.014028+00:00",
+      "sha256": "13df687fe1e6726fc750fc923c3bee7cddbc25e7e165b319bfaf3e5bdaf6b361",
+      "revisionId": 2369999
     },
     {
       "url": "https://zh.wikisource.org/wiki/歸去來兮辭",
@@ -17191,6 +17843,13 @@
       "lastCacheCheckAt": "2026-10-06T16:20:45.753833+00:00",
       "sha256": "4b98f83563fb316a900f1293e26129932e13993e682f9c142fd74bf29089dcd3",
       "revisionId": 1542519
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷136",
+      "title": "《清史稿》卷一百三十六《兵志·海军》",
+      "retrievedAt": "2026-12-09T15:53:28.788936+00:00",
+      "sha256": "aed1193e6871314e0ec7855df30b12451579934a3fb4a87d66aaad971b1ea0d9",
+      "revisionId": 2543100
     },
     {
       "url": "https://zh.wikisource.org/wiki/清史稿/卷16",
@@ -17447,12 +18106,6 @@
       "retrievedAt": "2026-11-02T17:53:22.357970+00:00",
       "sha256": "6310458b02e05ab114d686a7d6defc9791d7f506d24a38871129116e13d3b60e",
       "revisionId": 12697774
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/漢宮秋",
-      "title": "《漢宮秋》",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:52:30.934677+00:00"
     },
     {
       "url": "https://zh.wikisource.org/wiki/漢書",
@@ -17722,6 +18375,13 @@
       "revisionId": 5978173
     },
     {
+      "url": "https://zh.wikisource.org/wiki/潮州請置鄉校牒",
+      "title": "韩愈《潮州请置乡校牒》",
+      "retrievedAt": "2026-12-10T16:18:18.874256+00:00",
+      "sha256": "9951f32eccacedbab7747838bca87532afd003e6eb5e6f95ab8c359366829794",
+      "revisionId": 2632118
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/瀛涯勝覽",
       "title": "马欢《瀛涯胜览》· 旧港国",
       "retrievedAt": "2026-11-04T16:12:52.388211+00:00",
@@ -17834,10 +18494,11 @@
       "revisionId": 1556376
     },
     {
-      "url": "https://zh.wikisource.org/wiki/白氏長慶集/卷3",
+      "url": "https://zh.wikisource.org/wiki/白氏長慶集/卷003",
       "title": "《白氏長慶集》卷3",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:29.065075+00:00"
+      "retrievedAt": "2026-12-12T03:34:46.103470+00:00",
+      "sha256": "d233cf773d7aba0cc114dee963d23c589e3ea6e3b0fc89e15654c8daa7947c3f",
+      "revisionId": 1430136
     },
     {
       "url": "https://zh.wikisource.org/wiki/白石道人歌曲",
@@ -17867,10 +18528,18 @@
       "revisionId": 842581
     },
     {
-      "url": "https://zh.wikisource.org/wiki/石林燕語/卷8",
+      "url": "https://zh.wikisource.org/wiki/石林燕語/卷08",
       "title": "《石林燕語》卷8",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:52:55.460589+00:00"
+      "retrievedAt": "2026-12-12T03:34:48.969352+00:00",
+      "sha256": "b3cb287662720eb6740e8818464273429fcfc3d5d0835dda5f65be5b1d3e74dc",
+      "revisionId": 1523862
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/破幽夢孤雁漢宮秋",
+      "title": "《漢宮秋》",
+      "retrievedAt": "2026-12-12T03:35:29.413979+00:00",
+      "sha256": "d33c50256c0fad49eb4d29038ecf5b68bb67f891e794a39eaa3b25ea96354650",
+      "revisionId": 2571906
     },
     {
       "url": "https://zh.wikisource.org/wiki/祭姪文稿",
@@ -17932,14 +18601,23 @@
     {
       "url": "https://zh.wikisource.org/wiki/續日本紀",
       "title": "《續日本紀》· 平城京相关纪事",
-      "error": "<urlopen error [Errno 1] Operation not permitted>",
-      "attemptedAt": "2026-11-01T16:49:36.840859+00:00"
+      "retrievedAt": "2026-12-12T03:33:05.850438+00:00",
+      "sha256": "2efa3505f94f4f47037a5db226c35f95ea8ede6bc3c8917d917f122d883cb166",
+      "revisionId": 7911502
     },
     {
-      "url": "https://zh.wikisource.org/wiki/續高僧傳/卷4",
+      "url": "https://zh.wikisource.org/wiki/續資治通鑑長編/卷210",
+      "title": "《续资治通鉴长编》卷二百一十（熙宁三年青苗法争辩）",
+      "retrievedAt": "2026-12-09T15:53:29.625692+00:00",
+      "sha256": "038eb8e8064f696d977f2a03123dd5c675ec62802cc2062638d62e0185a61132",
+      "revisionId": 14098329
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/續高僧傳/卷04",
       "title": "《續高僧傳》卷4",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:10.708079+00:00"
+      "retrievedAt": "2026-12-12T03:34:48.896089+00:00",
+      "sha256": "f91f92e9c2178a8a6aafc2ef4eb692710f1187c3ed6f12e49aacade2b30eb833",
+      "revisionId": 12943905
     },
     {
       "url": "https://zh.wikisource.org/wiki/老子_(匯校版)",
@@ -18238,8 +18916,9 @@
     {
       "url": "https://zh.wikisource.org/wiki/舊唐書/卷148",
       "title": "《舊唐書》卷148",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:39.097718+00:00"
+      "retrievedAt": "2026-12-12T03:33:09.583409+00:00",
+      "sha256": "e48a28220a419cff1b0db0baffd283b5911d3af878da6c65ea88da1035dfd893",
+      "revisionId": 1526100
     },
     {
       "url": "https://zh.wikisource.org/wiki/舊唐書/卷149",
@@ -18255,6 +18934,13 @@
       "lastCacheCheckAt": "2026-10-06T16:20:58.461371+00:00",
       "sha256": "4dd9e844aff9b41df9f85d6a24e9f99c9b82bf3b14ebbc5119f42b44b08a624c",
       "revisionId": 2348866
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/舊唐書/卷16",
+      "title": "《舊唐書》卷16",
+      "retrievedAt": "2026-12-12T03:26:44.230197+00:00",
+      "sha256": "0bb4ac2ffde183c9908a97603c52fb151477faa1754bceee6456023d3a54282e",
+      "revisionId": 2601735
     },
     {
       "url": "https://zh.wikisource.org/wiki/舊唐書/卷160",
@@ -18282,8 +18968,9 @@
     {
       "url": "https://zh.wikisource.org/wiki/舊唐書/卷187下",
       "title": "《舊唐書》卷187下",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:37.996724+00:00"
+      "retrievedAt": "2026-12-12T03:33:13.133331+00:00",
+      "sha256": "f26735487f1160bf285abc138f94291982b22555e3ea76694d87e4d95018b088",
+      "revisionId": 2601744
     },
     {
       "url": "https://zh.wikisource.org/wiki/舊唐書/卷189上",
@@ -18487,8 +19174,9 @@
     {
       "url": "https://zh.wikisource.org/wiki/舊唐書/卷72",
       "title": "《舊唐書》卷72",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:36.563564+00:00"
+      "retrievedAt": "2026-12-12T03:33:16.492492+00:00",
+      "sha256": "4b0fa277a8bee6312a6cdf4cdc23f8032f7df7406d136b03f0ac2acc3678a6de",
+      "revisionId": 2588719
     },
     {
       "url": "https://zh.wikisource.org/wiki/舊唐書/卷73",
@@ -18524,8 +19212,9 @@
     {
       "url": "https://zh.wikisource.org/wiki/舊唐書/卷91",
       "title": "《舊唐書》卷91",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:36.605129+00:00"
+      "retrievedAt": "2026-12-12T03:33:20.582125+00:00",
+      "sha256": "98e5bf34d8e640a12ca548228f91e37df9c65c47a5ca6576744095fed0499176",
+      "revisionId": 1756968
     },
     {
       "url": "https://zh.wikisource.org/wiki/花間集",
@@ -18541,12 +19230,6 @@
       "lastCacheCheckAt": "2026-10-08T18:12:49.973588+00:00",
       "sha256": "d26e9c81acfa3f30eee7f0b8d7d9ebd2f05dfb72214032d8ff98ff6972a9b33c",
       "revisionId": 2264059
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/茶經/卷1",
-      "title": "《茶經》卷1",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:20.706786+00:00"
     },
     {
       "url": "https://zh.wikisource.org/wiki/茶經/卷上",
@@ -18602,10 +19285,11 @@
       "revisionId": 2183662
     },
     {
-      "url": "https://zh.wikisource.org/wiki/蘆川歸來集",
+      "url": "https://zh.wikisource.org/wiki/蘆川歸來集_(四庫全書本)/全覽",
       "title": "《蘆川歸來集》",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:04.985890+00:00"
+      "retrievedAt": "2026-12-12T03:35:29.491104+00:00",
+      "sha256": "628aaffaf542e31d319dbfcf3a9b2a3ce8a8b6ae26df294ef6da21c65058ad26",
+      "revisionId": 693548
     },
     {
       "url": "https://zh.wikisource.org/wiki/蘭亭集序",
@@ -18739,22 +19423,18 @@
       "revisionId": 2264056
     },
     {
-      "url": "https://zh.wikisource.org/wiki/通典/卷15",
+      "url": "https://zh.wikisource.org/wiki/通典/卷015",
       "title": "《通典》卷15",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:05.761685+00:00"
+      "retrievedAt": "2026-12-12T03:34:52.079437+00:00",
+      "sha256": "d23ce1baad64c4256864e2440537b512598f44800b8e1197e8d589ad4ebd2270",
+      "revisionId": 1480812
     },
     {
-      "url": "https://zh.wikisource.org/wiki/通典/卷21",
+      "url": "https://zh.wikisource.org/wiki/通典/卷021",
       "title": "《通典》卷21",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-02T17:53:12.856589+00:00"
-    },
-    {
-      "url": "https://zh.wikisource.org/wiki/通典/卷34",
-      "title": "《通典》卷34",
-      "error": "HTTP Error 404: Not Found",
-      "attemptedAt": "2026-11-18T17:37:54.468124+00:00"
+      "retrievedAt": "2026-12-12T03:34:52.010721+00:00",
+      "sha256": "2ffdddefab0c1c0309d43789160678f14151b4eef20aac5996ad1e2e6235a928",
+      "revisionId": 1963934
     },
     {
       "url": "https://zh.wikisource.org/wiki/通志",
@@ -18969,8 +19649,9 @@
     {
       "url": "https://zh.wikisource.org/wiki/隋書/卷41",
       "title": "《隋書》卷41",
-      "error": "HTTP Error 429: Too many requests (f061ab2)",
-      "attemptedAt": "2026-11-02T17:53:36.198547+00:00"
+      "retrievedAt": "2026-12-12T03:33:23.594792+00:00",
+      "sha256": "4fc7cb7386d5137d83a66599bd1e481b694fd679f9a1d03dc472c869bce77dc7",
+      "revisionId": 11122985
     },
     {
       "url": "https://zh.wikisource.org/wiki/隋書/卷48",
@@ -19206,6 +19887,13 @@
       "title": "中国社会科学院大学 · 建党之前：陈独秀在上海",
       "retrievedAt": "2026-10-25T17:33:17.679917+00:00",
       "sha256": "71504d2f63e73bc45cc4bf37afe4d2b5f86bd34d0718d7a100bc7125d607e706",
+      "revisionId": null
+    },
+    {
+      "url": "https://zx.huaian.gov.cn/col/14069_277241/art/17749728/1775182102588Jv3NGurj.html",
+      "title": "淮安政协文史 · 清江督造船厂",
+      "retrievedAt": "2026-12-10T16:18:18.167821+00:00",
+      "sha256": "9b93912d089b3dbe619eedceeeb38e3afb41b5e6a848d4c6b0720478a02276ae",
       "revisionId": null
     },
     {

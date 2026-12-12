@@ -5,6 +5,7 @@ import { voyageJourneys } from './journey-voyages'
 import { confuciusJourney } from './journey-confucius'
 import { researcherJourneys } from './journey-researchers'
 import { publicLifeJourneys } from './journey-public-life'
+import { battutaJourney } from './journey-battuta'
 
 const suSource: Source = {
   title: '平顶山学院 · 伏牛山文化圈研究中心《苏轼年谱简编》',
@@ -31,7 +32,7 @@ function node(
   kind: JourneyNode['kind'],
   title: string,
   summary: string,
-  source: Source,
+  source: Source | Source[],
   dateNote?: string,
   locationNote = cityNote,
 ): JourneyNode {
@@ -43,7 +44,7 @@ function node(
     kind,
     title,
     summary,
-    sources: [source],
+    sources: Array.isArray(source) ? source : [source],
     locationNote,
     ...(dateNote ? { dateNote } : {}),
   }
@@ -57,6 +58,7 @@ const su = (
   title: string,
   summary: string,
   note?: string,
+  additionalSources: Source[] = [],
 ) =>
   node(
     'sushi',
@@ -67,7 +69,7 @@ const su = (
     kind,
     title,
     summary,
-    { ...suSource, title: `${suSource.title} · ${year}年条` },
+    [{ ...suSource, title: `${suSource.title} · ${year}年条` }, ...additionalSources],
     note,
   )
 const k = (
@@ -80,6 +82,7 @@ const k = (
   summary: string,
   note?: string,
   locationNote?: string,
+  additionalSources: Source[] = [],
 ) =>
   node(
     'kangxi',
@@ -90,7 +93,7 @@ const k = (
     kind,
     title,
     summary,
-    { ...kangxiSource, title: `${kangxiSource.title} · ${year}年条` },
+    [{ ...kangxiSource, title: `${kangxiSource.title} · ${year}年条` }, ...additionalSources],
     note,
     locationNote,
   )
@@ -269,8 +272,15 @@ export const journeys: PersonJourney[] = [
         [117.18, 34.26],
         '任职',
         '到任徐州知州',
-        '改知徐州，黄河决口水围城下，率军民筑堤抗洪。',
+        '苏轼四月到任。这年黄河在澶州决口，洪水逼近徐州城。他赶到武卫营求援，士卒带上畚箕和铁锹，从戏马台起筑长堤，一直接到东南城墙。',
         '年谱记载四月到任。',
+        [
+          {
+            title: '《宋史》卷338 · 苏轼传',
+            url: 'https://zh.wikisource.org/wiki/宋史/卷338',
+            note: '见徙知徐州、河决曹村、诣武卫营筑堤段。',
+          },
+        ],
       ),
       su(
         'huzhou',
@@ -281,6 +291,16 @@ export const journeys: PersonJourney[] = [
         '到任湖州知州',
         '移知湖州，上谢表不久便因诗文遭弹劾，卷入乌台诗案。',
         '年谱记载四月到任。',
+      ),
+      su(
+        'arrest',
+        1079,
+        '湖州',
+        [120.09, 30.87],
+        '到访',
+        '在湖州任上被捕',
+        '御史李定等从苏轼的诗文中摘出语句，指控他讥讪朝政。朝廷下令拘捕，苏轼从湖州被押往汴京。',
+        '《苏轼年谱简编》记元丰二年七月被逮，八月下御史台狱。月份沿用原历。',
       ),
       su(
         'prison',
@@ -299,7 +319,7 @@ export const journeys: PersonJourney[] = [
         [114.88, 30.45],
         '居住',
         '抵达黄州贬所',
-        '抵黄州贬所，躬耕东坡、自号东坡居士，在困顿中迎来创作高峰。',
+        '苏轼到黄州安置，先住定惠院，后来迁到城南的临皋亭。次年他在东坡耕作，再后来以此为号。',
         '年谱记载二月抵达。',
       ),
       su(
@@ -579,8 +599,16 @@ export const journeys: PersonJourney[] = [
         [120.58, 30.0],
         '到访',
         '第二次南巡至绍兴',
-        '第二次南巡至绍兴，亲祭大禹陵。',
+        '康熙从杭州渡过钱塘江，取道萧山到绍兴，在会稽山麓祭禹。《康熙南巡图》把这一段画成了长卷，从卷中能辨出过江处、县城和陵庙。',
         '年表记载二月到达。',
+        undefined,
+        [
+          {
+            title: '故宫博物院 · 王翚等《康熙南巡图》卷',
+            url: 'https://www.dpm.org.cn/collection/paint/228301.html',
+            note: '见第九卷杭州渡江至绍兴祭禹陵。',
+          },
+        ],
       ),
       k(
         'nanjing-1689',
@@ -812,7 +840,7 @@ export const journeys: PersonJourney[] = [
         [107.62, 34.28],
         '逝世',
         '驻五丈原、病逝军中',
-        '最后一次北伐进驻五丈原，与司马懿相持百余日，终因积劳病逝军中。',
+        '诸葛亮从斜谷出兵，在渭水南岸的五丈原驻军。此前出师屡受运粮所限，这一次他分兵屯田，士卒和当地人一起在渭滨耕作。双方相持百余日，他病逝军中。',
         undefined,
         '标记为五丈原地区，非营帐遗址的精确测绘。',
       ),
@@ -821,7 +849,11 @@ export const journeys: PersonJourney[] = [
   {
     personId: 'xuxiake',
     introduction:
-      '从明万历末年出宁海西门算起，徐霞客三十余年徒步南北，既探天台、黄山之奇，又登嵩、华、武当与五台、恒山。他以双脚校勘旧志，在日记里写下山川脉络与人间行旅。',
+      '徐霞客早年多次游历名山。1636年，他与僧人静闻乘船出发，踏上西南长途旅行。广西的岩洞、贵州的瀑布和云南鸡足山的水系，都留下了他的现场记录。这里按早年名山游与晚年西南游收录有据可查的地点。',
+    stages: [
+      { title: '早年名山游', firstNode: 'xuxiake-ninghai' },
+      { title: '晚年西南游', firstNode: 'xuxiake-wuxi' },
+    ],
     nodes: [
       xu(
         'ninghai',
@@ -840,7 +872,7 @@ export const journeys: PersonJourney[] = [
         '天台山',
         [121.04, 29.26],
         '登华顶并游石梁',
-        '登临天台华顶后转赴石梁，细察山巅、溪谷与飞瀑形胜，次日又折返石梁再看。',
+        '四月初三，徐霞客登华顶后转去石梁，下到山谷仰看飞瀑。次日天晴，他顾不上吃早饭就登昙花亭，看见两股水在石梁边汇合，跌进同一个深潭。',
         '遊天台山日記',
         '四月初三、初四日',
         '接同篇癸丑年三月记录，采用1613年；四月日期保留原历法。',
@@ -937,6 +969,72 @@ export const journeys: PersonJourney[] = [
         '承接《游五台山日记》癸酉年八月记录，为1633年原历法八月初十、十一日。',
         xuSource('遊五台山日記', '篇首癸酉七月及八月行程'),
       ),
+      xu(
+        'wuxi',
+        1636,
+        '锡邑 · 今无锡',
+        [120.3, 31.57],
+        '与静闻乘舟抵达无锡',
+        '徐霞客与静闻夜里登船，天亮前抵达无锡。他在这里探访旧友，随后沿水路去苏州。',
+        '浙遊日記',
+        '丙子九月十九至二十一日',
+        '崇祯九年丙子为1636年。抵无锡在原历九月二十日。',
+      ),
+      xu(
+        'yuhang',
+        1636,
+        '余杭 · 今杭州余杭一带',
+        [119.95, 30.28],
+        '从余杭登岸，循苕溪向西',
+        '舟抵余杭后，他沿苕溪北岸步行，经度马桥入临安。当天继续越岭，在白玉庵投宿。',
+        '浙遊日記',
+        '十月初二日',
+        '承接同篇的丙子年纪年。十月初二为原历日期。',
+      ),
+      xu(
+        'chu-hengshan',
+        1637,
+        '衡山 · 今湖南南岳',
+        [112.69, 27.3],
+        '从衡山西麓下山',
+        '他经过龙潭、狮子峰与九龙一带，从马迹桥离开衡山西面。日记沿途区分了溪流从哪两座山峰之间汇出。',
+        '楚遊日記',
+        '衡山西路，龙潭、大龙寺与马迹桥一段',
+        '《楚游日记》篇首纪年为丁丑，即1637年。',
+      ),
+      xu(
+        'guilin',
+        1637,
+        '桂林 · 七星山一带',
+        [110.31, 25.28],
+        '渡漓江察看七星一带岩洞',
+        '他从桂林东江门过江，沿桥察看七星山、龙隐岩与月牙山。日记逐一记下洞口朝向和绕过山坳的通路。',
+        '粵西遊日記一',
+        '十一日，东江门至龙隐一段',
+        '承接同次丁丑年桂林行程，为1637年。站名为岩洞群的区域参照。',
+      ),
+      xu(
+        'baishui',
+        1638,
+        '白水河 · 今贵州黄果树一带',
+        [105.67, 25.99],
+        '经白虹桥，到望水亭看瀑布',
+        '他沿白水河过白虹桥，到对崖的望水亭停望。日记分别写下途中先听见的水声、在崖上看到的水幕和从对岸看到的飞瀑。',
+        '黔遊日記一',
+        '二十三日，白水铺、白虹桥与望水亭一段',
+        '该篇篇首戊寅为1638年。坐标用于定位今黄果树瀑布所在河段。',
+      ),
+      xu(
+        'jizushan',
+        1639,
+        '鸡足山 · 今云南宾川',
+        [100.4, 25.95],
+        '再入鸡足山，到悉檀寺',
+        '他从山麓经过接待寺、报恩寺，沿龙潭上行，回到悉檀寺。日记借寺院、山脊和汇流处记下了这段登山路。',
+        '滇遊日記十二',
+        '二十二日，灵山一会坊至悉檀寺一段',
+        '《滇游日记十二》记己卯年行程，即1639年。',
+      ),
     ],
   },
   ...expandedJourneys,
@@ -945,5 +1043,6 @@ export const journeys: PersonJourney[] = [
   confuciusJourney,
   ...researcherJourneys,
   ...publicLifeJourneys,
+  battutaJourney,
 ]
 export const journeyByPerson = new Map(journeys.map((journey) => [journey.personId, journey]))

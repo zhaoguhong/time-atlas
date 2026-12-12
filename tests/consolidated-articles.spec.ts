@@ -196,3 +196,18 @@ for (const width of [1440, 390]) {
     }
   })
 }
+
+test('专题卡片以问题导读，郑和的选读入口直达季风航行章节', async ({ page }) => {
+  await page.goto('/topics/')
+  const titles = page.locator('.topic-directory-title')
+  await expect(titles.first()).toBeVisible()
+  expect((await titles.allTextContents()).every((title) => title.endsWith('？'))).toBe(true)
+  await page.getByRole('searchbox', { name: '搜索历史专题' }).fill('郑和')
+  const chapter = page.getByRole('link', { name: /郑和船队怎样借季风往返印度洋/ })
+  const fragment = new URL((await chapter.getAttribute('href'))!, page.url()).hash
+  await chapter.click()
+  const heading = page.locator(fragment)
+  await expect(heading).toContainText('郑和下西洋')
+  await expect(heading).toBeInViewport()
+  await expect(heading.locator('xpath=following-sibling::p[1]')).toContainText('西南季风')
+})

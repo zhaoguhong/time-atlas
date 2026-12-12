@@ -60,14 +60,21 @@ function reignNumber(text: string) {
   return 0
 }
 
-export function searchYears(input: string): { year: number; reign?: string }[] {
-  const text = normalizeSearchText(input).replace('嘉佑', '嘉祐')
+// A numeric but invalid year is still a year query. Keep it distinct from text.
+export function civilYear(input: string) {
+  const text = normalizeSearchText(input)
   const date = /^(公元前|前|公元|-)?(\d+)年?$/.exec(text)
-  if (date) {
-    const year = Number(date[2]) * (['公元前', '前', '-'].includes(date[1]) ? -1 : 1)
+  if (!date) return undefined
+  return Number(date[2]) * (['公元前', '前', '-'].includes(date[1]) ? -1 : 1)
+}
+
+export function searchYears(input: string): { year: number; reign?: string }[] {
+  const year = civilYear(input)
+  if (year !== undefined) {
     if (year && year >= MIN_YEAR && year <= PILLAR_MAX_YEAR) return [{ year }]
     return []
   }
+  const text = normalizeSearchText(input).replace('嘉佑', '嘉祐')
   const match = /^(.+?)(元|[一二三四五六七八九十\d]+)年$/.exec(text)
   if (!match) return []
   const n = reignNumber(match[2])

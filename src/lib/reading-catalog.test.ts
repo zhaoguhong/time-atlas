@@ -5,6 +5,22 @@ import { gzipSync } from 'node:zlib'
 import { events, people } from '../data/content'
 import { events as eventIndex, people as peopleIndex } from '../data/catalog'
 import eventSources from '../data/generated/reading-sources.json'
+import compactCatalog from '../data/generated/reading-catalog.json'
+import { expandCatalog } from '../data/expand-catalog'
+
+test('catalog rejects mismatched ID order, truncated columns and missing dictionary entries', () => {
+  expect(() => expandCatalog({ ...compactCatalog, order: 'stale' })).toThrow(
+    'Mismatched catalog IDs',
+  )
+  const events = compactCatalog.events
+  expect(() => expandCatalog({ ...compactCatalog, events: { ...events, year: [] } })).toThrow(
+    'Incomplete catalog column',
+  )
+  const locationNote = { ...events.locationNote, dictionary: [] }
+  expect(() => expandCatalog({ ...compactCatalog, events: { ...events, locationNote } })).toThrow(
+    'Invalid catalog dictionary',
+  )
+})
 
 test('every deferred article exactly preserves its authoritative record and hash', () => {
   for (const [records, indexes] of [

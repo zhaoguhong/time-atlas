@@ -8,14 +8,23 @@ __pycache__/
 coverage/
 .cache/
 
-# Restored losslessly from data/map-packs by the npm lifecycle commands
+# Restored map inputs and generated runtime data
 /public/data/maps/
 /public/data/land.geojson
 /public/data/lakes.geojson
 /public/data/rivers_lake_centerlines.geojson
 /public/data/reading/
+/public/data/track-previews/
 /src/data/generated/reading-catalog.json
 /src/data/generated/reading-sources.json
+/src/data/generated/reading-routes.json
+/src/data/generated/article-runtime.json
+/src/data/generated/map-windows/
+/src/data/generated/track-people.json
+/src/data/generated/track-search.json
+/src/data/generated/reading-links.json
+/src/data/generated/reading-hashes.json
+/src/data/generated/topic-guides.json
 
 # Private local tools, deployment configuration and backups
 .local/
@@ -44,6 +53,7 @@ data/raw/
 data/research/searches/
 data/research/verification/
 data/research/.fetch.lock
+data/research/fetches.json.tmp
 
 # Browser test output
 playwright-report/
@@ -53,9 +63,3 @@ test-results/
 .DS_Store
 ._*
 Thumbs.db
-
-/src/data/generated/reading-routes.json
-
-/src/data/generated/article-runtime.json
-
-/src/data/generated/map-windows/

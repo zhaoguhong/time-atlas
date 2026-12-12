@@ -50,7 +50,7 @@ async function expectHeaderFit(page: Page) {
     const frame = header.getBoundingClientRect()
     const items = [
       ...header.querySelectorAll(
-        '.brand, .header-view-switch, [data-main-topics], .header-directory, .top-search, .header-more, .header-actions, .color-mode-toggle',
+        '.brand, .header-view-switch, .header-tracks, [data-main-topics], .top-search, .header-more, .header-actions, .color-mode-toggle',
       ),
     ]
       .filter((element) => {
@@ -106,23 +106,28 @@ for (const [width, height] of [
       await expect(headerMode(page, name)).toHaveText(name)
     }
     const topics = page.locator('.main-nav').getByRole('button', { name: '历史专题', exact: true })
-    const directory = page.locator('.main-nav').getByRole('link', { name: '全站目录' })
+    const directory = page.getByRole('banner').getByRole('link', { name: '全站目录' })
+    const more = page.getByRole('button', { name: '更多操作', exact: true })
+    const trackLink = page.getByRole('link', { name: '历史轨迹', exact: true })
+    await expectTouchControl(trackLink)
     await expectTouchControl(topics)
+    await expectTouchControl(more)
+    await expect(topics).toHaveText('专题', { useInnerText: true })
+    await expect(directory).toBeHidden()
+    const theme = page.getByRole('button', { name: '切换到夜间模式', exact: true })
+    if (mobile) await expect(theme).toBeHidden()
+    else await expectTouchControl(theme)
+    await more.click()
     await expectTouchControl(directory)
-    await expect(topics).toHaveText(mobile ? '专题' : '历史专题', { useInnerText: true })
-    await expect(directory).toHaveText(mobile ? '目录' : '全站目录', { useInnerText: true })
-    if (mobile) {
-      await expect(page.getByRole('button', { name: '切换到夜间模式', exact: true })).toBeHidden()
-      await page.getByRole('button', { name: '更多操作', exact: true }).click()
-      await expectTouchControl(page.getByRole('button', { name: '切换到夜间模式', exact: true }))
-      await page.getByRole('button', { name: '更多操作', exact: true }).click()
-    } else
-      await expectTouchControl(page.getByRole('button', { name: '切换到夜间模式', exact: true }))
+    await expectTouchControl(theme)
+    await page.keyboard.press('Escape')
+    await expect(directory).toBeHidden()
+    await expect(more).toBeFocused()
     await expect(page.locator('.visualization-action')).toHaveCount(0)
     await expect(headerMode(page, '地图')).toHaveAttribute('aria-pressed', 'true')
     await expectHeaderFit(page)
     if (mobile) {
-      const brand = (await page.locator('.brand').boundingBox())!
+      const header = (await page.locator('.topbar').boundingBox())!
       for (const control of [
         headerMode(page, '地图'),
         headerMode(page, '时空柱'),
@@ -130,9 +135,8 @@ for (const [width, height] of [
         page.locator('.header-more'),
       ]) {
         const rect = (await control.boundingBox())!
-        expect(rect.y + rect.height / 2).toBeCloseTo(brand.y + brand.height / 2, 0)
+        expect(rect.y + rect.height / 2).toBeCloseTo(header.y + header.height / 2, 0)
       }
-      const header = (await page.locator('.topbar').boundingBox())!
       expect(header.height).toBe(60)
     }
     await expect(page.locator('.map-mode-shortcut')).toHaveCount(0)
@@ -488,6 +492,14 @@ for (const width of [320, 390, 430]) {
       await expectHeaderFit(page)
     }
     await checkReadingHeader()
+    const more = page.getByRole('button', { name: '更多操作', exact: true })
+    const directory = page.getByRole('banner').getByRole('link', { name: '全站目录' })
+    await expect(directory).toBeHidden()
+    await more.click()
+    await expectTouchControl(directory)
+    await expect(directory).toHaveAttribute('href', '/directory/')
+    await more.click()
+    await expect(directory).toBeHidden()
     await page.screenshot({ path: info.outputPath(`direct-article-${width}.png`) })
     await page.getByRole('button', { name: '全部专题', exact: true }).click()
     const selection = page.getByRole('region', { name: '选读专题' })

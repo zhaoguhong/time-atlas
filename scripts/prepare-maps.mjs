@@ -17,8 +17,9 @@ const server = await createServer({
   appType: 'custom',
 })
 try {
-  const { toOrdinal, fromOrdinal } = await server.ssrLoadModule('/src/lib/history.ts')
-  await prepareMapWindows(root, toOrdinal, fromOrdinal)
+  const history = await server.ssrLoadModule('/src/lib/history.ts')
+  const { unpackTerritories } = await server.ssrLoadModule('/src/lib/territory-codec.ts')
+  await prepareMapWindows(root, history, unpackTerritories)
 } finally {
   await server.close()
 }

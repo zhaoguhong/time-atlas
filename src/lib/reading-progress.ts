@@ -1,20 +1,20 @@
 import type { Selection, Tour } from '../types'
+import {
+  readStoredProgress,
+  readingKey,
+  recentReadings,
+  type RecentReading,
+} from './reading-storage'
+export { readingKey, type RecentReading } from './reading-storage'
 
 export interface TopicProgress {
   lastStep: number
   read: number[]
 }
-export interface RecentReading {
-  key: string
-  title: string
-  hash: string
-}
 export interface ReadingProgress {
   topics: Record<string, TopicProgress>
   recent: RecentReading[]
 }
-export const readingKey = 'time-atlas:reading:v2'
-const legacyReadingKey = 'time-atlas:reading:v1'
 export type TopicCatalog = readonly Pick<Tour, 'id' | 'steps'>[]
 
 export function topicStepFromHash(topic: Pick<Tour, 'steps'>, hash: string) {
@@ -27,13 +27,8 @@ export function topicStepFromHash(topic: Pick<Tour, 'steps'>, hash: string) {
 }
 export const emptyProgress: ReadingProgress = { topics: {}, recent: [] }
 export function readProgress(catalog: TopicCatalog): ReadingProgress {
-  try {
-    const saved = localStorage.getItem(readingKey)
-    const value = JSON.parse(saved ?? localStorage.getItem(legacyReadingKey) ?? 'null')
-    return decodeProgress(value, catalog, saved === null)
-  } catch {
-    return { topics: {}, recent: [] }
-  }
+  const saved = readStoredProgress()
+  return decodeProgress(saved, catalog, saved.legacy)
 }
 
 export function decodeProgress(
@@ -44,7 +39,7 @@ export function decodeProgress(
   if (!value || typeof value !== 'object') return { topics: {}, recent: [] }
   const topics: ReadingProgress['topics'] = {}
   const byId = new Map(catalog.map((topic) => [topic.id, topic]))
-  for (const [id, entry] of Object.entries(value.topics ?? {}).slice(0, 100)) {
+  for (const [id, entry] of Object.entries(value.topics ?? {})) {
     const topic = byId.get(id)
     if (!topic?.steps.length || !entry || typeof entry !== 'object') continue
     if (!legacy) {
@@ -114,20 +109,7 @@ export function decodeProgress(
       }
     }
   }
-  const recent = Array.isArray(value.recent)
-    ? value.recent
-        .filter(
-          (item: RecentReading) =>
-            item &&
-            typeof item.key === 'string' &&
-            typeof item.title === 'string' &&
-            typeof item.hash === 'string' &&
-            (item.hash.startsWith('#') ||
-              (item.hash.startsWith('/') && !item.hash.startsWith('//'))),
-        )
-        .slice(0, 12)
-    : []
-  return { topics, recent }
+  return { topics, recent: recentReadings(value.recent) }
 }
 export function encodeProgress(progress: ReadingProgress, catalog: TopicCatalog) {
   const topics = Object.fromEntries(
@@ -150,8 +132,9 @@ export function encodeProgress(progress: ReadingProgress, catalog: TopicCatalog)
 export function writeProgress(progress: ReadingProgress, catalog: TopicCatalog) {
   try {
     localStorage.setItem(readingKey, JSON.stringify(encodeProgress(progress, catalog)))
+    return true
   } catch {
-    /* Reading still works when storage is unavailable. */
+    return false
   }
 }
 export function readingSelectionKey(selection: Selection | null) {

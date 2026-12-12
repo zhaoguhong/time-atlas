@@ -638,7 +638,7 @@ test('comparison distinguishes an empty reference from an unavailable or offscre
   await expect(controls).toContainText('蓝色虚线')
   await controls.getByRole('button', { name: '解读这段变化' }).click()
   const reading = page.locator('.comparison-reading')
-  const emptyPath = '**/data/maps/prehistory/50.geojson'
+  const emptyPath = '**/data/maps/prehistory/0.json'
   await page.route(emptyPath, (route) => route.fulfill({ status: 503 }))
   await controls.getByRole('spinbutton').fill('-9000')
   await controls.getByRole('button', { name: '对照', exact: true }).click()

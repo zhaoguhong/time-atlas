@@ -19,7 +19,15 @@ const essays: Essay[] = [
     question: '远洋航行为什么在十五、十六世纪改变了世界，又是谁承担了代价？',
     introduction:
       '沿非洲南下、横渡大西洋、穿过南美海峡，这几条航线各有不同的起因。把它们放在一起，才能看见贸易、王权、航海知识与殖民征服怎样相互推动。',
-    routeIds: ['gama-outbound', 'columbus-first', 'first-circumnavigation'],
+    routeIds: [
+      'gama-outbound',
+      'columbus-first',
+      'first-circumnavigation',
+      'dias-cape',
+      'cabral-india',
+      'cabot-atlantic',
+      'cartier-lawrence',
+    ],
     steps: [
       [
         'world-dias',
@@ -218,7 +226,7 @@ const essays: Essay[] = [
     question: '七次远航如何组织，船队去了哪里，又为什么不能只用“和平使者”或“错过机会”概括？',
     introduction:
       '从1405年到1433年，明廷多次派遣大规模船队进入东南亚和印度洋。这里先读使命、港口、季风与外交，再沿第七次远航的主要日程看地图。',
-    routeIds: ['zheng-seventh'],
+    routeIds: ['zheng-seventh', 'zheng-first', 'zheng-mecca'],
     steps: [
       [
         'zhenghe',
@@ -313,7 +321,7 @@ const essays: Essay[] = [
     question: '一场持续多年的渡海，为何不能只用“终于到了”来结束？',
     introduction:
       '日本僧人渡海相邀，鉴真与同行者多次准备出行，经历受阻、漂流、伤病和死亡，终于抵日。东渡的目的，还要在到达之后的传戒与育人中实现。',
-    routeIds: ['ganjin-sixth'],
+    routeIds: ['ganjin-sixth', 'ganjin-fifth'],
     steps: [
       [
         'jianzhen',

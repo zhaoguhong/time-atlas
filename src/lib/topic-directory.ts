@@ -42,21 +42,25 @@ export function writeTopicDirectoryPreferences(value: TopicDirectoryPreferences)
   }
 }
 
-export function topicMatchesQuery(
-  topic: Pick<Tour, 'name' | 'description' | 'question' | 'subject'> & {
-    searchTerms?: string[]
-    article?: { headings?: Record<number, string> }
-  },
-  query: string | SearchQuery,
-) {
-  const text = [
-    topic.name,
-    topic.description,
-    topic.question,
-    topic.subject,
-    ...(topic.searchTerms ?? []),
-    ...Object.values(topic.article?.headings ?? {}),
-  ].map((value) => normalizeSearchText(value ?? ''))
+type SearchableTopic = Pick<Tour, 'name' | 'description' | 'question' | 'subject'> & {
+  searchTerms?: string[]
+  article?: { headings?: Record<number, string> }
+}
+
+const topicFields = new WeakMap<SearchableTopic, string[]>()
+export function topicMatchesQuery(topic: SearchableTopic, query: string | SearchQuery) {
+  let text = topicFields.get(topic)
+  if (!text) {
+    text = [
+      topic.name,
+      topic.description,
+      topic.question,
+      topic.subject,
+      ...(topic.searchTerms ?? []),
+      ...Object.values(topic.article?.headings ?? {}),
+    ].map((value) => normalizeSearchText(value ?? ''))
+    topicFields.set(topic, text)
+  }
   return matchesFields(text, typeof query === 'string' ? prepareQuery(query) : query)
 }
 

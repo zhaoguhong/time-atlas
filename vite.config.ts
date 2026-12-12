@@ -1,4 +1,5 @@
-import { constants, cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { constants, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -31,6 +32,32 @@ function developmentArchiveIndexes(): Plugin {
   }
 }
 
+function publishMaps(root: string, publicDir: string, dir: string, territoryOnly: boolean) {
+  const generated = resolve(root, 'src/data/generated/map-windows/chunks.json')
+  const chunks = JSON.parse(readFileSync(generated, 'utf8'))
+  const provenancePath = resolve(dir, 'data/provenance.json')
+  const provenance = JSON.parse(readFileSync(provenancePath, 'utf8'))
+  if (territoryOnly) delete provenance.modernIslandLand
+  provenance.chunkEncoding =
+    'Time Atlas v1: shared rings, encoded polyline, longitude first, scale 10000'
+  const published = new Set<string>()
+  for (const epoch of provenance.epochs) {
+    epoch.sourceChunks = epoch.chunks
+    epoch.chunks = chunks[epoch.id]
+    for (const { file, bytes, sha256 } of epoch.chunks) {
+      if (published.has(file)) continue
+      if (!/^[a-z-]+\/\d+(?:-\d+)?\.json$/.test(file)) throw new Error('Invalid map path')
+      const data = readFileSync(resolve(publicDir, 'data/maps', file))
+      if (bytes !== data.length || createHash('sha256').update(data).digest('hex') !== sha256)
+        throw new Error('Map window checksum mismatch: ' + file)
+      mkdirSync(resolve(dir, 'data/maps', file, '..'), { recursive: true })
+      writeFileSync(resolve(dir, 'data/maps', file), data)
+      published.add(file)
+    }
+  }
+  writeFileSync(provenancePath, JSON.stringify(provenance) + '\n')
+}
+
 function copyPublicAssets(territoryOnly: boolean): Plugin {
   let publicDir: string
   let root: string
@@ -45,20 +72,20 @@ function copyPublicAssets(territoryOnly: boolean): Plugin {
       if (!dir || !publicDir || !existsSync(publicDir)) return
       // Production reads records from their generated HTML pages.
       const developmentRecords = resolve(publicDir, 'data/reading')
+      const mapInputs = resolve(publicDir, 'data/maps')
       const previewLand = resolve(publicDir, 'data/modern-island-land.geojson')
       cpSync(publicDir, dir, {
         recursive: true,
         // Share physical blocks where supported, while keeping separate files.
         mode: constants.COPYFILE_FICLONE,
         force: false,
-        filter: (file) => file !== developmentRecords && (!territoryOnly || file !== previewLand),
+        filter: (file) =>
+          file !== developmentRecords &&
+          file !== mapInputs &&
+          (!territoryOnly || file !== previewLand),
       })
+      publishMaps(root, publicDir, dir, territoryOnly)
       if (territoryOnly) {
-        const provenancePath = resolve(dir, 'data/provenance.json')
-        const provenance = JSON.parse(readFileSync(provenancePath, 'utf8'))
-        delete provenance.modernIslandLand
-        writeFileSync(provenancePath, JSON.stringify(provenance, null, 2) + '\n')
-
         const coveragePath = resolve(dir, 'data/coverage.json')
         const coverage = JSON.parse(readFileSync(coveragePath, 'utf8'))
         const catalogPath = resolve(root, 'src/data/generated/reading-catalog.json')

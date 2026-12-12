@@ -5,6 +5,7 @@ import { CatalogContext } from './data/catalog-context'
 import type { ReadingCatalog } from './data/expand-catalog'
 import './atlas-styles'
 import type { TopicAction } from './lib/topic-action'
+export { expandCatalog } from './data/expand-catalog'
 
 export function mountAtlas(
   catalog: ReadingCatalog,

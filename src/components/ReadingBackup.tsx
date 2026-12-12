@@ -11,7 +11,7 @@ export default function ReadingBackup({
   bookmarks: string[]
   progress: ReadingProgress
   catalog: TopicCatalog
-  onImport: (backup: ReturnType<typeof importReading>) => void
+  onImport: (backup: ReturnType<typeof importReading>) => boolean
 }) {
   const file = useRef<HTMLInputElement>(null)
   const [status, setStatus] = useState('')
@@ -28,8 +28,12 @@ export default function ReadingBackup({
   async function restore(selected: File) {
     try {
       if (selected.size > 2 * 1024 * 1024) throw new Error('Oversized backup')
-      onImport(importReading(await selected.text(), catalog))
-      setStatus('已合并收藏、已读章节和最近阅读。')
+      const saved = onImport(importReading(await selected.text(), catalog))
+      setStatus(
+        saved
+          ? '已合并收藏、已读章节和最近阅读。'
+          : '已合并到当前页面，浏览器未能完整保存。请保留备份。',
+      )
     } catch {
       setStatus('无法读取备份，请选择山河纪导出的阅读备份文件。')
     }

@@ -8,6 +8,7 @@ export type ArticleDirectoryEntry = Pick<
   | 'name'
   | 'description'
   | 'question'
+  | 'directorySection'
   | 'subject'
   | 'color'
   | 'icon'

@@ -51,7 +51,7 @@ export default function Sources({
   if (!sources.length && !loading && !failed) return null
   const visible = expanded ? sources : sources.slice(0, initialLimit)
   return (
-    <div className="reference-list">
+    <div className="reference-list" aria-busy={loading || undefined}>
       <span className="eyebrow">{title}</span>
       {visible.map((source, index) => (
         <Fragment key={`${source.url}-${index}`}>

@@ -1,4 +1,4 @@
-import type { JourneyNode, PersonJourney } from '../types'
+import type { JourneyNode, PersonJourney, Source } from '../types'
 import { bookSource, webSource } from './expansion-kit'
 
 const simaPreface = (note: string) => bookSource('史記', '130', `《太史公自序》。${note}`)
@@ -47,6 +47,7 @@ const sima = (
   sources: [simaPreface(evidence), ...(year === -126 ? [shaanxiChronology, simaDating] : [])],
   locationNote,
   dateNote,
+  dateApproximate: year === -126 || undefined,
 })
 
 const beagle = (
@@ -58,6 +59,7 @@ const beagle = (
   title: string,
   summary: string,
   kind: JourneyNode['kind'] = '到访',
+  additionalSources: Source[] = [],
 ): JourneyNode => ({
   id: `darwin-beagle-${key}`,
   year,
@@ -66,7 +68,11 @@ const beagle = (
   coordinates,
   kind,
   summary,
-  sources: [{ ...beagleDiary, note: `${beagleDiary.note}见${date}日记。` }, beagleItinerary],
+  sources: [
+    { ...beagleDiary, note: `${beagleDiary.note}见${date}日记。` },
+    beagleItinerary,
+    ...additionalSources,
+  ],
   dateNote: date,
   locationNote: '坐标为日记所述港湾或陆上观察区域的阅读参照，点间连线只表示入选记录的先后。',
 })
@@ -83,7 +89,7 @@ export const researcherJourneys: PersonJourney[] = [
         '到会稽考察禹的遗迹',
         '会稽山一带 · 今浙江绍兴',
         [120.64, 29.96],
-        '南渡江淮登上会稽山，探访相传大禹遗迹，将山川掌故与地方传闻收入行囊。',
+        '司马迁在《太史公自序》回顾二十岁时的南游，过江淮后，特意记了登会稽、探禹穴两件事。接下来笔锋一转，已到湖南九疑。两地之间怎样走，他没有细说。',
         '见二十而南游一段的江淮、会稽与禹穴。',
         '取会稽山附近定位，传说所指禹穴不据此确定。',
         earlyTravelDate,
@@ -148,7 +154,7 @@ export const researcherJourneys: PersonJourney[] = [
   {
     personId: 'category-person-darwin',
     introduction:
-      '1831年底，二十二岁的达尔文登上小猎犬号离开普利茅斯，随舰沿大西洋南下、绕行南美直抵加拉帕戈斯。沿途火山岩、雨林、化石与地震现场，为他日后提出演化论埋下种子。',
+      '1831年底，达尔文随小猎犬号从普利茅斯出海。在南美，他采集化石，亲历地震；离开加拉帕戈斯后，他继续向西，考察了塔希提的礁环和印度洋的珊瑚岛。1836年他在英国法尔茅斯离船。本图选录沿途有日记或航行日程可核对的活动。',
     nodes: [
       beagle(
         'plymouth',
@@ -167,7 +173,15 @@ export const researcherJourneys: PersonJourney[] = [
         '普拉亚 · 佛得角圣地亚哥岛',
         [-23.51, 14.91],
         '在圣地亚哥岛观察火山岩和海岸',
-        '小猎犬号泊于佛得角普拉亚湾，达尔文首次在海外登岸，细察火山岩层与海岸生物的对应关系。',
+        '小猎犬号泊入圣地亚哥岛的普拉亚湾。达尔文在海崖上看见深色火山岩之间夹着一道白带，里面竟有贝壳。今天高出海面的岩层，怎样留下了旧海底的痕迹，成了他研究这座岛的问题。',
+        '到访',
+        [
+          webSource(
+            '达尔文《火山岛地质观察》第一章',
+            'https://darwin-online.org.uk/content/contentblock?basepage=1&itemID=F272&viewtype=text',
+            '圣地亚哥岛 Porto Praya 海崖剖面、含贝壳石灰质夹层。',
+          ),
+        ],
       ),
       beagle(
         'salvador',
@@ -204,6 +218,70 @@ export const researcherJourneys: PersonJourney[] = [
         [-89.59, -0.89],
         '在加拉帕戈斯登上圣克里斯托瓦尔岛',
         '登上加拉帕戈斯的圣克里斯托瓦尔岛，观察熔岩地貌与独特植被，并在各岛分批采集标本——它们将在返英后引出物种演化的追问。',
+      ),
+      beagle(
+        'tahiti',
+        1835,
+        '1835年11月20日',
+        '马塔瓦伊湾 · 塔希提岛',
+        [-149.48, -17.48],
+        '考察塔希提的礁环',
+        '小猎犬号横渡太平洋后在塔希提停留。达尔文在岛上步行考察，从高处观察围绕岛屿的礁环与礁内水面。',
+      ),
+      beagle(
+        'paihia',
+        1835,
+        '1835年12月21—23日',
+        '岛屿湾 · 新西兰北岛',
+        [174.07, -35.28],
+        '在岛屿湾停泊并前往怀马特',
+        '船泊派希亚附近。达尔文随后进入北岛内陆，夜宿怀马特传教站，日记记下了当地新垦的农地与传教站生活。',
+      ),
+      beagle(
+        'sydney',
+        1836,
+        '1836年1月12—16日',
+        '悉尼 · 澳大利亚',
+        [151.21, -33.86],
+        '抵达悉尼并转入内陆考察',
+        '小猎犬号驶入悉尼港。达尔文在城中停留数日，从悉尼出发走陆路，首夜宿在彭里斯一带，次日继续进入蓝山。',
+      ),
+      beagle(
+        'keeling',
+        1836,
+        '1836年4月1—12日',
+        '南基林环礁 · 今科科斯（基林）群岛',
+        [96.9, -12.18],
+        '在基林群岛调查珊瑚环礁',
+        '从澳大利亚西岸出发后，船停在南基林环礁。达尔文观察围成潟湖的礁体和生长在礁上的珊瑚，把这里的低环礁同太平洋上环绕高岛的礁环作比较。',
+      ),
+      beagle(
+        'mauritius',
+        1836,
+        '1836年4月29日',
+        '路易港 · 毛里求斯',
+        [57.5, -20.17],
+        '横渡印度洋后抵达路易港',
+        '离开基林群岛后，小猎犬号向西横渡印度洋，在毛里求斯路易港停泊。达尔文随后从这里到岛上各处观察地形与岩石。',
+      ),
+      beagle(
+        'cape-town',
+        1836,
+        '1836年5月31日—6月4日',
+        '开普敦 · 南非',
+        [18.43, -33.92],
+        '从西蒙镇上岸前往开普敦',
+        '船在好望角一带的西蒙镇下锚，达尔文次日到开普敦，数日后继续到内陆的帕尔一带考察。',
+      ),
+      beagle(
+        'falmouth',
+        1836,
+        '1836年10月2日',
+        '法尔茅斯 · 英国',
+        [-5.05, 50.15],
+        '在法尔茅斯结束船上行程',
+        '小猎犬号通过南大西洋并重过赤道后返回英国。达尔文从法尔茅斯离船，随后前往家乡什鲁斯伯里。',
+        '出行',
       ),
     ],
   },

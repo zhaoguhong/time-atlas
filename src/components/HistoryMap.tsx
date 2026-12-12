@@ -1,5 +1,5 @@
 import type { ColorMode } from '../lib/color-mode'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
@@ -40,8 +40,16 @@ import {
   setModernIslandLand,
 } from '../lib/maps'
 import { eventsAtYear } from '../lib/current-events'
-import { fetchJson } from '../lib/fetch-json'
-import { journeySegments } from '../lib/journeys'
+import { loadTerritories } from '../lib/territory-data'
+import { journeyGap, journeySegments } from '../lib/journeys'
+import { longitudeNear, splitMapLeg } from '../lib/topic-routes'
+import { layoutMapLabels, shortMapLabel } from '../lib/map-labels'
+import {
+  useHistoryTerrain,
+  useHistoryTrack,
+  type HistoryTrackLayer,
+} from '../hooks/use-history-track'
+import '../history-track-map.css'
 import {
   interpolateJourneyCoordinates,
   journeyMotionProgress,
@@ -79,6 +87,7 @@ function readingPadding(container: HTMLElement, topic = false) {
   }
 }
 interface Props {
+  track?: HistoryTrackLayer | null
   colorMode: ColorMode
   wrapLongitude?: boolean
   year: number
@@ -98,6 +107,7 @@ interface Props {
   onBounds: (bounds: MapBounds) => void
   compareYear: number | null
   trail: JourneyView | null
+  journeyTerritoryYear?: number | null
   topicSteps?: string[]
   journeyResetToken: number
   playing: boolean
@@ -116,46 +126,25 @@ function projectNearest(instance: maplibregl.Map, [lng, lat]: [number, number], 
     lat,
   ])
 }
-function applyMapPalette(instance: maplibregl.Map, mode: ColorMode) {
+function applyMapPalette(instance: maplibregl.Map, mode: ColorMode, journey: boolean) {
   const dark = mode === 'dark'
   if (!instance.getLayer('land')) return
   instance.setPaintProperty('water', 'background-color', dark ? '#101e29' : '#e3ebeb')
   instance.setPaintProperty('land', 'fill-color', dark ? '#263336' : '#e8e8df')
   instance.setPaintProperty('coast', 'line-color', dark ? '#52676c' : '#c0ccc7')
   instance.setPaintProperty('grid', 'line-color', dark ? '#82989a' : '#afbdb9')
-  instance.setPaintProperty('territories', 'fill-opacity', dark ? 0.44 : 0.73)
+  const territoryOpacity = dark ? 0.44 : 0.73
+  instance.setPaintProperty(
+    'territories',
+    'fill-opacity',
+    journey ? territoryOpacity * 0.6 : territoryOpacity,
+  )
   instance.setPaintProperty('territory-borders', 'line-color', dark ? '#b0c0ba' : '#fffef6')
   instance.setPaintProperty('territory-selected', 'line-color', dark ? '#ddc38e' : '#426454')
   instance.setPaintProperty('lakes', 'fill-color', dark ? '#1b3442' : '#c9d8d7')
   instance.setPaintProperty('rivers', 'line-color', dark ? '#7ca6b1' : '#6e979b')
 }
-const cache = new Map<string, FeatureCollection>()
-const pending = new Map<string, Promise<FeatureCollection>>()
 const base = import.meta.env.BASE_URL
-async function loadCollection(id: string | null): Promise<FeatureCollection> {
-  if (id === null) return empty
-  const cached = cache.get(id)
-  if (cached) {
-    cache.delete(id)
-    cache.set(id, cached)
-    return cached
-  }
-  const existing = pending.get(id)
-  if (existing) return existing
-  const request = (async () => {
-    const data = await fetchJson<FeatureCollection>(id, 30_000)
-    if (data.type !== 'FeatureCollection') throw new Error('Invalid map')
-    cache.set(id, data)
-    while (cache.size > 4) cache.delete(cache.keys().next().value!)
-    return data
-  })()
-  pending.set(id, request)
-  try {
-    return await request
-  } finally {
-    pending.delete(id)
-  }
-}
 
 interface MapLabel {
   key?: string
@@ -164,6 +153,7 @@ interface MapLabel {
   priority: number
   capital?: boolean
   fixedDot?: HTMLElement
+  offset?: [number, number]
   kind: 'polity' | 'city' | 'event'
 }
 
@@ -219,14 +209,64 @@ function graticule(): FeatureCollection<LineString> {
   return { type: 'FeatureCollection', features }
 }
 
-export default function HistoryMap(props: Props) {
-  const [generation, setGeneration] = useState(0)
+function MapError({ message, retry }: { message: string; retry: () => void }) {
   return (
-    <MapSurface key={generation} {...props} restartEngine={() => setGeneration((n) => n + 1)} />
+    <div className="map-error" role="alert">
+      <AlertCircle size={18} aria-hidden="true" />
+      <p>{message}</p>
+      <button onClick={retry}>重新加载</button>
+    </div>
   )
 }
 
-function MapSurface(props: Props & { restartEngine: () => void }) {
+export default function HistoryMap(props: Props) {
+  const appliedFocus = useRef<Focus | null>(null)
+  const [engineError, setEngineError] = useState<string | null>(null)
+  const { compareYear, onReferenceCoverage, onPolities, onLoadState } = props
+  useEffect(() => {
+    if (!engineError) return
+    onLoadState?.('error')
+    onPolities([])
+    if (compareYear !== null && compareYear <= TERRITORY_MAX_YEAR)
+      onReferenceCoverage(compareYear, 'failed')
+  }, [engineError, compareYear, onReferenceCoverage, onPolities, onLoadState])
+  // A lost WebGL context has no usable style or sources. Dispose the whole surface
+  // so that later year changes and playback cannot write to the invalid instance.
+  if (engineError)
+    return (
+      <div className="map-area" data-track={props.track ? true : undefined}>
+        <MapError message={engineError} retry={() => setEngineError(null)} />
+      </div>
+    )
+  return <MapSurface {...props} appliedFocus={appliedFocus} onEngineError={setEngineError} />
+}
+
+function MapSurface(
+  input: Props & {
+    appliedFocus: RefObject<Focus | null>
+    onEngineError: (message: string) => void
+  },
+) {
+  const tracking = Boolean(input.track)
+  const neutral = tracking ? !input.track?.historical : input.journeyTerritoryYear === null
+  const props = tracking
+    ? {
+        ...input,
+        compareYear: null,
+        trail: null,
+        topicSteps: undefined,
+        focus: null,
+        selection: null,
+        playing: false,
+        spotlightId: undefined,
+        showRoutes: false,
+        showCities: !neutral && input.showCities,
+        showEvents: !neutral && input.showEvents,
+      }
+    : input.trail?.overview
+      ? { ...input, showEvents: true, showCities: false, showRoutes: false, compareYear: null }
+      : input
+  const journey = Boolean(props.trail)
   const container = useRef<HTMLDivElement>(null)
   const map = useRef<maplibregl.Map | null>(null)
   const paletteMode = useRef<ColorMode | null>(null)
@@ -251,24 +291,32 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
   const [focusRevision, setFocusRevision] = useState(0)
   const pendingFocus = useRef(false)
   const [loading, setLoading] = useState(true)
-  const [engineError, setEngineError] = useState<string | null>(null)
-  const [sliceError, setSliceError] = useState<string | null>(null)
-  const error = engineError ?? sliceError
+  const [failedSlice, setFailedSlice] = useState<string | null>(null)
+  const [baseReady, setBaseReady] = useState(false)
+  const displayedYear = useRef<number | null>(null)
+  const selectable = useRef(false)
+  const [referenceReload, setReferenceReload] = useState(0)
   const [reload, setReload] = useState(0)
   const [city, setCity] = useState<City | null>(null)
-  const [collection, setCollection] = useState<FeatureCollection | null>(null)
+  const [collection, setCollection] = useState<PolityFeature[] | null>(null)
   const [loadedPeriod, setLoadedPeriod] = useState<string | null>()
-  const { url: slice, next: nextSliceYear } = mapTerritoryWindow(props.year)
-  const modern = slice === null
+  const territoryYear = tracking ? props.year : (props.journeyTerritoryYear ?? props.year)
+  const { url: slice, next: nextSliceYear } = neutral
+    ? { url: null, next: null }
+    : mapTerritoryWindow(territoryYear)
+  const modern = !neutral && slice === null
+  const selectedPolity = props.selection?.type === 'polity' ? props.selection.id : ''
+  const error = slice !== null && failedSlice === slice
+  const pendingYear = !neutral && !modern && (!collection || loadedPeriod !== slice)
+  const previousYear = pendingYear && !tracking && !journey && !error ? displayedYear.current : null
+  const busy = !baseReady || pendingYear
   useEffect(() => {
     if (!ready && props.compareYear !== null && props.compareYear <= TERRITORY_MAX_YEAR)
-      props.onReferenceCoverage(props.compareYear, engineError ? 'failed' : 'loading')
-  }, [ready, engineError, props.compareYear, props.onReferenceCoverage])
+      props.onReferenceCoverage(props.compareYear, 'loading')
+  }, [ready, props.compareYear, props.onReferenceCoverage])
   useEffect(() => {
-    props.onLoadState?.(
-      error ? 'error' : !ready || loading || loadedPeriod !== slice ? 'loading' : 'ready',
-    )
-  }, [error, ready, loading, loadedPeriod, slice, props.onLoadState])
+    props.onLoadState?.(error ? 'error' : busy ? 'loading' : 'ready')
+  }, [error, busy, props.onLoadState])
 
   function closeEventGroup() {
     setEventGroup(null)
@@ -309,11 +357,24 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
         },
       })
     } catch {
-      setEngineError('当前浏览器无法开启地图，请使用支持 WebGL 的浏览器。事件与人物仍可浏览。')
-      setLoading(false)
+      current.current.onEngineError('浏览器无法启动 WebGL 地图。仍可查阅事件与人物。')
       return
     }
     map.current = instance
+    const baseSources = new Set(['land', 'lakes', 'rivers'])
+    const deadline = window.setTimeout(() => {
+      current.current.onEngineError('地理底图载入超时。请检查网络后重试。')
+    }, 30_000)
+    instance.on('webglcontextlost', () => {
+      current.current.onEngineError('地图显示已中断。重新加载可恢复当前视图。')
+    })
+    instance.on('sourcedata', (event) => {
+      if (event.sourceDataType !== 'content' || !baseSources.delete(event.sourceId)) return
+      if (!baseSources.size) {
+        window.clearTimeout(deadline)
+        setBaseReady(true)
+      }
+    })
     instance.on('load', () => {
       instance.addSource('land', { type: 'geojson', data: `${base}data/land.geojson` })
       instance.addLayer({
@@ -464,9 +525,16 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
             '#a37330',
             '#74648f',
           ],
-          'line-width': 2.4,
+          'line-width': ['case', ['==', ['get', 'status'], 'current'], 3.5, 2.4],
           'line-dasharray': [3, 2],
-          'line-opacity': ['case', ['==', ['get', 'status'], 'future'], 0.45, 0.9],
+          'line-opacity': [
+            'case',
+            ['==', ['get', 'status'], 'current'],
+            1,
+            ['get', 'focused'],
+            0.37,
+            0.85,
+          ],
         },
       })
       instance.addLayer({
@@ -486,7 +554,8 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
         type: 'symbol',
         source: 'person-trail',
         layout: {
-          'symbol-placement': 'line-center',
+          'symbol-placement': 'line',
+          'symbol-spacing': 85,
           'icon-image': 'journey-arrow',
           'icon-size': 0.85,
           'icon-rotation-alignment': 'map',
@@ -506,16 +575,28 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
           ],
           'icon-halo-color': '#fffdf4',
           'icon-halo-width': 1.5,
-          'icon-opacity': ['case', ['==', ['get', 'status'], 'future'], 0.45, 1],
+          'icon-opacity': [
+            'case',
+            ['==', ['get', 'status'], 'current'],
+            1,
+            ['get', 'focused'],
+            0.36,
+            0.8,
+          ],
         },
       })
       instance.on('click', 'territories', (event) => {
-        if ((event.originalEvent.target as HTMLElement).closest('button')) return
+        if (
+          !selectable.current ||
+          current.current.trail?.overview ||
+          (event.originalEvent.target as HTMLElement).closest('button')
+        )
+          return
         const name = event.features?.[0]?.properties?.name as string | undefined
         if (name) current.current.onSelect({ type: 'polity', id: name })
       })
       instance.on('mouseenter', 'territories', () => {
-        instance.getCanvas().style.cursor = 'pointer'
+        if (selectable.current) instance.getCanvas().style.cursor = 'pointer'
       })
       instance.on('mouseleave', 'territories', () => {
         instance.getCanvas().style.cursor = ''
@@ -526,7 +607,9 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
           container.current.dataset.rendered = String(
             instance.isSourceLoaded('land') &&
               instance.isSourceLoaded('territories') &&
-              (current.current.year <= TERRITORY_MAX_YEAR ||
+              ((current.current.track && !current.current.track.historical) ||
+                current.current.journeyTerritoryYear === null ||
+                current.current.year <= TERRITORY_MAX_YEAR ||
                 (Boolean(instance.getSource('modern-island-land')) &&
                   instance.isSourceLoaded('modern-island-land'))) &&
               instance.queryRenderedFeatures({ layers: ['land'] }).length > 0,
@@ -573,7 +656,7 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
         lat: +center.lat.toFixed(3),
         zoom: +instance.getZoom().toFixed(2),
       })
-      applyMapPalette(instance, current.current.colorMode)
+      applyMapPalette(instance, current.current.colorMode, Boolean(current.current.trail))
       paletteMode.current = current.current.colorMode
       setReady(true)
     })
@@ -596,8 +679,17 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
       })
     })
     instance.on('error', (event) => {
-      if (/fetch|network|404|worker/i.test(event.error.message))
-        setEngineError('地图文件或引擎加载失败，请检查网络后重试。')
+      // MapLibre attaches the source ID when a worker error bubbles up to the map.
+      // WebKit can report a failed GeoJSON request with only "Load failed".
+      const sourceId = 'sourceId' in event ? event.sourceId : undefined
+      if (
+        sourceId === 'land' ||
+        sourceId === 'lakes' ||
+        sourceId === 'rivers' ||
+        sourceId === 'modern-island-land' ||
+        /fetch|network|404|worker|load failed/i.test(event.error.message)
+      )
+        current.current.onEngineError('地图文件或引擎加载失败，请检查网络后重试。')
     })
     let frame: number | null = null
     const layout = () => {
@@ -605,11 +697,11 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
       if (!container.current) return
       const viewport = container.current.getBoundingClientRect()
       const obstacles = [
-        ...container.current
-          .closest('.atlas-app')!
-          .querySelectorAll<HTMLElement>(
-            '.layers-button,.map-legend,.layers-popover,.map-controls,.tour-banner,.comparison-controls,.trail-note,.map-event-popup,.city-popup,.focus-explanation[open] > div,.early-map-note,.maplibregl-ctrl-attrib,.focus-mode-exit,.visualization-switch',
-          ),
+        ...(
+          container.current.closest('.atlas-app') ?? container.current.parentElement!
+        ).querySelectorAll<HTMLElement>(
+          '.journey-traveler[data-phase=rest],.map-error,.layers-button,.map-legend,.layers-popover,.map-controls,.tour-banner,.comparison-controls,.trail-note,.map-event-popup,.city-popup,.focus-explanation[open] > div,.early-map-note,.maplibregl-ctrl-attrib,.focus-mode-exit,.visualization-switch,.history-track-label:not([hidden]),.history-track-point:not([hidden]),.history-track-hub',
+        ),
       ]
         .filter((el) => el.offsetWidth > 0)
         .map((el) => el.getBoundingClientRect())
@@ -630,27 +722,109 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
         if (traveler.current)
           traveler.current = canonicalMarker(traveler.current, instance, 'bottom')
       }
-      for (const item of items) {
-        const fits = (rect: DOMRect) =>
-          rect.left >= viewport.left + 5 &&
-          rect.right <= viewport.right - 5 &&
-          rect.top >= viewport.top + 5 &&
-          rect.bottom <= viewport.bottom - 12 &&
-          !occupied.some((other) => intersects(rect, other, 3))
+      // Overview captions share space. Keep each point anchored and interactive even
+      // when a nearby visit or the map controls leave too little room for its name.
+      const overviewItems = items.filter((item) =>
+        item.element.classList.contains('journey-overview-marker'),
+      )
+      if (overviewItems.length) {
+        const smallOverview = viewport.width < 520 && instance.getZoom() < 4
+        const pinPriority = (item: (typeof overviewItems)[number]) =>
+          Number(item.element.dataset.count) + (item.element.dataset.endpoint === 'true' ? 40 : 0)
+        const important = new Set(
+          [...overviewItems].sort((a, b) => pinPriority(b) - pinPriority(a)).slice(0, 8),
+        )
+        const points = overviewItems.map((item) => {
+          const caption = item.element.querySelector<HTMLElement>('.journey-place-label')!
+          const anchor = instance.project(item.marker.getLngLat())
+          return {
+            x: anchor.x,
+            y: anchor.y,
+            width: caption.offsetWidth,
+            height: caption.offsetHeight,
+            priority: pinPriority(item),
+            clampEdges: true,
+            markerRadius: 8,
+          }
+        })
+        const candidates = points.flatMap((point, i) =>
+          !smallOverview || important.has(overviewItems[i]) ? [{ point, i }] : [],
+        )
+        const positioned = layoutMapLabels(
+          candidates.map(({ point }) => point),
+          viewport,
+          obstacles.map((rect) => ({
+            x: rect.left - viewport.left,
+            y: rect.top - viewport.top,
+            width: rect.width,
+            height: rect.height,
+          })),
+        )
+        const captions = new Map(candidates.map(({ i }, index) => [i, positioned[index]]))
+        const visibleCaptions: HTMLElement[] = []
+        overviewItems.forEach((item, index) => {
+          const point = points[index],
+            position = captions.get(index)
+          const inside =
+            point.x >= 0 && point.x <= viewport.width && point.y >= 0 && point.y <= viewport.height
+          item.element.style.visibility = inside ? 'visible' : 'hidden'
+          item.element.dataset.visible = String(inside)
+          const caption = item.element.querySelector<HTMLElement>('.journey-place-label')!
+          caption.style.visibility = inside && position ? 'visible' : 'hidden'
+          if (position) {
+            caption.style.transform = `translate(${position.x - point.x}px, ${position.y - point.y}px)`
+            visibleCaptions.push(caption)
+          }
+        })
+        for (const caption of visibleCaptions) occupied.push(caption.getBoundingClientRect())
+      }
+      // Project before measuring. Reading all rectangles first keeps marker writes
+      // from forcing another style calculation for every candidate and offset.
+      const zoom = instance.getZoom()
+      const measured = items.map((item) => {
+        if (item.element.classList.contains('journey-overview-marker')) return null
+        const anchor = instance.project(item.marker.getLngLat())
+        if (
+          anchor.x < 0 ||
+          anchor.x > viewport.width ||
+          anchor.y < 0 ||
+          anchor.y > viewport.height ||
+          (item.kind === 'city' &&
+            !item.capital &&
+            zoom < (item.element.classList.contains('taiwan-map-label') ? 2.6 : 3.6) &&
+            !current.current.showRoutes)
+        )
+          return { item }
+        const box = item.element.getBoundingClientRect()
+        // CSS translate belongs to our label placement, not MapLibre's projected transform.
+        const [x, y] = item.offset ?? [0, 0]
+        return { item, rect: new DOMRect(box.left - x, box.top - y, box.width, box.height) }
+      })
+      const fits = (rect: DOMRect) =>
+        rect.left >= viewport.left + 5 &&
+        rect.right <= viewport.right - 5 &&
+        rect.top >= viewport.top + 5 &&
+        rect.bottom <= viewport.bottom - 12 &&
+        !occupied.some((other) => intersects(rect, other, 3))
+      const show = (element: HTMLElement, visible: boolean) => {
+        if (element.dataset.visible === String(visible)) return
+        element.style.visibility = visible ? 'visible' : 'hidden'
+        element.dataset.visible = String(visible)
+      }
+      for (const candidate of measured) {
+        if (!candidate) continue
+        const { item } = candidate
+        if (!candidate.rect) {
+          show(item.element, false)
+          continue
+        }
+        let rect = candidate.rect
         const movable = item.element.matches(
           '.topic-marker.selected,.journey-marker.selected,.named-event.selected,.polity-label.major,.place-focus-label,.taiwan-map-label',
         )
-        if (movable) item.element.style.translate = 'none'
         let labelX = 0
         let labelY = 0
-        let rect = item.element.getBoundingClientRect()
-        const anchor = instance.project(item.marker.getLngLat())
-        const anchorInside =
-          anchor.x >= 0 &&
-          anchor.x <= viewport.width &&
-          anchor.y >= 0 &&
-          anchor.y <= viewport.height
-        if (movable && anchorInside && !fits(rect)) {
+        if (movable && !fits(rect)) {
           // Keep the geographic anchor unchanged; move only the reading label.
           const horizontalFit = Math.min(
             Math.max(0, viewport.left + 8 - rect.left),
@@ -673,6 +847,9 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
               ? [
                   [horizontalFit, 0],
                   [horizontalFit, rect.height + 8],
+                  [-rect.width / 2 - 24, verticalFit],
+                  [rect.width / 2 + 48, verticalFit],
+                  [horizontalFit, -76],
                   [-70, 32],
                   [70, 32],
                   [-70, 52],
@@ -693,28 +870,24 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
           for (const [x, y] of offsets) {
             labelX = x
             labelY = y
-            item.element.style.translate = `${x}px ${y}px`
-            rect = item.element.getBoundingClientRect()
+            rect = new DOMRect(
+              candidate.rect.left + x,
+              candidate.rect.top + y,
+              rect.width,
+              rect.height,
+            )
             if (fits(rect)) break
           }
         }
-        if (item.fixedDot) {
+        if (labelX !== (item.offset?.[0] ?? 0) || labelY !== (item.offset?.[1] ?? 0)) {
+          item.offset = [labelX, labelY]
+          item.element.style.translate = labelX || labelY ? `${labelX}px ${labelY}px` : 'none'
           // The label can move around an event card. Keep the dot at the projected city.
-          item.fixedDot.style.translate = labelX || labelY ? `${-labelX}px ${-labelY}px` : 'none'
+          if (item.fixedDot)
+            item.fixedDot.style.translate = labelX || labelY ? `${-labelX}px ${-labelY}px` : 'none'
         }
-        const visible =
-          anchorInside &&
-          fits(rect) &&
-          !(
-            item.kind === 'city' &&
-            !item.capital &&
-            instance.getZoom() <
-              (item.element.classList.contains('taiwan-map-label') ? 2.6 : 3.6) &&
-            !current.current.showRoutes
-          )
-
-        item.element.style.visibility = visible ? 'visible' : 'hidden'
-        item.element.dataset.visible = String(visible)
+        const visible = fits(rect)
+        show(item.element, visible)
         if (visible) occupied.push(rect)
       }
     }
@@ -740,10 +913,6 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
         return
       }
       instance.resize()
-      if (pendingFocus.current) {
-        pendingFocus.current = false
-        setFocusRevision((revision) => revision + 1)
-      }
       const element = container.current!
       const changed =
         wasHidden ||
@@ -751,9 +920,14 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
         element.clientHeight !== previousSize[1]
       wasHidden = false
       previousSize = [element.clientWidth, element.clientHeight]
+      const state = current.current
+      const overviewBounds = state.trail?.overview && state.focus && 'bounds' in state.focus
+      if (pendingFocus.current || (changed && overviewBounds)) {
+        pendingFocus.current = false
+        setFocusRevision((revision) => revision + 1)
+      }
       // A responsive layout changes the usable map, not the selected place.
       // Reframe only the active reading location when it would leave that area.
-      const state = current.current
       const node = state.trail?.nodes.find((item) => item.id === state.trail?.activeId)
       const eventId =
         state.selection?.type === 'event'
@@ -788,13 +962,14 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
     })
     observer.observe(container.current)
     const overlays = new MutationObserver(schedule)
-    overlays.observe(container.current.closest('.map-shell')!, {
+    overlays.observe(container.current.closest('.map-shell') ?? container.current.parentElement!, {
       childList: true,
       subtree: true,
       attributes: true,
       attributeFilter: ['open'],
     })
     return () => {
+      window.clearTimeout(deadline)
       if (frame !== null) cancelAnimationFrame(frame)
       observer.disconnect()
       overlays.disconnect()
@@ -813,16 +988,17 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
   }, [])
 
   useEffect(() => {
-    if (ready && map.current && paletteMode.current !== props.colorMode) {
-      if (container.current) container.current.dataset.rendered = 'false'
-      applyMapPalette(map.current, props.colorMode)
+    if (ready && map.current) {
+      if (container.current && paletteMode.current !== props.colorMode)
+        container.current.dataset.rendered = 'false'
+      applyMapPalette(map.current, props.colorMode, journey)
       paletteMode.current = props.colorMode
       map.current.triggerRepaint()
     }
-  }, [ready, props.colorMode])
+  }, [ready, props.colorMode, journey])
 
   const withTerritoryAttribution =
-    !modern || (props.compareYear !== null && props.compareYear <= TERRITORY_MAX_YEAR)
+    !neutral && (!modern || (props.compareYear !== null && props.compareYear <= TERRITORY_MAX_YEAR))
   useEffect(() => {
     const instance = map.current
     if (!ready || !instance) return
@@ -838,54 +1014,72 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
   }, [ready, withTerritoryAttribution])
 
   useEffect(() => {
-    let cancelled = false
-    const id = slice
+    const controller = new AbortController()
     const loadingNotice = window.setTimeout(() => setLoading(true), 180)
     setEventGroup(null)
-    const load = async () => {
-      try {
-        const data = await loadCollection(id)
-        if (cancelled) return
+    setFailedSlice(null)
+    void loadTerritories(slice, controller.signal).then(
+      (features) => {
+        if (controller.signal.aborted) return
         window.clearTimeout(loadingNotice)
-        setCollection(data)
-        setLoadedPeriod(id)
-        setSliceError(null)
+        setCollection(features)
+        setLoadedPeriod(slice)
         setLoading(false)
-      } catch {
-        if (!cancelled) {
-          window.clearTimeout(loadingNotice)
-          setSliceError('新年份疆域尚未加载，当前保留上一幅地图。请重试；事件与人物仍可阅读。')
-          setLoading(false)
-        }
-      }
-    }
-    void load()
+      },
+      () => {
+        if (controller.signal.aborted) return
+        window.clearTimeout(loadingNotice)
+        setFailedSlice(slice)
+        setLoading(false)
+      },
+    )
     return () => {
-      cancelled = true
+      controller.abort()
       window.clearTimeout(loadingNotice)
     }
   }, [slice, reload])
 
   useEffect(() => {
-    if (props.playing && nextSliceYear !== null)
-      void loadCollection(mapTerritoryWindow(nextSliceYear).url).catch(() => {})
+    if (!props.playing || nextSliceYear === null) return
+    const controller = new AbortController()
+    void loadTerritories(mapTerritoryWindow(nextSliceYear).url, controller.signal).catch(() => {
+      // Prefetch is optional. The visible year has its own retryable request.
+    })
+    return () => controller.abort()
   }, [props.playing, nextSliceYear])
 
   useEffect(() => {
     const instance = map.current
-    if (!ready || !instance || (!modern && (!collection || loadedPeriod !== slice))) return
-    setModernIslandLand(instance, props.year, 'territories')
+    if (!ready || !instance) return
+    // Preserve stable markers while ordinary playback crosses a slice. Old
+    // boundaries are explicitly dated and cannot be selected as the new year.
+    selectable.current = !pendingYear && !neutral && !modern
+    if (previousYear !== null) {
+      current.current.onPolities([])
+      instance.getCanvas().style.cursor = ''
+      for (const { element } of labels.current) element.toggleAttribute('disabled', true)
+      return
+    }
+    displayedYear.current = selectable.current ? territoryYear : null
+    for (const { element } of labels.current) element.removeAttribute('disabled')
+    setModernIslandLand(instance, neutral ? TERRITORY_MAX_YEAR : territoryYear, 'territories')
     if (container.current) {
-      if (modern && container.current.dataset.mapYear !== String(props.year)) {
+      if (modern && container.current.dataset.mapYear !== String(territoryYear)) {
         container.current.dataset.rendered = 'false'
         instance.triggerRepaint()
       }
-      container.current.dataset.mapYear = String(props.year)
-      container.current.dataset.territoryCoverage = modern ? 'locations' : 'historical'
+      if (neutral || pendingYear) delete container.current.dataset.mapYear
+      else container.current.dataset.mapYear = String(territoryYear)
+      container.current.dataset.territoryCoverage = pendingYear
+        ? 'pending'
+        : neutral
+          ? 'geography'
+          : modern
+            ? 'locations'
+            : 'historical'
     }
-    const features = modern
-      ? []
-      : activeMapFeatures(collection!.features as PolityFeature[], props.year)
+    const features =
+      modern || neutral || pendingYear ? [] : activeMapFeatures(collection!, territoryYear)
     const unique = new Map(features.map((feature) => [feature.properties.name, feature.properties]))
     current.current.onPolities([...unique.values()].sort(polityOrder))
     const visible = features.filter((f) => !props.hiddenPolities.includes(f.properties.name))
@@ -931,8 +1125,7 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
         key,
         marker: new maplibregl.Marker({ element }).setLngLat(p.label).addTo(instance),
         element,
-        priority:
-          p.name === props.selection?.id ? 350 : p.nameZh !== p.name && p.area > 90 ? 150 : 70,
+        priority: p.name === selectedPolity ? 350 : p.nameZh !== p.name && p.area > 90 ? 150 : 70,
         kind: 'polity',
       })
     }
@@ -941,12 +1134,13 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
   }, [
     ready,
     collection,
-    loadedPeriod,
-    slice,
+    previousYear,
+    pendingYear,
     modern,
-    props.year,
+    neutral,
+    territoryYear,
     props.hiddenPolities,
-    props.selection,
+    selectedPolity,
   ])
 
   useEffect(() => {
@@ -960,9 +1154,23 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
         arrange.current()
         return
       }
-      const groups = groupMapEvents(current.current.events, (coordinates) =>
-        projectNearest(instance, coordinates, current.current.wrapLongitude),
-      )
+      const overview = !!current.current.trail?.overview
+      const project = (coordinates: [number, number]) =>
+        projectNearest(instance, coordinates, current.current.wrapLongitude)
+      // Repeated visits to a town can share one picker. Nearby, distinct towns
+      // remain separate geographic targets even when the user zooms out.
+      const overviewPlaces = new Map<string, HistoryEvent[]>()
+      if (overview) {
+        for (const event of current.current.events) {
+          const name = shortMapLabel(event.location)
+          const visits = overviewPlaces.get(name)
+          if (visits) visits.push(event)
+          else overviewPlaces.set(name, [event])
+        }
+      }
+      const groups = overview
+        ? [...overviewPlaces.values()].flatMap((visits) => groupMapEvents(visits, project, 17))
+        : groupMapEvents(current.current.events, project)
       for (const group of groups) {
         const selected = group.events.some((event) =>
           current.current.trail
@@ -993,11 +1201,18 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
               eventsAtYear(group.events, current.current.year)[0] ??
               (single && (single.importance >= 5 || instance.getZoom() >= 4) ? single : null))
             : null
-        const present = !!single && eventDateRelation(single, current.current.year) === '当年'
+        const relation = single
+          ? eventDateRelation(single, current.current.year)
+          : `${compactYear(group.events[0].year)}—${compactYear(group.events.at(-1)!.year)}`
+        const present = relation === '当年'
         const key = [
           group.events.map((e) => e.id).join(','),
           selected,
-          current.current.trail?.activeId ?? '',
+          overview,
+          // Only the selected group follows the current stop. Retain the
+          // other markers and their MapLibre listeners between stops.
+          current.current.trail?.personId ?? '',
+          activeJourneyRecord?.id ?? '',
           topicEvent?.id ?? '',
           namedEvent?.id ?? '',
           present,
@@ -1005,17 +1220,16 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
         ].join('|')
         const retained = previous.get(key)
         if (retained) {
-          if (single)
-            retained.element.title = `${formatEventDate(single)} · ${single.title} · ${eventDateRelation(single, current.current.year)}`
+          if (single) {
+            const title = `${formatEventDate(single)} · ${single.title} · ${relation}`
+            if (retained.element.title !== title) retained.element.title = title
+          }
           eventLabels.current.push(retained)
           previous.delete(key)
           continue
         }
         const element = document.createElement('button')
         element.style.visibility = 'hidden'
-        const relation = single
-          ? eventDateRelation(single, current.current.year)
-          : `${compactYear(group.events[0].year)}—${compactYear(group.events.at(-1)!.year)}`
         element.className = `event-marker ${current.current.trail ? 'journey-marker' : current.current.topicSteps ? 'topic-marker' : namedEvent ? 'named-event' : ''} ${selected ? 'selected' : ''} ${single && single.year > current.current.year ? 'future' : ''} ${present ? 'present' : ''}`
         const dot = document.createElement('span')
         dot.className = 'event-marker-dot'
@@ -1040,7 +1254,24 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
             ? '行迹'
             : '事件'
         element.append(dot, date)
-        if (current.current.trail) {
+        if (overview) {
+          element.classList.add('journey-overview-marker')
+          element.classList.remove('future', 'present')
+          const places = [...new Set(group.events.map((event) => shortMapLabel(event.location)))]
+          const caption = document.createElement('span')
+          caption.className = 'journey-place-label'
+          caption.textContent = places.slice(0, 2).join('、') + (places.length > 2 ? '等' : '')
+          element.replaceChildren(dot, caption)
+          element.dataset.count = String(group.events.length)
+          const journeyNodes = current.current.trail!.nodes
+          element.dataset.endpoint = String(
+            group.events.some(
+              (event) => event.id === journeyNodes[0].id || event.id === journeyNodes.at(-1)?.id,
+            ),
+          )
+          dot.textContent = single ? '' : '×' + group.events.length
+        } else if (current.current.trail) {
+          if (!single && !selected) dot.textContent = '×' + group.events.length
           const nodes = group.events.map((event) =>
             current.current.trail!.nodes.find((node) => node.id === event.id)!,
           )
@@ -1055,9 +1286,11 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
             single || selected || places.length === 1
               ? active.location
               : `${places.slice(0, 2).join(' / ')}${places.length > 2 ? `等${places.length}处` : ''}`
+          const index = current.current.trail.nodes.findIndex((node) => node.id === active.id)
+          const gap = selected ? journeyGap(current.current.trail.nodes, index) : 0
           activity.textContent =
             single || selected
-              ? active.kind
+              ? active.kind + (gap >= 5 ? ` · 距上一站 ${gap} 年` : '')
               : `${[...new Set(nodes.map((node) => node.kind))].join(' / ')} · ${nodes.length} 条`
           date.textContent =
             single || selected
@@ -1084,12 +1317,13 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
         element.title = single
           ? `${formatEventDate(single)} · ${single.title} · ${relation}`
           : `${topicEvent ? `${topicEvent.title} · ` : ''}${group.events.length} 个事件 · ${relation}，点击展开`
-        element.setAttribute(
-          'aria-label',
-          single
-            ? `${formatEventDate(single)}，${current.current.trail?.nodes.find((node) => node.id === single.id)?.kind ?? single.category}，${single.title}`
-            : `展开 ${group.events.length} 个${current.current.trail ? '行迹记录' : '地点事件'}`,
-        )
+        const groupLabel = `展开 ${group.events.length} 个${current.current.trail ? '行迹记录' : '地点事件'}`
+        const markerLabel = single
+          ? `${formatEventDate(single)}，${current.current.trail?.nodes.find((node) => node.id === single.id)?.kind ?? single.category}，${single.title}`
+          : activeJourneyRecord
+            ? `${formatYear(activeJourneyRecord.year)}，${activeJourneyRecord.kind}，${activeJourneyRecord.title}，${groupLabel}`
+            : `${overview ? [...new Set(group.events.map((event) => shortMapLabel(event.location)))].join('、') + '，' : ''}${groupLabel}`
+        element.setAttribute('aria-label', markerLabel)
         element.dataset.eventYears = group.events.map((event) => event.year).join(',')
         element.dataset.eventIds = group.events.map((event) => event.id).join(' ')
         element.addEventListener('click', (event) => {
@@ -1109,7 +1343,7 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
           marker: new maplibregl.Marker({
             element,
             anchor: 'bottom',
-            offset: [0, current.current.trail ? -63 : -3],
+            offset: [0, overview ? 11 : current.current.trail ? -63 : -3],
           })
             .setLngLat(
               activeJourneyRecord?.coordinates ??
@@ -1128,16 +1362,10 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
     }
     rebuildEvents.current = rebuild
     rebuild()
-
-    const routesVisible = props.showRoutes && props.year >= -138 && props.year <= 1600
-    instance.setLayoutProperty('route', 'visibility', routesVisible ? 'visible' : 'none')
-    instance.setLayoutProperty('route-halo', 'visibility', routesVisible ? 'visible' : 'none')
-    arrange.current()
   }, [
     ready,
     props.events,
     props.showEvents,
-    props.showRoutes,
     props.year,
     props.selection,
     props.trail,
@@ -1145,6 +1373,15 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
     props.spotlightId,
     props.wrapLongitude,
   ])
+
+  const routesVisible = props.showRoutes && props.year >= -138 && props.year <= 1600
+  useEffect(() => {
+    const instance = map.current
+    if (!ready || !instance) return
+    instance.setLayoutProperty('route', 'visibility', routesVisible ? 'visible' : 'none')
+    instance.setLayoutProperty('route-halo', 'visibility', routesVisible ? 'visible' : 'none')
+    arrange.current()
+  }, [ready, routesVisible, props.showRoutes])
 
   useEffect(() => {
     const instance = map.current
@@ -1203,21 +1440,18 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
   useEffect(() => {
     const instance = map.current
     if (!ready || !instance) return
-    instance.setFilter('territory-selected', [
-      '==',
-      ['get', 'name'],
-      props.selection?.type === 'polity' ? props.selection.id : '',
-    ])
-  }, [ready, props.selection])
+    instance.setFilter('territory-selected', ['==', ['get', 'name'], selectedPolity])
+  }, [ready, selectedPolity])
 
   useEffect(() => {
     if (!ready || !map.current) return
     const instance = map.current
-    let cancelled = false
+    const controller = new AbortController()
+    const source = instance.getSource('reference-territories') as maplibregl.GeoJSONSource
+    if (referenceWithFeatures.current !== null) source.setData(empty)
     referenceWithFeatures.current = null
     setReferenceError(false)
     if (container.current) container.current.dataset.referenceRendered = 'false'
-    ;(instance.getSource('reference-territories') as maplibregl.GeoJSONSource).setData(empty)
     if (props.compareYear === null || props.compareYear > TERRITORY_MAX_YEAR) {
       setReferenceLoading(false)
       return
@@ -1225,29 +1459,25 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
     setReferenceLoading(true)
     const referenceYear = props.compareYear
     current.current.onReferenceCoverage(referenceYear, 'loading')
-    void loadCollection(mapTerritoryWindow(referenceYear).url)
+    void loadTerritories(mapTerritoryWindow(referenceYear).url, controller.signal)
       .then((data) => {
-        if (cancelled) return
-        const features = activeMapFeatures(data.features as PolityFeature[], referenceYear)
-        if (features.length) referenceWithFeatures.current = referenceYear
-        else current.current.onReferenceCoverage(referenceYear, 'empty')
-        ;(instance.getSource('reference-territories') as maplibregl.GeoJSONSource).setData({
-          type: 'FeatureCollection',
-          features,
-        })
+        if (controller.signal.aborted) return
+        const features = activeMapFeatures(data, referenceYear)
+        if (features.length) {
+          referenceWithFeatures.current = referenceYear
+          source.setData({ type: 'FeatureCollection', features })
+        } else current.current.onReferenceCoverage(referenceYear, 'empty')
         setReferenceLoading(false)
       })
       .catch(() => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setReferenceLoading(false)
           setReferenceError(true)
           current.current.onReferenceCoverage(referenceYear, 'failed')
         }
       })
-    return () => {
-      cancelled = true
-    }
-  }, [ready, props.compareYear, reload])
+    return () => controller.abort()
+  }, [ready, props.compareYear, referenceReload])
 
   useEffect(() => {
     if (!ready || !map.current) return
@@ -1261,7 +1491,7 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
   }, [ready, props.trail])
 
   useEffect(() => {
-    if (!ready || !map.current || !props.trail) return
+    if (!ready || !map.current || !props.trail || props.trail.overview) return
     const instance = map.current
     const element = document.createElement('div')
     element.className = 'journey-traveler'
@@ -1278,7 +1508,7 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
         empty,
       )
     }
-  }, [ready, props.trail?.personId])
+  }, [ready, props.trail?.personId, props.trail?.overview])
 
   useEffect(() => {
     if (!ready || !map.current || !traveler.current || !props.trail) return
@@ -1295,31 +1525,44 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
     const element = marker.getElement()
     element.dataset.from = from.id
     element.dataset.to = to?.id ?? ''
-    element.dataset.direction = to && to.coordinates[0] < from.coordinates[0] ? 'left' : 'right'
+    const destination: [number, number] | undefined = to && [
+      longitudeNear(to.coordinates[0], from.coordinates[0]),
+      to.coordinates[1],
+    ]
+    element.dataset.direction =
+      destination && destination[0] < from.coordinates[0] ? 'left' : 'right'
     element.dataset.playing = String(props.playing && Boolean(to))
     element.setAttribute(
       'aria-label',
       `${view.name} · ${to ? '两条年谱记录间的示意动画' : '最后一条年谱记录'}`,
     )
-    marker.setLngLat(from.coordinates).addTo(instance)
-    function draw(progress: number) {
+    const caption = element.querySelector<HTMLElement>('.traveler-name')!
+    let lastPhase: string | undefined
+    let lastLineProgress: number | undefined
+    function draw(progress: number, paintLine = true) {
       const marker = traveler.current
       if (!marker) return
-      const visibleProgress = reduced && progress < 1 ? 0 : journeyMotionProgress(progress)
-      const point = to
-        ? interpolateJourneyCoordinates(from!.coordinates, to.coordinates, visibleProgress)
+      const visibleProgress =
+        (reduced || to?.breakBefore) && progress < 1 ? 0 : journeyMotionProgress(progress)
+      const point = destination
+        ? interpolateJourneyCoordinates(from!.coordinates, destination, visibleProgress)
         : from!.coordinates
       marker.setLngLat(point)
+      if (!element.isConnected) marker.addTo(instance)
       element.dataset.progress = progress.toFixed(4)
-      element.dataset.phase =
-        visibleProgress === 0 ? 'rest' : visibleProgress >= 1 ? 'arrived' : 'moving'
-      const caption = element.querySelector<HTMLElement>('.traveler-name')!
-      caption.textContent = to
-        ? `${view.name} · ${visibleProgress >= 1 ? '抵达 ' + to.location : visibleProgress === 0 ? from!.location : '前往 ' + to.location}`
-        : view.name
-      // At rest the numbered record remains directly clickable beside the traveler.
-      marker.setOffset(visibleProgress === 0 ? [24, -5] : [0, -5])
-      const projected = instance.project(point)
+      if (!paintLine) return
+      const phase = visibleProgress === 0 ? 'rest' : visibleProgress >= 1 ? 'arrived' : 'moving'
+      // Replacing the caption text also wakes the map-wide layout observer.
+      if (phase !== lastPhase) {
+        lastPhase = phase
+        element.dataset.phase = phase
+        caption.textContent = to
+          ? `${view.name} · ${phase === 'arrived' ? '抵达 ' + to.location : phase === 'rest' ? from!.location : '前往 ' + to.location}`
+          : view.name
+        // At rest the numbered record remains directly clickable beside the traveler.
+        marker.setOffset(phase === 'rest' ? [24, -5] : [0, -5])
+      }
+      const projected = projectNearest(instance, point, props.wrapLongitude)
       const width = container.current!.clientWidth
       const captionX = projected.x + (visibleProgress === 0 ? 24 : 0)
       const halfCaption = caption.offsetWidth / 2
@@ -1337,23 +1580,24 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
       ) {
         instance.easeTo({ center: point, padding, duration: reduced ? 0 : 400 })
       }
+      // Keep checking the camera while resting, but do not re-tile a static line.
+      if (lastLineProgress === visibleProgress) return
+      lastLineProgress = visibleProgress
       source.setData(
-        to && visibleProgress > 0
+        to && !to.breakBefore && visibleProgress > 0
           ? {
               type: 'FeatureCollection',
-              features: [
-                {
-                  type: 'Feature',
-                  properties: {},
-                  geometry: { type: 'LineString', coordinates: [from!.coordinates, point] },
-                },
-              ],
+              features: splitMapLeg(from!.coordinates, point).map((coordinates) => ({
+                type: 'Feature',
+                properties: {},
+                geometry: { type: 'LineString', coordinates },
+              })),
             }
           : empty,
       )
     }
     draw(travelProgress.current.value)
-    if (!props.playing || !to) {
+    if (!props.playing || !to || !destination) {
       if (travelProgress.current.value > 0) instance.stop()
       return
     }
@@ -1368,18 +1612,19 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
       )
     }
     if (
+      !to.breakBefore &&
       travelProgress.current.value === 0 &&
-      (!safelyVisible(from.coordinates) || !safelyVisible(to.coordinates))
+      (!safelyVisible(from.coordinates) || !safelyVisible(destination))
     ) {
       instance.fitBounds(
         [
           [
-            Math.min(from.coordinates[0], to.coordinates[0]),
-            Math.min(from.coordinates[1], to.coordinates[1]),
+            Math.min(from.coordinates[0], destination[0]),
+            Math.min(from.coordinates[1], destination[1]),
           ],
           [
-            Math.max(from.coordinates[0], to.coordinates[0]),
-            Math.max(from.coordinates[1], to.coordinates[1]),
+            Math.max(from.coordinates[0], destination[0]),
+            Math.max(from.coordinates[1], destination[1]),
           ],
         ],
         {
@@ -1402,17 +1647,9 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
       )
       // The marker moves every frame; source updates are capped at 30 fps.
       const progress = travelProgress.current.value
-      const point = interpolateJourneyCoordinates(
-        from!.coordinates,
-        to!.coordinates,
-        reduced ? (progress < 1 ? 0 : 1) : journeyMotionProgress(progress),
-      )
-      traveler.current?.setLngLat(point)
-      element.dataset.progress = progress.toFixed(4)
-      if (now - lastPaint > 33 || progress === 1) {
-        draw(progress)
-        lastPaint = now
-      }
+      const paintLine = now - lastPaint > 33 || progress === 1
+      draw(progress, paintLine)
+      if (paintLine) lastPaint = now
       if (progress >= 1) {
         current.current.onJourneyArrival(to!.id)
         return
@@ -1501,7 +1738,7 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
   useEffect(() => {
     const instance = map.current
     const element = container.current
-    if (!ready || !instance || !element) return
+    if (!ready || !instance || !element || tracking) return
     const update = () => {
       // Wrap across the date line while exploring. Once a whole world fits,
       // show it once instead of repeating continents in short, wide layouts.
@@ -1528,16 +1765,25 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
       instance.off('moveend', update)
       instance.off('resize', update)
     }
-  }, [ready, props.wrapLongitude])
+  }, [ready, props.wrapLongitude, tracking])
 
   useEffect(() => {
     const instance = map.current
     if (!ready || !instance || !props.focus) return
+    // A replacement surface already starts at the latest camera. Replaying the
+    // previous selection here would undo any manual pan or zoom before context loss.
+    if (
+      !focusRevision &&
+      input.appliedFocus.current === props.focus &&
+      current.current.initialCamera
+    )
+      return
     setCity(null)
     // A hidden map still needs the selected camera for sharing. Apply it without
     // animation, then reframe against the visible viewport when it returns.
     const hidden = !container.current?.clientWidth || !container.current.clientHeight
     pendingFocus.current = hidden
+    if (!hidden) input.appliedFocus.current = props.focus
     // Enable the longitude branch before MapLibre constrains an explicit
     // Pacific destination. The movement/resize handler restores the overview rule.
     const destination = props.focus
@@ -1562,10 +1808,13 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
       })
     } else if ('bounds' in props.focus) {
       const compact = container.current!.clientWidth < 600
+      // Opening the overview can change the canvas size before ResizeObserver runs.
+      if (!hidden && props.trail?.overview) instance.resize()
       instance.fitBounds(props.focus.bounds, {
         absolutePadding: true,
-        padding:
-          current.current.trail || current.current.topicSteps
+        padding: current.current.trail?.overview
+          ? { top: 30, bottom: 36, left: 32, right: 56 }
+          : current.current.trail || current.current.topicSteps
             ? readingPadding(container.current!, !!current.current.topicSteps)
             : compact
               ? { top: 28, bottom: 68, left: 36, right: 65 }
@@ -1605,15 +1854,69 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
       })
   }, [ready, props.focus, focusRevision])
 
+  useHistoryTerrain(map, ready, !!props.track?.terrain, props.colorMode)
+  const { hub, closeHub } = useHistoryTrack(map, ready, props.track)
+  const hubPanel = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (hub) hubPanel.current?.querySelector('button')?.focus({ preventScroll: true })
+  }, [hub])
   return (
-    <div className="map-area">
+    <div className="map-area" data-track={tracking || undefined}>
       <div
         ref={container}
         className="map-canvas"
+        aria-busy={busy && !error}
+        data-journey-overview={props.trail ? String(!!props.trail.overview) : undefined}
         role="region"
-        aria-label={`${formatYear(props.year)}历史地图`}
+        aria-label={
+          props.track
+            ? `${props.track.title}地图`
+            : props.trail?.overview
+              ? `${props.trail.name}行迹全貌地图`
+              : `${formatYear(props.year)}历史地图`
+        }
       />
-      {modern ? (
+      {props.track && hub && (
+        <div
+          ref={hubPanel}
+          className="history-track-hub"
+          role="dialog"
+          aria-label="此地经过的路线与记录"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              event.stopPropagation()
+              closeHub()
+            }
+          }}
+        >
+          <div>
+            <strong>{hub.entries[0].route.stops[hub.entries[0].index].name.split(' · ')[0]}</strong>
+            <button aria-label="关闭此地记录" onClick={closeHub}>
+              ×
+            </button>
+          </div>
+          {hub.entries.map(({ route, index, color }) => (
+            <button
+              key={route.id + ':' + index}
+              onClick={() => {
+                closeHub()
+                props.track?.onSelect(route.id, index)
+              }}
+            >
+              <i style={{ background: color }} />
+              <span>
+                {route.name} · 第 {index + 1} 站<small>{route.stops[index].dateLabel}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+      {neutral ? (
+        <div className="map-annotation">
+          <span className="annotation-line" />
+          {props.trail ? '人物行迹底图' : '自然地理底图'}
+        </div>
+      ) : modern ? (
         <ModernMapNote year={props.year} />
       ) : (
         <div className="map-annotation">
@@ -1623,7 +1926,7 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
           空白处暂缺资料
         </div>
       )}
-      {props.year < -475 && (
+      {!neutral && props.year < -475 && (
         <details className="early-map-note">
           <summary>
             {props.year < -2070
@@ -1653,8 +1956,8 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
           <Minus size={19} />
         </button>
         <button
-          title={modern ? '查看全球地点' : '查看全球疆域'}
-          aria-label={modern ? '查看全球地点' : '查看全球疆域'}
+          title={modern || neutral ? '查看全球地点' : '查看全球疆域'}
+          aria-label={modern || neutral ? '查看全球地点' : '查看全球疆域'}
           onClick={() =>
             map.current?.fitBounds(
               [
@@ -1682,20 +1985,21 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
           <LocateFixed size={18} />
         </button>
       </div>
-      {loading && (
+      {!error && (loading || !baseReady) && (
         <div className="map-status" role="status">
-          <LoaderCircle size={16} className="spin" />
-          正在展开这一年的山河…
+          <LoaderCircle size={16} className="spin" aria-hidden="true" />
+          {previousYear !== null
+            ? `正在载入${compactYear(territoryYear)}年，疆域仍为${compactYear(previousYear)}年`
+            : neutral || !baseReady
+              ? '正在载入地理底图…'
+              : '正在展开这一年的山河…'}
         </div>
       )}
       {error && (
-        <div className="map-error">
-          <AlertCircle size={18} />
-          <p>{error}</p>
-          <button onClick={engineError ? props.restartEngine : () => setReload((v) => v + 1)}>
-            重新加载
-          </button>
-        </div>
+        <MapError
+          message={`${compactYear(territoryYear)}年疆域暂未载入。${tracking ? '仍可查看路线和出处。' : journey ? '仍可查看行迹记录和出处。' : '仍可查阅事件与人物。'}`}
+          retry={() => setReload((v) => v + 1)}
+        />
       )}
       {referenceLoading && (
         <div className="reference-status" role="status">
@@ -1704,7 +2008,8 @@ function MapSurface(props: Props & { restartEngine: () => void }) {
       )}
       {referenceError && (
         <div className="reference-status error" role="alert">
-          参考地图加载失败 <button onClick={() => setReload((value) => value + 1)}>重试</button>
+          参考地图加载失败{' '}
+          <button onClick={() => setReferenceReload((value) => value + 1)}>重试</button>
         </div>
       )}
       {eventGroup && (

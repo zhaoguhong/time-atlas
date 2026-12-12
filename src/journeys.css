@@ -1,8 +1,9 @@
 .journey-toolbar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 20px;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 5px 12px;
   flex-shrink: 0;
   background: #f5f0e8;
   border-top: 1px solid #e6e1d8;
@@ -10,8 +11,74 @@
   font-size: 11px;
   color: #71627e;
 }
-.journey-toolbar > span {
-  flex: 1;
+.journey-map-context,
+.journey-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+}
+.journey-map-context {
+  flex: 1 1 auto;
+  color: var(--muted);
+}
+.journey-directory-link {
+  display: inline-grid;
+  width: 44px;
+  min-height: 32px;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--green);
+}
+.journey-directory-link:hover {
+  background: var(--paper);
+  border-radius: 4px;
+}
+.journey-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 10px;
+}
+.journey-stages button {
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: start;
+}
+.journey-stages small {
+  color: var(--muted);
+}
+.journey-stages button[aria-current='step'] {
+  border-color: var(--green);
+}
+.journey-map-context strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+.journey-map-context > span {
+  font-size: 12px;
+  color: var(--green);
+}
+.journey-map-note {
+  font-size: 11px;
+}
+.map-legend[hidden] {
+  display: none;
+}
+.journey-map-actions select {
+  min-height: 32px;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
 }
 .journey-toolbar label {
   display: flex;
@@ -27,11 +94,42 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 4px;
+  min-height: 32px;
+  padding: 4px 6px;
   border: 0;
   background: none;
-  color: #696360;
+  color: var(--ink);
   white-space: nowrap;
+}
+.journey-toolbar button[aria-pressed='true'] {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: 4px;
+}
+.journey-guide {
+  margin: 12px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.journey-guide summary {
+  cursor: pointer;
+  padding: 5px 0;
+}
+.journey-guide ol {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+.journey-guide button {
+  background: none;
+  border: 0;
+  color: var(--ink);
+  min-height: 40px;
+  text-align: left;
+}
+.journey-guide button[aria-current] {
+  color: var(--green);
+  font-weight: 650;
 }
 .journey-marker .event-marker-dot {
   background: #79658e;
@@ -250,17 +348,6 @@
   margin: 0 0 8px;
 }
 @media (max-width: 760px) {
-  .journey-toolbar {
-    padding: 6px 10px;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .journey-toolbar > span {
-    flex-basis: 100%;
-  }
-  .journey-toolbar label {
-    margin-right: auto;
-  }
   .journey-era-caption {
     font-size: 9px;
     padding: 0 6px;
@@ -310,12 +397,25 @@
     grid-template-rows: 60px 48px minmax(304px, 38dvh) minmax(200px, 1fr) 152px;
     min-height: 764px;
   }
-  .journey-toolbar {
-    flex-wrap: nowrap;
-    min-height: 32px;
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .journey-directory-link {
+    min-height: 44px;
   }
-  .journey-toolbar > span {
+  .journey-map-actions > :is(select, label, button) {
+    min-height: 44px;
+  }
+  .journey-map-actions button:last-child {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .journey-map-actions button:last-child span {
     display: none;
+  }
+}
+@media (max-width: 700px) {
+  .journey-map-context {
+    flex-basis: 100%;
   }
   .journey-open .person-hero h2 {
     font-size: 20px;
@@ -433,5 +533,220 @@
 @media (max-width: 700px) {
   .panel-tab-note {
     font-size: 9px;
+  }
+}
+
+.journey-summary {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+.journey-selectors {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.journey-selectors label {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.journey-selectors select {
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 7px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.journey-overview-action,
+.journey-era-events button,
+.journey-other-visits button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--green);
+  text-align: left;
+  font: inherit;
+}
+.journey-overview-action {
+  padding: 5px 0;
+}
+.journey-era-events h4,
+.journey-other-visits h4 {
+  margin: 16px 0 4px;
+  font-size: 13px;
+}
+.journey-era-events button,
+.journey-other-visits button {
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.6;
+  font-size: 12px;
+}
+.journey-era-events button svg,
+.journey-other-visits button svg {
+  flex: none;
+}
+.journey-era-events small {
+  display: block;
+  color: var(--muted);
+}
+.journey-era-events p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.journey-marker.journey-overview-marker {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  grid-template: 1fr / 1fr;
+}
+.journey-overview-marker .event-marker-dot {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  font-size: 10px;
+  line-height: 1;
+}
+.journey-overview-marker .event-marker-dot:empty {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+}
+.journey-overview-marker .event-marker-dot:empty::after {
+  content: none;
+}
+.journey-place-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: var(--ink, #423e37);
+  border-radius: 3px;
+  background: var(--paper, #faf7ed);
+  padding: 1px 4px;
+  font: 600 11px/1.5 var(--sans);
+  white-space: nowrap;
+}
+/* A transparent touch box must not cover a neighbouring town's visible point.
+   Give repeated visits first reach, and let both the dot and its caption open it. */
+.journey-marker.journey-overview-marker {
+  pointer-events: none;
+}
+.journey-overview-marker .event-marker-dot,
+.journey-overview-marker .journey-place-label {
+  pointer-events: auto;
+}
+.journey-overview-marker:not([data-count='1']) {
+  z-index: 2;
+}
+@media (max-width: 700px), (max-height: 540px) and (max-width: 1000px) {
+  /* The split sheet already names the person. Reserve the short reading area
+     for the selected station when the expanded timeline takes more space. */
+  .atlas-app[data-mobile-view='split']
+    .person-detail.journey-open:has(.journey-active-card)
+    .person-hero {
+    display: none;
+  }
+}
+
+.journey-start {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 10px 0;
+}
+.journey-start button:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 15px;
+  color: var(--white);
+  background: var(--green);
+  border-radius: 6px;
+  font-weight: 600;
+}
+.journey-active-card {
+  margin-bottom: 16px;
+}
+.journey-active-card h4 {
+  font-size: 17px;
+  line-height: 1.45;
+}
+.journey-active-card p {
+  font-size: 14px;
+}
+.journey-active-card .journey-location {
+  font-size: 13px;
+  color: var(--green);
+}
+.journey-traveler[data-phase='rest'] .traveler-name {
+  display: none;
+}
+.journey-marker.journey-overview-marker:not([data-count='1']) .event-marker-dot {
+  min-width: 21px;
+  height: 21px;
+  font-size: 10px;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .atlas-app[data-mobile-view='split'][data-timeline-compact='true']:has(.journey-toolbar) {
+    --sheet-height: calc(var(--sheet-space) * 0.52);
+  }
+  .journey-toolbar:has(input) {
+    padding: 1px 5px;
+    gap: 2px 6px;
+  }
+  .journey-toolbar:has(input) .journey-map-context {
+    gap: 3px;
+    flex: 1 1 120px;
+  }
+  .journey-toolbar:has(input) .journey-map-actions {
+    gap: 4px;
+  }
+  .journey-toolbar:has(input) .journey-map-context > span {
+    display: none;
+  }
+  .journey-toolbar:has(input) .journey-map-note {
+    display: none;
+  }
+  .journey-toolbar:has(input) .journey-map-context strong {
+    white-space: nowrap;
+    max-width: 25vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .journey-toolbar:has(input) .journey-map-actions label {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .journey-map-actions input {
+    margin: 0;
+  }
+  .journey-toolbar:has(input) .journey-map-actions button {
+    padding-inline: 4px;
+  }
+  .journey-toolbar:has(input) .journey-map-actions button:first-child svg {
+    display: none;
   }
 }

@@ -866,3 +866,29 @@
     display: none;
   }
 }
+
+.topic-directory-section-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--green);
+  font-size: 13px;
+  text-decoration: none;
+}
+.topic-directory-section-link span {
+  flex: none;
+  color: var(--muted);
+}
+.topic-directory-section-link:hover {
+  text-decoration: underline;
+}
+.topic-directory-item:has(.topic-directory-section-link) {
+  display: flex;
+  flex-direction: column;
+}
+.topic-directory-item:has(.topic-directory-section-link) > .tour-card {
+  height: auto;
+  flex: 1;
+}

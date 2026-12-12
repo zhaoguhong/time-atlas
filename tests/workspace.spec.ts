@@ -140,7 +140,7 @@ test('loads global time slices and reaches Rome, the Americas and Africa', async
   ).toBeVisible()
   await page.screenshot({ path: info.outputPath('kush-map-label.png') })
   expect(mapRequests.length).toBeGreaterThan(0)
-  expect(mapRequests.every((url) => /\/maps\/[a-z-]+\/\d+\.geojson$/.test(url))).toBe(true)
+  expect(mapRequests.every((url) => /\/maps\/[a-z-]+\/\d+\.json$/.test(url))).toBe(true)
   await page.goto('/#year=1840&lng=-100&lat=38&zoom=2.5')
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
   await expect(

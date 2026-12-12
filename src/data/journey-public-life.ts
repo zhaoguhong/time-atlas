@@ -132,7 +132,7 @@ export const publicLifeJourneys: PersonJourney[] = [
         location: '大夏 · 阿姆河南岸巴克特里亚一带',
         coordinates: [66.92, 36.8],
         summary:
-          '自大月氏南渡赴大夏，在市集见到蜀布与邛竹杖，经打听得知它们辗转自西南方的身毒运来。',
+          '张骞在大夏见到了蜀布和邛竹杖。他问东西从哪儿来，大夏人说是商人去身毒买回的。回汉以后，他据此建议从蜀地探路。身毒是这批货走过的地方，张骞此行的见闻止于大夏。',
         dateNote: firstMissionDate,
         locationNote: '以阿姆河南岸古巴克特里亚的区域作参照，传文未定具体市场的位置。',
         sources: [zhangHistory('「骞从月氏至大夏」及臣在大夏时见蜀布等报告。'), zhangDaxia],
@@ -207,10 +207,19 @@ export const publicLifeJourneys: PersonJourney[] = [
         title: '迁居新贝德福德，做港口工人',
         location: '新贝德福德 · 美国马萨诸塞州',
         coordinates: [-70.93, 41.64],
-        summary: '携妻迁居麻省港口新贝德福德谋生，正式改姓道格拉斯，并开始投身当地废奴集会。',
+        summary:
+          '弗雷德里克和安娜逃离蓄奴州后到达新贝德福德。当地黑人夫妇内森和玛丽·约翰逊在第七街的家中接待了他们。弗雷德里克在这座港口城市采用道格拉斯这个姓，开始靠自己的工钱养家。',
         dateNote: '据美国国家公园管理局生平纪事，9月18日抵达。',
         locationNote: '以新贝德福德港口城市为参照，居住与工作地点并非一处。',
-        sources: [douglassChronology, douglassPapers],
+        sources: [
+          douglassChronology,
+          douglassPapers,
+          webSource(
+            '美国国家公园管理局 · 约翰逊夫妇故居',
+            'https://www.nps.gov/thingstodo/discover-the-nathan-and-mary-johnson-properties.htm',
+            '见弗雷德里克与安娜抵达新贝德福德后的第一处住所。',
+          ),
+        ],
       },
       {
         key: 'nantucket',
@@ -312,10 +321,18 @@ export const publicLifeJourneys: PersonJourney[] = [
         location: '斯库台 · 今土耳其伊斯坦布尔于斯屈达尔',
         coordinates: [29.02, 41.0],
         summary:
-          '率护理队抵达奥斯曼帝国斯库台军营医院，在简陋拥挤的战时病房里重整护理、衣物与饮食补给。',
+          '南丁格尔带护理队到达斯库台军营医院。她在十一月二十五日的信里写到，三周来，替伤员洗贴身衣物和床单的，只有护士和少数伤员的妻子。这是病房里每天都缺人做的事。',
         dateNote: '英国国家档案馆以1854年11月4日记抵达。',
         locationNote: '标示斯库台军营医院附近区域，战事在海峡以北等地展开。',
-        sources: [nightingaleScutari, nightingaleMuseum],
+        sources: [
+          nightingaleScutari,
+          nightingaleMuseum,
+          webSource(
+            '南丁格尔致 Sidney Herbert 信，1854年11月25日',
+            'https://etheses.whiterose.ac.uk/id/eprint/21945/1/S.%20Bonnerjee%20PhD%20Thesis.pdf#page=69',
+            '见 S. Bonnerjee 引录斯库台来信中有关洗涤床单与伤员衣物的段落。',
+          ),
+        ],
       },
       {
         key: 'balaclava',

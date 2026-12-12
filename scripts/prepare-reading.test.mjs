@@ -38,6 +38,15 @@ test('compact columns distinguish absent values, explicit nulls, empty lists and
   assert.deepEqual(columns.revision, { values: [null, null, 2], nulls: [0] })
 })
 
+test('repeated text is indexed once and keeps missing and explicit null values distinct', () => {
+  const rows = Array.from({ length: 80 }, (_, i) => ({ note: i % 2 ? 'B' : 'A' }))
+  rows.push({ note: null }, {})
+  const { note } = compactColumns(rows)
+  assert.deepEqual(note.dictionary, ['A', 'B'])
+  assert.deepEqual(note.values.slice(-4), [0, 1, null, null])
+  assert.deepEqual(note.nulls, [80])
+})
+
 test('archives only unused verified generated articles and preserves their exact bytes', async (t) => {
   const { root, article } = await fixture(t)
   const old = await article('event', 'Previous version')

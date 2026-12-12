@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
-import type { FeatureCollection } from 'geojson'
+import { loadTerritories } from '../lib/territory-data'
 import { LocateFixed, Minus, Plus } from 'lucide-react'
-import type { ArticleMap, PolityFeature, PolityProperties } from '../types'
+import type { ArticleMap, PolityProperties } from '../types'
 import { visibleLocationNote } from '../lib/editorial-notes'
 import type { TopicEvent } from '../lib/topic-reading-presentation'
 import {
@@ -30,24 +30,6 @@ import '../topic-inline-map.css'
 // Keep the same explicit ESM worker mechanism as the main atlas.
 maplibregl.setWorkerUrl(maplibreWorkerUrl)
 const base = import.meta.env.BASE_URL
-const collectionCache = new Map<string, FeatureCollection>()
-
-async function collection(path: string, signal: AbortSignal): Promise<FeatureCollection> {
-  const cached = collectionCache.get(path)
-  if (cached) {
-    collectionCache.delete(path)
-    collectionCache.set(path, cached)
-    return cached
-  }
-  const response = await fetch(path, { signal })
-  if (!response.ok) throw new Error(`Map data HTTP ${response.status}`)
-  const data = (await response.json()) as FeatureCollection
-  if (data.type !== 'FeatureCollection' || !Array.isArray(data.features))
-    throw new Error('Invalid map data')
-  collectionCache.set(path, data)
-  while (collectionCache.size > 5) collectionCache.delete(collectionCache.keys().next().value!)
-  return data
-}
 
 function palette(instance: maplibregl.Map, dark: boolean) {
   if (!instance.getLayer('inline-land')) return
@@ -211,16 +193,15 @@ export default function TopicInlineMap({
         'bottom-right',
       )
       instance.on('error', fail)
+      instance.on('webglcontextlost', fail)
       resize = new ResizeObserver(() => instance?.resize())
       resize.observe(container)
       const [territories] = await Promise.all([
-        territorySlice ? collection(territorySlice, controller.signal) : undefined,
+        loadTerritories(territorySlice, controller.signal),
         instance.once('load'),
       ])
       if (disposed || loadFailed) return
-      const features = territories
-        ? activeMapFeatures(territories.features as PolityFeature[], mapYear)
-        : []
+      const features = activeMapFeatures(territories, mapYear)
       const byName = new Map<string, PolityProperties>()
       for (const feature of [...features].sort((a, b) => polityOrder(a.properties, b.properties)))
         if (!byName.has(feature.properties.name))
@@ -366,13 +347,15 @@ export default function TopicInlineMap({
       const updateLabels = () => {
         if (!instance) return
         const { clientWidth: width, clientHeight: height } = instance.getContainer()
+        // Unhide all labels before measuring so the browser lays them out once.
+        for (const { element, eventId } of labels.current) {
+          element.hidden = false
+          element.classList.toggle('is-selected', eventId === selectedEventRef.current)
+        }
         const points = labels.current.map((entry) => {
           const point = instance!.project(entry.coordinates)
-          entry.element.hidden = false
-          entry.element.style.visibility = 'hidden'
           const selected = entry.eventId === selectedEventRef.current
           const focused = entry.button === document.activeElement
-          entry.element.classList.toggle('is-selected', selected)
           return {
             x: point.x,
             y: point.y,
@@ -388,7 +371,6 @@ export default function TopicInlineMap({
         labels.current.forEach(({ element }, index) => {
           const position = positions[index]
           element.hidden = !position
-          element.style.visibility = ''
           if (position) element.style.transform = `translate(${position.x}px, ${position.y}px)`
         })
       }

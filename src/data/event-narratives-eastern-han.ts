@@ -144,6 +144,11 @@ export const easternHanNarratives: Record<
         title: '《后汉书》卷71 · 皇甫嵩朱儁列传（张角组织、告密与镇压）',
         url: bookUrl('後漢書', '71'),
       },
+      {
+        title: '《后汉书》卷72 · 董卓传',
+        url: bookUrl('後漢書', '72'),
+        note: '中平元年董卓接替卢植进击张角、兵败抵罪条。',
+      },
     ],
   },
 }

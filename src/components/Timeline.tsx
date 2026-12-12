@@ -31,7 +31,12 @@ import {
   TERRITORY_MAX_YEAR,
   toOrdinal,
 } from '../lib/history'
-import { groupTimelineEvents, timelineLabels, type TimelineGroup } from '../lib/markers'
+import {
+  groupTimelineEvents,
+  timelineLabels,
+  timelineNeighbors,
+  type TimelineGroup,
+} from '../lib/markers'
 import {
   JOURNEY_LEG_DURATION_MS,
   TOPIC_CHAPTER_DURATION_MS,
@@ -66,6 +71,10 @@ interface Props {
   playbackMode: 'years' | 'events'
   onPlaybackMode: (mode: 'years' | 'events') => void
   journey?: {
+    territory: boolean
+    territoryDisabled: boolean
+    layerStatus: string
+    onToggleTerritory: () => void
     name: string
     from: number
     to: number
@@ -134,49 +143,40 @@ export default function Timeline({
   const menuTrigger = useRef<HTMLButtonElement | null>(null)
   const periods = historyPeriods ?? chinaPeriods
   const period = periods.find((item) => year >= item.from && year <= item.to) ?? periodAt(year)
-  const from = Math.min(
-    MAX_YEAR,
-    journey?.from ?? topic?.from ?? range?.[0] ?? (overview ? MIN_YEAR : period.from),
-  )
-  const to = Math.min(
-    MAX_YEAR,
-    journey?.to ?? topic?.to ?? range?.[1] ?? (overview ? MAX_YEAR : period.to),
-  )
+  const from =
+    journey?.from ??
+    Math.min(MAX_YEAR, topic?.from ?? range?.[0] ?? (overview ? MIN_YEAR : period.from))
+  const to =
+    journey?.to ?? Math.min(MAX_YEAR, topic?.to ?? range?.[1] ?? (overview ? MAX_YEAR : period.to))
   const continuesInPillar = to === MAX_YEAR && !journey && !topic
   const continuesOnMap = to === TERRITORY_MAX_YEAR && to < MAX_YEAR && !journey && !topic && !range
   const min = toOrdinal(from),
     max = toOrdinal(to),
     value = toOrdinal(year)
   const percent = Math.min(100, Math.max(0, ((value - min) / Math.max(1, max - min)) * 100))
-  const previousEvent = [...events]
-    .filter((event) => event.year < year)
-    .sort((a, b) => b.year - a.year)[0]
-  const nextEvent = [...events]
-    .filter((event) => event.year > year)
-    .sort((a, b) => a.year - b.year)[0]
+  const { previousEvent, nextEvent, nearest } = useMemo(
+    () => timelineNeighbors(events, year),
+    [events, year],
+  )
   const tickCount = Math.min(width < 540 ? 5 : 7, max - min + 1)
   const ticks = Array.from({ length: tickCount }, (_, i) =>
     fromOrdinal(Math.round(min + ((max - min) * i) / Math.max(1, tickCount - 1))),
   )
+  const importantOnly = overview && !journey && !topic
   const groups = useMemo(
     () =>
       groupTimelineEvents(
-        events.filter((event) => journey || topic || !overview || event.importance >= 5),
+        importantOnly ? events.filter((event) => event.importance >= 5) : events,
         from,
         to,
         width,
       ),
-    [events, overview, from, to, width, journey, topic],
+    [events, importantOnly, from, to, width],
   )
+  const highlighted = selectedId ?? nearest?.id
   const labels = useMemo(
-    () =>
-      timelineLabels(
-        groups,
-        width,
-        selectedId ??
-          [...events].sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year))[0]?.id,
-      ),
-    [groups, width, selectedId, events, year],
+    () => timelineLabels(groups, width, highlighted),
+    [groups, width, highlighted],
   )
   useEffect(() => {
     const strip = dynastyRef.current
@@ -194,8 +194,9 @@ export default function Timeline({
     setOpened(null)
     menuTrigger.current?.focus()
   }
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!railRef.current) return
+    setWidth(railRef.current.getBoundingClientRect().width)
     const observer = new ResizeObserver((entries) => setWidth(entries[0].contentRect.width))
     observer.observe(railRef.current)
     return () => observer.disconnect()
@@ -287,7 +288,7 @@ export default function Timeline({
     >
       {compact ? (
         <>
-          <strong className="year-title">{compactYear(year)} 年</strong>
+          {!journey && <strong className="year-title">{compactYear(year)} 年</strong>}
           <span>时间轴</span>
           <ChevronUp size={16} />
         </>
@@ -299,11 +300,41 @@ export default function Timeline({
       )}
     </button>
   )
+  const journeyControls = journey && (
+    <div className="journey-time-controls">
+      <select
+        aria-label="选择行迹年份"
+        value={year}
+        onChange={(event) => onYear(Number(event.target.value))}
+      >
+        {Array.from({ length: max - min + 1 }, (_, index) => fromOrdinal(min + index)).map(
+          (date) => (
+            <option key={date} value={date}>
+              {compactYear(date)} 年
+            </option>
+          ),
+        )}
+      </select>
+      <button
+        type="button"
+        aria-label="显示疆域"
+        aria-pressed={journey.territory}
+        disabled={journey.territoryDisabled && !journey.territory}
+        onClick={journey.onToggleTerritory}
+      >
+        <Layers size={14} />
+        <span>
+          显示疆域{journey.layerStatus && <small role="status">{journey.layerStatus}</small>}
+        </span>
+      </button>
+    </div>
+  )
   if (compact) {
     const stops = journey ?? topic
     return (
       <section className="timeline timeline-compact" aria-label="历史时间轴">
         <div className="timeline-compact-row">
+          {journeyControls}
           {toggle}
           <div className="timeline-compact-actions">
             {stops && (
@@ -316,17 +347,27 @@ export default function Timeline({
                 {journey ? '上一站' : '上一章'}
               </button>
             )}
-            {playing && (
+            {journey ? (
               <button
-                aria-label={topic ? '暂停专题播放' : '暂停时间播放'}
-                onClick={() => {
-                  onPlay()
-                  toggleRef.current?.focus({ preventScroll: true })
-                }}
+                className="journey-compact-play"
+                aria-label={playing ? '暂停时间播放' : '播放时间'}
+                onClick={onPlay}
               >
-                <Pause size={16} />
-                暂停
+                {playing ? <Pause size={16} /> : <Play size={16} fill="currentColor" />}
               </button>
+            ) : (
+              playing && (
+                <button
+                  aria-label={topic ? '暂停专题播放' : '暂停时间播放'}
+                  onClick={() => {
+                    onPlay()
+                    toggleRef.current?.focus({ preventScroll: true })
+                  }}
+                >
+                  <Pause size={16} />
+                  暂停
+                </button>
+              )
             )}
             {stops && (
               <button
@@ -345,129 +386,138 @@ export default function Timeline({
   }
   return (
     <section className="timeline" aria-label="历史时间轴">
-      <nav ref={dynastyRef} className="dynasty-strip" aria-label="历史时期导航">
-        {periods.map((item) => (
-          <button
-            key={item.id}
-            aria-current={period.id === item.id ? 'true' : undefined}
-            aria-label={item.from > MAX_YEAR ? `${item.name}（时空柱）` : undefined}
-            data-pillar-period={item.from > MAX_YEAR || undefined}
-            title={`${item.name} · ${compactYear(item.from)}—${compactYear(item.to)}年${item.from > MAX_YEAR ? ' · 时空柱' : ''}`}
-            onClick={() => onPeriod(item.id)}
-          >
-            {item.short}
-            {item.from > MAX_YEAR && <ArrowUpRight size={12} aria-hidden="true" />}
-          </button>
-        ))}
-      </nav>
-      <div className="timeline-top">
-        <div className="time-readout">
-          <span className="eyebrow">
-            {journey ? `${journey.name} · 行迹时间轴` : topic ? '专题时间轴' : '此刻的历史'}
-          </span>
-          <div
-            className="year-jump"
-            ref={yearEditor}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) setEditing(false)
-            }}
-            onKeyDown={(event) => {
-              if (editing && event.key === 'Escape') {
-                event.stopPropagation()
-                closeYearEditor()
-              }
-            }}
-          >
+      {!journey && (
+        <nav ref={dynastyRef} className="dynasty-strip" aria-label="历史时期导航">
+          {periods.map((item) => (
             <button
-              ref={yearTrigger}
-              className="year-jump-trigger"
-              aria-label={`${formatYear(year)}，跳转年份`}
-              title="跳转年份"
-              aria-expanded={editing}
-              aria-controls={editing ? 'timeline-year-jump' : undefined}
-              onClick={() => {
-                if (editing) {
+              key={item.id}
+              aria-current={period.id === item.id ? 'true' : undefined}
+              aria-label={item.from > MAX_YEAR ? `${item.name}（时空柱）` : undefined}
+              data-pillar-period={item.from > MAX_YEAR || undefined}
+              title={`${item.name} · ${compactYear(item.from)}—${compactYear(item.to)}年${item.from > MAX_YEAR ? ' · 时空柱' : ''}`}
+              onClick={() => onPeriod(item.id)}
+            >
+              {item.short}
+              {item.from > MAX_YEAR && <ArrowUpRight size={12} aria-hidden="true" />}
+            </button>
+          ))}
+        </nav>
+      )}
+      <div className="timeline-top">
+        {journey ? (
+          <div className="journey-time-heading">
+            {journeyControls}
+            {toggle}
+          </div>
+        ) : (
+          <div className="time-readout">
+            <span className="eyebrow">{topic ? '专题时间轴' : '此刻的历史'}</span>
+            <div
+              className="year-jump"
+              ref={yearEditor}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setEditing(false)
+              }}
+              onKeyDown={(event) => {
+                if (editing && event.key === 'Escape') {
+                  event.stopPropagation()
                   closeYearEditor()
-                  return
                 }
-                setDraft(String(year))
-                setInputError('')
-                setEditing(true)
               }}
             >
-              <span className="year-title">
-                {year < 0 && (
-                  <small>
-                    <span className="year-era-prefix">公元</span>前{' '}
-                  </small>
-                )}
-                <strong>{Math.abs(year)}</strong>
-                <small> 年</small>
-              </span>
-              <ChevronDown className="year-jump-chevron" size={15} aria-hidden="true" />
-            </button>
-            {toggle}
-            {editing && (
-              <form
-                id="timeline-year-jump"
-                className="year-jump-popover"
-                noValidate
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  submitYear()
+              <button
+                ref={yearTrigger}
+                className="year-jump-trigger"
+                aria-label={`${formatYear(year)}，跳转年份`}
+                title="跳转年份"
+                aria-expanded={editing}
+                aria-controls={editing ? 'timeline-year-jump' : undefined}
+                onClick={() => {
+                  if (editing) {
+                    closeYearEditor()
+                    return
+                  }
+                  setDraft(String(year))
+                  setInputError('')
+                  setEditing(true)
                 }}
               >
-                <div className="year-jump-header">
-                  <label htmlFor="timeline-year-input">输入历史年份</label>
-                  <button type="button" aria-label="关闭年份跳转" onClick={closeYearEditor}>
-                    <X size={16} aria-hidden="true" />
-                  </button>
-                </div>
-                <div className="year-jump-input-row">
-                  <input
-                    autoFocus
-                    onFocus={(event) => event.currentTarget.select()}
-                    id="timeline-year-input"
-                    type="number"
-                    min={MIN_YEAR}
-                    max={PILLAR_MAX_YEAR}
-                    value={draft}
-                    aria-invalid={!!inputError}
-                    aria-describedby={inputError ? 'timeline-year-error' : 'timeline-year-help'}
-                    onChange={(event) => {
-                      setDraft(event.target.value)
-                      setInputError('')
-                    }}
-                  />
-                  <button className="year-jump-submit" type="submit">
-                    前往
-                  </button>
-                </div>
-                {inputError ? (
-                  <p id="timeline-year-error" role="alert">
-                    {inputError}
-                  </p>
-                ) : (
-                  <p id="timeline-year-help">公元前用负数。{MAX_YEAR}年后的史事在时空柱中查看。</p>
-                )}
-              </form>
-            )}
+                <span className="year-title">
+                  {year < 0 && (
+                    <small>
+                      <span className="year-era-prefix">公元</span>前{' '}
+                    </small>
+                  )}
+                  <strong>{Math.abs(year)}</strong>
+                  <small> 年</small>
+                </span>
+                <ChevronDown className="year-jump-chevron" size={15} aria-hidden="true" />
+              </button>
+              {toggle}
+              {editing && (
+                <form
+                  id="timeline-year-jump"
+                  className="year-jump-popover"
+                  noValidate
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    submitYear()
+                  }}
+                >
+                  <div className="year-jump-header">
+                    <label htmlFor="timeline-year-input">输入历史年份</label>
+                    <button type="button" aria-label="关闭年份跳转" onClick={closeYearEditor}>
+                      <X size={16} aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div className="year-jump-input-row">
+                    <input
+                      autoFocus
+                      onFocus={(event) => event.currentTarget.select()}
+                      id="timeline-year-input"
+                      type="number"
+                      min={MIN_YEAR}
+                      max={PILLAR_MAX_YEAR}
+                      value={draft}
+                      aria-invalid={!!inputError}
+                      aria-describedby={inputError ? 'timeline-year-error' : 'timeline-year-help'}
+                      onChange={(event) => {
+                        setDraft(event.target.value)
+                        setInputError('')
+                      }}
+                    />
+                    <button className="year-jump-submit" type="submit">
+                      前往
+                    </button>
+                  </div>
+                  {inputError ? (
+                    <p id="timeline-year-error" role="alert">
+                      {inputError}
+                    </p>
+                  ) : (
+                    <p id="timeline-year-help">
+                      公元前用负数。{MAX_YEAR}年后的史事在时空柱中查看。
+                    </p>
+                  )}
+                </form>
+              )}
+            </div>
+            <select
+              className="timeline-period-select"
+              aria-label="切换历史时期"
+              title={`切换历史时期 · 当前为${period.name}`}
+              value={period.id}
+              onChange={(event) => onPeriod(event.target.value)}
+            >
+              {periods.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                  {item.from > MAX_YEAR && ` · ${item.from}—${item.to}年（时空柱）`}
+                </option>
+              ))}
+            </select>
           </div>
-          <select
-            className="timeline-period-select"
-            aria-label="切换历史时期"
-            title={`切换历史时期 · 当前为${period.name}`}
-            value={period.id}
-            onChange={(event) => onPeriod(event.target.value)}
-          >
-            {periods.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-                {item.from > MAX_YEAR && ` · ${item.from}—${item.to}年（时空柱）`}
-              </option>
-            ))}
-          </select>
-        </div>
+        )}
         <div className="play-controls">
           <button
             aria-label={journey ? '上一条人物行迹' : topic ? '专题上一章' : '上一个历史事件'}

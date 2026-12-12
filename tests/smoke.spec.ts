@@ -22,7 +22,7 @@ for (const [name, width, height] of [
     await expect(page.locator('.timeline')).toBeVisible()
     await expect(page.locator('.year-title')).toContainText('230')
     await page.screenshot({ path: testInfo.outputPath(`${name}.png`) })
-    const readingMap = page.waitForResponse(/\/data\/maps\/song\/6\.geojson$/)
+    const readingMap = page.waitForResponse(/\/data\/maps\/song\/6\.json$/)
     await page.goto('/people/su-shi/#year=1082')
     await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
     if (name === 'mobile') await setSheet(page, 'reading')
@@ -31,7 +31,7 @@ for (const [name, width, height] of [
     // Wait for the map's idle render before deliberately unloading this document.
     expect(await (await readingMap).finished()).toBeNull()
     await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
-    const reloadedMap = page.waitForResponse(/\/data\/maps\/song\/6\.geojson$/)
+    const reloadedMap = page.waitForResponse(/\/data\/maps\/song\/6\.json$/)
     await page.reload()
     await expect(page.locator('.reader-body h1')).toHaveText('苏轼')
     await page.getByRole('button', { name: '在地图中查看', exact: true }).click()

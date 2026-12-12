@@ -2,21 +2,23 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Expand, Minus, Plus } from 'lucide-react'
 import type { TopicRoute } from '../data/topic-routes'
 import { silkRoadViews } from '../lib/silk-road-views'
+import { routeColors } from '../lib/topic-routes'
 import CanvasBoundary from './CanvasBoundary'
 
 const RouteOverviewMap = lazy(() => import('./RouteOverviewMap'))
 const TopicRouteReader = lazy(() => import('./TopicRouteReader'))
-const routeColors = ['#a94729', '#376f97', '#72558c', '#477162', '#9a742b']
 
 /** The article and its enlarged reader use the same sourced route definitions. */
 export default function ArticleRouteFigure({
   routes,
   title,
   silkRoad,
+  trackHref,
 }: {
   routes: Pick<TopicRoute, 'id' | 'name' | 'period'>[]
   silkRoad: boolean
   title: string
+  trackHref?: string | null
 }) {
   const figure = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -42,8 +44,10 @@ export default function ArticleRouteFigure({
     observer.observe(element)
     return () => observer.disconnect()
   }, [silkRoad])
-  function open(routeId?: string, selected = -1) {
-    returnFocus.current = document.activeElement as HTMLElement | null
+  function open(routeId?: string, selected = -1, trigger?: HTMLElement) {
+    const active = document.activeElement
+    returnFocus.current =
+      trigger ?? (active instanceof HTMLElement && figure.current?.contains(active) ? active : null)
     setOpened({ routeId, selected })
   }
   function close() {
@@ -110,7 +114,11 @@ export default function ArticleRouteFigure({
       </div>
       <div className="topic-route-legend" aria-label="总览中的路线">
         {visibleRoutes.map((route) => (
-          <button key={route.id} data-route-id={route.id} onClick={() => open(route.id)}>
+          <button
+            key={route.id}
+            data-route-id={route.id}
+            onClick={(event) => open(route.id, -1, event.currentTarget)}
+          >
             <span style={{ background: routeColors[routes.indexOf(route) % routeColors.length] }} />
             <span>
               {route.name}
@@ -126,10 +134,15 @@ export default function ArticleRouteFigure({
         点地名或选择路线，可放大并逐站阅读。
       </p>
       <div className="topic-route-overview-actions">
+        {trackHref && (
+          <a className="topic-track-link" href={trackHref}>
+            进入轨迹看全程
+          </a>
+        )}
         <button
           ref={enlarge}
           className="topic-route-open"
-          onClick={() => open(visibleRoutes[0]?.id)}
+          onClick={(event) => open(visibleRoutes[0]?.id, -1, event.currentTarget)}
         >
           <Expand size={16} />
           放大查看路线与地点

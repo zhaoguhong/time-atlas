@@ -88,5 +88,645 @@
     "sha256": "e7d8ac612b9ff4c78837ea0ed46bab448428f75ce809ef36bbd1e23471354594",
     "locator": "制宪历程年表中 1949 年 11 月 26 日和 1950 年 1 月 26 日两项。",
     "claim": "制宪议会于 1949 年 11 月 26 日通过宪法，1950 年 1 月 26 日印度成为共和国。"
+  },
+  {
+    "kind": "track",
+    "id": "silk-fergana",
+    "url": "https://whc.unesco.org/en/tentativelists/6793",
+    "reviewedOn": "2026-12-09",
+    "rawPath": "data/raw/research/4182a2c1378f149df2ad9dda.html",
+    "sha256": "2a36fb55562163af7fe42e242831c28dcdf5f045a0503e292b7501191bc9e0a8",
+    "locator": "Description 中从 Kashgar 经 Terek-Davan、Alai、Gulcha 入 Osh 绿洲及其后两条分路的段落。",
+    "claim": "疏勒通往费尔干纳盆地的一支经阿赖谷地至奥什，山间还有其他通道。"
+  },
+  {
+    "kind": "track",
+    "id": "silk-sogdiana",
+    "url": "https://whc.unesco.org/en/list/1675/",
+    "reviewedOn": "2026-12-09",
+    "rawPath": "data/raw/research/76757978d7c6f6cf7699a703.html",
+    "sha256": "e924a77609c7baf8cfcd8624bf58a3058ae9e25281bf5410be5cbf1b42f0a46d",
+    "locator": "开头的走廊概述，及 Outstanding Universal Value 中关于5至8世纪粟特商人的段落。",
+    "claim": "泽拉夫尚河谷与木鹿绿洲之间的商道经过卡拉库姆沙漠，5至8世纪是粟特商贸兴盛的一段。"
+  },
+  {
+    "kind": "track",
+    "id": "silk-bactria",
+    "url": "https://www.iranicaonline.org/articles/bactria/bactria-i-pre-islamic-period/",
+    "reviewedOn": "2026-12-09",
+    "rawPath": "data/raw/research/1720bc8e9daebd65c18e14f4.html",
+    "sha256": "0d595f3130f348f3a445e47ced1745a401d5f0468bc7e3ce3236b54c258e476e",
+    "locator": "以 Even so, Bactria appears to have prospered 开头的贵霜时期段落。",
+    "claim": "巴克特拉是商路交会处，西接木鹿，另有道路往东南通向印度。"
+  },
+  {
+    "kind": "track",
+    "id": "zheng-mecca",
+    "url": "https://zh.wikisource.org/wiki/瀛涯勝覽",
+    "reviewedOn": "2026-12-09",
+    "rawPath": "data/raw/research/f77b86d969be49338efefed9.html",
+    "sha256": "f65082d92cad8b27cdd94158228dc26c52d33bdf526ac5381fb90dc6eff3115c",
+    "locator": "〈天方国〉开头的秩达、默伽水陆路程，及末段由古里选派通事等七人附当地船出行的记述。",
+    "claim": "第七次下西洋期间，书中所称洪太监等在古里选派通事等七人搭当地船前往天方，往返约一年。天方的海港为秩达（吉达），默伽（麦加）在内陆。"
+  },
+  {
+    "kind": "journey",
+    "id": "sushi-arrest",
+    "url": "https://fns.pdsu.edu.cn/info/1062/1655.htm",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/619defcc30b9ef6ae4f36b16.html",
+    "sha256": "4f500c72002061ab0076b30a9c351363f8be6ec94014bf41fd53f789ce01214a",
+    "locator": "元豐二年己未（1079）條，七月被逮、八月下御史臺獄。",
+    "claim": "苏轼在湖州任职期间因诗文遭御史弹劾，农历七月被捕，八月入御史台狱。"
+  },
+  {
+    "kind": "journey",
+    "id": "darwin-beagle-tahiti",
+    "url": "https://darwin-online.org.uk/converted/Ancillary/Rookmaaker_Beagle_Itinerary_A575.html",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/6e7f8ad7dd64888d69a1cc9b.html",
+    "sha256": "cda29e40fe8e4612a5c7636ad9ee53a41e48501bd73c10bc33061f8ed5c25102",
+    "locator": "航行日程 1835 Tahiti，Day 1423。",
+    "claim": "1835年11月20日达尔文在塔希提岛马塔瓦伊一带。"
+  },
+  {
+    "kind": "journey",
+    "id": "darwin-beagle-paihia",
+    "url": "https://darwin-online.org.uk/converted/Ancillary/Rookmaaker_Beagle_Itinerary_A575.html",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/6e7f8ad7dd64888d69a1cc9b.html",
+    "sha256": "cda29e40fe8e4612a5c7636ad9ee53a41e48501bd73c10bc33061f8ed5c25102",
+    "locator": "航行日程 1835 New Zealand，Day 1454、1456。",
+    "claim": "1835年12月21日小猎犬号停泊于新西兰岛屿湾，23日达尔文在怀马特过夜。"
+  },
+  {
+    "kind": "journey",
+    "id": "darwin-beagle-sydney",
+    "url": "https://darwin-online.org.uk/converted/Ancillary/Rookmaaker_Beagle_Itinerary_A575.html",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/6e7f8ad7dd64888d69a1cc9b.html",
+    "sha256": "cda29e40fe8e4612a5c7636ad9ee53a41e48501bd73c10bc33061f8ed5c25102",
+    "locator": "航行日程 1836 New South Wales，Day 1476、1480—1481。",
+    "claim": "1836年1月12日小猎犬号抵悉尼，16日达尔文离开港口到彭里斯一带，次日在蓝山区。"
+  },
+  {
+    "kind": "journey",
+    "id": "darwin-beagle-keeling",
+    "url": "https://darwin-online.org.uk/converted/Ancillary/Rookmaaker_Beagle_Itinerary_A575.html",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/6e7f8ad7dd64888d69a1cc9b.html",
+    "sha256": "cda29e40fe8e4612a5c7636ad9ee53a41e48501bd73c10bc33061f8ed5c25102",
+    "locator": "航行日程 1836 South Keeling Island，Day 1556—1566。",
+    "claim": "1836年4月1日小猎犬号抵达南基林环礁，12日离开前往毛里求斯。"
+  },
+  {
+    "kind": "journey",
+    "id": "darwin-beagle-mauritius",
+    "url": "https://darwin-online.org.uk/converted/Ancillary/Rookmaaker_Beagle_Itinerary_A575.html",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/6e7f8ad7dd64888d69a1cc9b.html",
+    "sha256": "cda29e40fe8e4612a5c7636ad9ee53a41e48501bd73c10bc33061f8ed5c25102",
+    "locator": "航行日程 1836 Mauritius，Day 1584。",
+    "claim": "1836年4月29日小猎犬号在毛里求斯路易港停泊。"
+  },
+  {
+    "kind": "journey",
+    "id": "darwin-beagle-cape-town",
+    "url": "https://darwin-online.org.uk/converted/Ancillary/Rookmaaker_Beagle_Itinerary_A575.html",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/6e7f8ad7dd64888d69a1cc9b.html",
+    "sha256": "cda29e40fe8e4612a5c7636ad9ee53a41e48501bd73c10bc33061f8ed5c25102",
+    "locator": "航行日程 1836 Cape of Good Hope，Day 1616—1620。",
+    "claim": "小猎犬号于1836年5月31日在西蒙镇下锚，达尔文次日在开普敦，6月4日到帕尔。"
+  },
+  {
+    "kind": "journey",
+    "id": "darwin-beagle-falmouth",
+    "url": "https://darwin-online.org.uk/converted/Ancillary/Rookmaaker_Beagle_Itinerary_A575.html",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/6e7f8ad7dd64888d69a1cc9b.html",
+    "sha256": "cda29e40fe8e4612a5c7636ad9ee53a41e48501bd73c10bc33061f8ed5c25102",
+    "locator": "航行日程 Day 1740，Falmouth。",
+    "claim": "1836年10月2日达尔文在法尔茅斯离船，随后前往什鲁斯伯里。"
+  },
+  {
+    "kind": "journey",
+    "id": "battuta-sijilmasa",
+    "url": "https://sourcebooks.fordham.edu/source/1354-ibnbattuta.asp",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/8fbc0387cf3a4b15de403a2a.html",
+    "sha256": "91ffcc637a9e696a30c02695129195d971c922f348cda48ae99fcbbd1a33ce69",
+    "locator": "Gibb 译本第317—323页，Ibn Battuta prepares to cross the Sahara。",
+    "claim": "白图泰在锡吉勒马萨准备骆驼和饲料，1352年结伴商旅出发。"
+  },
+  {
+    "kind": "journey",
+    "id": "battuta-taghaza",
+    "url": "https://sourcebooks.fordham.edu/source/1354-ibnbattuta.asp",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/8fbc0387cf3a4b15de403a2a.html",
+    "sha256": "91ffcc637a9e696a30c02695129195d971c922f348cda48ae99fcbbd1a33ce69",
+    "locator": "Gibb 译本第317—323页，The saltworks at the oasis of Taghaza。",
+    "claim": "从锡吉勒马萨出发约二十五天后抵塔加扎，见当地开采盐和以盐块砌屋。"
+  },
+  {
+    "kind": "journey",
+    "id": "battuta-walata",
+    "url": "https://sourcebooks.fordham.edu/source/1354-ibnbattuta.asp",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/8fbc0387cf3a4b15de403a2a.html",
+    "sha256": "91ffcc637a9e696a30c02695129195d971c922f348cda48ae99fcbbd1a33ce69",
+    "locator": "Gibb 译本第317—323页，Iwalatan 先遣送信、饮水及租住部分。",
+    "claim": "在商队抵达瓦拉塔之前，先遣者送信通知当地友人接水；白图泰到城后住进同乡代租的房屋。"
+  },
+  {
+    "kind": "journey",
+    "id": "battuta-timbuktu",
+    "url": "https://sourcebooks.fordham.edu/source/1354-ibnbattuta.asp",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/8fbc0387cf3a4b15de403a2a.html",
+    "sha256": "91ffcc637a9e696a30c02695129195d971c922f348cda48ae99fcbbd1a33ce69",
+    "locator": "Gibb 译本离开 Malli 后的 Tumbuktu 段及尼日尔河乘船回述。",
+    "claim": "白图泰到廷巴克图，随后沿尼日尔河乘船前往加奥。"
+  },
+  {
+    "kind": "journey",
+    "id": "battuta-gao",
+    "url": "https://sourcebooks.fordham.edu/source/1354-ibnbattuta.asp",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/8fbc0387cf3a4b15de403a2a.html",
+    "sha256": "91ffcc637a9e696a30c02695129195d971c922f348cda48ae99fcbbd1a33ce69",
+    "locator": "Gibb 译本 Gawgaw 市场、住宿与从该地启程至 Tagadda 的段落。",
+    "claim": "白图泰在加奥停留约一月，记载当地食品与海贝交易，之后随商队离开。"
+  },
+  {
+    "kind": "track",
+    "id": "canal-sui-tang",
+    "url": "https://whc.unesco.org/en/list/1443/maps/",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/36c6290915087dbea641d957.html",
+    "sha256": "4a9cde15e458fd0121b29c80321391854bb2691ace4700face6ac516e0b5987f",
+    "locator": "遗产点位表 TJ-02 至 TJ-07，回洛仓、郑州、夏邑、柳孜和泗县各项。",
+    "claim": "图中回洛仓、郑州、夏邑、柳孜和泗县的代表坐标取自运河遗产点位表。"
+  },
+  {
+    "kind": "track",
+    "id": "canal-ming-qing",
+    "url": "https://whc.unesco.org/en/list/1443/maps/",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/36c6290915087dbea641d957.html",
+    "sha256": "4a9cde15e458fd0121b29c80321391854bb2691ace4700face6ac516e0b5987f",
+    "locator": "遗产点位表 JN-04、JN-03、HY-03、HY-01、HT-03、TH-02。",
+    "claim": "嘉兴—杭州、苏州、扬州、清口、南旺和通州坐标用于定位代表河段和水工设施。"
+  },
+  {
+    "kind": "journey",
+    "id": "xuxiake-wuxi",
+    "url": "https://zh.wikisource.org/wiki/徐霞客遊記/浙遊日記",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/6ac01749d51bf41669a608b8.html",
+    "sha256": "67ec6fb1d56ada960a691657f439453e8684214836ec63088de1b1393617dace",
+    "locator": "丙子九月十九日至二十一日",
+    "claim": "与静闻同舟，二十日天亮前抵锡邑。"
+  },
+  {
+    "kind": "journey",
+    "id": "xuxiake-yuhang",
+    "url": "https://zh.wikisource.org/wiki/徐霞客遊記/浙遊日記",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/6ac01749d51bf41669a608b8.html",
+    "sha256": "67ec6fb1d56ada960a691657f439453e8684214836ec63088de1b1393617dace",
+    "locator": "十月初二日",
+    "claim": "舟至余杭后登岸，沿苕溪北岸取道临安。"
+  },
+  {
+    "kind": "journey",
+    "id": "xuxiake-chu-hengshan",
+    "url": "https://zh.wikisource.org/wiki/徐霞客遊記/楚遊日記",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/417bcc4258b025bda4f24bb6.html",
+    "sha256": "ae3057132b70f2d9c9df603adce716ba039e9eafbea8debe7d0f4067c50a83d9",
+    "locator": "龙潭、九龙至马迹桥一段",
+    "claim": "经过龙潭与九龙，从马迹桥离开衡山西面。"
+  },
+  {
+    "kind": "journey",
+    "id": "xuxiake-guilin",
+    "url": "https://zh.wikisource.org/wiki/徐霞客遊記/粵西遊日記一",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/cfc2cfe164878c60593d7e8c.html",
+    "sha256": "05a1a69378377ed00c820c58f2bbd728cb659adf930885fe809e7a76f5c46ce7",
+    "locator": "十一日条，东江门与嘉熙桥段",
+    "claim": "出东江门渡江，察看七星与龙隐附近岩洞。"
+  },
+  {
+    "kind": "journey",
+    "id": "xuxiake-baishui",
+    "url": "https://zh.wikisource.org/wiki/徐霞客遊記/黔遊日記一",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/77215bb98e5d61f7e8c01f63.html",
+    "sha256": "6627f673e8a3e9eee510d9ebb6c4615949f7a3d0a4ac56f1e6b98bad1a5f7a56",
+    "locator": "二十三日条，白水铺、白虹桥、望水亭",
+    "claim": "经白虹桥，在望水亭看白水河飞瀑。"
+  },
+  {
+    "kind": "journey",
+    "id": "xuxiake-jizushan",
+    "url": "https://zh.wikisource.org/wiki/徐霞客遊記/滇遊日記十二",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/28ffa9f25ebc4532e2b91199.html",
+    "sha256": "1eb3b1fb62c6f0eb30cb9da87bc011ec3eeb40aa326cfeff2d00d39bf2a72df7",
+    "locator": "己卯年二十二日条，灵山一会坊至悉檀寺",
+    "claim": "沿鸡足山南麓登山，经报恩寺和龙潭抵悉檀寺。"
+  },
+  {
+    "kind": "track",
+    "id": "zheng-second",
+    "url": "https://zh.wikisource.org/wiki/天妃之神靈應記",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/06258a5c4282834c5b946ef4.html",
+    "sha256": "c25def7724c772fad1a73706f99ed1c3367b80095041ab08997f4103b6e73cf3",
+    "locator": "永乐五年条",
+    "claim": "第二次航行记载列有爪哇、古里和柯枝。"
+  },
+  {
+    "kind": "track",
+    "id": "zheng-third",
+    "url": "https://zh.wikisource.org/wiki/天妃之神靈應記",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/06258a5c4282834c5b946ef4.html",
+    "sha256": "c25def7724c772fad1a73706f99ed1c3367b80095041ab08997f4103b6e73cf3",
+    "locator": "永乐七年条",
+    "claim": "第三次航行经过锡兰山。"
+  },
+  {
+    "kind": "track",
+    "id": "zheng-fourth",
+    "url": "https://zh.wikisource.org/wiki/天妃之神靈應記",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/06258a5c4282834c5b946ef4.html",
+    "sha256": "c25def7724c772fad1a73706f99ed1c3367b80095041ab08997f4103b6e73cf3",
+    "locator": "永乐十一年条",
+    "claim": "第四次航行到忽鲁谟斯，且在苏门答剌卷入当地王位冲突。"
+  },
+  {
+    "kind": "track",
+    "id": "zheng-fifth",
+    "url": "https://www.wti.ac.cn/wti/zhls/7351.jhtml",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/ead6033464eab0a14dc704e3.html",
+    "sha256": "988a56e9e72b3352bb9b30c1b313a2e299f1805cd4e6b21f525580602fb304d7",
+    "locator": "第五次下西洋一段",
+    "claim": "航海博物馆的航次整理列有阿丹、木骨都束和卜剌哇。"
+  },
+  {
+    "kind": "track",
+    "id": "zheng-sixth",
+    "url": "https://xiaobao.nju.edu.cn/dc/1d/c18185a318493/page.htm",
+    "reviewedOn": "2026-12-10",
+    "rawPath": "data/raw/research/0a82093995d834153bcd6fdc.html",
+    "sha256": "70387af6470929298e1b4623413f802df0d037294e19a20667139453fda67429",
+    "locator": "第六次下西洋一段，关于周满的记载",
+    "claim": "材料提到周满在抵达苏门答剌后到过阿丹。"
+  },
+  {
+    "kind": "event",
+    "id": "early-plus-wen-remove-punishment",
+    "url": "https://zh.wikisource.org/wiki/史記/卷105",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/c22a3cad0a36bfaa0e21d2e5.html",
+    "sha256": "5dfac4b01e64d258fa459e4b6f21b9441955dbe9ba2949a8f64aaf467cdf4be3",
+    "locator": "《扁鹊仓公列传》缇萦随父西行、上书一段。",
+    "claim": "淳于意获罪后，女儿缇萦随父西行，上书申诉。"
+  },
+  {
+    "kind": "event",
+    "id": "yue-defeats-wu",
+    "url": "https://zh.wikisource.org/wiki/史記/卷041",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/acf8bd85f75bd40597e1e466.html",
+    "sha256": "b7b108b28027b2aecbc7d05d96005d28260efde5c48564e88e68793434eb3d03",
+    "locator": "《越王勾践世家》范蠡辞治国政及吴王请和两段。",
+    "claim": "文种受托治理国政，范蠡参与军事谋划，并在吴王请和时进兵。"
+  },
+  {
+    "kind": "event",
+    "id": "han-palace-crisis",
+    "url": "https://zh.wikisource.org/wiki/後漢書/卷69",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/4db96834c986a89f700be9ec.html",
+    "sha256": "3be7b319caee05e5bab431a1041f3a93eeaac5db2c8ab213ad2cb6c1b0762d2d",
+    "locator": "《窦何列传》何进遇害后袁术攻宫门一段。",
+    "claim": "袁术参与攻打宫门，随后放火，试图逼出宦官。"
+  },
+  {
+    "kind": "event",
+    "id": "sunce-jiangdong",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷46",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/33ed054c5d124fe8d31b453b.html",
+    "sha256": "53d793b01000f4360494b33677cd7173263f69c00917d8c710dd64644a8458c3",
+    "locator": "《孙破虏讨逆传》孙策置郡吏后列谋主一段。",
+    "claim": "张昭和张纮均列为孙策的谋主。"
+  },
+  {
+    "kind": "event",
+    "id": "chushibiao",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷35",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/5706a5efb720cff5681a8c15.html",
+    "sha256": "756c1b3803cc77fb3ea4ed14c919f635ce17d6c633f712394a4ff118242166f5",
+    "locator": "《诸葛亮传》建兴五年出师上表，论宫中事务段。",
+    "claim": "诸葛亮推荐刘禅就宫中事务咨询郭攸之、费祎、董允等人。"
+  },
+  {
+    "kind": "event",
+    "id": "xuanwu",
+    "url": "https://zh.wikisource.org/wiki/舊唐書/卷2",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/2ef974483318a2eddfc033f6.html",
+    "sha256": "d35a8ba8ed20314163eaa8f3118c8b3c591d8e9c6213f21c6150e6623af7d6a4",
+    "locator": "《太宗本纪》武德九年六月四日，玄武门参与者名单。",
+    "claim": "列有长孙无忌、尉迟敬德、房玄龄、杜如晦、侯君集、程知节和秦叔宝，未逐一交代分工。"
+  },
+  {
+    "kind": "event",
+    "id": "category-zhaozhou",
+    "url": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/zhaozhou-bridge",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/2b56a5e16578b38f8f05cc45.html",
+    "sha256": "823b8f14a354adbabeb8f02e3717f0d115a508d499a582770b58d3892f6314e5",
+    "locator": "美国土木工程师学会赵州桥介绍中建筑师、石匠姓名一段。",
+    "claim": "介绍将赵州桥的营建归于李春。"
+  },
+  {
+    "kind": "event",
+    "id": "jingkang",
+    "url": "https://zh.wikisource.org/wiki/宋史/卷023",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/15ab3c7b4a55671ae8045b3e.html",
+    "sha256": "f6e5c463b5e1ef0d8e71b718a86ee77827a831afdc88bd2ba5eb29d6f651d52c",
+    "locator": "《钦宗纪》靖康二年四月庚申朔。",
+    "claim": "宋钦宗与皇后、皇太子被押往北方。"
+  },
+  {
+    "kind": "event",
+    "id": "humen",
+    "url": "https://zh.wikisource.org/wiki/清史稿/卷18",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/864dc77e10c4901a33150562.html",
+    "sha256": "68b69bd53d92c83bfe7501595e2e2a596c0d881bb05c7be43f3644decbd191ec",
+    "locator": "《宣宗本纪》道光十八年任命林则徐为钦差大臣条。",
+    "claim": "道光帝命林则徐查办广东海口事务，节制当地水师。"
+  },
+  {
+    "kind": "event",
+    "id": "world-hunminjeongeum",
+    "url": "https://www.unesco.org/en/memory-world/hunminjeongum-manuscript?hub=1081",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/38cbcee9e4091af6f29691aa.html",
+    "sha256": "05dc7a369fa776488a8355b5592834b0020cc3a98e70ed6248e2ca367cef8775",
+    "locator": "世界记忆名录 Hunminjeongum Manuscript 条目对颁布者的介绍。",
+    "claim": "《训民正音》由朝鲜世宗颁布。"
+  },
+  {
+    "kind": "event",
+    "id": "completeness-southwest-university",
+    "url": "https://www.tsinghua.edu.cn/info/1771/71988.htm",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/f17305d379c269b3d7eeccab.html",
+    "sha256": "0c41dc7c28e8b7723e4915a28b0ecc22bac6ff7900d1d1b1e5e6ca9607e3fc89",
+    "locator": "清华大学《辗转西南，离乱弦歌不辍》三校师生汇聚昆明一段。",
+    "claim": "梅贻琦与蒋梦麟、张伯苓共同主持西南联大校务。"
+  },
+  {
+    "kind": "event",
+    "id": "mingzhou-seat-sanjiangkou",
+    "url": "https://zh.wikisource.org/wiki/舊唐書/卷16",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/80b17050b864330eea0926e9.html",
+    "sha256": "0bb4ac2ffde183c9908a97603c52fb151477faa1754bceee6456023d3a54282e",
+    "locator": "《穆宗本纪》长庆元年三月丁酉朔。",
+    "claim": "浙东奏报移明州治所到鄮县。"
+  },
+  {
+    "kind": "event",
+    "id": "mingzhou-seat-sanjiangkou",
+    "url": "https://www.haishu.gov.cn/art/2023/6/6/art_1229100495_58981935.html",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/6d854da3631d17514eba323e.html",
+    "sha256": "05d3b5449592c3798cfc23fbb6a78ee5ea6f35d503e02b7175109f732baed55d",
+    "locator": "海曙建置小史，大历六年、长庆元年两段。",
+    "claim": "三江口先为鄮县县治，821年明州州治迁到此地，鄮县县治迁回小溪。"
+  },
+  {
+    "kind": "event",
+    "id": "mongols-enter-dali",
+    "url": "https://zh.wikisource.org/wiki/元史/卷004",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/ea25e7bb9763cb30a21cd9e8.html",
+    "sha256": "d86cd56a3581306f2a34a914801a4b1962e6f11181d81a097e215f72bfbd1ce4",
+    "locator": "《世祖本纪一》壬子年奉命征云南及癸丑年十二月入大理、留守条。",
+    "claim": "忽必烈受命进军云南，入大理后留兵驻守，令刘时中与段氏安抚当地。"
+  },
+  {
+    "kind": "event",
+    "id": "quito-colonial-city",
+    "url": "https://whc.unesco.org/en/list/2/",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/013096df7e4eccb20f91aad2.html",
+    "sha256": "70fe71f9d46e4d1f120b99b7fdfedbcbe50009af5bbf7f3f5fff92764ee94910",
+    "locator": "City of Quito，简述建城年代和基多艺术流派的段落。",
+    "claim": "西班牙人在印加城市遗址上营建基多，时间为1534年。"
+  },
+  {
+    "kind": "event",
+    "id": "lahore-shalamar-gardens",
+    "url": "https://whc.unesco.org/en/list/171/",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/ed28865b226c921e4cfd14ae.html",
+    "sha256": "a88f2a39600ff369ada045774935fcb03f53eb63744d091b00738ee56bcd9a72",
+    "locator": "Fort and Shalamar Gardens in Lahore，简述花园营建和三层台地的段落。",
+    "claim": "沙贾汗在1641年至1642年间营建夏利玛尔花园，园地由南向北分三层下降。"
+  },
+  {
+    "kind": "event",
+    "id": "jia-yi-owl",
+    "url": "https://zh.wikisource.org/wiki/史記/卷084",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/3f32888015ead2bb0e815a66.html",
+    "sha256": "331ef9b23e2023f6645ce5b066b915fd1702709b1f80ce809bd7c0daea41430c",
+    "locator": "《屈原贾生列传》贾生为长沙王太傅第三年一段。",
+    "claim": "鸟飞入住所后贾谊作赋，原文用任职年数记时。"
+  },
+  {
+    "kind": "event",
+    "id": "hulao-621",
+    "url": "https://zh.wikisource.org/wiki/舊唐書/卷1",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/ccb7e51ca12b5649cb213167.html",
+    "sha256": "674a3961155b6d883607edb6d39fa004b544b20a87498c6a8f5957eb7056214a",
+    "locator": "《高祖本纪》武德四年五月己未、丙寅。",
+    "claim": "窦建德在武牢被俘，随后王世充以东都降唐。"
+  },
+  {
+    "kind": "event",
+    "id": "dayan-calendar",
+    "url": "https://zh.wikisource.org/wiki/舊唐書/卷8",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/9b763c7c6a19eff305e47749.html",
+    "sha256": "6fc56686dddc6c5889c88746d14c3db6c098c9a692a012584f97e15e34862961",
+    "locator": "《玄宗本纪上》开元十六年八月己巳。",
+    "claim": "张说进呈《开元大衍历》，朝廷命有司颁行。"
+  },
+  {
+    "kind": "event",
+    "id": "hai-rui-memorial",
+    "url": "https://zh.wikisource.org/wiki/明史/卷226",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/0401c3bc71bf830a45da20c7.html",
+    "sha256": "61a02d2d59e2c524641b0262319fc6e273bf46b6935ab5e15bc920fbb477c079",
+    "locator": "《海瑞传》嘉靖四十五年二月上疏一段。",
+    "claim": "海瑞在嘉靖四十五年二月上疏，批评世宗长期不理政务。"
+  },
+  {
+    "kind": "event",
+    "id": "ningyuan-1626",
+    "url": "https://zh.wikisource.org/wiki/清史稿/卷1",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/20e490060e2e297bd68b3deb.html",
+    "sha256": "fe4ee284129d74a8f73721c2a0f8c5c1ab4163fa5ccfe0a48c09aa430c1b8f04",
+    "locator": "《太祖本纪》天命十一年正月戊午、丁卯。",
+    "claim": "努尔哈赤进兵宁远，袁崇焕、满桂等守城。"
+  },
+  {
+    "kind": "event",
+    "id": "jiaqing-heshen",
+    "url": "https://zh.wikisource.org/wiki/清史稿/卷16",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/aa4d3e26c5fbc4cca95570e1.html",
+    "sha256": "4527817d05bacb0435fec3bc6a54442f5f6742bf1ecea8caf5b1d47327c2f758",
+    "locator": "《仁宗本纪》嘉庆四年正月丁卯、丁丑两条。",
+    "claim": "和珅与福长安下狱受审，和珅随后在狱中被赐死。"
+  },
+  {
+    "kind": "event",
+    "id": "haiguo-tuzhi",
+    "url": "https://zh.wikisource.org/wiki/海國圖志/原敘",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/d7393db480e683afd84851ec.html",
+    "sha256": "a0ba734714533ba2e3d62230eebc40a1fe91bbb00ec126618a25af6bb61bb576",
+    "locator": "魏源《海国图志》原叙开篇自述撰述用意处。",
+    "claim": "魏源把学习外国长技以求制衡列入编书的目的。"
+  },
+  {
+    "kind": "event",
+    "id": "provisional-constitution-1912",
+    "url": "https://sunology.yatsen.gov.tw/detail/793b953d3a86b2f829a5d6959c0aa861/?seq=6",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/55ebbb08d84f53de4cdabd70.html",
+    "sha256": "22315c59f1d7db9da8e04da05827631b019907c67efff775f39f97e034fb938e",
+    "locator": "《国父全集》第九册，第280至285页，临时约法第十六条。",
+    "claim": "中华民国临时约法规定由参议院行使立法权。"
+  },
+  {
+    "kind": "event",
+    "id": "vietnam-war",
+    "url": "https://history.state.gov/milestones/1969-1976/ending-vietnam",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/823591d9ab630988ebafa1fe.html",
+    "sha256": "fd2ada45d125173ab6bc35a9bf46374abaf42f03135e3b7779654831b4b36ced",
+    "locator": "美国国务院历史办公室 Ending the Vietnam War，巴黎协定签署及撤军段。",
+    "claim": "巴黎协定于1973年1月27日签署，美军随后撤出。"
+  },
+  {
+    "kind": "event",
+    "id": "six-day-war",
+    "url": "https://history.state.gov/milestones/1961-1968/arab-israeli-war-1967",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/21b4f7db3eb42e59004b0645.html",
+    "sha256": "1071721a8e2a0e63670b77b531ec48e4603a4e3bad080334977e35ee292fe3af",
+    "locator": "美国国务院历史办公室1967年阿以战争条，六月战事与领土变化段。",
+    "claim": "1967年6月5日至10日，以色列击败埃及、约旦和叙利亚。"
+  },
+  {
+    "kind": "event",
+    "id": "chen-kan-ryukyu-voyage",
+    "url": "https://zh.wikisource.org/wiki/使琉球錄_(1534年)",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/c0b27485ad859fac965fd562.html",
+    "sha256": "ecbac6f2073251702b148c5dbe7d5db9dd343653d6ed710eda06141457548562",
+    "locator": "陈侃《使琉球录·使事纪略》甲午年五月朔一段，初十日记所过各岛。",
+    "claim": "册封使船经过钓鱼屿，陈侃依次记下平嘉山、钓鱼屿、黄毛屿和赤屿。"
+  },
+  {
+    "kind": "event",
+    "id": "south-china-sea-names",
+    "url": "https://zh.wikisource.org/wiki/南海諸島新舊名稱對照表",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/c83b2c02afc219eab36dc203.html",
+    "sha256": "cbd01eb1b9275d380a81367b39e0dc68cf607ecaaf0eeb043b66176c7bbd052a",
+    "locator": "内政部《南海诸岛新旧名称对照表》东沙群岛的东沙岛一行和中沙群岛的民主礁一行。",
+    "claim": "1947年表列东沙岛的旧名月牙岛，另列民主礁及其外文旧名 Scarborough Reef。"
+  },
+  {
+    "kind": "event",
+    "id": "siam-bowring-treaty",
+    "url": "https://image.mfa.go.th/mfa/0/4OJCTby7gE/The_Quest_for_Thai-US_Alliance_Apichart_Chinwanno.pdf",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/3e9b1c0c13b994ad8b5c272e.pdf",
+    "sha256": "9befb8e3b1360fe80d2c360a57f34cb259ffccc5ca4e6c8edea2fa17335c6007",
+    "locator": "泰国外交部所刊 Apichart Chinwanno 著作，第60页所列签署日期与条约要点第1、3、4款。",
+    "claim": "1855年4月18日英暹订约，按船只大小征收的费用改为进口税及另定的出口税，一般进口税率为百分之三。"
+  },
+  {
+    "kind": "event",
+    "id": "mexico-plan-of-ayala",
+    "url": "https://archivos.juridicas.unam.mx/www/bjv/libros/12/5625/49.pdf",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/a335423d71beb64dd74d2159.pdf",
+    "sha256": "b9138bab3971899e9c53a26e93c1f71df778009f199e5a6d4bcb3c19f74704ad",
+    "locator": "墨西哥国立自治大学法学研究所文库收录的《阿亚拉计划》第515页，第六条。",
+    "claim": "计划提出，出具相应契据的村社或个人可以立即收回遭侵占的土地、林地和水源。"
+  },
+  {
+    "kind": "event",
+    "id": "south-china-sea-names",
+    "url": "https://www.fmprc.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/bhflfg/dtdmxgfl/202303/P020230313585088793886.pdf",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/3859415c7764b89325d7fb5d.pdf",
+    "sha256": "1abfc58a1dadec42f257d9386158f7e186d6e6727a8f241490f9e6652a52e5e3",
+    "locator": "中国地名委员会1983年标准地名表，PDF第1页东沙岛和第3页黄岩岛两行。",
+    "claim": "东沙岛一行列有渔民习用的月牙岛，黄岩岛名下仍列民主礁。"
+  },
+  {
+    "kind": "event",
+    "id": "early-plus-wangmeng-qingbian",
+    "url": "https://www.shanghaimuseum.net/mu/asset2/20160713160842024/no3_01_04.html",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/d63ef7cd4b7bd163e6656078.html",
+    "sha256": "ad13e440e53f87d6c149ff012976e36af79763373ef866f86d90be3b7f0c3b9c",
+    "locator": "上海博物馆吴湖帆网展，《元王蒙青卞隐居图轴》说明首行。",
+    "claim": "上海博物馆将王蒙《青卞隐居图》系于至正二十六年，即1366年。"
+  },
+  {
+    "kind": "event",
+    "id": "early-plus-nizan-six-gentlemen",
+    "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00000815",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/accd8e78002e6db5722d126f.html",
+    "sha256": "57396342fe741512c266e76c1be0a53c34a405d6065bb1e78498e6eb0e935fb0",
+    "locator": "上海博物馆《元倪瓒六君子图轴》详细年代栏与简介。",
+    "claim": "馆方定年为至正五年，画上有黄公望就六株树所题的诗。"
+  },
+  {
+    "kind": "event",
+    "id": "early-plus-tang-courier-network",
+    "url": "https://zh.wikisource.org/wiki/唐律疏議/卷第十",
+    "reviewedOn": "2026-12-12",
+    "rawPath": "data/raw/research/8d44cc1604144c62b0d79e31.html",
+    "sha256": "5f84018c7c61ab34a1692195d09f33c1f5d95a3659295de5d013049db8ce29bd",
+    "locator": "《唐律疏议》卷十《职制律》驿使稽程条疏议。",
+    "claim": "颁给驿使的符契上注明应行的驿数，以此核定行程。"
   }
 ]

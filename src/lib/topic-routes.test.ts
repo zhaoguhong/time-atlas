@@ -16,11 +16,30 @@ describe('documented topic routes', () => {
   })
   it('retains journey evidence and disputed dates instead of deriving visits from events', () => {
     const xuan = topicRouteById.get('xuanzang-west')!
-    expect(xuan.stops[0].dateLabel).toContain('627')
-    expect(xuan.stops.find((s) => s.id.endsWith('nalanda'))?.dateLabel).toContain('不同编年')
+    expect(xuan.stops[0].dateLabel).toBe('约629年')
+    expect(xuan.stops[0].dateNote).toContain('627')
+    expect(xuan.stops.find((s) => s.id.endsWith('nalanda'))?.dateNote).toContain('不同编年')
     const ganjin = topicRouteById.get('ganjin-sixth')!
     expect(ganjin.stops.some((s) => s.name.includes('海南'))).toBe(false)
     expect(ganjin.stops.find((s) => s.id.endsWith('yakushima'))?.dateLabel).toContain('754')
+  })
+  it('marks the documented turning ports and keeps the Mecca delegation with its voyage', () => {
+    for (const [id, port] of [
+      ['columbus-first', '伊斯帕尼奥拉'],
+      ['gama-outbound', '古里'],
+      ['first-circumnavigation', '蒂多雷'],
+      ['zheng-first', '古里'],
+      ['zheng-seventh', '忽鲁谟斯'],
+    ]) {
+      const route = topicRouteById.get(id)!
+      expect(route.stops.find((stop) => stop.id === route.returnFromStopId)?.name).toContain(port)
+    }
+    const home = topicRouteById.get('gama-outbound')!.stops.at(-1)!
+    expect(home.name).toContain('里斯本')
+    expect(home.year).toBe(1499)
+    const delegation = topicRouteById.get('zheng-mecca')!
+    expect(delegation.parentRouteId).toBe('zheng-seventh')
+    expect(delegation.stops.at(-1)!.name).toContain('麦加')
   })
   it('connects every optional route to a topic with indexed source evidence', () => {
     const used = new Set(topicTours.flatMap((t) => t.routeIds ?? []))

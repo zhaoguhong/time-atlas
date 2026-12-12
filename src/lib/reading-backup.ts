@@ -1,3 +1,4 @@
+import { isRecentReading } from './reading-storage'
 import {
   decodeProgress,
   encodeProgress,
@@ -35,15 +36,7 @@ export function importReading(text: string, catalog: TopicCatalog) {
       (entry) =>
         object(entry) && typeof entry.lastEventId === 'string' && strings(entry.readEventIds),
     ) ||
-    !data.progress.recent.every(
-      (entry) =>
-        object(entry) &&
-        typeof entry.title === 'string' &&
-        typeof entry.key === 'string' &&
-        typeof entry.hash === 'string' &&
-        /^(?:#|\/(?!\/))/.test(entry.hash) &&
-        !/[\\\u0000-\u001f]/.test(entry.hash),
-    )
+    !data.progress.recent.every(isRecentReading)
   )
     throw new Error('Invalid reading backup')
   return { bookmarks: data.bookmarks, progress: decodeProgress(data.progress, catalog) }

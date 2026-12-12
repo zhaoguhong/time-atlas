@@ -11,6 +11,13 @@ try {
   const { people, events } = await server.ssrLoadModule('/src/data/content.ts')
   const { dynasties } = await server.ssrLoadModule('/src/data/dynasties.ts')
   const { worldPolities } = await server.ssrLoadModule('/src/data/world-polities.ts')
+  const { silkNetworkRoutes } = await server.ssrLoadModule('/src/data/silk-network.ts')
+  const { teaHorseRoutes, manilaGalleonRoutes } = await server.ssrLoadModule(
+    '/src/data/tea-and-galleon-routes.ts',
+  )
+  const { canalNetworkRoutes } = await server.ssrLoadModule('/src/data/canal-network.ts')
+  const { topicRoutes } = await server.ssrLoadModule('/src/data/topic-routes.ts')
+  const { zhengRecordedPorts } = await server.ssrLoadModule('/src/data/zheng-he-ports.ts')
   const { journeys } = await server.ssrLoadModule('/src/data/journeys.ts')
   const { readingArticles } = await server.ssrLoadModule('/src/data/articles.ts')
   const { placeReading } = await server.ssrLoadModule('/src/data/place-reading.ts')
@@ -24,11 +31,23 @@ try {
     ['world-polity', worldPolities],
     ['journey', journeys.flatMap((j) => j.nodes)],
     ['topic', readingArticles],
+    [
+      'track',
+      [
+        ...topicRoutes,
+        ...zhengRecordedPorts,
+        ...silkNetworkRoutes,
+        ...canalNetworkRoutes,
+        ...teaHorseRoutes,
+        ...manilaGalleonRoutes,
+      ],
+    ],
     ['place', Object.entries(placeReading).map(([id, reading]) => ({ id, ...reading }))],
   ]) {
     for (const record of records) {
       const recordSources = [
         ...(record.sources ?? []),
+        ...(record.stops ?? []).flatMap((stop) => stop.sources ?? []),
         ...(record.article?.maps ?? []).flatMap((map) => map.sources ?? []),
         ...(record.article?.media ?? [])
           .filter((media) => media.sourceUrl)

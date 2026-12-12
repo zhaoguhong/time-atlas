@@ -124,7 +124,7 @@ export const suiTangNarratives: Record<
     },
     sources: [
       {
-        title: 'ASCE · Zhaozhou Bridge（605年、敞肩拱结构与过水作用）',
+        title: 'ASCE · Zhaozhou Bridge（李春、605年、敞肩拱结构与过水作用）',
         url: 'https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/zhaozhou-bridge',
       },
     ],
@@ -241,7 +241,7 @@ export const suiTangNarratives: Record<
         },
       ],
     },
-    sources: [book('舊唐書', '2', '《旧唐书》卷2 · 武德九年玄武门事及传位')],
+    sources: [book('舊唐書', '2', '《旧唐书》卷2 · 武德九年六月四日玄武门参与者及此后传位')],
   },
   'zhen-guan': {
     narrative: {

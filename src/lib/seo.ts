@@ -1,5 +1,6 @@
 export const readingDirectories = {
   topics: '历史专题',
+  tracks: '历史轨迹',
   people: '历史人物',
   events: '历史事件',
   dynasties: '朝代与政权',

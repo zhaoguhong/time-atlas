@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchShortcut } from './hooks/use-search-shortcut'
-import { startAtlas } from './start-atlas'
+import { startAtlas, AtlasModuleError, offerReload } from './start-atlas'
 import { createRoot } from 'react-dom/client'
 import {
   Bookmark,
@@ -14,33 +14,30 @@ import {
   Share2,
   Sun,
 } from 'lucide-react'
-import AtlasNavigation from './components/AtlasNavigation'
+import AtlasNavigation, { DirectoryMenuLink } from './components/AtlasNavigation'
 import DisplayControls from './components/DisplayControls'
 import TopicPanel from './components/TopicPanel'
-import { canonicalArticleId } from './data/article-groups'
+import topicGuides from './data/generated/topic-guides.json'
 import type { TopicRoute } from './data/topic-routes'
 import { useReadingResize } from './hooks/use-reading-resize'
 import { topicPositionAt, type TopicPosition } from './hooks/use-topic-position'
-import { consolidateArticleProgress, consolidateBookmarks } from './lib/article-migration'
+import { useReadingLibrary } from './hooks/use-reading-library'
 import { useColorMode } from './lib/color-mode'
-import { readPreferences, writePreferences } from './lib/history'
-import { readProgress, writeProgress } from './lib/reading-progress'
+import { addRecent } from './lib/reading-storage'
 import type { NavigationView } from './lib/navigation'
 import type { TopicAction } from './lib/topic-action'
 import { followDocumentHistory } from './lib/document-navigation'
 import type { TopicEvent } from './lib/topic-reading-presentation'
-import type { ReadingArticle, Tour } from './types'
+import type { ReadingArticle } from './types'
 import './atlas-styles'
 
 type TopicPage = {
   article: ReadingArticle
   events: TopicEvent[]
   routes: Pick<TopicRoute, 'id' | 'name' | 'period'>[]
-  guides: Pick<Tour, 'id' | 'name' | 'steps'>[]
 }
 
 const base = import.meta.env.BASE_URL
-const libraryUrl = `${base}topics/`
 
 function TopicReader({
   page,
@@ -53,14 +50,9 @@ function TopicReader({
   openAtlas: (action: TopicAction) => Promise<void>
   openingPosition: TopicPosition | null
 }) {
-  const { article, guides, routes } = page
+  const { article, routes } = page
   const [events] = useState(() => new Map(page.events.map((event) => [event.id, event])))
-  const [progress] = useState(() =>
-    consolidateArticleProgress(readProgress(guides), guides, canonicalArticleId),
-  )
-  const [bookmarks, setBookmarks] = useState(() =>
-    consolidateBookmarks(readPreferences().bookmarks, canonicalArticleId),
-  )
+  const { progress, updateProgress, bookmarks, toggleSaved } = useReadingLibrary(topicGuides)
   const [colorMode, toggleColorMode] = useColorMode()
   const [moreOpen, setMoreOpen] = useState(false)
   const [focusMode, setFocusMode] = useState(false)
@@ -80,18 +72,11 @@ function TopicReader({
   useReadingResize(panel, [article.id])
 
   useEffect(() => {
-    writeProgress(
-      {
-        topics: progress.topics,
-        recent: [
-          { key: bookmarkKey, title: article.name, hash: path },
-          ...progress.recent.filter(({ key }) => key !== bookmarkKey),
-        ].slice(0, 12),
-      },
-      guides,
-    )
-  }, [article.name, bookmarkKey, guides, path, progress])
-  useEffect(() => writePreferences({ ...readPreferences(), bookmarks }), [bookmarks])
+    updateProgress((old) => ({
+      ...old,
+      recent: addRecent(old.recent, { key: bookmarkKey, title: article.name, hash: path }),
+    }))
+  }, [article.name, bookmarkKey, path, updateProgress])
   useEffect(followDocumentHistory, [])
   useEffect(() => {
     if (!moreOpen && !focusMode) return
@@ -125,7 +110,7 @@ function TopicReader({
     const last = Array.isArray(stack) ? stack.at(-1) : undefined
     if (last?.mode === 'tours' && !last.articleId && !last.tourState && !last.selection)
       history.back()
-    else location.assign(libraryUrl)
+    else void activate({ type: 'topics' })
   }
   async function activate(next: TopicAction) {
     if (action.current) {
@@ -137,8 +122,12 @@ function TopicReader({
     setMessage('正在打开…')
     try {
       await openAtlas(next)
-    } catch {
+    } catch (error) {
       action.current = null
+      if (error instanceof AtlasModuleError) {
+        setMessage('')
+        return offerReload()
+      }
       setMessage('暂时无法打开，请检查网络后重试。')
     }
   }
@@ -187,6 +176,7 @@ function TopicReader({
           onHome={() => void activate({ type: 'home' })}
           onVisualization={(type) => void activate({ type })}
           onTopics={library}
+          onTracks={() => void activate({ type: 'tracks' })}
         />
         <div className="top-search" ref={searchRef}>
           <Search size={16} />
@@ -217,6 +207,7 @@ function TopicReader({
           <MoreHorizontal size={21} />
         </button>
         <div className={`header-actions ${moreOpen ? 'mobile-open' : ''}`}>
+          <DirectoryMenuLink base={base} onNavigate={() => setMoreOpen(false)} />
           <button
             className="icon-button navigation-menu-entry"
             aria-label="返回自由探索"
@@ -295,13 +286,9 @@ function TopicReader({
                 : undefined
             }
             bookmarked={bookmarks.includes(bookmarkKey)}
-            onBookmark={() =>
-              setBookmarks((old) =>
-                old.includes(bookmarkKey)
-                  ? old.filter((item) => item !== bookmarkKey)
-                  : [...old, bookmarkKey],
-              )
-            }
+            onBookmark={() => {
+              if (!toggleSaved(bookmarkKey)) setMessage('浏览器无法保存，收藏变更只在本页有效。')
+            }}
             onShare={share}
           />
         </div>

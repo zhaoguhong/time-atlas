@@ -1,5 +1,8 @@
+@import './track-reading.css';
 /* A small shared stylesheet for generated reading pages; atlas styles load on demand. */
 .seo-content {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   min-height: 100dvh;
   padding: 32px max(20px, calc((100vw - 800px) / 2));
   background: #fffefb;
@@ -9,23 +12,69 @@
     'Songti SC',
     serif;
 }
-/* Keep the topic's reading layout stable while the atlas stylesheet loads. */
-[data-static-topic] h1 {
+/* Keep static text stable when the interactive workspace loads its global reset. */
+:root[data-color-mode='dark'] .seo-content {
+  color: #e1e9e2;
+  background: #142127;
+}
+.seo-content a {
+  color: #345b48;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+:root[data-color-mode='dark'] .seo-content a {
+  color: #b8d4b3;
+}
+.seo-content > nav {
+  font:
+    15px/2.2 system-ui,
+    sans-serif;
+}
+.seo-content > nav a {
+  display: inline-block;
+}
+.seo-content img,
+.seo-content video {
+  max-width: 100%;
+  height: auto;
+}
+body > [data-atlas-retry] {
+  position: fixed;
+  top: auto;
+  bottom: env(safe-area-inset-bottom, 0px);
+  left: 0;
+  z-index: 1000;
+}
+[data-atlas-retry] {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  color: #fff;
+  background: #345b48;
+  border: 0;
+  cursor: pointer;
+  font:
+    15px/1.6 system-ui,
+    sans-serif;
+}
+.seo-content h1 {
   margin: 0.67em 0;
 }
-[data-static-topic] h2 {
+.seo-content h2 {
   margin: 0.83em 0;
 }
-[data-static-topic] p {
+.seo-content p {
   margin: 1em 0;
 }
-body:has(.static-reader, [data-static-topic]) {
+body:has(.static-reader, .seo-content) {
   margin: 0;
 }
 .static-reader {
   --reader-bg: #fcfbf7;
   --reader-ink: #293d34;
-  --reader-muted: #657568;
+  --reader-muted: #58695d;
   --reader-line: #e0e4d9;
   --reader-accent: #345b48;
   min-height: 100dvh;
@@ -69,30 +118,75 @@ body:has(.static-reader, [data-static-topic]) {
   font: 9px/2 sans-serif;
   letter-spacing: 3px;
 }
-.reader-header details {
-  position: relative;
+.reader-primary {
+  display: flex;
+  gap: 4px;
   margin-right: auto;
+  align-items: center;
 }
-.reader-header summary {
-  cursor: pointer;
-  padding: 10px 0;
-}
-.reader-header nav {
-  position: absolute;
-  z-index: 2;
-  min-width: 200px;
-  padding: 12px;
-  background: var(--reader-bg);
-  border: 1px solid var(--reader-line);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px #0002;
-}
-.reader-header nav a {
-  display: block;
-  padding: 8px 12px;
+.reader-primary a {
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  padding: 0 6px;
+  min-width: 44px;
+  min-height: 44px;
   text-decoration: none;
 }
-.static-reader button {
+.reader-more {
+  position: relative;
+  flex-shrink: 0;
+}
+.reader-more > summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  color: var(--reader-accent);
+  font: 22px/1 sans-serif;
+  cursor: pointer;
+  list-style: none;
+}
+.reader-more > summary::-webkit-details-marker {
+  display: none;
+}
+.reader-more-items {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto auto;
+  z-index: 2;
+  display: grid;
+  min-width: max-content;
+  padding: 6px;
+  border: 1px solid var(--reader-line);
+  border-radius: 6px;
+  background: var(--reader-bg);
+  box-shadow: 0 8px 24px #263e3226;
+  font-size: 14px;
+}
+.reader-more-items :is(a, button) {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--reader-ink);
+  text-align: start;
+  text-decoration: none;
+}
+.reader-more-items a {
+  display: flex;
+  align-items: center;
+}
+.reader-archive-links {
+  margin-block: 24px;
+}
+.reader-archive-links nav {
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.static-reader button,
+.reader-contents-menu > summary {
   color: inherit;
   background: transparent;
   border: 1px solid var(--reader-line);
@@ -103,7 +197,12 @@ body:has(.static-reader, [data-static-topic]) {
   min-height: 44px;
 }
 .static-reader button:hover,
-.reader-header nav a:hover {
+.reader-contents-menu[open] > summary,
+.reader-contents-menu a:hover,
+.reader-header nav a:hover,
+.reader-more > summary:hover,
+.reader-more[open] > summary,
+.reader-more-items a:hover {
   background: color-mix(in srgb, var(--reader-accent) 8%, transparent);
 }
 .static-reader :focus-visible {
@@ -124,7 +223,7 @@ body:has(.static-reader, [data-static-topic]) {
 .reader-breadcrumb {
   font-size: 13px;
   color: var(--reader-muted);
-  margin-bottom: 28px;
+  margin-bottom: 16px;
 }
 .reader-body {
   font:
@@ -156,6 +255,10 @@ body:has(.static-reader, [data-static-topic]) {
 }
 .reader-body li {
   margin: 0 0 0.8em;
+}
+/* Directory lists can use estimated row heights. A record needs its real
+   paragraph and citation heights to restore a link's reading position. */
+.static-reader:not([data-record-key]) .reader-body li {
   content-visibility: auto;
   contain-intrinsic-size: auto 44px;
 }
@@ -171,7 +274,7 @@ body:has(.static-reader, [data-static-topic]) {
   align-self: start;
   position: sticky;
   top: 24px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .reader-sidebar ol {
   padding-left: 1.5em;
@@ -185,12 +288,27 @@ body:has(.static-reader, [data-static-topic]) {
   position: sticky;
   top: 0;
   z-index: 1;
+  align-items: center;
+  border-bottom: 1px solid var(--reader-line);
   background: var(--reader-bg);
-  padding: 6px 0;
+  padding: max(6px, env(safe-area-inset-top)) 0 6px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 24px;
+}
+.reader-actions[inert] {
+  visibility: hidden;
+}
+@media (scripting: none) {
+  .reader-actions[inert] {
+    display: none;
+  }
+}
+.reader-actions [data-reader-bookmark][aria-pressed='true'] {
+  background: color-mix(in srgb, var(--reader-accent) 10%, transparent);
+  color: var(--reader-accent);
+  border-color: currentColor;
 }
 .reader-actions [data-reader-map] {
   color: var(--reader-bg);
@@ -204,6 +322,62 @@ body:has(.static-reader, [data-static-topic]) {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+}
+.reader-contents-menu {
+  display: none;
+}
+.reader-contents-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+}
+.reader-contents-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.reader-contents-menu > summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.reader-contents-menu[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.reader-contents-menu ol,
+.reader-actions .reader-status {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  margin: 0;
+  width: min(100%, 22rem);
+  padding: 6px;
+  background: var(--reader-bg);
+  border: 1px solid var(--reader-line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #263e3226;
+}
+.reader-contents-menu ol {
+  list-style: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: min(48dvh, 22rem);
+}
+.reader-contents-menu a {
+  display: flex;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+.reader-actions .reader-status {
+  inset-inline: 0 auto;
+  width: max-content;
+  max-width: 100%;
+  padding: 8px 12px;
+  color: var(--reader-ink);
+  font-size: 14px;
+  user-select: text;
 }
 .reader-body details summary {
   cursor: pointer;
@@ -240,6 +414,13 @@ body:has(.static-reader, [data-static-topic]) {
     max-width: 800px;
     display: block;
     padding: 24px 20px 60px;
+  }
+  .reader-contents-menu {
+    display: block;
+    margin-inline-start: auto;
+  }
+  [data-record-key] .reader-sidebar {
+    display: none;
   }
   .reader-sidebar {
     position: static;
@@ -373,5 +554,42 @@ body:has(.static-reader, [data-static-topic]) {
   }
   .reader-main:has(.archive-hub) .reader-actions {
     float: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .reader-actions {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .reader-actions button,
+  .reader-contents-menu > summary {
+    min-width: 44px;
+    padding: 6px clamp(5px, calc(10vw - 32px), 12px);
+  }
+  .reader-main:has(.reader-actions > a) .reader-body h2 {
+    scroll-margin-top: 126px;
+  }
+  .reader-header {
+    gap: 4px;
+    padding: 6px 8px;
+  }
+  .reader-primary {
+    gap: 0;
+    font-size: 14px;
+  }
+  .reader-primary a {
+    padding-inline: 3px;
+  }
+  .reader-brand {
+    font-size: 16px;
+  }
+  .reader-brand small {
+    display: none;
+  }
+}
+@media (max-width: 300px) {
+  .reader-header .reader-brand {
+    display: none;
   }
 }

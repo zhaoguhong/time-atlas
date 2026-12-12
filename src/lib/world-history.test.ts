@@ -1,3 +1,4 @@
+import { deepStrictEqual } from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { events } from '../data/content'
@@ -143,7 +144,7 @@ describe('shared world history', () => {
       expect(displayed).toBeDefined()
       const original = source.find((feature) => feature.properties.id === displayed.properties.id)!
       expect(displayed.properties.nameZh).toBe(worldPolityForMap(rawName, year)?.name)
-      expect(displayed.geometry).toEqual(original.geometry)
+      deepStrictEqual(displayed.geometry, original.geometry, rawName)
       for (const property of ['id', 'name', 'from', 'to', 'source', 'color'] as const)
         expect(displayed.properties[property]).toEqual(original.properties[property])
       expect(JSON.stringify(source)).toBe(before)

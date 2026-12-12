@@ -72,6 +72,10 @@
       calc(var(--sheet-space) - clamp(160px, calc(var(--sheet-space) * 0.37), 280px))
     );
   }
+  .atlas-app[data-mobile-view='reading'] .home-resume,
+  .atlas-app[data-sheet-dragging] .home-resume {
+    display: none;
+  }
   .atlas-app[data-mobile-view='reading'] {
     --sheet-height: var(--sheet-space);
   }

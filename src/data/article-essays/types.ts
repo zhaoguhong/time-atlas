@@ -1,6 +1,7 @@
 import type { ArticleMap, ArticleMedia, Source } from '../../types'
 
 export interface EssaySection {
+  directoryQuestion?: string
   title: string
   paragraphs: string[]
   eventLinks?: { eventId: string; label: string }[]
@@ -11,6 +12,7 @@ export interface EssaySection {
 /** Authored long-form text. Legacy guides supply compatible event and route metadata. */
 export interface ArticleEssay {
   name: string
+  question?: string
   description: string
   subject?: string
   color?: string

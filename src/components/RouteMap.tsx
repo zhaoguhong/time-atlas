@@ -5,7 +5,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 import type { Feature, LineString, MultiLineString } from 'geojson'
 import type { RouteCoordinate, TopicRoute } from '../data/topic-routes'
 import type { SilkRoadView } from '../lib/silk-road-views'
-import { routeGeometry, routeMapSegments } from '../lib/topic-routes'
+import { routeColors, routeGeometry, routeMapSegments } from '../lib/topic-routes'
 import {
   addSilkRoadTerrain,
   silkRoadLabelLayout,
@@ -14,7 +14,6 @@ import {
 import { layoutMapLabels, shortMapLabel } from '../lib/map-labels'
 
 maplibregl.setWorkerUrl(maplibreWorkerUrl)
-export const routeColors = ['#a94729', '#376f97', '#72558c', '#477162', '#9a742b']
 
 const lineFeature = (coordinates: number[][]): Feature<LineString> => ({
   type: 'Feature',
@@ -190,6 +189,7 @@ export default function RouteMap({
           'bottom-right',
         )
         instance.on('error', fail)
+        instance.on('webglcontextlost', fail)
         instance.on('load', () => {
           if (disposed || !instance) return
           instance.addSource('land', { type: 'geojson', data: land })
@@ -256,49 +256,49 @@ export default function RouteMap({
             ...(currentView.current?.bounds ? regionalFit : routeFit),
             duration: 0,
           })
-          markers.current = geometry.stops.map((stop) => {
-            const button = document.createElement('button')
-            button.type = 'button'
-            button.className = overview ? 'route-marker route-marker-overview' : 'route-marker'
-            button.textContent = overview ? '' : String(stop.index + 1)
-            button.dataset.routeId = stop.routeId
-            button.dataset.stopIndex = String(stop.index)
-            button.style.setProperty('--route-color', stop.color)
-            button.setAttribute('aria-label', `地图站点 ${stop.index + 1}：${stop.name}`)
-            button.title = stop.name
-            const label = document.createElement('button')
-            label.type = 'button'
-            label.className = 'map-point-label'
-            label.textContent = shortMapLabel(stop.name)
-            label.dataset.routeId = stop.routeId
-            label.dataset.stopIndex = String(stop.index)
-            label.setAttribute('aria-label', `地图地名：${stop.name}`)
-            label.title = stop.name
-            for (const element of [button, label]) {
-              element.onclick = (event) => {
-                event.stopPropagation()
-                selectRef.current(stop.routeId, stop.index)
+          markers.current = geometry.stops
+            .map((stop) => {
+              const button = document.createElement('button')
+              button.type = 'button'
+              button.className = overview ? 'route-marker route-marker-overview' : 'route-marker'
+              button.textContent = overview ? '' : String(stop.index + 1)
+              button.dataset.routeId = stop.routeId
+              button.dataset.stopIndex = String(stop.index)
+              button.style.setProperty('--route-color', stop.color)
+              button.setAttribute('aria-label', `地图站点 ${stop.index + 1}：${stop.name}`)
+              button.title = stop.name
+              const label = document.createElement('button')
+              label.type = 'button'
+              label.className = 'map-point-label'
+              label.textContent = shortMapLabel(stop.name)
+              label.dataset.routeId = stop.routeId
+              label.dataset.stopIndex = String(stop.index)
+              label.setAttribute('aria-label', `地图地名：${stop.name}`)
+              label.title = stop.name
+              for (const element of [button, label]) {
+                element.onclick = (event) => {
+                  event.stopPropagation()
+                  selectRef.current(stop.routeId, stop.index)
+                }
+                instance!.getCanvasContainer().append(element)
               }
-              instance!.getCanvasContainer().append(element)
-            }
-            // A visible label must stay under the pointer while it is clicked.
-            // Only focusing the stationary marker promotes a hidden label.
-            button.onfocus = () => {
-              activeMarker = button
-              positionMarkers()
-            }
-            button.onblur = () => {
-              activeMarker = null
-              positionMarkers()
-            }
-            return {
-              ...stop,
-              button,
-              label,
-              width: label.offsetWidth || label.textContent!.length * 12 + 16,
-              height: label.offsetHeight || 26,
-            }
-          })
+              // A visible label must stay under the pointer while it is clicked.
+              // Only focusing the stationary marker promotes a hidden label.
+              button.onfocus = () => {
+                activeMarker = button
+                positionMarkers()
+              }
+              button.onblur = () => {
+                activeMarker = null
+                positionMarkers()
+              }
+              return { ...stop, button, label }
+            })
+            .map((marker) => ({
+              ...marker,
+              width: marker.label.offsetWidth || marker.label.textContent!.length * 12 + 16,
+              height: marker.label.offsetHeight || 26,
+            }))
           // Project unwrapped stops together, rather than Marker smart-wrapping each one.
           const positionMarkers = () => {
             if (!instance) return
@@ -349,6 +349,19 @@ export default function RouteMap({
               { x: 0, y: height - 35, width: 170, height: 35 },
             ])
             visible.forEach((marker, index) => {
+              // Overlapping touch halos must leave each nearby marker's centre tappable.
+              const point = points[index]
+              const nearest = points.reduce(
+                (distance, other) =>
+                  other === point
+                    ? distance
+                    : Math.min(distance, Math.hypot(other.x - point.x, other.y - point.y)),
+                Infinity,
+              )
+              marker.button.style.setProperty(
+                '--route-hit-slop',
+                `${Math.max(0, Math.min(9, nearest - 17))}px`,
+              )
               const placement = placements[index]
               marker.label.hidden = !placement
               if (placement)
@@ -382,7 +395,7 @@ export default function RouteMap({
 
   useEffect(() => {
     const instance = map.current
-    if (!ready || !instance) return
+    if (!ready || !instance || error) return
     instance.stop()
     const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650
     if (overview) {
@@ -406,7 +419,7 @@ export default function RouteMap({
       instance.fitBounds(routeBounds, { ...routeFit, duration })
     } else if (path?.geometry.stops[selected])
       instance.easeTo({ center: path.geometry.stops[selected], zoom: 3.7, duration })
-  }, [ready, selected, selectedRouteId, geometry, focusVersion, overview, view, routeBounds])
+  }, [ready, error, selected, selectedRouteId, geometry, focusVersion, overview, view, routeBounds])
 
   return (
     <div className="topic-route-map-wrap">

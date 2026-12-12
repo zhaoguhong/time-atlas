@@ -114,8 +114,10 @@ describe('time pillar chronology and disclosure', () => {
         expect(w.top).toBeLessThanOrEqual(toOrdinal(PILLAR_MAX_YEAR))
         const ticks = pillarTicks(w.bottom, w.top, 600)
         expect(ticks).not.toContain(0)
+        expect(new Set(ticks).size).toBe(ticks.length)
         expect(ticks.every((t) => toOrdinal(t) >= w.bottom && toOrdinal(t) <= w.top)).toBe(true)
       }
+    expect(pillarTicks(-2, 2, 720)).toEqual([-2, -1, 1, 2, 3])
     expect(pillarTicks(toOrdinal(1000), toOrdinal(1912), 600)).toContain(1800)
     expect(clampSpan(Infinity)).toBe(600)
     expect(clampSpan(0)).toBe(4)

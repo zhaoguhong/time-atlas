@@ -13,7 +13,7 @@ export const escapeHtml = (value: string) =>
     /[&<>"']/g,
     (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!,
   )
-type Folder = Exclude<keyof typeof readingDirectories, 'topics'>
+type Folder = Exclude<keyof typeof readingDirectories, 'topics' | 'tracks'>
 const descriptions: Record<keyof typeof readingDirectories, string> = {
   people: '按姓名查人物，读生平和年谱',
   events: '按年代查史事，读经过与出处',
@@ -21,8 +21,9 @@ const descriptions: Record<keyof typeof readingDirectories, string> = {
   dynasties: '查存续年代、都城与同时期大事',
   polities: '查世界各地的政权与时代背景',
   topics: '沿一个问题，连贯地读一篇历史文章',
+  tracks: '在地图上看人物行迹、远洋航行与交通商路',
 }
-const folders = ['people', 'events', 'places', 'dynasties', 'polities', 'topics'] as const
+const folders = ['people', 'events', 'places', 'dynasties', 'polities', 'topics', 'tracks'] as const
 function cityGuideLink(base: string) {
   return `<a class="archive-city-guide" href="${base + 'places/' + routes.places.kaifeng + '/'}#city-guide"><small>从一座城读历史 · 开封</small><strong>${escapeHtml(cityGuides.kaifeng.title)}</strong><span>阅读三站导读 →</span></a>`
 }
@@ -30,7 +31,7 @@ export function archiveIndex(folder: 'directory' | Folder, base: string) {
   if (folder === 'directory')
     return {
       title: '山河纪全站目录',
-      description: '按人物、事件、地点、政权或专题浏览山河纪。',
+      description: '按人物、事件、地点、政权、专题或轨迹浏览山河纪。',
       body: `<div class="archive-hub"><h1>山河纪全站目录</h1><nav class="archive-grid" aria-label="分类索引">${folders.map((key) => `<a href="${base}${key}/"><strong>${readingDirectories[key]}</strong><span>${descriptions[key]}</span></a>`).join('')}</nav>${cityGuideLink(base)}</div>`,
     }
   const item = (url: string, name: string, detail = '') =>

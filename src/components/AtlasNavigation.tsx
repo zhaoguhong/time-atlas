@@ -1,17 +1,34 @@
-import { BookOpen, Compass, LibraryBig, Layers3, Map as MapIcon } from 'lucide-react'
+import { BookOpen, Compass, LibraryBig, Layers3, Map as MapIcon, Route } from 'lucide-react'
+
+export function DirectoryMenuLink({ base, onNavigate }: { base: string; onNavigate: () => void }) {
+  return (
+    <a
+      className="icon-button"
+      href={base + 'directory/'}
+      aria-label="全站目录"
+      onClick={onNavigate}
+    >
+      <LibraryBig size={18} aria-hidden="true" />
+    </a>
+  )
+}
 
 export default function AtlasNavigation({
   base,
   visualization,
   topicsActive,
+  tracksActive,
   onHome,
+  onTracks,
   onVisualization,
   onTopics,
 }: {
   base: string
   visualization?: 'map' | 'pillar'
+  tracksActive?: boolean
   topicsActive: boolean
   onHome: () => void
+  onTracks: () => void
   onVisualization: (value: 'map' | 'pillar') => void
   onTopics: () => void
 }) {
@@ -51,6 +68,21 @@ export default function AtlasNavigation({
             </button>
           ))}
         </div>
+        <a
+          className="header-tracks"
+          aria-current={tracksActive ? 'location' : undefined}
+          href={base + 'tracks/'}
+          aria-label="历史轨迹"
+          onClick={(event) => {
+            if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+              return
+            event.preventDefault()
+            onTracks()
+          }}
+        >
+          <Route size={15} aria-hidden="true" />
+          <span>轨迹</span>
+        </a>
         <button
           data-main-topics
           aria-label="历史专题"
@@ -58,16 +90,8 @@ export default function AtlasNavigation({
           onClick={onTopics}
         >
           <BookOpen size={15} aria-hidden="true" />
-          <span>
-            <span className="topic-label-prefix">历史</span>专题
-          </span>
+          <span>专题</span>
         </button>
-        <a className="header-directory" href={base + 'directory/'} aria-label="全站目录">
-          <LibraryBig size={15} aria-hidden="true" />
-          <span>
-            <span className="directory-label-prefix">全站</span>目录
-          </span>
-        </a>
       </nav>
     </>
   )

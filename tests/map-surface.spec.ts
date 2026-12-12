@@ -21,7 +21,14 @@ test('restores Silk Road drawing with its topic and clears it on independent sea
   await page.goto('/#year=-138&tour=silk-road&step=0&event=zhangqian&lng=80&lat=38&zoom=2.6')
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-route-rendered', 'true')
   await expect(page.locator('.event-detail h2')).toHaveText('张骞第一次出使西域')
+  await expect(page).toHaveURL('/events/zhangqian/')
   await page.reload()
+  // A production reload serves the static record. The dev server opens the atlas directly.
+  if (await page.locator('[data-static-reader]').count()) {
+    await expect(page.locator('.reader-body h1')).toHaveText('张骞第一次出使西域')
+    await expect(page.locator('.map-canvas')).toHaveCount(0)
+    await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
+  }
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-route-rendered', 'true')
   await page.getByRole('combobox', { name: '搜索历史事件、人物或地名' }).fill('苏轼')
   await page.getByRole('option').first().click()
@@ -32,7 +39,14 @@ test('restores Silk Road drawing with its topic and clears it on independent sea
   await expect(page.locator('.event-detail h2')).toHaveText('张骞第一次出使西域')
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-route-rendered', 'true')
   await page.getByRole('button', { name: '退出导览', exact: true }).click()
+  await expect(page).toHaveURL('/topics/')
+  await expect(page.locator('.tour-card').first()).toBeVisible()
+  await expect(page.locator('.map-canvas')).toHaveCount(0)
+  await page.locator('.main-nav').getByRole('button', { name: '地图', exact: true }).click()
+  await expect(page).toHaveURL((url) => url.pathname === '/' && !url.hash.includes('tour='))
+  await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-route-rendered', 'false')
+  await expect(page.locator('.route-note')).toHaveCount(0)
 })
 
 test('keeps reader reopening outside the map during a Silk Road chapter', async ({ page }) => {

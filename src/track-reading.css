@@ -1,0 +1,36 @@
+.track-reading-links {
+  margin: 0.75rem 0;
+  padding: 0.55rem 0.8rem;
+  border-inline-start: 2px solid var(--line, #b1c2b1);
+  font-size: 0.85rem;
+}
+.track-reading-links ul {
+  margin: 0.2rem 0;
+  padding-inline-start: 1rem;
+}
+.track-reading-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+@media (pointer: coarse) {
+  .track-reading-links a {
+    min-height: 44px;
+  }
+}
+
+.track-record-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  flex-shrink: 0;
+  color: var(--green);
+  font-size: 13px;
+  text-decoration: none;
+}
+.track-record-return:hover {
+  text-decoration: underline;
+}

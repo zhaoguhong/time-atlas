@@ -262,6 +262,7 @@ test('compact timeline steps between two stops in the same year and pauses a run
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
+  await page.clock.install()
   await page.goto('/#year=1684&person=kangxi&journey=kangxi&point=kangxi-nanjing-1684')
   const timeline = page.getByRole('region', { name: '历史时间轴' })
   const toggle = timeline.locator('.timeline-disclosure')
@@ -269,12 +270,11 @@ test('compact timeline steps between two stops in the same year and pauses a run
   const card = page.locator('.journey-active-card')
   await timeline.getByRole('button', { name: '下一条人物行迹' }).click()
   await expect(card).toContainText('曲阜')
-  await expect(toggle).toContainText('1684')
+  await expect(timeline.getByLabel('选择行迹年份')).toHaveValue('1684')
   await timeline.getByRole('button', { name: '上一条人物行迹' }).click()
   await expect(card).toContainText('江宁')
   await toggle.click()
-  await page.clock.install()
-  await page.clock.pauseAt(new Date(Date.now() + 1000))
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 1000)))
   await timeline.getByRole('button', { name: '播放时间', exact: true }).click()
   await toggle.click()
   await timeline.getByRole('button', { name: '暂停时间播放' }).click()

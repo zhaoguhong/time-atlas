@@ -1,10 +1,77 @@
 // Relationships follow the existing event narratives and person introductions.
 // Authorship, later reception and institutional roles are not personal itineraries.
 export const chinesePersonEventConnections: Record<string, Record<string, string>> = {
+  'early-plus-goujian-restoration': {
+    'early-plus-person-fanli': '勾践兵败会稽，范蠡建议向吴求和，等待越国恢复实力。',
+    'early-plus-person-wenzhong': '文种奉勾践之命向吴王求和。《史记·越王勾践世家》称他为大夫种。',
+  },
+  'yue-defeats-wu': {
+    'early-plus-person-fanli': '据《史记·越王勾践世家》，吴王求和时，范蠡劝勾践继续进兵。',
+    'early-plus-person-wenzhong': '文种主持越国内政，范蠡将安定国家、亲近百姓的本领推许给他。',
+  },
+  'early-plus-fanju-distant-near': {
+    'early-plus-person-wei-ran': '魏冉封穰侯。秦昭王起用范雎为相，收回魏冉的相印，令他回到封地陶。',
+  },
+  'yellow-turbans': {
+    'early-plus-person-lu-zhi':
+      '卢植以北中郎将身份领兵讨张角。朝廷先派董卓接替卢植，后来又命皇甫嵩进兵。',
+  },
+  'han-palace-crisis': {
+    q450370: '何进遇害后，袁术等人攻打宫门。袁术又放火烧宫门，试图逼宦官出来。',
+  },
+  dongzhuo: {
+    q450370: '《三国志·武帝纪》记袁术参与起兵讨董，屯兵南阳。',
+    q334101: '孙坚另率一军北进，后来进入洛阳，祭祀汉室宗庙。进兵洛阳的日期与联军起兵有别。',
+  },
+  'sunce-jiangdong': {
+    q450370: '袁术准许孙策渡江，表荐他为折冲校尉。',
+    'early-plus-person-zhangzhao': '《三国志·孙破虏讨逆传》列张昭为孙策的谋主之一。',
+    'early-plus-person-zhanghong': '张纮与张昭等参与孙策经营江东时的谋划。',
+  },
+  chushibiao: {
+    q740867: '诸葛亮在《出师表》中推荐费祎，建议刘禅遇到宫中事务时向他和郭攸之、董允等人咨询。',
+  },
+  'early-plus-yongming-poetry': {
+    'early-plus-person-shen-yue':
+      '沈约等人在诗文中讲究平、上、去、入四声的配合，时人称其文体为永明体。',
+  },
+  'early-plus-sui-shuji': {
+    'early-plus-person-gao-jiong': '高颎提出给各州颁发统一的输籍样式，便于核对户等和赋役。',
+  },
+  'category-zhaozhou': { q11096818: '李春主持赵州桥的设计和建造。' },
+  xuanwu: {
+    q1192341: '《旧唐书·太宗本纪》将长孙无忌列在武德九年六月四日随秦王行事的名单之首。',
+    q1272192: '尉迟敬德随李世民参加玄武门之变。',
+    q736647: '房玄龄是秦王府谋臣，《旧唐书·太宗本纪》将他列在这次政变的参与者中。',
+    q701445: '杜如晦与房玄龄等同列于《旧唐书·太宗本纪》六月四日条。',
+    q1038892: '侯君集是《旧唐书·太宗本纪》列出的秦王一方将领之一。',
+    q840375: '《旧唐书·太宗本纪》以程知节之名记载程咬金参与此事。',
+    q1285831: '《旧唐书·太宗本纪》以字称秦琼，在参与者中列为秦叔宝。',
+  },
+  shenlong: {
+    'early-plus-person-jing-hui': '敬晖时任左羽林将军，参与领兵诛杀张易之、张昌宗，迎太子监国。',
+  },
+  'two-tax': {
+    q6694945: '陆贽后来上疏指出两税征收中的弊病，尤其关注物价变化和额外征取给农户造成的负担。',
+  },
+  'song-palace-exams': {
+    'early-plus-person-li-fang': '李昉主持当科贡举，朝廷复试后以选人失当将他降职。',
+  },
+  jingkang: {
+    q7488: '宋钦宗在位时金军围攻开封。靖康二年四月，金人将他与皇后、皇太子一起押往北方。',
+  },
+  yashan: {
+    q718017: '张世杰统领宋军抵抗元军。元将张弘范曾要求文天祥写信招降张世杰，文天祥拒绝了。',
+  },
+  humen: { q334351: '道光帝任命林则徐为钦差大臣，令他查办广东海口事务，节制当地水师。' },
+  'completeness-southwest-university': {
+    'exp-em-mei-yiqi': '清华大学校长梅贻琦与蒋梦麟、张伯苓共同主持西南联大校务。',
+  },
   'wu-enters-ying': {
     'early-plus-person-wu-zixu': '伍子胥参与吴国对楚行动。复仇叙事和吴国联军的进军过程分别考察。',
   },
   'early-plus-wen-remove-punishment': {
+    'early-plus-person-tiying': '缇萦随父亲淳于意西行，向汉文帝上书，请求让父亲有改过自新的机会。',
     'early-plus-person-chunyu-yi': '淳于意获罪，女儿缇萦上书申诉，此案成为汉文帝调整刑罚的缘起。',
   },
   'zhaojun-marriage': {

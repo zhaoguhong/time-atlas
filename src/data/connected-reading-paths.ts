@@ -1,4 +1,5 @@
 import type { Tour } from '../types'
+import { canonicalSources } from './sources'
 
 // Explicit comparisons based on the existing records and their citations.
 // Chronological order alone does not establish influence, causation or personal travel.
@@ -373,7 +374,7 @@ export const connectedTopicTours: Tour[] = [
       'region-popol-vuh',
       'modern-hushi-history-chinese-philosophy',
     ],
-    sources: [
+    sources: canonicalSources([
       { title: '《史记》卷130 · 太史公自序', url: 'https://zh.wikisource.org/wiki/史記/卷130' },
       {
         title: '《汉书》卷62 · 司马迁传及报任安书',
@@ -429,7 +430,7 @@ export const connectedTopicTours: Tour[] = [
         url: 'https://hushih.mh.sinica.edu.tw/Hushih_Content?mid=94',
         note: '“中国哲学史”部分说明讲义、蔡元培序、1919年初出版与未完成中下卷。',
       },
-    ],
+    ]),
     icon: 'route',
     subtitle: '9 章 · 问题与史事对读',
     description:
@@ -505,7 +506,7 @@ export const connectedTopicTours: Tour[] = [
       'exp-em-postal-union',
       'exp-em-shanghai-telegraph',
     ],
-    sources: [
+    sources: canonicalSources([
       {
         title: '《史記》卷6',
         url: 'https://zh.wikisource.org/wiki/史記/卷006',
@@ -519,12 +520,12 @@ export const connectedTopicTours: Tour[] = [
       {
         title: '《唐六典》卷5',
         url: 'https://zh.wikisource.org/wiki/唐六典/卷5',
-        note: '据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。',
+        note: '驾部郎中、员外郎条，记水陆驿的设置、马匹配额和乘驿给券。',
       },
       {
-        title: '《通典》卷34',
-        url: 'https://zh.wikisource.org/wiki/通典/卷34',
-        note: '据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。',
+        title: '《唐律疏議》卷10',
+        url: 'https://zh.wikisource.org/wiki/唐律疏議/卷第十',
+        note: '《职制律》第123至126条，记驿使递送文书、延误行程和违规遣驿。',
       },
       {
         title: '大英百科全书 · 印加道路与驿站连接多种安第斯地形',
@@ -551,7 +552,7 @@ export const connectedTopicTours: Tour[] = [
         url: 'https://zh.wikipedia.org/wiki/中国电报史',
         note: '基础出处；未声称本轮重新抓取核验。',
       },
-    ],
+    ]),
     icon: 'route',
     subtitle: '7 章 · 问题与史事对读',
     description:
@@ -635,7 +636,7 @@ export const connectedTopicTours: Tour[] = [
       'exp-em-longitude-act',
       'exp-em-harrison-h4',
     ],
-    sources: [
+    sources: canonicalSources([
       {
         title: '大英百科全书 · 纳西尔丁·图西主持马拉盖天文台',
         url: 'https://www.britannica.com/biography/Nasir-al-Din-al-Tusi',
@@ -676,7 +677,7 @@ export const connectedTopicTours: Tour[] = [
         url: 'https://en.wikipedia.org/wiki/John_Harrison',
         note: '基础出处；未声称本轮重新抓取核验。',
       },
-    ],
+    ]),
     icon: 'route',
     subtitle: '8 章 · 问题与史事对读',
     description:
@@ -761,7 +762,7 @@ export const connectedTopicTours: Tour[] = [
       'region-japan-constitution',
       'region-india-constitution',
     ],
-    sources: [
+    sources: canonicalSources([
       {
         title: '英国议会 · Magna Carta（形成背景与适用对象）',
         url: 'https://www.parliament.uk/magnacarta/',
@@ -810,7 +811,7 @@ export const connectedTopicTours: Tour[] = [
         url: 'https://www.britannica.com/topic/Constitution-of-India',
         note: '参考入口待核：本轮未逐页重新核对网页链接及其对应段落。',
       },
-    ],
+    ]),
     icon: 'route',
     subtitle: '8 章 · 问题与史事对读',
     description:

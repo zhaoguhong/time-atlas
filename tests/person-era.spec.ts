@@ -145,12 +145,9 @@ for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 850 })
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: '主导航' })
-    const directory = nav.getByRole('link', { name: '全站目录' })
-    await expect(directory).toBeInViewport({ ratio: 1 })
+    await expect(nav.getByRole('link', { name: '全站目录' })).toHaveCount(0)
     const controls = await page
-      .locator(
-        '.topbar .brand,.main-nav button,.main-nav .header-directory,.top-search,.header-more',
-      )
+      .locator('.topbar .brand,.main-nav button,.main-nav .header-tracks,.top-search,.header-more')
       .evaluateAll((nodes) =>
         nodes
           .map((n) => n.getBoundingClientRect())
@@ -160,10 +157,15 @@ for (const width of [320, 390, 1440]) {
       )
     for (let i = 1; i < controls.length; i++)
       expect(controls[i][0]).toBeGreaterThanOrEqual(controls[i - 1][1] - 0.5)
+    const header = page.getByRole('banner')
+    const more = header.getByRole('button', { name: '更多操作' })
+    const directory = header.getByRole('link', { name: '全站目录' })
+    await more.click()
     await directory.click()
     await expect(page.getByRole('heading', { name: '山河纪全站目录' })).toBeVisible()
     const groups = page.getByRole('navigation', { name: '分类索引' })
-    await expect(groups.getByRole('link')).toHaveCount(6)
+    await expect(groups.getByRole('link')).toHaveCount(7)
+    await expect(groups.getByRole('link', { name: /历史轨迹/ })).toHaveAttribute('href', '/tracks/')
     expect(
       await page.evaluate(() =>
         performance.getEntriesByType('resource').some((r) => /maplibre|app-entry/.test(r.name)),
@@ -179,6 +181,8 @@ for (const width of [320, 390, 1440]) {
     await expect(page.locator('#city-guide li')).toHaveCount(3)
     await page.goBack()
     await page.goBack()
+    await expect(directory).toBeHidden()
+    await more.click()
     await expect(directory).toBeVisible()
   })
 }

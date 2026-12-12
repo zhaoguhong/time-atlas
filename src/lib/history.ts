@@ -1,3 +1,4 @@
+import { preferencesKey, readStoredPreferences } from './reading-storage'
 import { periods } from '../data/periods'
 import type { EventScope, HistoryEvent, Person, Preferences, Period } from '../types'
 
@@ -79,7 +80,7 @@ export function eventDateRelation(event: HistoryEvent, year: number) {
   return eventHasCertainYear(event) ? eventRelation(event.year, year) : '约定纪年'
 }
 export const clampYear = (year: number, maximum = MAX_YEAR) =>
-  Math.min(maximum, Math.max(MIN_YEAR, year === 0 ? 1 : Math.round(year)))
+  Math.min(maximum, Math.max(MIN_YEAR, Math.round(year) || (year < 0 ? -1 : 1)))
 export const clampPillarYear = (year: number) => clampYear(year, PILLAR_MAX_YEAR)
 export const periodAt = (year: number) =>
   year > TRANSITION_MAX_YEAR
@@ -97,7 +98,9 @@ export function eventsInPeriod(events: HistoryEvent[], year: number) {
 
 export function nearbyEvents(events: HistoryEvent[], year: number) {
   return [...eventsInPeriod(events, year)].sort(
-    (a, b) => Math.abs(a.year - year) - Math.abs(b.year - year) || a.year - b.year,
+    (a, b) =>
+      Math.abs(toOrdinal(a.year) - toOrdinal(year)) -
+        Math.abs(toOrdinal(b.year) - toOrdinal(year)) || a.year - b.year,
   )
 }
 
@@ -168,31 +171,25 @@ export const defaultPreferences: Preferences = {
   scope: 'nearby',
 }
 export function readPreferences(): Preferences {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem('time-atlas:v1') ?? 'null')
-    if (!value || typeof value !== 'object') return defaultPreferences
-    const data = value as Record<string, unknown>
-    return {
-      year:
-        typeof data.year === 'number' && Number.isFinite(data.year)
-          ? clampYear(data.year)
-          : DEFAULT_YEAR,
-      compactTimeline: typeof data.compactTimeline === 'boolean' ? data.compactTimeline : undefined,
-      cities: typeof data.cities === 'boolean' ? data.cities : true,
-      events: typeof data.events === 'boolean' ? data.events : true,
-      bookmarks: Array.isArray(data.bookmarks)
-        ? data.bookmarks.filter((v): v is string => typeof v === 'string')
-        : [],
-      scope: data.scope === 'year' || data.scope === 'period' ? data.scope : 'nearby',
-    }
-  } catch {
-    return defaultPreferences
+  const data = readStoredPreferences()
+  return {
+    year:
+      typeof data.year === 'number' && Number.isFinite(data.year)
+        ? clampYear(data.year)
+        : DEFAULT_YEAR,
+    compactTimeline: typeof data.compactTimeline === 'boolean' ? data.compactTimeline : undefined,
+    cities: typeof data.cities === 'boolean' ? data.cities : true,
+    events: typeof data.events === 'boolean' ? data.events : true,
+    bookmarks: data.bookmarks,
+    scope: data.scope === 'year' || data.scope === 'period' ? data.scope : 'nearby',
   }
 }
 
-export function writePreferences(preferences: Preferences) {
+export function writePreferences(preferences: Omit<Preferences, 'bookmarks'>) {
   try {
-    localStorage.setItem('time-atlas:v1', JSON.stringify(preferences))
+    // A map update must not roll back a bookmark saved in a different tab.
+    const { bookmarks } = readStoredPreferences()
+    localStorage.setItem(preferencesKey, JSON.stringify({ ...preferences, bookmarks }))
   } catch {
     /* Browsing also works when storage is unavailable. */
   }

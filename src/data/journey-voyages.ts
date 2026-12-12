@@ -260,7 +260,8 @@ export const voyageJourneys: PersonJourney[] = [
         coordinates: [135.84, 34.69],
         kind: '居住',
         title: '住东大寺并主持授戒',
-        summary: '入京安置于东大寺，获准执掌授戒传律。不久在大佛殿前筑戒坛，为皇室与僧众授戒。',
+        summary:
+          '鉴真入奈良后住在东大寺。天平胜宝六年四月，寺里在大佛殿前临时设坛，圣武太上皇、光明皇太后和孝谦天皇在这里从鉴真受菩萨戒，随后又有僧人登坛受戒。',
         sources: [eastward('天平胜宝六年二月入京、安置东大寺及其年四月立戒坛段。'), toshodaiji],
         dateNote: '入寺与四月授戒是同年的不同活动；原历月日不作公历直译。',
         locationNote: cityNote,
@@ -477,7 +478,7 @@ export const voyageJourneys: PersonJourney[] = [
         kind: '居住',
         title: '在长乐候风，立碑记述远航',
         summary:
-          '舟师南下驻泊福建长乐太平港候风开洋，修祠并立《天妃灵应之记》碑，静待冬季朔风启程。',
+          '第七次远航出洋前，船队停在长乐太平港等风。郑和等人在南山天妃宫立碑，依永乐年号追记此前六次航行。今天核对古里、忽鲁谟斯等港口的航次，这块在福建留下的碑仍是一份凭据。',
         sources: [
           {
             title: '郑和等《天妃之神灵应记》',

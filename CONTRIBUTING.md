@@ -24,9 +24,15 @@ npm run check
 
 `npm run check` 依次检查格式、准备数据、运行单元与脚本测试、校验数据、审校来源元数据并生成生产包。一轮检查只准备一次数据，单独执行原有命令时仍会自动准备各自需要的数据。`data:audit:ci` 会校验本机已有缓存的哈希，并报告缺失的快照。审校报告由维护者的完整缓存审校生成。
 
+改动资料采集或文本提取时，另跑 `python3 -B scripts/test_collect_references.py`。CI 也单独执行这项检查，样本放在临时目录，不访问外站。
+
+两种生产构建写完静态页面后都运行 `node scripts/check-publication.mjs`。它以产物中的站点根路径为准，核对 sitemap、规范网址、静态正文、站内链接、锚点和资源文件。也可以在命令后加已有产物目录单独检查。外站响应与史实核读走[数据维护](docs/data.md)中的审校流程。
+
 ### 生产浏览器检查
 
-以下命令使用 Playwright 自带 Chromium，匹配 CI 的浏览器选择。Linux 首次安装可将安装命令改为 `npx playwright install --with-deps chromium`。
+`tests/reading-performance.spec.ts` 从生产包验证加载边界。普通档案初始 JavaScript 解码后须小于 20,000 字节，丝路专题首屏脚本按文件 gzip 后合计不超过 200 KiB。主地图首次绘制完成前只请求一次目录，含地图 worker 在内的脚本按文件 gzip 后合计不超过 1 MiB。使用 `playwright.seo.config.ts` 验证时，确保 `dist` 与已准备的正文数据来自同一版内容。
+
+以下命令接在 `npm run check` 之后执行，使用 Playwright 自带的 Chromium。若新检出后只执行过 `npm run build`，单跑 SEO 套件前还需执行 `npm run data:prepare`，以便把独立档案页和本地正文逐条比对。Linux 首次安装可将安装命令改为 `npx playwright install --with-deps chromium`。
 
 ```sh
 npx playwright install chromium
@@ -52,7 +58,7 @@ SEO 检查使用独立端口 4197，也可通过 `PLAYWRIGHT_PORT` 指定端口�
 
 这些生产检查共用同一份 `dist/`。修改运行代码后重新构建，改动限于测试时可复用已有构建。使用 4184 的套件应顺序执行，也可用 `PLAYWRIGHT_PORT` 指定其他端口，或用 `PLAYWRIGHT_BASE_URL` 指向已启动的待测环境。软件 WebGL 下保持单 worker，避免争用渲染资源。
 
-CI 将时空柱和综合回归各拆成三个分片。在独立运行机上按用例分片，每个分片串行执行。基础检查、烟雾测试、SEO 和世界地图检查走独立任务。
+CI 将时空柱和综合回归各拆成三个分片。在独立运行机上按用例分片，每个分片串行执行。另一个任务执行基础检查、烟雾测试、SEO 和世界地图检查，最后重新构建公开版并验证桌面和手机模拟下的地图与阅读。
 
 时空柱、世界历史和专项套件在未设置 `CI` 时，`chrome` 项目使用已安装的 Google Chrome；在 CI 模式下使用 Playwright Chromium，项目名仍叫 `chrome`。通用 `test:e2e` 的浏览器通道可通过 `PLAYWRIGHT_CHANNEL=chrome` 选择。
 
@@ -81,11 +87,12 @@ npm run test:e2e:pillar -- --project webkit
 
 ```sh
 npm run prebuild
-npm exec vite build -- --mode public --base=/time-atlas/
+npm exec -- vite build --mode public --base=/time-atlas/
 node scripts/build-pages.mjs
+node scripts/check-publication.mjs
 ```
 
-专题目录使用 `/topics/`，每篇专题使用 `/topics/:slug/`，人物、事件、朝代、世界政权和地点分别使用 `/people/:slug/`、`/events/:slug/`、`/dynasties/:slug/`、`/polities/:slug/`、`/places/:slug/`。构建脚本为首页、各目录和每篇记录生成包含正文及来源的 HTML，并生成 `sitemap.xml` 和 `robots.txt`。托管服务应优先提供目录下的 `index.html`，不存在的路径返回 404；无需 SPA 回退。使用反向代理时，检查补齐末尾斜杠的跳转仍指向公开 HTTPS 地址，不应暴露后端端口。所有阅读档案的分享只使用干净路径；默认首页保持纯主域名地址，主动调整的地图地址使用 URL hash 保存视野和筛选。专题路径在 `src/data/article-slugs.ts` 定义；其他档案路径由数据准备脚本生成，见[阅读数据流程](docs/data.md#阅读目录与正文)。静态构建和客户端共用对应映射。旧阅读 hash 地址不再作为公开入口。使用自己的域名时，调整 `index.html` 中的站点 URL 元数据。更改资源路径后应重新检查生产预览。
+轨迹目录和全程地图分别使用 `/tracks/` 与 `/tracks/:id/`。专题目录使用 `/topics/`，每篇专题使用 `/topics/:slug/`，人物、事件、朝代、世界政权和地点分别使用 `/people/:slug/`、`/events/:slug/`、`/dynasties/:slug/`、`/polities/:slug/`、`/places/:slug/`。构建脚本为首页、各目录和每篇记录生成包含正文及来源的 HTML，并生成 `sitemap.xml` 和 `robots.txt`。托管服务应优先提供目录下的 `index.html`，不存在的路径返回 404；无需 SPA 回退。使用反向代理时，检查补齐末尾斜杠的跳转仍指向公开 HTTPS 地址，不应暴露后端端口。所有阅读档案的分享只使用干净路径；默认首页保持纯主域名地址，主动调整的地图地址使用 URL hash 保存视野和筛选。专题路径在 `src/data/article-slugs.ts` 定义；其他档案路径由数据准备脚本生成，见[阅读数据流程](docs/data.md#阅读目录与正文)。静态构建和客户端共用对应映射。旧阅读 hash 地址不再作为公开入口。使用自己的域名时，调整 `index.html` 中的站点 URL 元数据。更改资源路径后应重新检查生产预览。
 
 仓库中的 CI 只检查代码、数据与本地生产预览，不发布网站。维护者个人服务器的部署脚本、账号、配置及运维记录不属于公开项目文档。
 

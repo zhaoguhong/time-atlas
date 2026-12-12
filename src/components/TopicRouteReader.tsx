@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowLeft, ArrowRight, X, Expand } from 'lucide-react'
 import { topicRouteById } from '../data/topic-routes'
+import { trackHrefForRoute } from '../lib/track-links'
 import RouteMap from './RouteMap'
 import Sources from './Sources'
 import '../topic-routes.css'
@@ -34,6 +35,7 @@ export default function TopicRouteReader({
       dialog.current?.querySelector('.route-reader-geography')?.scrollIntoView({ block: 'start' })
   }
   const route = topicRouteById.get(routeId)!
+  const trackHref = trackHrefForRoute(route.id, import.meta.env.BASE_URL)
   const routes = useMemo(() => [route], [route])
   const stop = selected >= 0 ? route.stops[selected] : null
   useEffect(() => {
@@ -131,6 +133,7 @@ export default function TopicRouteReader({
                 <h3>{stop.name}</h3>
                 <p className="route-date">{stop.dateLabel}</p>
                 <p>{stop.text}</p>
+                {stop.dateNote && <p className="route-date">{stop.dateNote}</p>}
                 <Sources key={stop.id} sources={stop.sources} title="本站依据" initialLimit={1} />
               </>
             ) : (
@@ -155,6 +158,11 @@ export default function TopicRouteReader({
               </li>
             ))}
           </ol>
+          {trackHref && (
+            <a className="topic-track-link" href={trackHref}>
+              在轨迹中打开这条路线
+            </a>
+          )}
         </section>
       </div>
     </dialog>,

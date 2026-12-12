@@ -45,12 +45,8 @@
   .atlas-app .header-view-switch {
     gap: 2px;
   }
-  .atlas-app .main-nav :is(button, .header-directory) {
+  .atlas-app .main-nav :is(button, .header-tracks) {
     padding-inline: 6px;
-  }
-  .atlas-app .topic-label-prefix,
-  .atlas-app .directory-label-prefix {
-    display: none;
   }
   .atlas-app .top-search {
     grid-area: search;
@@ -125,7 +121,7 @@
   .atlas-app .header-view-switch {
     gap: 0;
   }
-  .atlas-app .main-nav :is(button, .header-directory) {
+  .atlas-app .main-nav :is(button, .header-tracks) {
     padding-inline: 4px;
   }
 }
@@ -145,5 +141,21 @@
     place-items: center;
     width: 26px;
     height: 26px;
+  }
+}
+
+@media (min-width: 375px) and (max-width: 430px) {
+  .atlas-app .topbar {
+    padding-inline: 5px;
+  }
+  .atlas-app .topbar .brand {
+    margin-inline-end: 2px;
+  }
+  .atlas-app .topbar .main-nav,
+  .atlas-app .header-view-switch {
+    gap: 0;
+  }
+  .atlas-app .main-nav :is(button, .header-tracks) {
+    padding-inline: 3px;
   }
 }

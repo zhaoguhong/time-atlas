@@ -64,18 +64,46 @@ try {
       .filter(Boolean)
       .map((p) => `<p>${escape(p)}</p>`)
       .join('')
-  const { readingArticles, articleTourCatalog } =
-    await server.ssrLoadModule('/src/data/articles.ts')
-  const { periodCourses } = await server.ssrLoadModule('/src/data/learning.ts')
+  const { readingArticles } = await server.ssrLoadModule('/src/data/articles.ts')
   const { topicRouteById } = await server.ssrLoadModule('/src/data/topic-routes.ts')
+  const { trackCollections, trackCategoryLabels } =
+    await server.ssrLoadModule('/src/lib/track-atlas.ts')
+  const {
+    trackHrefForPerson,
+    trackHrefForTopic,
+    linksToTracks,
+    linksFromTrack,
+    trackConnections,
+    suShiHuangzhou,
+  } = await server.ssrLoadModule('/src/lib/track-links.ts')
+  const trackRecordHref = (kind, id) =>
+    ({ event: eventHref, person: personHref, place: placeHref })[kind](id)
+  const trackLinksHtml = (title, links) =>
+    links.length
+      ? `<nav class="track-reading-links" aria-label="${escape(title)}"><strong>${escape(title)}</strong><ul>${links.map(({ href, label }) => `<li><a href="${escape(href)}">${escape(label)}</a></li>`).join('')}</ul></nav>`
+      : ''
+  for (const { trackId, routeId, stopId, kind, id } of trackConnections) {
+    const track = trackCollections.find((item) => item.id === trackId)
+    const candidateRoutes = track?.routes.filter((route) => !routeId || route.id === routeId)
+    if (
+      !candidateRoutes?.length ||
+      (stopId && !candidateRoutes.some((route) => route.stops.some((stop) => stop.id === stopId)))
+    )
+      throw new Error(
+        'Missing track connection: ' + [trackId, routeId, stopId].filter(Boolean).join('/'),
+      )
+    const destination =
+      kind === 'article'
+        ? readingArticles.some((article) => article.id === id)
+        : Object.hasOwn(
+            routes[kind === 'person' ? 'people' : kind === 'place' ? 'places' : 'events'],
+            id,
+          )
+    if (!destination) throw new Error('Missing track reading destination: ' + kind + '/' + id)
+  }
   const { articleReadingLinks } = await server.ssrLoadModule(
     '/src/lib/topic-reading-presentation.ts',
   )
-  const topicGuides = [...articleTourCatalog, ...periodCourses].map(({ id, name, steps }) => ({
-    id,
-    name,
-    steps,
-  }))
   const eventsById = new Map(events.map((event) => [event.id, event]))
   const { articleSlugs, articleSlug } = await server.ssrLoadModule('/src/data/article-slugs.ts')
   const { articleActivities, activityByTopic, formerActivityHeading } = await server.ssrLoadModule(
@@ -173,7 +201,7 @@ try {
     slugs.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
   )
     throw new Error('Article slugs must be complete, unique and URL-safe')
-  const directory = `<h1>历史专题</h1><ul>${readingArticles.map((a) => `<li><a href="${base}topics/${articleSlug(a.id)}/">${escape(a.name)}</a><p>${escape(a.description)}</p></li>`).join('')}</ul>`
+  const directory = `<h1>历史专题</h1><ul>${readingArticles.map((a) => `<li><a href="${base}topics/${articleSlug(a.id)}/">${escape(a.question ?? a.name)}</a><p>${escape(a.description)}</p>${a.directorySection ? `<a href="${base}topics/${articleSlug(a.id)}/#topic-paragraph-${a.directorySection.paragraph}">${escape(a.directorySection.question)}</a>` : ''}</li>`).join('')}</ul>`
   const recordEntries = new Map()
   for (const [kind, records] of Object.entries({
     events,
@@ -202,7 +230,7 @@ try {
   }
   async function page(path, title, description, body, article = false, interactive = true, topic) {
     const canonical = url(path)
-    const lightReader = !!path && !path.startsWith('topics/')
+    const lightReader = !!path && !path.startsWith('topics/') && !path.startsWith('tracks/')
     const entry = recordEntries.get(path)
     const payload = entry?.payload
       ? `<script id="reading-record" type="application/json">${JSON.stringify(entry.payload).replace(/</g, '\\u003c')}</script>`
@@ -258,7 +286,7 @@ try {
       ? `<nav aria-label="当前位置">${breadcrumbs.itemListElement.map((item, index) => (index === breadcrumbs.itemListElement.length - 1 ? `<span aria-current="page">${escape(item.name)}</span>` : `<a href="${escape(item.item)}">${escape(item.name)}</a>`)).join(' › ')}</nav>`
       : ''
     html = html
-      .replace('</head>', `${schema}${breadcrumbSchema}${payload}${topicPayload}</head>`)
+      .replace('</head>', () => `${schema}${breadcrumbSchema}${payload}</head>`)
       .replace(
         '<div id="root"></div>',
         lightReader
@@ -271,6 +299,8 @@ try {
             })
           : `<div id="root"><main class="seo-content"><nav aria-label="内容目录"><a href="${base}">山河纪</a> · ${navigation}</nav>${breadcrumbHtml}${body}</main></div>`,
       )
+    // Stream the readable article first. The deferred entry finds its JSON outside the React root.
+    if (topicPayload) html = html.replace('</body>', () => `${topicPayload}</body>`)
     if (!interactive && !lightReader)
       html = html.replace(/<script type="module"[^>]*>[\s\S]*?<\/script>/g, '')
     const output = resolve(dist, path, 'index.html')
@@ -289,6 +319,40 @@ try {
     '阅读山河纪历史专题，沿正文、地图与史料来源理解历史。',
     directory,
   )
+  const trackPaths = new Set(['tracks/'])
+  const trackSections = Object.entries(trackCategoryLabels).map(([key, label]) => {
+    const entries = trackCollections.filter((track) => track.category === key)
+    return `<h2>${escape(label)}</h2>${linkList(
+      entries,
+      (id) => base + 'tracks/' + id + '/',
+      (track) => track.title,
+    )}`
+  })
+  await page(
+    'tracks/',
+    '历史轨迹 · 山河纪',
+    '按名称、年代和地点寻找人物行迹、远洋航行与交通商路。',
+    `<h1>历史轨迹</h1>${trackSections.join('')}`,
+  )
+  for (const track of trackCollections) {
+    const path = `tracks/${track.id}/`
+    if (!/^[a-z0-9-]+$/.test(track.id) || trackPaths.has(path))
+      throw new Error('Invalid or duplicate track ID: ' + track.id)
+    trackPaths.add(path)
+    const routeSections = track.routes.map((route) => {
+      const stops = route.stops.map(
+        (stop) =>
+          `<li id="${escape(route.id + '--' + stop.id)}"><strong>${escape(stop.name)}</strong> · ${escape(stop.dateLabel)}<p>${escape(stop.text)}</p>${paragraphsHtml(stop.dateNote)}${trackLinksHtml('从本站接着读', linksFromTrack(track.id, base, trackRecordHref, stop.id))}<ul>${stop.sources.map((source) => `<li><a href="${escape(source.url)}">${escape(source.title)}</a></li>`).join('')}</ul></li>`,
+      )
+      return `<section><h2>${escape(route.name)}</h2><p>${escape(route.period)}</p><p>${escape(route.note)}</p><ol>${stops.join('')}</ol>${sourcesHtml(route.sources)}</section>`
+    })
+    await page(
+      path,
+      `${track.title} · 山河纪`,
+      [track.period, ...track.places].join(' · '),
+      `<article><h1>${escape(track.title)}</h1>${track.overview ? `<p>${escape(track.overview)}</p>` : ''}${trackLinksHtml('相关专题与档案', linksFromTrack(track.id, base, trackRecordHref))}${routeSections.join('')}</article>`,
+    )
+  }
   const experimentReadings = {
     grain: {
       summary: '阅读运粮办法与出处',
@@ -369,7 +433,11 @@ try {
           (item) => item.name,
         )}</nav>`
       : ''
-    const body = `<article data-static-topic><h1 data-article-block="start">${escape(a.name)}</h1>${activity ? `<p><a href="#topic-activity">本文互动 · ${escape(activity.title)}</a></p>` : ''}${contents ? `<nav aria-label="文章目录"><ol><li><a href="#topic-film">专题短片</a></li>${contents}</ol></nav>` : ''}${introduction}${filmHtml(a.id)}${paragraphs}${a.conclusion ? `<p data-article-block="conclusion">${escape(a.conclusion)}</p>` : ''}${companions}${sources ? `<section data-article-block="sources"><h2>参考来源</h2><ul>${sources}</ul></section>` : ''}</article><p><a href="${base}topics/">浏览全部专题</a></p>`
+    const trackHref = trackHrefForTopic(a.id, base)
+    const body = `<article data-static-topic><h1 data-article-block="start">${escape(a.name)}</h1>${activity ? `<p><a href="#topic-activity">本文互动 · ${escape(activity.title)}</a></p>` : ''}${contents ? `<nav aria-label="文章目录"><ol><li><a href="#topic-film">专题短片</a></li>${contents}</ol></nav>` : ''}${introduction}${trackHref ? `<p><a href="${escape(trackHref)}">进入轨迹看全程</a></p>` : ''}${trackLinksHtml(
+      '在地图上接着看',
+      linksToTracks('article', a.id, base).filter((link) => link.href !== trackHref),
+    )}${filmHtml(a.id)}${paragraphs}${a.conclusion ? `<p data-article-block="conclusion">${escape(a.conclusion)}</p>` : ''}${companions}${sources ? `<section data-article-block="sources"><h2>参考来源</h2><ul>${sources}</ul></section>` : ''}</article><p><a href="${base}topics/">浏览全部专题</a></p>`
     const eventIds = new Set([
       ...(a.relatedEventIds ?? []),
       ...(a.article.mapStops ?? []).map(({ eventId }) => eventId),
@@ -385,6 +453,8 @@ try {
       const route = topicRouteById.get(id)
       return route ? [{ id, name: route.name, period: route.period }] : []
     })
+    // Match the HTML order so gzip can refer back to the same paragraphs and sources.
+    const { introduction: intro, article, sources: references, ...metadata } = a
     await page(
       `topics/${articleSlug(a.id)}/`,
       `${a.name} · 山河纪`,
@@ -393,10 +463,9 @@ try {
       true,
       true,
       {
-        article: a,
+        article: { introduction: intro, article, sources: references, ...metadata },
         events: topicEvents,
         routes: topicRoutes,
-        guides: topicGuides,
       },
     )
   }
@@ -425,7 +494,7 @@ try {
       `events/${routes.events[event.id]}/`,
       `${event.title} · 山河纪`,
       event.summary,
-      `<article><h1>${escape(event.title)}</h1><p>${escape(formatEventDate(event))} · ${escape(event.location)}</p>${paragraphsHtml(event.dateNote)}${paragraphsHtml(event.locationNote)}${paragraphsHtml(event.summary)}${narrative}${nextReading}${related ? `<h2>相关人物</h2><p>${related}</p>` : ''}${
+      `<article><h1>${escape(event.title)}</h1><p>${escape(formatEventDate(event))} · ${escape(event.location)}</p>${paragraphsHtml(event.dateNote)}${paragraphsHtml(event.locationNote)}${paragraphsHtml(event.summary)}${narrative}${nextReading}${trackLinksHtml('在地图上接着看', linksToTracks('event', event.id, base))}${related ? `<h2>相关人物</h2><p>${related}</p>` : ''}${
         places.some((p) => eventAtPlace(event, p))
           ? `<h2>相关地点</h2>${linkList(
               places.filter((p) => eventAtPlace(event, p)),
@@ -494,7 +563,7 @@ try {
       `places/${routes.places[place.id]}/`,
       `${place.name} · 山河纪`,
       intro?.text ?? `${place.name}的历史事件、地名与已核对行迹。`,
-      `<article><h1>${escape(place.name)}</h1><p>${escape(place.modern)}</p>${paragraphsHtml(intro?.text)}<p>不同年代的城址与行政范围有所变化，地图坐标为区域参照。以下汇集本版收录的事件与独立核对的行迹。</p>${guideHtml}<h2>本版地图中的地名标签</h2><p>以下是标签在本版地图中的显示区间，不代表建城、改名或城市存续的准确年代。</p><ul>${place.labels.map((label) => `<li>${escape(label.name)} · ${escape(compactYear(label.from))}—${escape(compactYear(label.to))}年</li>`).join('')}</ul><h2>相关事件</h2>${related.length ? linkList(related, eventHref, (e) => `${formatEventDate(e)} · ${e.title}`) : '<p>此地暂未收录可关联的事件。地名标签本身不代表完整的地方史。</p>'}${
+      `<article><h1>${escape(place.name)}</h1><p>${escape(place.modern)}</p>${paragraphsHtml(intro?.text)}<p>不同年代的城址与行政范围有所变化，地图坐标为区域参照。以下汇集本版收录的事件与独立核对的行迹。</p>${guideHtml}${trackLinksHtml('从这里看轨迹', linksToTracks('place', place.id, base))}<h2>本版地图中的地名标签</h2><p>以下是标签在本版地图中的显示区间，不代表建城、改名或城市存续的准确年代。</p><ul>${place.labels.map((label) => `<li>${escape(label.name)} · ${escape(compactYear(label.from))}—${escape(compactYear(label.to))}年</li>`).join('')}</ul><h2>相关事件</h2>${related.length ? linkList(related, eventHref, (e) => `${formatEventDate(e)} · ${e.title}`) : '<p>此地暂未收录可关联的事件。地名标签本身不代表完整的地方史。</p>'}${
         peopleIds.size
           ? `<h2>事件中的关联人物</h2><p>事件参与、决策等关系不证明本人曾到此地。</p>${linkList(
               people.filter((p) => peopleIds.has(p.id)),
@@ -526,11 +595,36 @@ try {
         paragraphsHtml(node.summary),
         paragraphsHtml(node.dateNote),
         paragraphsHtml(node.locationNote),
+        `<a href="${escape(trackHrefForPerson(person.id, base, node.id))}">在地图上看这一站</a>`,
+        trackLinksHtml(
+          '从这一站接着读',
+          linksFromTrack('person-' + person.id, base, trackRecordHref, node.id),
+        ),
         `<ul>${citations}</ul></li>`,
       ].join('')
     })
+    const trackId = 'person-' + person.id
+    const guide =
+      person.id === 'sushi'
+        ? trackLinksHtml(
+            suShiHuangzhou.title,
+            suShiHuangzhou.stops.map((id) => ({
+              href: trackHrefForPerson(person.id, base, id),
+              label: journey.nodes.find((node) => node.id === id).title,
+            })),
+          )
+        : ''
+    const stages = journey?.stages
+      ? trackLinksHtml(
+          '按段看行迹',
+          journey.stages.map(({ title, firstNode }) => ({
+            href: trackHrefForPerson(person.id, base, firstNode),
+            label: title,
+          })),
+        )
+      : ''
     const itinerary = journey
-      ? `<section><h2>活动年谱</h2>${paragraphsHtml(journey.introduction)}<button data-reader-journey hidden>在地图上看人物经历</button><details><summary>查看 ${stops.length} 条已核对行迹</summary><ol>${stops.join('')}</ol></details></section>`
+      ? `<section><h2>活动年谱</h2>${paragraphsHtml(journey.introduction)}<a data-reader-journey-fallback class="person-era-action" href="${escape(trackHrefForPerson(person.id, base))}">在地图上看人物经历</a><button data-reader-journey hidden>在地图上看人物经历</button>${stages}${guide}${trackLinksHtml('沿行迹接着读', linksFromTrack(trackId, base, trackRecordHref))}<details><summary>查看 ${stops.length} 条已核对行迹</summary><ol>${stops.join('')}</ol></details></section>`
       : ''
     await page(
       `people/${routes.people[person.id]}/`,
@@ -545,7 +639,7 @@ try {
               )
               .join('')
           : ''
-      }${paragraphsHtml(person.biography)}${itinerary}${related.length ? `<h2>相关事件</h2><ul>${related.map((event) => `<li><a href="${eventHref(event.id)}">${escape(event.title)}</a></li>`).join('')}</ul>` : ''}${sourcesHtml(person.sources)}</article>`,
+      }${paragraphsHtml(person.biography)}${trackLinksHtml('相关航程', linksToTracks('person', person.id, base))}${itinerary}${related.length ? `<h2>相关事件</h2><ul>${related.map((event) => `<li><a href="${eventHref(event.id)}">${escape(event.title)}</a></li>`).join('')}</ul>` : ''}${sourcesHtml(person.sources)}</article>`,
       true,
     )
   }
@@ -556,6 +650,7 @@ try {
   // Production reading reuses each page's embedded record; separate development JSON is redundant.
   await rm(resolve(dist, 'data/reading'), { recursive: true, force: true })
   const paths = [
+    ...trackPaths,
     'directory/',
     'dynasties/',
     'polities/',

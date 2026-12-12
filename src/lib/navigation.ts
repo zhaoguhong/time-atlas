@@ -13,6 +13,7 @@ export interface ArchiveFilters {
   allChanges: boolean
 }
 export interface NavigationView {
+  trackPage?: string | null
   canvasEnabled?: boolean
   visualization?: 'map' | 'pillar'
   pillarSide?: PillarSide
@@ -36,6 +37,8 @@ export interface NavigationView {
   topicEntrySelected?: boolean
   trailPerson: string | null
   trailPoint: string | null
+  trailOverview?: boolean
+  trailTerritory?: number | boolean | null
   showFutureJourney: boolean
   showCities: boolean
   showEvents: boolean
@@ -90,6 +93,7 @@ export function useNavigationHistory(
   view: NavigationView,
   panel: RefObject<HTMLDivElement | null>,
   onRestore: (view: NavigationView) => void,
+  enabled = true,
 ) {
   const viewRef = useRef(view)
   viewRef.current = view
@@ -120,7 +124,10 @@ export function useNavigationHistory(
     }
   }, [])
   const save = useCallback(() => {
-    writer.replace({ timeAtlas: { version: 1, view: snapshot(), stack: stack.current } })
+    writer.replace({
+      ...history.state,
+      timeAtlas: { version: 1, view: snapshot(), stack: stack.current },
+    })
     cache(writer.url())
   }, [snapshot, writer, cache])
   const setUrl = useCallback(
@@ -131,6 +138,9 @@ export function useNavigationHistory(
     [writer, cache],
   )
   const remember = useCallback(() => {
+    // Track filters and stations write their own query parameters. Flush the current
+    // address, never a queued camera address from the previous map view.
+    if (viewRef.current.trackPage != null) writer.discard()
     save()
     const current = snapshot()
     const nextStack = [...stack.current, current].slice(-32)
@@ -148,7 +158,15 @@ export function useNavigationHistory(
     stack.current = []
     setPrevious(null)
   }, [writer])
-  useEffect(save, [view, save])
+  const lastFirstEvent = useRef(view.sidebarFirstEvent)
+  useEffect(() => {
+    if (enabled) {
+      save()
+      // A page choice should survive an immediate reload, unlike transient camera moves.
+      if (lastFirstEvent.current !== view.sidebarFirstEvent) writer.flush()
+    } else writer.discard()
+    lastFirstEvent.current = view.sidebarFirstEvent
+  }, [view, save, enabled, writer])
   useEffect(() => {
     const pop = (event: PopStateEvent) => {
       writer.discard()

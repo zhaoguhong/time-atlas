@@ -16,6 +16,8 @@ export default defineConfig({
     'independent-articles.spec.ts',
     'article-visuals.spec.ts',
     'topic-routes.spec.ts',
+    'track-atlas.spec.ts',
+    'track-exploration.spec.ts',
     'topic-map-gestures.spec.ts',
     'journey-refresh.spec.ts',
     'event-reading.spec.ts',

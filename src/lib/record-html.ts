@@ -1,3 +1,5 @@
+import { fetchWithDeadline } from './fetch-json'
+
 /** JSON is embedded once in generated HTML and reused by the interactive atlas. */
 export function recordFromHtml<T>(html: string, kind: 'record' | 'topic' = 'record'): T {
   const match = html.match(
@@ -13,23 +15,6 @@ export async function fetchRecordHtml<T>(
   url: string,
   kind: 'record' | 'topic' = 'record',
 ): Promise<T> {
-  const controller = new AbortController()
-  let timer: ReturnType<typeof setTimeout> | undefined
-  try {
-    return await Promise.race([
-      (async () => {
-        const response = await fetch(url, { signal: controller.signal })
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        return recordFromHtml<T>(await response.text(), kind)
-      })(),
-      new Promise<never>((_, reject) => {
-        timer = setTimeout(() => {
-          controller.abort()
-          reject(new Error('Request timed out'))
-        }, 20_000)
-      }),
-    ])
-  } finally {
-    clearTimeout(timer)
-  }
+  const html = await fetchWithDeadline(url, (response) => response.text())
+  return recordFromHtml<T>(html, kind)
 }

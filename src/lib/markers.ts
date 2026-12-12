@@ -41,15 +41,42 @@ export function groupMapEvents(
     }
     return i
   }
-  for (let i = 0; i < events.length; i++)
-    for (let j = 0; j < i; j++) {
-      if (Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y) < radius)
-        parents[root(i)] = root(j)
+  // Sweep projected x, not longitude: neighbors can cross the date line. Only
+  // the comparisons change order, so even the centroid sums keep catalog order.
+  const order = points
+    .map((_, i) => i)
+    .sort((a, b) => points[a].x - points[b].x || points[a].y - points[b].y)
+  const distinct: number[] = []
+  for (const i of order) {
+    const { x, y } = points[i]
+    const previous = distinct.at(-1)
+    // All visits at the same pixel have the same neighbors.
+    if (
+      radius > 0 &&
+      previous !== undefined &&
+      points[previous].x === x &&
+      points[previous].y === y
+    ) {
+      parents[i] = previous
+      continue
     }
+    for (let p = distinct.length - 1; p >= 0; p--) {
+      const j = distinct[p]
+      const dx = x - points[j].x
+      if (dx >= radius) break
+      const dy = y - points[j].y
+      if (Math.abs(dy) >= radius) continue
+      const other = root(j)
+      if (other !== i && Math.hypot(dx, dy) < radius) parents[other] = i
+    }
+    distinct.push(i)
+  }
   const groups = new Map<number, HistoryEvent[]>()
   events.forEach((event, i) => {
     const key = root(i)
-    groups.set(key, [...(groups.get(key) ?? []), event])
+    const group = groups.get(key)
+    if (group) group.push(event)
+    else groups.set(key, [event])
   })
   return [...groups.values()].map((items) => ({
     events: [...items].sort((a, b) => a.year - b.year),
@@ -66,6 +93,26 @@ export function groupMapEvents(
   }))
 }
 
+/** Preserve catalog order for equal dates and equally close readings. */
+export function timelineNeighbors(events: HistoryEvent[], year: number) {
+  const position = toOrdinal(year)
+  let previousEvent: HistoryEvent | undefined
+  let nextEvent: HistoryEvent | undefined
+  let nearest: HistoryEvent | undefined
+  let distance = Infinity
+  for (const event of events) {
+    if (event.year < year && (!previousEvent || event.year > previousEvent.year))
+      previousEvent = event
+    if (event.year > year && (!nextEvent || event.year < nextEvent.year)) nextEvent = event
+    const delta = Math.abs(toOrdinal(event.year) - position)
+    if (delta < distance) {
+      distance = delta
+      nearest = event
+    }
+  }
+  return { previousEvent, nextEvent, nearest }
+}
+
 export interface TimelineGroup {
   events: HistoryEvent[]
   position: number
@@ -77,9 +124,12 @@ export function timelineLabels(groups: TimelineGroup[], width: number, selectedI
   const output = new Map<number, { left: number; width: number; event: HistoryEvent }>()
   const candidates = groups
     .map((group, index) => {
-      const selected = group.events.find((event) => event.id === selectedId)
-      const event = selected ?? [...group.events].sort((a, b) => b.importance - a.importance)[0]
-      return { group, index, event, priority: selected ? 100 : event.importance }
+      let event = group.events[0]
+      for (const candidate of group.events) {
+        if (candidate.id === selectedId) return { group, index, event: candidate, priority: 100 }
+        if (candidate.importance > event.importance) event = candidate
+      }
+      return { group, index, event, priority: event.importance }
     })
     .sort((a, b) => b.priority - a.priority || a.index - b.index)
   for (const { group, index, event } of candidates) {
@@ -122,9 +172,7 @@ export function groupTimelineEvents(
     const previous = groups.at(-1)
     if (previous && (position - previous.position) * width < gap) {
       previous.events.push(event)
-      previous.position =
-        previous.events.reduce((sum, item) => sum + (toOrdinal(item.year) - min) / duration, 0) /
-        previous.events.length
+      previous.position += (position - previous.position) / previous.events.length
     } else groups.push({ events: [event], position })
   }
   return groups

@@ -7,6 +7,8 @@ export interface MapLabelPoint {
   priority?: number
   areaLabel?: boolean
   markerRadius?: number
+  /** A network terminus can put its label above or below, inset from the map edge. */
+  clampEdges?: boolean
 }
 
 interface Rect {
@@ -75,17 +77,30 @@ export function layoutMapLabels(
           { x: x + 18, y: y + 18 },
           { x: x - width - 18, y: y + 18 },
         ]
-    const position = candidates.find(
-      (candidate) =>
-        candidate.x >= 6 &&
-        candidate.y >= 6 &&
-        candidate.x + width <= viewport.width - 6 &&
-        candidate.y + height <= viewport.height - 6 &&
-        !occupied.some((rect) => overlaps({ ...candidate, width, height }, rect)),
-    )
-    if (position) {
+    if (point.clampEdges) {
+      const inward = Math.max(6, Math.min(viewport.width - width - 6, x - width / 2))
+      candidates.push({ x: inward, y: y - height - 16 }, { x: inward, y: y + 16 })
+      for (const gap of [14, 26, 38]) {
+        for (const left of [x - gap - width, x + gap]) {
+          const inset = Math.max(6, Math.min(viewport.width - width - 6, left))
+          for (const top of [y + 7, y - height - 7, y - height / 2])
+            candidates.push({ x: inset, y: top })
+        }
+      }
+    }
+    for (const position of candidates) {
+      if (
+        position.x < 6 ||
+        position.y < 6 ||
+        position.x + width > viewport.width - 6 ||
+        position.y + height > viewport.height - 6
+      )
+        continue
+      const box = { ...position, width, height }
+      if (occupied.some((rect) => overlaps(box, rect))) continue
       result[point.index] = position
-      occupied.push({ ...position, width, height })
+      occupied.push(box)
+      break
     }
   }
   return result

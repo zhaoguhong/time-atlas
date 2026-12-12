@@ -1,8 +1,8 @@
-import routes from '../data/generated/reading-routes.json'
+import routes from '../data/generated/reading-links.json'
 import type { Selection } from '../types'
 const base = import.meta.env.BASE_URL
-const events = routes.events as Record<string, string>
-const people = routes.people as Record<string, string>
+const events: Record<string, string> = Object.create(null)
+const people: Record<string, string> = Object.create(null)
 const dynasties = routes.dynasties as Record<string, string>
 const polities = routes.polities as Record<string, string>
 const places = routes.places as Record<string, string>
@@ -12,16 +12,19 @@ export const personUrl = (id: string) => `${base}people/${people[id]}/`
 export const dynastyUrl = (id: string) =>
   dynasties[id] ? `${base}dynasties/${dynasties[id]}/` : `${base}polities/${polities[id]}/`
 export const placeUrl = (id: string) => `${base}places/${places[id]}/`
-const records = new Map<string, Selection>([
-  ...Object.keys(events).map((id) => [eventUrl(id), { type: 'event', id }] as [string, Selection]),
-  ...Object.keys(people).map(
-    (id) => [personUrl(id), { type: 'person', id }] as [string, Selection],
-  ),
-  ...[...Object.keys(dynasties), ...Object.keys(polities)].map(
-    (id) => [dynastyUrl(id), { type: 'dynasty', id }] as [string, Selection],
-  ),
-  ...Object.keys(places).map((id) => [placeUrl(id), { type: 'place', id }] as [string, Selection]),
-])
+const records = new Map<string, Selection>()
+routes.eventIds.forEach((id, index) => {
+  const slug = routes.events[index]
+  events[id] = typeof slug === 'number' ? id.slice(slug) : slug
+  records.set(eventUrl(id), { type: 'event', id })
+})
+routes.personIds.forEach((id, index) => {
+  people[id] = routes.people[index]
+  records.set(personUrl(id), { type: 'person', id })
+})
+for (const id of [...Object.keys(dynasties), ...Object.keys(polities)])
+  records.set(dynastyUrl(id), { type: 'dynasty', id })
+for (const id of Object.keys(places)) records.set(placeUrl(id), { type: 'place', id })
 export function recordFromPath(path: string) {
   path = path.replace(/\/index\.html$/, '/')
   return records.get(path.endsWith('/') ? path : `${path}/`) ?? null

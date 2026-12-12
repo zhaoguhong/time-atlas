@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T15:42:34.917Z",
+  "generatedAt": "2026-12-12T03:57:29.109Z",
   "mapRange": {
     "from": -10000,
     "to": 1950
@@ -19,67 +19,68 @@
     "basicRecords": 0,
     "unknownBirth": 430,
     "unknownDeath": 292,
-    "noLinkedEvents": 546,
-    "oneLinkedEvent": 766,
+    "noLinkedEvents": 505,
+    "oneLinkedEvent": 795,
     "outsideMapRange": 1,
     "outsideReadingRange": 0
   },
   "events": {
-    "total": 2113,
-    "world": 1073,
+    "total": 2133,
+    "world": 1081,
+    "withoutLinkedPeople": 1036,
     "byRegion": {
-      "china": 1040,
+      "china": 1052,
       "europe": 432,
-      "west-asia": 101,
+      "west-asia": 102,
       "central-asia": 35,
-      "south-asia": 105,
+      "south-asia": 106,
       "east-asia": 76,
-      "southeast-asia": 59,
-      "africa": 113,
-      "americas": 107,
+      "southeast-asia": 61,
+      "africa": 114,
+      "americas": 110,
       "oceania": 45
     },
     "byFilterCategory": {
       "战争": {
-        "total": 290,
-        "china": 177,
-        "world": 113,
+        "total": 297,
+        "china": 180,
+        "world": 117,
         "byRegion": {
-          "china": 177,
+          "china": 180,
           "europe": 30,
-          "west-asia": 20,
+          "west-asia": 21,
           "central-asia": 2,
           "south-asia": 9,
           "east-asia": 6,
-          "southeast-asia": 9,
-          "africa": 16,
-          "americas": 17,
+          "southeast-asia": 10,
+          "africa": 17,
+          "americas": 18,
           "oceania": 4
         }
       },
       "政治": {
-        "total": 646,
-        "china": 298,
-        "world": 348,
+        "total": 658,
+        "china": 304,
+        "world": 354,
         "byRegion": {
-          "china": 298,
+          "china": 304,
           "europe": 84,
-          "west-asia": 45,
+          "west-asia": 46,
           "central-asia": 12,
           "south-asia": 25,
           "east-asia": 28,
-          "southeast-asia": 36,
-          "africa": 45,
-          "americas": 45,
+          "southeast-asia": 38,
+          "africa": 46,
+          "americas": 47,
           "oceania": 28
         }
       },
       "哲学": {
-        "total": 150,
-        "china": 46,
+        "total": 151,
+        "china": 47,
         "world": 104,
         "byRegion": {
-          "china": 46,
+          "china": 47,
           "europe": 68,
           "west-asia": 4,
           "central-asia": 1,
@@ -109,11 +110,11 @@
         }
       },
       "文学艺术": {
-        "total": 313,
-        "china": 158,
-        "world": 155,
+        "total": 315,
+        "china": 159,
+        "world": 156,
         "byRegion": {
-          "china": 158,
+          "china": 159,
           "europe": 53,
           "west-asia": 13,
           "central-asia": 5,
@@ -121,16 +122,16 @@
           "east-asia": 15,
           "southeast-asia": 6,
           "africa": 19,
-          "americas": 12,
+          "americas": 13,
           "oceania": 5
         }
       },
       "科技医学": {
-        "total": 302,
-        "china": 113,
+        "total": 304,
+        "china": 115,
         "world": 189,
         "byRegion": {
-          "china": 113,
+          "china": 115,
           "europe": 116,
           "west-asia": 7,
           "central-asia": 5,
@@ -143,11 +144,11 @@
         }
       },
       "教育学术": {
-        "total": 337,
-        "china": 184,
+        "total": 340,
+        "china": 187,
         "world": 153,
         "byRegion": {
-          "china": 184,
+          "china": 187,
           "europe": 40,
           "west-asia": 19,
           "central-asia": 7,
@@ -160,9 +161,9 @@
         }
       },
       "经济贸易": {
-        "total": 268,
+        "total": 269,
         "china": 136,
-        "world": 132,
+        "world": 133,
         "byRegion": {
           "china": 136,
           "europe": 28,
@@ -170,39 +171,39 @@
           "central-asia": 6,
           "south-asia": 16,
           "east-asia": 9,
-          "southeast-asia": 10,
+          "southeast-asia": 11,
           "africa": 26,
           "americas": 14,
           "oceania": 5
         }
       },
       "工程建筑": {
-        "total": 164,
+        "total": 166,
         "china": 65,
-        "world": 99,
+        "world": 101,
         "byRegion": {
           "china": 65,
           "europe": 21,
           "west-asia": 14,
           "central-asia": 2,
-          "south-asia": 16,
+          "south-asia": 17,
           "east-asia": 5,
           "southeast-asia": 6,
           "africa": 15,
-          "americas": 17,
+          "americas": 18,
           "oceania": 3
         }
       },
       "文化": {
-        "total": 904,
-        "china": 400,
-        "world": 504,
+        "total": 909,
+        "china": 404,
+        "world": 505,
         "byRegion": {
-          "china": 400,
+          "china": 404,
           "europe": 249,
           "west-asia": 38,
           "central-asia": 15,
-          "south-asia": 64,
+          "south-asia": 65,
           "east-asia": 36,
           "southeast-asia": 13,
           "africa": 37,
@@ -211,49 +212,49 @@
         }
       },
       "交流": {
-        "total": 166,
-        "china": 68,
-        "world": 98,
+        "total": 169,
+        "china": 70,
+        "world": 99,
         "byRegion": {
-          "china": 68,
+          "china": 70,
           "europe": 28,
           "west-asia": 6,
           "central-asia": 5,
           "south-asia": 5,
           "east-asia": 5,
-          "southeast-asia": 12,
+          "southeast-asia": 13,
           "africa": 19,
           "americas": 13,
           "oceania": 5
         }
       },
       "社会": {
-        "total": 552,
-        "china": 256,
-        "world": 296,
+        "total": 557,
+        "china": 257,
+        "world": 300,
         "byRegion": {
-          "china": 256,
+          "china": 257,
           "europe": 100,
-          "west-asia": 17,
+          "west-asia": 18,
           "central-asia": 7,
           "south-asia": 34,
           "east-asia": 23,
-          "southeast-asia": 15,
+          "southeast-asia": 16,
           "africa": 39,
-          "americas": 44,
+          "americas": 46,
           "oceania": 17
         }
       }
     },
     "byCategory": {
-      "政治": 518,
-      "战争": 228,
-      "文化": 903,
-      "交流": 105,
-      "社会": 359
+      "政治": 523,
+      "战争": 234,
+      "文化": 908,
+      "交流": 107,
+      "社会": 361
     },
-    "withCuratedRelatedReading": 195,
-    "withExplicitPlaces": 134
+    "withCuratedRelatedReading": 207,
+    "withExplicitPlaces": 148
   },
   "dynasties": {
     "total": 53
@@ -265,32 +266,32 @@
     "total": 22,
     "withRelatedEvents": 15,
     "withRouteMaps": 3,
-    "routeMaps": 8,
-    "routeStops": 82,
+    "routeMaps": 15,
+    "routeStops": 114,
     "withCovers": 22,
     "withMedia": 22,
-    "media": 28,
+    "media": 39,
     "aiIllustrations": 0,
-    "withInlineMaps": 10,
-    "inlineMaps": 11,
+    "withInlineMaps": 17,
+    "inlineMaps": 18,
     "withMapOverview": 9,
     "chapters": 267,
-    "withWorldEvents": 12,
-    "uniqueEvents": 250,
-    "uniqueWorldEvents": 125
+    "withWorldEvents": 13,
+    "uniqueEvents": 269,
+    "uniqueWorldEvents": 130
   },
   "places": {
     "total": 99,
     "labels": 106,
-    "withLinkedEvents": 92
+    "withLinkedEvents": 99
   },
   "journeys": {
-    "people": 20,
-    "nodes": 243,
+    "people": 21,
+    "nodes": 272,
     "records": [
       {
         "person": "苏轼",
-        "nodes": 38,
+        "nodes": 39,
         "from": 1037,
         "to": 1101
       },
@@ -308,9 +309,9 @@
       },
       {
         "person": "徐霞客",
-        "nodes": 10,
+        "nodes": 16,
         "from": 1613,
-        "to": 1633
+        "to": 1639
       },
       {
         "person": "玄奘",
@@ -386,9 +387,9 @@
       },
       {
         "person": "查尔斯·达尔文",
-        "nodes": 6,
+        "nodes": 13,
         "from": 1831,
-        "to": 1835
+        "to": 1836
       },
       {
         "person": "张骞",
@@ -407,6 +408,12 @@
         "nodes": 5,
         "from": 1851,
         "to": 1856
+      },
+      {
+        "person": "伊本·白图泰",
+        "nodes": 15,
+        "from": 1325,
+        "to": 1353
       }
     ]
   },
@@ -670,9 +677,9 @@
     {
       "id": "han",
       "name": "两汉",
-      "events": 129,
+      "events": 130,
       "byRegion": {
-        "china": 104,
+        "china": 105,
         "europe": 6,
         "west-asia": 2,
         "central-asia": 1,
@@ -686,14 +693,14 @@
       "byFilterCategory": {
         "战争": 19,
         "政治": 42,
-        "哲学": 9,
+        "哲学": 10,
         "宗教": 9,
-        "文学艺术": 10,
+        "文学艺术": 11,
         "科技医学": 14,
         "教育学术": 21,
         "经济贸易": 26,
         "工程建筑": 6,
-        "文化": 39,
+        "文化": 40,
         "交流": 12,
         "社会": 39
       },
@@ -830,9 +837,9 @@
     {
       "id": "tang",
       "name": "唐",
-      "events": 147,
+      "events": 150,
       "byRegion": {
-        "china": 103,
+        "china": 106,
         "europe": 3,
         "west-asia": 13,
         "central-asia": 4,
@@ -844,16 +851,16 @@
         "oceania": 0
       },
       "byFilterCategory": {
-        "战争": 14,
-        "政治": 42,
+        "战争": 15,
+        "政治": 44,
         "哲学": 4,
         "宗教": 29,
         "文学艺术": 48,
-        "科技医学": 8,
-        "教育学术": 30,
+        "科技医学": 9,
+        "教育学术": 31,
         "经济贸易": 19,
         "工程建筑": 17,
-        "文化": 82,
+        "文化": 83,
         "交流": 14,
         "社会": 25
       },
@@ -894,9 +901,9 @@
     {
       "id": "song",
       "name": "宋 · 辽 · 金 · 西夏",
-      "events": 229,
+      "events": 230,
       "byRegion": {
-        "china": 168,
+        "china": 169,
         "europe": 8,
         "west-asia": 14,
         "central-asia": 6,
@@ -908,8 +915,8 @@
         "oceania": 3
       },
       "byFilterCategory": {
-        "战争": 35,
-        "政治": 52,
+        "战争": 36,
+        "政治": 53,
         "哲学": 15,
         "宗教": 20,
         "文学艺术": 39,
@@ -958,73 +965,73 @@
     {
       "id": "ming",
       "name": "明",
-      "events": 196,
+      "events": 201,
       "byRegion": {
-        "china": 62,
+        "china": 65,
         "europe": 59,
         "west-asia": 7,
         "central-asia": 5,
-        "south-asia": 16,
+        "south-asia": 17,
         "east-asia": 14,
         "southeast-asia": 8,
         "africa": 13,
-        "americas": 12,
+        "americas": 13,
         "oceania": 0
       },
       "byFilterCategory": {
-        "战争": 26,
-        "政治": 53,
+        "战争": 27,
+        "政治": 54,
         "哲学": 11,
         "宗教": 25,
-        "文学艺术": 34,
+        "文学艺术": 35,
         "科技医学": 31,
         "教育学术": 23,
         "经济贸易": 30,
-        "工程建筑": 18,
-        "文化": 91,
-        "交流": 19,
-        "社会": 32
+        "工程建筑": 20,
+        "文化": 92,
+        "交流": 20,
+        "社会": 33
       },
       "people": 158
     },
     {
       "id": "qing",
       "name": "清",
-      "events": 459,
+      "events": 465,
       "byRegion": {
-        "china": 124,
+        "china": 127,
         "europe": 204,
         "west-asia": 5,
         "central-asia": 5,
         "south-asia": 18,
         "east-asia": 16,
-        "southeast-asia": 15,
+        "southeast-asia": 16,
         "africa": 21,
-        "americas": 36,
+        "americas": 38,
         "oceania": 15
       },
       "byFilterCategory": {
-        "战争": 71,
-        "政治": 123,
+        "战争": 72,
+        "政治": 128,
         "哲学": 30,
         "宗教": 13,
         "文学艺术": 49,
-        "科技医学": 100,
-        "教育学术": 65,
-        "经济贸易": 31,
+        "科技医学": 101,
+        "教育学术": 66,
+        "经济贸易": 32,
         "工程建筑": 18,
-        "文化": 209,
-        "交流": 25,
-        "社会": 91
+        "文化": 210,
+        "交流": 27,
+        "社会": 93
       },
       "people": 503
     },
     {
       "id": "early-modern-china",
       "name": "民国与新中国初年",
-      "events": 232,
+      "events": 233,
       "byRegion": {
-        "china": 79,
+        "china": 80,
         "europe": 70,
         "west-asia": 7,
         "central-asia": 4,
@@ -1042,10 +1049,10 @@
         "宗教": 8,
         "文学艺术": 32,
         "科技医学": 23,
-        "教育学术": 45,
+        "教育学术": 46,
         "经济贸易": 14,
         "工程建筑": 6,
-        "文化": 102,
+        "文化": 103,
         "交流": 16,
         "社会": 72
       },
@@ -1054,22 +1061,22 @@
     {
       "id": "modern-reading",
       "name": "20世纪",
-      "events": 234,
+      "events": 237,
       "byRegion": {
         "china": 67,
         "europe": 57,
-        "west-asia": 9,
+        "west-asia": 10,
         "central-asia": 6,
         "south-asia": 11,
         "east-asia": 9,
-        "southeast-asia": 10,
-        "africa": 28,
+        "southeast-asia": 11,
+        "africa": 29,
         "americas": 22,
         "oceania": 15
       },
       "byFilterCategory": {
-        "战争": 15,
-        "政治": 93,
+        "战争": 18,
+        "政治": 96,
         "哲学": 24,
         "宗教": 4,
         "文学艺术": 14,
@@ -1079,7 +1086,7 @@
         "工程建筑": 15,
         "文化": 82,
         "交流": 32,
-        "社会": 124
+        "社会": 126
       },
       "people": 183
     }
@@ -1176,6 +1183,15 @@
       "eventYear": 653,
       "deathYear": 648,
       "explanation": "孔颖达主持前期经典注疏整理，648年去世；653年进入官学是其身后成果的采用，不是当年本人活动。"
+    },
+    {
+      "person": "一行",
+      "personId": "q710705",
+      "event": "张说进呈一行编撰的《大衍历》",
+      "eventId": "dayan-calendar",
+      "eventYear": 728,
+      "deathYear": 727,
+      "explanation": "一行受命改撰新历，于开元十五年（727年）去世。张说在他去世后一年进呈《开元大衍历》。"
     },
     {
       "person": "苏轼",
@@ -1296,10 +1312,11 @@
     }
   ],
   "sourceRetention": {
-    "references": 2239,
-    "retained": 1483,
+    "references": 2356,
+    "retained": 1633,
     "unavailable": 0,
-    "failed": 756,
+    "failed": 723,
+    "recordsWithSoleSourceFailed": 685,
     "detailedAudit": "data/research/content-audit.json"
   },
   "importUnresolved": [

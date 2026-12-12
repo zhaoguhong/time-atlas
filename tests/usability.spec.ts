@@ -154,6 +154,7 @@ test('small phone journey labels and clock remain visible during playback', asyn
   await search.fill('苏轼')
   await search.press('Enter')
   await page.getByRole('button', { name: /在地图上看人物经历/ }).click()
+  await page.locator('.journey-node-list button').first().click()
   await expect(page.locator('.journey-marker.selected[data-visible="true"]')).toBeVisible()
   await setSheet(page, 'map')
   await expandTimeline(page)
