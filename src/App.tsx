@@ -2657,6 +2657,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       onClick={openTrackLink}
       data-track-detail={trackPage || undefined}
       data-track-mode={trackPage === '' ? 'true' : undefined}
+      data-journey={tracksActive || !trail ? undefined : trail.overview ? 'overview' : 'stop'}
       data-mobile-view={mobileView}
       data-reader-collapsed={readerCollapsed}
       data-timeline-compact={!tracksActive && visualization === 'map' && compactTimeline}

@@ -106,8 +106,7 @@
   }
 }
 @media (max-width: 700px) and (min-height: 541px) {
-  .atlas-app,
-  .atlas-app:has(.journey-toolbar) {
+  .atlas-app {
     --mobile-timeline-height: calc(132px + env(safe-area-inset-bottom, 0px));
     grid-template-rows: 60px 42px clamp(160px, 26dvh, 270px) minmax(0, 1fr) var(
         --mobile-timeline-height

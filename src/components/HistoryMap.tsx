@@ -1921,7 +1921,7 @@ function MapSurface(
       ) : (
         <div className="map-annotation">
           <span className="annotation-line" />
-          全球历史疆域
+          <span className="annotation-title">全球历史疆域</span>
           <span className="annotation-dot" />
           空白处暂缺资料
         </div>

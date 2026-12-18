@@ -82,7 +82,7 @@
     right: 0;
     min-width: 0;
     max-height: calc(
-      100dvh - var(--mobile-header-height) - 16px - env(safe-area-inset-bottom, 0px)
+      var(--atlas-height) - var(--mobile-header-height) - 16px - env(safe-area-inset-bottom, 0px)
     );
   }
   .atlas-app .header-more {

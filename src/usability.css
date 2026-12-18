@@ -110,10 +110,8 @@
 }
 /* Mobile keeps the clock on screen; reading and map can each use the full workspace. */
 @media (max-width: 700px), (max-width: 1000px) and (max-height: 540px) {
-  .atlas-app,
-  .atlas-app:has(.journey-toolbar) {
+  .atlas-app {
     min-height: 0;
-    height: 100dvh;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 60px 38px minmax(240px, 38dvh) minmax(0, 1fr) 155px;
   }
@@ -310,8 +308,7 @@
   }
 }
 @media (max-width: 1000px) and (max-height: 540px) {
-  .atlas-app,
-  .atlas-app:has(.journey-toolbar) {
+  .atlas-app {
     grid-template-columns: minmax(0, 1fr) minmax(280px, 42%);
     grid-template-rows: 52px 36px minmax(0, 1fr) 118px;
   }

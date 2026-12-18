@@ -4,6 +4,56 @@ import { setSheet } from './mobile-sheet-helpers'
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
 
+test('keeps the journey map, credits and clock usable in older WebViews', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 704 })
+  // Unknown units and selectors must be rejected by the CSS parser, including inside @supports.
+  await page.route('**/*.css*', async (route) => {
+    const response = await route.fetch()
+    const body = (await response.text())
+      .replaceAll('dvh', 'unknownvh')
+      .replaceAll(':has(', ':unknown(')
+      .replaceAll('container-type:', 'unknown-container-type:')
+      .replaceAll('@container', '@unknown')
+    await route.fulfill({ response, body })
+  })
+  await page.goto('/#year=1090&person=sushi&journey=sushi&point=sushi-sudi')
+  const timeline = page.locator('.timeline')
+  const map = page.locator('.map-canvas')
+  const expectClockAtBottom = async () => {
+    const box = (await timeline.boundingBox())!
+    expect(box.y + box.height).toBeCloseTo(page.viewportSize()!.height, 0)
+    await expect(timeline).toBeInViewport({ ratio: 1 })
+  }
+
+  await expect(page.locator('.journey-toolbar')).toContainText('苏轼行迹')
+  await expectClockAtBottom()
+  await expect(map).toHaveAttribute('data-rendered', 'true')
+  expect((await map.boundingBox())!.height).toBeGreaterThan(180)
+  await setSheet(page, 'map')
+  await timeline.locator('.timeline-disclosure').tap()
+  await expect(timeline.getByLabel('选择行迹年份')).toHaveValue('1090')
+  await expectClockAtBottom()
+  expect((await map.boundingBox())!.height).toBeGreaterThan(350)
+  await expect(map).toHaveAttribute('data-trail-rendered', 'true')
+
+  await page.setViewportSize({ width: 320, height: 568 })
+  await timeline.locator('.timeline-disclosure').tap()
+  await expect(timeline.getByRole('button', { name: '下一条人物行迹' })).toBeInViewport({
+    ratio: 1,
+  })
+  await timeline.getByRole('button', { name: '显示疆域' }).tap()
+  await expect(map).toHaveAttribute('data-map-year', '1090')
+  const credit = map.locator('.maplibregl-ctrl-attrib')
+  await expect(credit.getByRole('link', { name: 'CC BY 4.0' })).toBeVisible()
+  const note = (await page.locator('.map-annotation').boundingBox())!
+  expect((await credit.boundingBox())!.x).toBeGreaterThanOrEqual(note.x + note.width + 2)
+  await setSheet(page, 'split')
+  await expect(page.locator('.journey-active-card h4')).toBeInViewport({ ratio: 1 })
+  await setSheet(page, 'reading')
+  await expect(page.locator('.journey-active-card')).toContainText('筑苏堤')
+  await expectClockAtBottom()
+})
+
 async function dragHandle(page: Page, distance: number, cancel = false) {
   const handle = page.locator('.mobile-sheet-handle')
   const box = (await handle.boundingBox())!

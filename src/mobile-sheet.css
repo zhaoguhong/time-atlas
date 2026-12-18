@@ -39,7 +39,9 @@
     --mobile-timeline-height: calc(
       var(--map-timeline-height, 148px) + env(safe-area-inset-bottom, 0px)
     );
-    --sheet-space: calc(100dvh - var(--mobile-header-height) - var(--mobile-timeline-height));
+    --sheet-space: calc(
+      var(--atlas-height) - var(--mobile-header-height) - var(--mobile-timeline-height)
+    );
     --sheet-height: 44px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows:
@@ -56,13 +58,13 @@
   }
   .top-search:is(:focus-within, [data-search-open='true']) .search-results {
     max-height: calc(
-      100dvh - var(--mobile-header-height) - 64px - env(safe-area-inset-bottom, 0px)
+      var(--atlas-height) - var(--mobile-header-height) - 64px - env(safe-area-inset-bottom, 0px)
     );
   }
   .header-actions.mobile-open {
     top: var(--mobile-header-height);
     max-height: calc(
-      100dvh - var(--mobile-header-height) - 12px - env(safe-area-inset-bottom, 0px)
+      var(--atlas-height) - var(--mobile-header-height) - 12px - env(safe-area-inset-bottom, 0px)
     );
     overflow-y: auto;
   }
@@ -409,7 +411,7 @@
     right: 0;
     top: auto;
     width: 280px;
-    max-height: calc(100dvh - var(--mobile-header-height) - var(--mobile-timeline-height) - 16px);
+    max-height: calc(var(--sheet-space) - 16px);
     overflow-y: auto;
     z-index: 30;
     padding: 8px;
@@ -497,20 +499,20 @@
     left: 0;
     right: 0;
     max-height: calc(
-      100dvh - var(--mobile-header-height) - 64px - env(safe-area-inset-bottom, 0px)
+      var(--atlas-height) - var(--mobile-header-height) - 64px - env(safe-area-inset-bottom, 0px)
     );
   }
   .header-actions.mobile-open {
     top: var(--mobile-header-height);
     max-height: calc(
-      100dvh - var(--mobile-header-height) - 12px - env(safe-area-inset-bottom, 0px)
+      var(--atlas-height) - var(--mobile-header-height) - 12px - env(safe-area-inset-bottom, 0px)
     );
     overflow-y: auto;
   }
   .layers-popover {
     left: calc(12px + env(safe-area-inset-left, 0px));
     bottom: calc(var(--mobile-timeline-height) + 8px);
-    max-height: calc(100dvh - var(--mobile-header-height) - var(--mobile-timeline-height) - 16px);
+    max-height: calc(var(--sheet-space) - 16px);
   }
 }
 

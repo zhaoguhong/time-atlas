@@ -17,6 +17,13 @@
   --green: #345b48;
   --line: #e6e7de;
   --serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+  --atlas-height: 100vh;
+}
+/* An unknown unit in a custom property would invalidate the entire mobile grid. */
+@supports (height: 100dvh) {
+  :root {
+    --atlas-height: 100dvh;
+  }
 }
 * {
   box-sizing: border-box;
@@ -101,7 +108,7 @@ svg {
   display: grid;
   grid-template-columns: 174px minmax(0, 1fr) 354px;
   grid-template-rows: 72px minmax(0, 1fr) 175px;
-  height: 100dvh;
+  height: var(--atlas-height);
   min-height: 660px;
   /* Focus and scrollIntoView should move the reader, never the entire workspace. */
   overflow: clip;
@@ -314,16 +321,22 @@ svg {
 .map-canvas {
   outline: none;
 }
+.map-area {
+  container: atlas-map / inline-size;
+}
 .map-annotation {
   position: absolute;
-  right: 18px;
-  bottom: 12px;
+  left: 12px;
+  bottom: 5px;
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 8px;
-  color: #849387;
-  letter-spacing: 0.5px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--map-attribution-ink, #455946);
+  background: var(--map-attribution-bg, #fffef9e6);
   pointer-events: none;
 }
 .annotation-line {
@@ -390,20 +403,65 @@ svg {
 .maplibregl-canvas:focus {
   outline: none;
 }
-.maplibregl-ctrl-bottom-right {
-  right: 12px;
-  bottom: 28px;
+/* Keep attribution and the note about gaps readable, regardless of MapLibre's CSS load order. */
+.map-area .maplibregl-ctrl-bottom-right {
+  right: 6px;
+  bottom: 4px;
 }
-.maplibregl-ctrl-attrib {
-  font-size: 8px !important;
-  background: var(--map-attribution-bg, #fffef990) !important;
-  color: var(--map-attribution-ink, #7f8f81) !important;
+.map-area .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+  margin: 0;
+  font-size: 10px;
+  background: var(--map-attribution-bg, #fffef9e6);
+  color: var(--map-attribution-ink, #455946);
+}
+.map-area .maplibregl-ctrl-attrib-inner a {
+  color: inherit;
+}
+@container atlas-map (max-width: 460px) {
+  .map-annotation {
+    left: 6px;
+  }
+  .map-annotation :is(.annotation-title, .annotation-dot, .annotation-line) {
+    display: none;
+  }
+}
+@container atlas-map (max-width: 364px) {
+  .map-area .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+    font-size: 9px;
+  }
+  .map-annotation {
+    font-size: 10px;
+    padding-inline: 3px;
+  }
+}
+/* A WebView without container queries can still reserve room for the source links. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 1000px) {
+    .map-annotation {
+      left: 6px;
+      padding-inline: 3px;
+      font-size: 10px;
+    }
+    .map-annotation :is(.annotation-title, .annotation-dot, .annotation-line) {
+      display: none;
+    }
+  }
+  @media (max-width: 364px), (max-width: 700px) and (max-height: 540px) {
+    .map-area .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+      font-size: 9px;
+    }
+  }
+}
+@media (min-width: 560px) and (max-width: 599px) and (max-height: 540px) and (orientation: landscape) {
+  .atlas-app[data-mobile-view='split'] .map-annotation {
+    width: 44px;
+    padding: 0 2px;
+    line-height: 12px;
+    text-align: center;
+  }
 }
 .maplibregl-ctrl-attrib-button {
   opacity: 0.55;
-}
-.maplibregl-ctrl-attrib-inner a {
-  color: #71836e;
 }
 .polity-label {
   font-family: var(--serif);
@@ -2154,7 +2212,6 @@ svg {
     grid-template-columns: 1fr;
     grid-template-rows: 60px 55px minmax(235px, 35dvh) minmax(180px, 1fr) 150px;
     min-height: 690px;
-    height: 100dvh;
   }
   .topbar {
     grid-column: 1;
@@ -2325,18 +2382,6 @@ svg {
   .layers-popover {
     bottom: 44px;
     width: 210px;
-  }
-  .map-annotation {
-    right: 10px;
-    bottom: 6px;
-    font-size: 6px;
-  }
-  .maplibregl-ctrl-bottom-right {
-    bottom: 17px;
-    right: 8px;
-  }
-  .maplibregl-ctrl-attrib {
-    font-size: 6px !important;
   }
   .route-note {
     bottom: 6px;

@@ -279,10 +279,6 @@
     background 0.18s,
     box-shadow 0.18s;
 }
-.map-annotation {
-  max-width: calc(100% - 100px);
-  font-size: 10px;
-}
 .early-map-note {
   position: absolute;
   left: 14px;
@@ -333,8 +329,7 @@
   margin-inline-start: 0.6rem;
 }
 @media (min-width: 701px) and (min-height: 541px), (min-width: 1001px) {
-  .atlas-app,
-  .atlas-app:has(.journey-toolbar) {
+  .atlas-app {
     grid-template-columns: minmax(0, 1fr) clamp(340px, 29vw, 430px);
     grid-template-rows: 64px minmax(0, 1fr) 186px;
     min-height: 0;
@@ -387,8 +382,7 @@
   }
 }
 @media (min-width: 701px) and (max-width: 1000px) and (min-height: 541px) {
-  .atlas-app,
-  .atlas-app:has(.journey-toolbar) {
+  .atlas-app {
     grid-template-columns: minmax(0, 1fr) 310px;
   }
   .panel-tabs button {
@@ -454,9 +448,6 @@
   }
   .early-map-note summary {
     padding: 5px 7px;
-  }
-  .map-annotation {
-    font-size: 9px;
   }
 }
 @media (max-width: 1000px) and (max-height: 540px) {
@@ -622,8 +613,7 @@
   font-size: 12px;
 }
 @media (min-width: 1001px), (min-width: 701px) and (min-height: 541px) {
-  .atlas-app,
-  .atlas-app:has(.journey-toolbar) {
+  .atlas-app {
     grid-template-rows: 64px minmax(0, 1fr) 140px;
   }
   .atlas-app[data-reader-collapsed='true'] {
@@ -668,8 +658,7 @@
   }
 }
 @media (min-width: 701px) and (max-width: 1000px) and (min-height: 541px) {
-  .atlas-app,
-  .atlas-app:has(.journey-toolbar) {
+  .atlas-app {
     grid-template-rows: 64px minmax(0, 1fr) 126px;
   }
   .dynasty-strip {

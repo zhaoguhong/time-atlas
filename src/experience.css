@@ -142,8 +142,7 @@
   }
 }
 @media (max-width: 700px) {
-  .atlas-app,
-  .atlas-app:has(.journey-toolbar) {
+  .atlas-app {
     grid-template-rows: 60px minmax(318px, 42dvh) minmax(190px, 1fr) 155px;
     min-height: 723px;
   }
