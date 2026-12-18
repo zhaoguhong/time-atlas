@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:57:29.109Z",
+  "generatedAt": "2026-12-12T17:06:54.795Z",
   "mapRange": {
     "from": -10000,
     "to": 1950
@@ -17,8 +17,8 @@
     "importedSnapshot": 591,
     "curatedIntroductions": 1523,
     "basicRecords": 0,
-    "unknownBirth": 430,
-    "unknownDeath": 292,
+    "unknownBirth": 431,
+    "unknownDeath": 293,
     "noLinkedEvents": 505,
     "oneLinkedEvent": 795,
     "outsideMapRange": 1,
@@ -928,7 +928,7 @@
         "交流": 17,
         "社会": 42
       },
-      "people": 163
+      "people": 162
     },
     {
       "id": "yuan",
@@ -1312,11 +1312,11 @@
     }
   ],
   "sourceRetention": {
-    "references": 2356,
-    "retained": 1633,
+    "references": 2411,
+    "retained": 1707,
     "unavailable": 0,
-    "failed": 723,
-    "recordsWithSoleSourceFailed": 685,
+    "failed": 704,
+    "recordsWithSoleSourceFailed": 630,
     "detailedAudit": "data/research/content-audit.json"
   },
   "importUnresolved": [

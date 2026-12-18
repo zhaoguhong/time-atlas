@@ -281,6 +281,11 @@ export const regionalFollowupEvents = [
       impact: '暹罗的政治中心转到昭披耶河下游，河两岸后来形成延续至今的城市格局。',
       sources: [
         webSource(
+          '泰国 KMUTT 大学图书馆 · 郑昭生平',
+          'https://www.lib.kmutt.ac.th/en/king-taksin-history/',
+          '传记中叙述1767年阿瑜陀耶陷落后，郑昭如何重整力量并定都吞武里。',
+        ),
+        webSource(
           '泰国艺术厅 · Bangkok Period',
           'https://www.finearts.go.th/storage/contents/2021/06/file/EiwJGL4IEMd1qFTvC2dDVNVRA0FDfDY33DYY5N6v.pdf',
           '见1767年阿瑜陀耶陷落、吞武里立都和1782年迁都。',

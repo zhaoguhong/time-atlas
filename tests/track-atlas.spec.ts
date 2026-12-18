@@ -657,9 +657,29 @@ for (const viewport of [
         await expect(map).toHaveAttribute('data-track-lines-rendered', 'true')
         if (kind === '人物') await reader.getByRole('button', { name: /^郑和船队第七次/ }).click()
         await page.locator('.track-workspace-stepper button').last().click()
-        if (kind === '事件') await page.reload()
+        let reading: Route | undefined
+        if (kind === '事件') {
+          await page.reload()
+          // History wins whether another tab updated the local progress or none was saved.
+          await page.evaluate(
+            ({ key, compact }) => {
+              if (compact) localStorage.removeItem(key)
+              else localStorage.setItem(key, '199')
+            },
+            { key: 'time-atlas:record-position:' + path, compact: viewport.width === 390 },
+          )
+          await page.route('**' + path, (route) => {
+            reading = route
+          })
+        }
         await page.getByRole('link', { name: '返回' + kind, exact: true }).click()
         await expect(page).toHaveURL(new RegExp(path + '$'))
+        if (kind === '事件') {
+          await expect(reader.locator('.reading-status')).toBeVisible()
+          await expect.poll(() => Boolean(reading)).toBe(true)
+          await reading!.continue()
+          await expect(reader.locator('.reading-status')).toHaveCount(0)
+        }
         await expect(entry).toBeInViewport()
         await expect(page.locator('.story-panel .panel-tabs button')).toHaveCount(4)
         await expect.poll(() => reader.evaluate((el) => el.scrollTop)).toBeCloseTo(top, 0)

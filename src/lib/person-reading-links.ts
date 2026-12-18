@@ -1,4 +1,3 @@
-import wikipediaLinks from '../data/generated/person-reading-links.json'
 import type { Person, Source } from '../types'
 import { readingSourceUrl } from './source-links'
 
@@ -7,7 +6,7 @@ export interface PersonReadingLink extends Source {
   provider: string
 }
 
-const encyclopediaByEntity: Record<string, { title: string; revision: number }> = wikipediaLinks
+export type EncyclopediaIndex = Record<string, { title: string; revision: number }>
 
 function describeSource(source: Source): PersonReadingLink {
   const hostname = new URL(source.url).hostname
@@ -22,8 +21,11 @@ function describeSource(source: Source): PersonReadingLink {
 }
 
 /** Use a revision-matched entity sitelink, never a guessed page title from a person's name. */
-export function personReadingLinks(person: Person): PersonReadingLink[] {
-  const encyclopedia = person.wikidata ? encyclopediaByEntity[person.wikidata] : undefined
+export function personReadingLinks(
+  person: Person,
+  encyclopediaByEntity: EncyclopediaIndex | undefined,
+): PersonReadingLink[] {
+  const encyclopedia = person.wikidata ? encyclopediaByEntity?.[person.wikidata] : undefined
   const sources = [...person.sources]
   if (encyclopedia && encyclopedia.revision === person.revision) {
     sources.unshift({

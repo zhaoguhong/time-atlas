@@ -91,6 +91,121 @@ const eventMetadata: Record<
   },
 }
 const external = {
+  '@qieyun': webSource(
+    '《全隋文》卷二十七 · 陆法言《切韵序》',
+    'https://zh.wikisource.org/wiki/全隋文/卷二十七',
+    '陆法言《切韵序》记刘臻等八人一起讨论各地字音和旧韵书的异同。',
+  ),
+  '@qieyun-reading': webSource(
+    '厦门大学中文系 · 杨望龙引读《汉语》',
+    'https://chinese.xmu.edu.cn/info/1491/27391.htm',
+    '书中的字音来自哪些地区，参看读书会纪要介绍《切韵》的一段。',
+  ),
+  '@moonlit-river': webSource(
+    '张若虚《春江花月夜》',
+    'https://zh.wikisource.org/wiki/春江花月夜_(張若虛)',
+    '题下列明收入《全唐诗》卷一百一十七，正文附异文。',
+  ),
+  '@autumn-meditations': webSource(
+    '杜甫《秋兴八首》',
+    'https://zh.wikisource.org/wiki/秋興八首',
+    '依次列出八首诗。第一首写巫山、巫峡，第二首从夔府写到遥望京华。',
+  ),
+  '@jiyun': webSource(
+    '《集韵》四库全书本 · 提要',
+    'https://zh.wikisource.org/wiki/集韻_(四庫全書本)/提要',
+    '《提要》开头记景祐四年议修《广韵》的缘由，接着说明丁度、李淑等人分工。',
+  ),
+  '@chen-fu': webSource(
+    '《农书》四库全书本 · 卷上',
+    'https://zh.wikisource.org/wiki/農書_(四庫全書本)/卷上',
+    '卷首署陈旉撰。开篇《财力之宜篇》讨论如何按财力、人力安排耕作。',
+  ),
+  '@chen-fu-study': webSource(
+    '中国科学院自然科学史研究所 · 陈旉农书',
+    'https://agri-history.ihns.ac.cn/books/treatise%20records/cfns.htm',
+    '介绍1149年的成书背景以及南方种植、耕作技术。',
+  ),
+  '@yunjing': webSource(
+    '《厦大中文学报》第三辑 · 韵图与中古音',
+    'https://wszg.xmu.edu.cn/pdf/%E5%8E%A6%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%A6%E6%8A%A5%EF%BC%88%E7%AC%AC%E4%B8%89%E8%BE%91%EF%BC%89.pdf',
+    '第206页说明张麟之1161年刊本，并举例解释《韵镜》如何用行列和空格标示音节。',
+  ),
+  '@guangji-bridge': webSource(
+    '广东省政协《文史广东》· 广济桥，鉎牛',
+    'https://www.gdwsw.gov.cn/shsy/content/post_26083.html',
+    '文中区分南宋乾道七年初建的浮桥和明代经多次修建后形成的桥梁格局。',
+  ),
+  '@yang-hui': webSource(
+    '圣安德鲁斯大学数学史档案 · 杨辉',
+    'https://mathshistory.st-andrews.ac.uk/Biographies/Yang_Hui/',
+    '传记中介绍1261年《详解九章算法》的段落，附算法和图例。',
+  ),
+  '@qin-jiushao': webSource(
+    '圣安德鲁斯大学数学史档案 · 秦九韶',
+    'https://mathshistory.st-andrews.ac.uk/Biographies/Qin_Jiushao/',
+    '传记中介绍1247年《数书九章》的篇目、问题和算法。',
+  ),
+  '@li-ye': webSource(
+    '圣安德鲁斯大学数学史档案 · 李冶',
+    'https://mathshistory.st-andrews.ac.uk/Biographies/Li_Zhi/',
+    '传记中介绍1259年《益古演段》用代数方法处理几何问题的段落。',
+  ),
+  '@zhu-shijie': webSource(
+    '圣安德鲁斯大学数学史档案 · 朱世杰',
+    'https://mathshistory.st-andrews.ac.uk/Biographies/Zhu_Shijie/',
+    '传记分别介绍1299年的《算学启蒙》和1303年的《四元玉鉴》，附例题。',
+  ),
+  '@zhu-gong': webSource(
+    '逯铭昕《宋金元伤寒著述的文献学考察》',
+    'https://www.nopss.gov.cn/n1/2020/0610/c430755-31741994.html',
+    '文中介绍朱肱《活人书》在各地刊刻流通的情况。',
+  ),
+  '@huorenshu': webSource(
+    '朱肱《伤寒类证活人书》',
+    'https://zh.wikisource.org/wiki/傷寒類證活人書',
+    '参看序文及正文的问答编排。电子录文有待校字。',
+  ),
+  '@zhuzhen-lyrics': webSource(
+    '《断肠词》四库全书本',
+    'https://zh.wikisource.org/wiki/斷腸詞_(四庫全書本)',
+    '书首署朱淑真撰，开篇录有《忆秦娥》《浣溪沙》等词。',
+  ),
+  '@wei-lyrics': webSource(
+    '曾慥《乐府雅词》四部丛刊本 · 词下',
+    'https://zh.wikisource.org/wiki/樂府雅詞_(四部叢刊本)/詞下',
+    '“魏夫人”条收词十首，以《好事近》起。',
+  ),
+  '@lanxueji': webSource(
+    '陈晓兰《张玉娘〈兰雪集〉刊刻与传抄研究》',
+    'https://fh.pku.edu.cn/docs/2018-11/20181108192531842452.pdf',
+    '第261至262页讨论后出宗谱所记生卒年的问题。下文考察明清刻本、抄本的流传。',
+  ),
+  '@zhang-kejiu': webSource(
+    '张可久《人月圆》',
+    'https://zh.wikisource.org/wiki/人月圓_(張可久)',
+    '《山中书事》等曲，题下署张可久。',
+  ),
+  '@jinling-lyrics': webSource(
+    '南京市地方志工作办公室 · 元代中后期的金陵诗词',
+    'https://dfz.nanjing.gov.cn/gzdt/202601/t20260116_5770651.html',
+    '张可久《醉太平》与乔吉《凭栏人·金陵道中》两段，分别写登临与赶路。',
+  ),
+  '@qiao-ji': webSource(
+    '《三晋诗萃》· 乔吉',
+    'https://zh.wikisource.org/wiki/三晉詩萃',
+    '乔吉名下录有《卖花声·惜世》《水仙子·咏雪》等作。',
+  ),
+  '@yangzhou-man': webSource(
+    '姜夔《扬州慢》',
+    'https://zh.wikisource.org/wiki/揚州慢',
+    '词序记淳熙丙申冬至经过扬州、见到的景象和作曲的缘由。',
+  ),
+  '@lu-zhi': webSource(
+    '卢挚《沉醉东风·秋景》',
+    'https://zh.wikisource.org/wiki/沉醉東風·秋景',
+    '正文以双调《沉醉东风》写秋日山水和船中所见。',
+  ),
   '@fuchun-scroll': webSource(
     '台北故宫博物院 · 元黄公望富春山居图卷（无用师卷）',
     'https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1194',

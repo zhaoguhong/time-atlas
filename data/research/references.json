@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:57:25.477Z",
+  "generatedAt": "2026-12-12T17:00:22.342Z",
   "sources": [
     {
       "title": "美国国务院历史存档 · Background Notes: Korea",
@@ -106,6 +106,27 @@
         {
           "kind": "person",
           "id": "george-tupou-i"
+        }
+      ]
+    },
+    {
+      "title": "中国科学院自然科学史研究所 · 陈旉农书",
+      "url": "https://agri-history.ihns.ac.cn/books/treatise%20records/cfns.htm",
+      "note": "介绍1149年的成书背景以及南方种植、耕作技术。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-chenfu-farming"
+        }
+      ]
+    },
+    {
+      "title": "中国科学院自然科学史研究所《中国历代年号索引表》",
+      "url": "https://agri-history.ihns.ac.cn/history/historic%20table.htm",
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "ming"
         }
       ]
     },
@@ -474,6 +495,25 @@
       ]
     },
     {
+      "title": "印度教育家小传 · 萨维特丽拜·普勒",
+      "url": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2024/11/20241126690139104.pdf",
+      "note": "第14页记普勒夫妇等人在比德瓦达办学，及其后在浦那开办的女校。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-phule-girls-school"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-savitribai"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-jyotirao"
+        }
+      ]
+    },
+    {
       "title": "Museo del Cenacolo Vinciano · The Last Supper",
       "url": "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
       "note": "作品说明记1494年至1498年初；本条不复制图像。",
@@ -551,6 +591,21 @@
       ]
     },
     {
+      "title": "厦门大学中文系 · 杨望龙引读《汉语》",
+      "url": "https://chinese.xmu.edu.cn/info/1491/27391.htm",
+      "note": "书中的字音来自哪些地区，参看读书会纪要介绍《切韵》的一段。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-qieyun"
+        },
+        {
+          "kind": "person",
+          "id": "early-plus-person-lu-fayan"
+        }
+      ]
+    },
+    {
       "title": "CiNii Books · Sein und Zeit, 1. Hälfte (1927)",
       "url": "https://ci.nii.ac.jp/ncid/BA0822464X",
       "note": "书目BA0822464X：von Martin Heidegger，M. Niemeyer，1927，出版地Halle a.d.S.；不把后版出版地回填初版。",
@@ -580,6 +635,21 @@
         {
           "kind": "person",
           "id": "modern-he-yingqin"
+        }
+      ]
+    },
+    {
+      "title": "法国国家图书馆 · 尼尼微的亚述巴尼拔图书馆",
+      "url": "https://classes.bnf.fr/dossitsm/ninive.htm",
+      "note": "“美索不达米亚”第三节介绍王室对泥板文献的搜集与分类。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ashurbanipal-library"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-ashurbanipal"
         }
       ]
     },
@@ -738,6 +808,21 @@
         {
           "kind": "topic",
           "id": "opium-wars"
+        }
+      ]
+    },
+    {
+      "title": "宾夕法尼亚大学博物馆 · 恩赫杜安娜圆盘浮雕",
+      "url": "https://collections.penn.museum/collections/object/293415",
+      "note": "馆藏号 B16665。藏品说明介绍祭祀浮雕和铭文，注明她是萨尔贡之女。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-enheduanna-hymns"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-enheduanna"
         }
       ]
     },
@@ -1063,6 +1148,21 @@
       ]
     },
     {
+      "title": "泰国宣素那他皇家大学 · 1905年4月1日",
+      "url": "https://culture.ssru.ac.th/en/news/view/news443",
+      "note": "校史文化资料介绍拉玛五世颁布暹罗历124年废奴法的日期和背景。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-siam-slavery-abolition"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-chulalongkorn"
+        }
+      ]
+    },
+    {
       "title": "新加坡华族文化百科 · Zhang Huimei, Qiaopi: Remittance letters from Chinese migrants",
       "url": "https://culturepaedia.singaporeccc.org.sg/communities/qiaopi-remittance-letters-from-chinese-migrants/",
       "note": "新加坡华人社区中的代笔、方言和侨批用途。",
@@ -1381,6 +1481,21 @@
         {
           "kind": "event",
           "id": "modern-nanjing-surrender-1945"
+        }
+      ]
+    },
+    {
+      "title": "南京市地方志工作办公室 · 元代中后期的金陵诗词",
+      "url": "https://dfz.nanjing.gov.cn/gzdt/202601/t20260116_5770651.html",
+      "note": "张可久《醉太平》与乔吉《凭栏人·金陵道中》两段，分别写登临与赶路。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-zhangkejiu-sanqu"
+        },
+        {
+          "kind": "event",
+          "id": "early-plus-qiaoji-sanqu"
         }
       ]
     },
@@ -1893,6 +2008,21 @@
       ]
     },
     {
+      "title": "牛津大学苏美尔文学电子文库 · 《伊南娜颂》英译",
+      "url": "https://etcsl.orinst.ox.ac.uk/section4/tr4072.htm",
+      "note": "第66至73行，诗中的叙述者自称为女祭司恩赫杜安娜。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-enheduanna-hymns"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-enheduanna"
+        }
+      ]
+    },
+    {
       "title": "南丁格尔致 Sidney Herbert 信，1854年11月25日",
       "url": "https://etheses.whiterose.ac.uk/id/eprint/21945/1/S.%20Bonnerjee%20PhD%20Thesis.pdf#page=69",
       "note": "见 S. Bonnerjee 引录斯库台来信中有关洗涤床单与伤员衣物的段落。",
@@ -1936,6 +2066,17 @@
         {
           "kind": "event",
           "id": "world-russian-samarkand"
+        }
+      ]
+    },
+    {
+      "title": "陈晓兰《张玉娘〈兰雪集〉刊刻与传抄研究》",
+      "url": "https://fh.pku.edu.cn/docs/2018-11/20181108192531842452.pdf",
+      "note": "第261至262页讨论后出宗谱所记生卒年的问题。下文考察明清刻本、抄本的流传。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "early-plus-person-zhang-yuniang"
         }
       ]
     },
@@ -2391,6 +2532,21 @@
         {
           "kind": "event",
           "id": "world-berlin-congress"
+        }
+      ]
+    },
+    {
+      "title": "美国国务院历史文献集 · 1905年暹罗废奴法英译",
+      "url": "https://history.state.gov/historicaldocuments/frus1905/d930",
+      "note": "所附法令第2至6条规定施行日期、适用地区、子女身份和债额递减办法，也列出不计入减债的情形。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-siam-slavery-abolition"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-chulalongkorn"
         }
       ]
     },
@@ -3175,6 +3331,16 @@
       ]
     },
     {
+      "title": "山东大学 · 徐龙国讲汉长安城考古发现与研究",
+      "url": "https://klast.sdu.edu.cn/info/1011/1266.htm",
+      "references": [
+        {
+          "kind": "place",
+          "id": "changan"
+        }
+      ]
+    },
+    {
       "title": "国文学研究资料馆 · 《辨道》国书数据库",
       "url": "https://kokusho.nijl.ac.jp/biblio/100391144/",
       "note": "著作信息“成立年 享保二刊（1717）”；日本图书馆存本目录，区别原刊纪年与后来的重刊本。",
@@ -3219,6 +3385,17 @@
         {
           "kind": "event",
           "id": "category-kokinshu"
+        }
+      ]
+    },
+    {
+      "title": "美国国会图书馆 · The Constitution of 1917",
+      "url": "https://loc.gov/exhibits/mexican-revolution-and-the-united-states/constitution-of-1917.html",
+      "note": "展览就1917年宪法第27条和第123条分别说明资源归属与劳工权利。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-mexico-constitution-1917"
         }
       ]
     },
@@ -3302,6 +3479,21 @@
       ]
     },
     {
+      "title": "圣安德鲁斯大学数学史档案 · Al-Khwarizmi",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+      "note": "传记介绍花剌子米的代数学著作，列出方程分类与求解实例。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "category-algebra"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-khwarizmi"
+        }
+      ]
+    },
+    {
       "title": "University of St Andrews · MacTutor · Albert Einstein",
       "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/",
       "note": "生卒、1905年论文、1915年广义相对论与1921年度诺奖的授奖内容。",
@@ -3346,6 +3538,17 @@
       ]
     },
     {
+      "title": "圣安德鲁斯大学数学史档案 · 李冶",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Li_Zhi/",
+      "note": "传记中介绍1259年《益古演段》用代数方法处理几何问题的段落。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-yigu-yanduan"
+        }
+      ]
+    },
+    {
       "title": "University of St Andrews · MacTutor · Isaac Newton",
       "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Newton/",
       "note": "生卒采用换算公历1643—1727；传记明确当时英国旧历出生记1642年，另述1687年《原理》与研究、任职。",
@@ -3353,6 +3556,43 @@
         {
           "kind": "person",
           "id": "category-person-newton"
+        }
+      ]
+    },
+    {
+      "title": "圣安德鲁斯大学数学史档案 · 秦九韶",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Qin_Jiushao/",
+      "note": "传记中介绍1247年《数书九章》的篇目、问题和算法。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-number-nine-sections"
+        }
+      ]
+    },
+    {
+      "title": "圣安德鲁斯大学数学史档案 · 杨辉",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Yang_Hui/",
+      "note": "传记中介绍1261年《详解九章算法》的段落，附算法和图例。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-yanghui-ninechapters"
+        }
+      ]
+    },
+    {
+      "title": "圣安德鲁斯大学数学史档案 · 朱世杰",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Zhu_Shijie/",
+      "note": "传记分别介绍1299年的《算学启蒙》和1303年的《四元玉鉴》，附例题。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-suanxue-qimeng"
+        },
+        {
+          "kind": "event",
+          "id": "early-plus-siyuan-yujian"
         }
       ]
     },
@@ -3452,6 +3692,21 @@
         {
           "kind": "topic",
           "id": "constitutions-rights-and-participation"
+        }
+      ]
+    },
+    {
+      "title": "佩皮尼昂大学法律与政治文献库 · 1805年海地帝国宪法",
+      "url": "https://mjp.univ-perp.fr/constit/ht1805.htm",
+      "note": "法文版。第2条宣布永久废除奴隶制，第12至14条涉及财产与身份。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-haiti-constitution"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-dessalines"
         }
       ]
     },
@@ -3603,6 +3858,17 @@
         {
           "kind": "topic",
           "id": "writing-and-knowledge"
+        }
+      ]
+    },
+    {
+      "title": "北京大学档案馆 · 《新青年》刊登《狂人日记》",
+      "url": "https://news.pku.edu.cn/wsbnztwz/tsws/9.htm",
+      "note": "《新青年》第四卷第五号的图片说明注明发表时间是1918年5月。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "modern-luxun-diary"
         }
       ]
     },
@@ -7557,6 +7823,25 @@
       ]
     },
     {
+      "title": "浦那大学普勒研究讲席 · 乔蒂拉奥·普勒生平年表",
+      "url": "https://unipune.ac.in/chairs/mahatma_phule_chair/mphule_webfiles/life_sketch.htm",
+      "note": "参看1848年创办女校及随后有关办学的记录。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-phule-girls-school"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-savitribai"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-jyotirao"
+        }
+      ]
+    },
+    {
       "title": "马欢《瀛涯胜览》校明钞本 · 天方国",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/NLC403-312001067223-4960_%E6%A0%A1%E6%98%8E%E9%88%94%E6%9C%AC%E7%80%9B%E6%B6%AF%E5%8B%9D%E8%A6%BD.pdf#page=67",
       "note": "既有专题的来源记录：〈天方国〉记古里至秩达、默伽的水陆路程，并记洪保选派通事等七人搭当地船往还。",
@@ -8100,12 +8385,34 @@
       ]
     },
     {
+      "title": "联合国教科文组织世界遗产中心 · 卡帕克南，安第斯道路系统",
+      "url": "https://whc.unesco.org/en/list/1459/",
+      "note": "遗产价值说明列出道路穿过的地形和沿线供住宿、仓储与交换使用的设施。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-inca-roads"
+        }
+      ]
+    },
+    {
       "title": "UNESCO · 耶路撒冷古城及其城墙",
       "url": "https://whc.unesco.org/en/list/148/",
       "references": [
         {
           "kind": "place",
           "id": "jerusalem"
+        }
+      ]
+    },
+    {
+      "title": "联合国教科文组织世界遗产中心 · 伊拉克南部沼泽与两河流域城市遗址",
+      "url": "https://whc.unesco.org/en/list/1481/",
+      "note": "“突出普遍价值”部分说明乌鲁克等早期城市与水系、农业、文字记录的关系。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "uruk-city"
         }
       ]
     },
@@ -8740,6 +9047,17 @@
       ]
     },
     {
+      "title": "印度尼西亚提交的世界遗产预备名单 · 满者伯夷故都特罗武兰",
+      "url": "https://whc.unesco.org/en/tentativelists/5466/",
+      "note": "遗址说明介绍古都在东爪哇的位置，以及水渠、蓄水设施和街道的遗迹。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-majapahit-foundation"
+        }
+      ]
+    },
+    {
       "title": "UNESCO 预备名单 · Wooden Structures of Liao Dynasty（应县木塔建年与构造）",
       "url": "https://whc.unesco.org/en/tentativelists/5803/",
       "note": "Description及I. Wooden Pagoda of Yingxian列1056年与结构信息；为预备清单，不写作已列世界遗产。",
@@ -8751,6 +9069,17 @@
       ]
     },
     {
+      "title": "印度提交的世界遗产预备名单 · 洛塔尔港口聚落遗址",
+      "url": "https://whc.unesco.org/en/tentativelists/5918/",
+      "note": "遗址描述列出下城制珠作坊、仓库和出土遗物。对大型水池功能的解释属于申报方的观点。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-lothal-crafts"
+        }
+      ]
+    },
+    {
       "title": "吉尔吉斯斯坦提交 UNESCO 的费尔干纳—锡尔河走廊说明",
       "url": "https://whc.unesco.org/en/tentativelists/6793",
       "note": "Description 中从 Kashgar 经 Alai、Gulcha 至 Osh 的山路，以及不同历史时期的支路。此页为预备名单。",
@@ -8758,6 +9087,17 @@
         {
           "kind": "track",
           "id": "silk-fergana"
+        }
+      ]
+    },
+    {
+      "title": "世界遗产预备名单 · 平壤的高句丽都城遗迹",
+      "url": "https://whc.unesco.org/en/tentativelists/6964/",
+      "note": "申报材料将都城城防体系的演变分为427至586年、586至668年两段。",
+      "references": [
+        {
+          "kind": "place",
+          "id": "pyongyang"
         }
       ]
     },
@@ -8797,6 +9137,17 @@
         {
           "kind": "topic",
           "id": "constitutions-rights-and-participation"
+        }
+      ]
+    },
+    {
+      "title": "《厦大中文学报》第三辑 · 韵图与中古音",
+      "url": "https://wszg.xmu.edu.cn/pdf/%E5%8E%A6%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%A6%E6%8A%A5%EF%BC%88%E7%AC%AC%E4%B8%89%E8%BE%91%EF%BC%89.pdf",
+      "note": "第206页说明张麟之1161年刊本，并举例解释《韵镜》如何用行列和空格标示音节。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-yunjing"
         }
       ]
     },
@@ -8932,6 +9283,17 @@
         {
           "kind": "event",
           "id": "wu-parity-experiment"
+        }
+      ]
+    },
+    {
+      "title": "日本国立公文书馆 · 众议院议员选举法的修改与女性参政权的实现",
+      "url": "https://www.archives.go.jp/exhibition/digital/woman/contents/22.html",
+      "note": "第三部“战后改革”并列1945年修法与次年大选，附相关公文。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-japan-women-suffrage"
         }
       ]
     },
@@ -9191,6 +9553,17 @@
         {
           "kind": "event",
           "id": "modern-berlin-wall-built"
+        }
+      ]
+    },
+    {
+      "title": "朱祖希《沧桑巨变长安街》，《北京观察》2022年第5期",
+      "url": "https://www.bjzx.gov.cn/zxqk/bjgc/bjgc202205/202205/P020220519394167488436.pdf",
+      "note": "第74页介绍唐长安城的明德门、朱雀大街与东西两市的位置。",
+      "references": [
+        {
+          "kind": "place",
+          "id": "changan"
         }
       ]
     },
@@ -9908,7 +10281,7 @@
       ]
     },
     {
-      "title": "大英百科全书 · 暹罗立法完成奴役身份的渐进废除",
+      "title": "大英百科全书 · 暹罗颁行废奴法",
       "url": "https://www.britannica.com/biography/Chulalongkorn",
       "note": "参考入口待核：本轮未逐页重新核对网页链接及其对应段落。",
       "references": [
@@ -15245,6 +15618,21 @@
       ]
     },
     {
+      "title": "《大英博物馆杂志》2020年秋季号 · 《吉尔伽美什史诗》第十一块泥板",
+      "url": "https://www.britishmuseum.org/sites/default/files/2020-11/British_Museum_Magazine_Autumn2020_reducedsize.pdf",
+      "note": "访谈 A global vision 的泥板图注标明这块记载洪水故事的泥板来自亚述巴尼拔图书馆。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ashurbanipal-library"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-ashurbanipal"
+        }
+      ]
+    },
+    {
       "title": "Bundesarchiv · Preußische und deutsche Streitkräfte 1867 bis 1918",
       "url": "https://www.bundesarchiv.de/im-archiv-recherchieren/archivgut-recherchieren/nach-themen/preussische-und-deutsche-streitkraefte-1867-bis-1918/",
       "note": "Kaiserliche Schutztruppen—Einsätze中的Maji-Maji-Aufstand 1905–07，用于军事时段核对。",
@@ -15349,6 +15737,21 @@
       ]
     },
     {
+      "title": "《伊拉克》学刊 · 大英博物馆亚述巴尼拔图书馆研究项目",
+      "url": "https://www.cambridge.org/core/journals/iraq/article/abs/british-museums-ashurbanipal-library-project/7C28D97A9B23569B7A0037AFA196A859",
+      "note": "摘要说明如何从尼尼微出土的泥板中辨认亚述巴尼拔收藏的抄本。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ashurbanipal-library"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-ashurbanipal"
+        }
+      ]
+    },
+    {
       "title": "Cambridge · The Manila correspondencia and the institutional underpinnings of the trans-Pacific silver trade（马尼拉与跨太平洋白银交换）",
       "url": "https://www.cambridge.org/core/journals/revista-de-historia-economica-journal-of-iberian-and-latin-american-economic-history/article/manila-correspondencia-and-the-institutional-underpinnings-of-the-transpacific-silver-trade-in-the-long-eighteenth-century/E47FEA5FE9C9E0B73968B8F2E6581D8D",
       "references": [
@@ -15441,6 +15844,17 @@
         {
           "kind": "event",
           "id": "niuheliang-ritual"
+        }
+      ]
+    },
+    {
+      "title": "凡尔赛宫 · 暹罗使臣科萨潘在法国宫廷",
+      "url": "https://www.chateauversailles.fr/grands-formats/exposition-visiteurs-de-versailles/kosa-pan",
+      "note": "展览介绍1686年使团觐见路易十四的行程、礼物与接待仪式。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ayutthaya-diplomacy"
         }
       ]
     },
@@ -16112,6 +16526,16 @@
       ]
     },
     {
+      "title": "敦煌研究院 · 莫高窟简介",
+      "url": "https://www.dha.ac.cn/info/1425/3659.htm",
+      "references": [
+        {
+          "kind": "place",
+          "id": "dunhuang"
+        }
+      ]
+    },
+    {
       "title": "德国历史博物馆 · 神圣罗马帝国（962—1806）",
       "url": "https://www.dhm.de/archiv/ausstellungen/heiliges-roemisches-reich/index_3.html",
       "references": [
@@ -16222,6 +16646,21 @@
       ]
     },
     {
+      "title": "故宫博物院 · 顾闳中韩熙载夜宴图卷",
+      "url": "https://www.dpm.org.cn/collection/paint/228200.html",
+      "note": "馆藏说明将此卷定为宋摹本，并列举有关创作缘由的两种说法。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "q14945020"
+        },
+        {
+          "kind": "person",
+          "id": "q740673"
+        }
+      ]
+    },
+    {
       "title": "故宫博物院 · 张择端清明上河图卷",
       "url": "https://www.dpm.org.cn/collection/paint/228226.html",
       "note": "馆藏图像、作者与城市空间说明，具体作年取北宋末阶段。",
@@ -16229,6 +16668,10 @@
         {
           "kind": "event",
           "id": "early-plus-qingming-scroll"
+        },
+        {
+          "kind": "place",
+          "id": "kaifeng"
         }
       ]
     },
@@ -17032,6 +17475,17 @@
       ]
     },
     {
+      "title": "广东省政协《文史广东》· 广济桥，鉎牛",
+      "url": "https://www.gdwsw.gov.cn/shsy/content/post_26083.html",
+      "note": "文中区分南宋乾道七年初建的浮桥和明代经多次修建后形成的桥梁格局。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-jingjiang-bridge"
+        }
+      ]
+    },
+    {
       "title": "NHGRI · Human Genome Project Fact Sheet",
       "url": "https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genome-project",
       "note": "核对2000年6月草图公告、残留缺口与2003年项目结果，明确草图并非完整无缺口序列。",
@@ -17536,6 +17990,21 @@
       ]
     },
     {
+      "title": "《伊朗百科全书》· 法学家设拉子与巴格达尼扎米亚学院",
+      "url": "https://www.iranicaonline.org/articles/abu-eshaq-al-sirazi-ebrahim-b/",
+      "note": "传记记述学院的创建、首任教席的安排及设拉子在1067年开始讲学的经过。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-nizamiyya-baghdad"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-nizamulmulk"
+        }
+      ]
+    },
+    {
       "title": "《伊朗百科全书》· Bactria i. Pre-Islamic Period",
       "url": "https://www.iranicaonline.org/articles/bactria/bactria-i-pre-islamic-period/",
       "note": "Kushan period 段：巴克特拉是通往木鹿、河中和印度的商路交会处。",
@@ -17551,6 +18020,21 @@
       ]
     },
     {
+      "title": "《伊朗百科全书》· 比鲁尼的印度研究",
+      "url": "https://www.iranicaonline.org/articles/biruni-abu-rayhan-index/biruni-abu-rayhan-viii/",
+      "note": "参看作者对比鲁尼所用梵文材料、翻译及《印度志》体例的考察。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-biruni-india"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-biruni"
+        }
+      ]
+    },
+    {
       "title": "Encyclopaedia Iranica · Constitutional Revolution: The Constitution",
       "url": "https://www.iranicaonline.org/articles/constitutional-revolution-iii/",
       "note": "史实、年代与地理背景参考；中文叙述由本站独立编写。",
@@ -17558,6 +18042,21 @@
         {
           "kind": "event",
           "id": "world-persian-constitution"
+        }
+      ]
+    },
+    {
+      "title": "《伊朗百科全书》· 伊斯法罕的历史地理",
+      "url": "https://www.iranicaonline.org/articles/isfahan-ii-historical-geography/",
+      "note": "萨法维时期一节记载1598年定都及此后的广场、街道和城市扩建。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-shah-abbas-isfahan"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-abbas"
         }
       ]
     },
@@ -17707,6 +18206,28 @@
       ]
     },
     {
+      "title": "英国立法档案 · Bill of Rights",
+      "url": "https://www.legislation.gov.uk/aep/WillandMarSess2/1/2/body/enacted",
+      "note": "法案原文可查王位继承、议会权利与王权限制。英国立法档案沿用旧历的1688年法案名。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-glorious-revolution"
+        }
+      ]
+    },
+    {
+      "title": "英国立法档案 · 1807年废除奴隶贸易法",
+      "url": "https://www.legislation.gov.uk/ukpga/Geo3Sess1/47/36/pdfs/ukpga_18070036_en.pdf",
+      "note": "法案开头规定了所禁止的贸易及生效日期，可与后来废除奴隶制的法律分开阅读。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-slave-trade-abolition"
+        }
+      ]
+    },
+    {
       "title": "新西兰立法网 · Cook Islands Constitution Act 1964",
       "url": "https://www.legislation.govt.nz/act/public/1964/0069/latest/DLM354260.html",
       "note": "见生效时间、自治、外事防务与公民身份条款。",
@@ -17714,6 +18235,17 @@
         {
           "kind": "event",
           "id": "cook-islands-self-government"
+        }
+      ]
+    },
+    {
+      "title": "泰国 KMUTT 大学图书馆 · 郑昭生平",
+      "url": "https://www.lib.kmutt.ac.th/en/king-taksin-history/",
+      "note": "传记中叙述1767年阿瑜陀耶陷落后，郑昭如何重整力量并定都吞武里。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "thonburi-new-capital"
         }
       ]
     },
@@ -18798,6 +19330,16 @@
       ]
     },
     {
+      "title": "南京市人民政府 · 历史沿革",
+      "url": "https://www.nanjing.gov.cn/zjnj/lsyg/202609/t20260930_5920372.html",
+      "references": [
+        {
+          "kind": "place",
+          "id": "nanjing"
+        }
+      ]
+    },
+    {
       "title": "拿破仑基金会 · The Duchy of Warsaw: The Gradual Disappearance of Poland",
       "url": "https://www.napoleon.org/en/history-of-the-two-empires/close-up/a-close-up-on-the-duchy-of-warsaw/",
       "note": "史实、年代与地理背景参考；中文叙述由本站独立编写。",
@@ -18938,6 +19480,17 @@
         {
           "kind": "event",
           "id": "modern-india-partition"
+        }
+      ]
+    },
+    {
+      "title": "英国国家档案馆 · What was Chartism?",
+      "url": "https://www.nationalarchives.gov.uk/education/teaching-resources/what-was-chartism/",
+      "note": "导言和档案材料介绍宪章派的政治要求、请愿及工人的参与。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-peoples-charter"
         }
       ]
     },
@@ -19084,6 +19637,16 @@
         {
           "kind": "event",
           "id": "completeness-first-five-year-plan"
+        }
+      ]
+    },
+    {
+      "title": "中华文明探源工程 · 汉魏洛阳故城遗址",
+      "url": "https://www.ndrc.gov.cn/xwdt/gdzt/dyhgjwhgy/202209/t20220921_1335876.html",
+      "references": [
+        {
+          "kind": "place",
+          "id": "luoyang"
         }
       ]
     },
@@ -19337,6 +19900,17 @@
         {
           "kind": "person",
           "id": "chen-ning-yang"
+        }
+      ]
+    },
+    {
+      "title": "逯铭昕《宋金元伤寒著述的文献学考察》",
+      "url": "https://www.nopss.gov.cn/n1/2020/0610/c430755-31741994.html",
+      "note": "文中介绍朱肱《活人书》在各地刊刻流通的情况。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "early-plus-person-zhu-gong"
         }
       ]
     },
@@ -19771,6 +20345,17 @@
         {
           "kind": "person",
           "id": "modern-phil-liang"
+        }
+      ]
+    },
+    {
+      "title": "俄罗斯总统图书馆 · 斯大林格勒战役开始",
+      "url": "https://www.prlib.ru/history/619395",
+      "note": "战役年表与馆藏书目，记述战役的起止时间与结果。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "modern-stalingrad"
         }
       ]
     },
@@ -20342,6 +20927,16 @@
       ]
     },
     {
+      "title": "沈阳故宫博物院《清朝皇帝简表》",
+      "url": "https://www.sypm.org.cn/shjy_4/6.html",
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "qing"
+        }
+      ]
+    },
+    {
       "title": "深圳市档案馆 · 深圳的建制沿革：从边陲小镇到国际化大都市",
       "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_98517.html",
       "note": "特区条例批准、设市和后续行政经济权限变化的档案回顾。",
@@ -20542,6 +21137,17 @@
         {
           "kind": "event",
           "id": "modern-iraq-mandate-ends"
+        }
+      ]
+    },
+    {
+      "title": "联合国 · 《世界人权宣言》中文全文",
+      "url": "https://www.un.org/zh/about-us/universal-declaration-of-human-rights",
+      "note": "导言说明大会通过日期和决议编号，下列序言与三十条正文。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "modern-human-rights-declaration"
         }
       ]
     },
@@ -21146,6 +21752,17 @@
       ]
     },
     {
+      "title": "郑州大学越南研究所 · 周佳荣《越南汉文著作提要》",
+      "url": "https://www7.zzu.edu.cn/cictsmr_zzub/info/1040/1316.htm",
+      "note": "《黎朝刑律》条辨析洪德年间的条律与传世写本、刻本的关系及成书年代问题。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-hongduc-law"
+        }
+      ]
+    },
+    {
       "title": "剑桥大学图书馆 · Newton: Glory and Gravity（1684—1687年的研究与出版）",
       "url": "https://wwwe.lib.cam.ac.uk/CUL/exhibitions/Footprints_of_the_Lion/gravity_glory.html",
       "note": "史实与年代参考；中文叙述由本站独立编写。",
@@ -21359,6 +21976,28 @@
     {
       "title": "《三國史記》· 高句丽本纪",
       "url": "https://zh.wikisource.org/wiki/三國史記",
+      "references": [
+        {
+          "kind": "place",
+          "id": "pyongyang"
+        }
+      ]
+    },
+    {
+      "title": "《三国史记》卷十八 · 长寿王",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷18",
+      "note": "长寿王十五年条记迁都平壤。",
+      "references": [
+        {
+          "kind": "place",
+          "id": "pyongyang"
+        }
+      ]
+    },
+    {
+      "title": "《三国史记》卷十九 · 平原王",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷19",
+      "note": "平原王二十八年条记迁都长安城。",
       "references": [
         {
           "kind": "place",
@@ -21942,6 +22581,17 @@
       ]
     },
     {
+      "title": "《三晋诗萃》· 乔吉",
+      "url": "https://zh.wikisource.org/wiki/三晉詩萃",
+      "note": "乔吉名下录有《卖花声·惜世》《水仙子·咏雪》等作。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-qiaoji-sanqu"
+        }
+      ]
+    },
+    {
       "title": "《世說新語》",
       "url": "https://zh.wikisource.org/wiki/世說新語",
       "note": "文學；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -22048,6 +22698,17 @@
       ]
     },
     {
+      "title": "张可久《人月圆》",
+      "url": "https://zh.wikisource.org/wiki/人月圓_(張可久)",
+      "note": "《山中书事》等曲，题下署张可久。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-zhangkejiu-sanqu"
+        }
+      ]
+    },
+    {
       "title": "《佛國記》",
       "url": "https://zh.wikisource.org/wiki/佛國記",
       "note": "据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -22113,6 +22774,17 @@
         {
           "kind": "person",
           "id": "q197350"
+        }
+      ]
+    },
+    {
+      "title": "朱肱《伤寒类证活人书》",
+      "url": "https://zh.wikisource.org/wiki/傷寒類證活人書",
+      "note": "参看序文及正文的问答编排。电子录文有待校字。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "early-plus-person-zhu-gong"
         }
       ]
     },
@@ -22593,6 +23265,21 @@
       ]
     },
     {
+      "title": "《全隋文》卷二十七 · 陆法言《切韵序》",
+      "url": "https://zh.wikisource.org/wiki/全隋文/卷二十七",
+      "note": "陆法言《切韵序》记刘臻等八人一起讨论各地字音和旧韵书的异同。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-qieyun"
+        },
+        {
+          "kind": "person",
+          "id": "early-plus-person-lu-fayan"
+        }
+      ]
+    },
+    {
       "title": "《冊府元龜》",
       "url": "https://zh.wikisource.org/wiki/冊府元龜",
       "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -22611,21 +23298,6 @@
         {
           "kind": "event",
           "id": "early-plus-chusanzang"
-        }
-      ]
-    },
-    {
-      "title": "《切韻》",
-      "url": "https://zh.wikisource.org/wiki/切韻",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-qieyun"
-        },
-        {
-          "kind": "person",
-          "id": "early-plus-person-lu-fayan"
         }
       ]
     },
@@ -24590,6 +25262,10 @@
         {
           "kind": "event",
           "id": "early-plus-tang-urban-market"
+        },
+        {
+          "kind": "place",
+          "id": "changan"
         }
       ]
     },
@@ -24748,17 +25424,6 @@
       ]
     },
     {
-      "title": "《四元玉鑑》",
-      "url": "https://zh.wikisource.org/wiki/四元玉鑑",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-siyuan-yujian"
-        }
-      ]
-    },
-    {
       "title": "《圖畫見聞志》卷2",
       "url": "https://zh.wikisource.org/wiki/圖畫見聞誌/卷二",
       "note": "据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -24845,17 +25510,6 @@
         {
           "kind": "topic",
           "id": "writing-and-knowledge"
-        }
-      ]
-    },
-    {
-      "title": "《夢符散曲》",
-      "url": "https://zh.wikisource.org/wiki/夢符散曲",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-qiaoji-sanqu"
         }
       ]
     },
@@ -25701,6 +26355,30 @@
       ]
     },
     {
+      "title": "《宋史》卷一至四十七 · 本纪",
+      "url": "https://zh.wikisource.org/wiki/宋史_(四庫全書本)",
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "northern-song"
+        },
+        {
+          "kind": "dynasty",
+          "id": "southern-song"
+        }
+      ]
+    },
+    {
+      "title": "《宋史》卷四十七 · 瀛国公、二王",
+      "url": "https://zh.wikisource.org/wiki/宋史_(四庫全書本)/卷047",
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "southern-song"
+        }
+      ]
+    },
+    {
       "title": "《宋史》卷1（赵匡胤高平参战）",
       "url": "https://zh.wikisource.org/wiki/宋史/卷001",
       "note": "古籍参考；事件简介、背景和影响为现代中文整理。",
@@ -26275,6 +26953,10 @@
         {
           "kind": "topic",
           "id": "chinese-literature-and-performance"
+        },
+        {
+          "kind": "place",
+          "id": "hangzhou"
         }
       ]
     },
@@ -26677,6 +27359,21 @@
       ]
     },
     {
+      "title": "《宣和画谱》卷七 · 顾闳中",
+      "url": "https://zh.wikisource.org/wiki/宣和畫譜_(四庫全書本)/卷07",
+      "note": "顾闳中条记载奉命夜访、默记作画的说法。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "q14945020"
+        },
+        {
+          "kind": "person",
+          "id": "q740673"
+        }
+      ]
+    },
+    {
       "title": "《宣和畫譜》卷6",
       "url": "https://zh.wikisource.org/wiki/宣和畫譜/卷六",
       "note": "据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -26725,17 +27422,6 @@
       ]
     },
     {
-      "title": "《小山樂府》",
-      "url": "https://zh.wikisource.org/wiki/小山樂府",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-zhangkejiu-sanqu"
-        }
-      ]
-    },
-    {
       "title": "范仲淹《岳阳楼记》（庆历六年题记与全文）",
       "url": "https://zh.wikisource.org/wiki/岳陽樓記",
       "references": [
@@ -26776,17 +27462,6 @@
         {
           "kind": "person",
           "id": "early-plus-person-zhou-qufei"
-        }
-      ]
-    },
-    {
-      "title": "《廣東通志》",
-      "url": "https://zh.wikisource.org/wiki/廣東通志",
-      "note": "橋梁；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-jingjiang-bridge"
         }
       ]
     },
@@ -27488,6 +28163,17 @@
       ]
     },
     {
+      "title": "姜夔《扬州慢》",
+      "url": "https://zh.wikisource.org/wiki/揚州慢",
+      "note": "词序记淳熙丙申冬至经过扬州、见到的景象和作曲的缘由。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-jiang-yangzhouman"
+        }
+      ]
+    },
+    {
       "title": "《教坊記》",
       "url": "https://zh.wikisource.org/wiki/教坊記",
       "note": "据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -27495,17 +28181,6 @@
         {
           "kind": "event",
           "id": "early-plus-liyuan-music"
-        }
-      ]
-    },
-    {
-      "title": "《數書九章》",
-      "url": "https://zh.wikisource.org/wiki/數書九章",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-number-nine-sections"
         }
       ]
     },
@@ -27895,9 +28570,9 @@
       ]
     },
     {
-      "title": "《斷腸集》",
-      "url": "https://zh.wikisource.org/wiki/斷腸集",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
+      "title": "《断肠词》四库全书本",
+      "url": "https://zh.wikisource.org/wiki/斷腸詞_(四庫全書本)",
+      "note": "书首署朱淑真撰，开篇录有《忆秦娥》《浣溪沙》等词。",
       "references": [
         {
           "kind": "person",
@@ -28461,6 +29136,17 @@
         {
           "kind": "person",
           "id": "q31754"
+        }
+      ]
+    },
+    {
+      "title": "张若虚《春江花月夜》",
+      "url": "https://zh.wikisource.org/wiki/春江花月夜_(張若虛)",
+      "note": "题下列明收入《全唐诗》卷一百一十七，正文附异文。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "early-plus-person-zhang-ruoxu"
         }
       ]
     },
@@ -29084,17 +29770,6 @@
       ]
     },
     {
-      "title": "《杜工部集》卷17",
-      "url": "https://zh.wikisource.org/wiki/杜工部集/卷17",
-      "note": "据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-dufu-autumn"
-        }
-      ]
-    },
-    {
       "title": "《杜工部集》卷7",
       "url": "https://zh.wikisource.org/wiki/杜工部集/卷7",
       "note": "据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -29136,6 +29811,16 @@
         {
           "kind": "event",
           "id": "early-plus-qingming-scroll"
+        }
+      ]
+    },
+    {
+      "title": "孟元老《东京梦华录》卷二 · 州桥夜市",
+      "url": "https://zh.wikisource.org/wiki/東京夢華錄/卷二",
+      "references": [
+        {
+          "kind": "place",
+          "id": "kaifeng"
         }
       ]
     },
@@ -29386,9 +30071,9 @@
       ]
     },
     {
-      "title": "《樂府雅詞》",
-      "url": "https://zh.wikisource.org/wiki/樂府雅詞",
-      "note": "拾遺；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
+      "title": "曾慥《乐府雅词》四部丛刊本 · 词下",
+      "url": "https://zh.wikisource.org/wiki/樂府雅詞_(四部叢刊本)/詞下",
+      "note": "“魏夫人”条收词十首，以《好事近》起。",
       "references": [
         {
           "kind": "person",
@@ -29562,6 +30247,17 @@
       ]
     },
     {
+      "title": "卢挚《沉醉东风·秋景》",
+      "url": "https://zh.wikisource.org/wiki/沉醉東風·秋景",
+      "note": "正文以双调《沉醉东风》写秋日山水和船中所见。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-lu-zhi-sanqu"
+        }
+      ]
+    },
+    {
       "title": "《注解傷寒論》",
       "url": "https://zh.wikisource.org/wiki/注解傷寒論",
       "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -29607,6 +30303,16 @@
         {
           "kind": "person",
           "id": "early-plus-person-yang-xuanzhi"
+        }
+      ]
+    },
+    {
+      "title": "杨衒之《洛阳伽蓝记》卷一 · 永宁寺",
+      "url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷一",
+      "references": [
+        {
+          "kind": "place",
+          "id": "luoyang"
         }
       ]
     },
@@ -31148,6 +31854,17 @@
       ]
     },
     {
+      "title": "鲁迅《狂人日记》1918年本",
+      "url": "https://zh.wikisource.org/wiki/狂人日記_(1918年本)",
+      "note": "据《新青年》第四卷第五号录入。可对照文言小序和后面的白话日记。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "modern-luxun-diary"
+        }
+      ]
+    },
+    {
       "title": "《玄秘塔碑》",
       "url": "https://zh.wikisource.org/wiki/玄秘塔碑",
       "note": "据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -31248,17 +31965,6 @@
       ]
     },
     {
-      "title": "《疏齋集》",
-      "url": "https://zh.wikisource.org/wiki/疏齋集",
-      "note": "散曲；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-lu-zhi-sanqu"
-        }
-      ]
-    },
-    {
       "title": "《癸辛雜識》",
       "url": "https://zh.wikisource.org/wiki/癸辛雜識",
       "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -31296,28 +32002,6 @@
       ]
     },
     {
-      "title": "《白石道人歌曲》",
-      "url": "https://zh.wikisource.org/wiki/白石道人歌曲",
-      "note": "揚州慢；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-jiang-yangzhouman"
-        }
-      ]
-    },
-    {
-      "title": "《益古演段》",
-      "url": "https://zh.wikisource.org/wiki/益古演段",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-yigu-yanduan"
-        }
-      ]
-    },
-    {
       "title": "《真臘風土記》",
       "url": "https://zh.wikisource.org/wiki/真臘風土記",
       "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -31333,9 +32017,14 @@
       ]
     },
     {
-      "title": "杜甫《石壕吏》全诗",
+      "title": "杜甫《石壕吏》",
       "url": "https://zh.wikisource.org/wiki/石壕吏",
+      "note": "从官吏夜里捉人读到老妇请求随吏前往河阳，留意她的家人各在何处。",
       "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-dufu-three-officers"
+        },
         {
           "kind": "topic",
           "id": "tang-turning-point"
@@ -31383,6 +32072,17 @@
         {
           "kind": "journey",
           "id": "q318998-record-chaozhou"
+        }
+      ]
+    },
+    {
+      "title": "杜甫《秋兴八首》",
+      "url": "https://zh.wikisource.org/wiki/秋興八首",
+      "note": "依次列出八首诗。第一首写巫山、巫峡，第二首从夔府写到遥望京华。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-dufu-autumn"
         }
       ]
     },
@@ -31438,17 +32138,6 @@
         {
           "kind": "topic",
           "id": "chinese-literature-and-performance"
-        }
-      ]
-    },
-    {
-      "title": "《算學啓蒙》",
-      "url": "https://zh.wikisource.org/wiki/算學啓蒙",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-suanxue-qimeng"
         }
       ]
     },
@@ -33058,17 +33747,6 @@
       ]
     },
     {
-      "title": "《蘭雪集》",
-      "url": "https://zh.wikisource.org/wiki/蘭雪集",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "person",
-          "id": "early-plus-person-zhang-yuniang"
-        }
-      ]
-    },
-    {
       "title": "《蜀素帖》",
       "url": "https://zh.wikisource.org/wiki/蜀素帖",
       "note": "据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -33080,9 +33758,14 @@
       ]
     },
     {
-      "title": "《补注杜诗》卷三《石壕吏》诸家注，邺城、河阳与编年",
+      "title": "《补注杜诗》卷三",
       "url": "https://zh.wikisource.org/wiki/補註杜詩_(四庫全書本)/卷03",
+      "note": "《石壕吏》题下及诗句所附旧注，涉及相州之战、邺城和河阳。",
       "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-dufu-three-officers"
+        },
         {
           "kind": "topic",
           "id": "tang-turning-point"
@@ -33145,17 +33828,6 @@
         {
           "kind": "person",
           "id": "early-plus-person-jiao-ran"
-        }
-      ]
-    },
-    {
-      "title": "《詳解九章算法》",
-      "url": "https://zh.wikisource.org/wiki/詳解九章算法",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-yanghui-ninechapters"
         }
       ]
     },
@@ -33233,9 +33905,9 @@
       ]
     },
     {
-      "title": "《農書_(陳旉)》",
-      "url": "https://zh.wikisource.org/wiki/農書_(陳旉)",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
+      "title": "《农书》四库全书本 · 卷上",
+      "url": "https://zh.wikisource.org/wiki/農書_(四庫全書本)/卷上",
+      "note": "卷首署陈旉撰。开篇《财力之宜篇》讨论如何按财力、人力安排耕作。",
       "references": [
         {
           "kind": "event",
@@ -33394,6 +34066,10 @@
         {
           "kind": "event",
           "id": "early-plus-ducheng-jisheng"
+        },
+        {
+          "kind": "place",
+          "id": "hangzhou"
         }
       ]
     },
@@ -33647,6 +34323,17 @@
         {
           "kind": "person",
           "id": "early-plus-person-xu-ling"
+        }
+      ]
+    },
+    {
+      "title": "陆游《南唐书》卷十二 · 韩熙载传",
+      "url": "https://zh.wikisource.org/wiki/陸氏南唐書/卷12",
+      "note": "记其南下、任职经过和晚年自述。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "q14945020"
         }
       ]
     },
@@ -33939,9 +34626,9 @@
       ]
     },
     {
-      "title": "《集韻》",
-      "url": "https://zh.wikisource.org/wiki/集韻",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
+      "title": "《集韵》四库全书本 · 提要",
+      "url": "https://zh.wikisource.org/wiki/集韻_(四庫全書本)/提要",
+      "note": "《提要》开头记景祐四年议修《广韵》的缘由，接着说明丁度、李淑等人分工。",
       "references": [
         {
           "kind": "event",
@@ -33957,17 +34644,6 @@
         {
           "kind": "person",
           "id": "q28959"
-        }
-      ]
-    },
-    {
-      "title": "《韻鏡》",
-      "url": "https://zh.wikisource.org/wiki/韻鏡",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "event",
-          "id": "early-plus-yunjing"
         }
       ]
     },
@@ -33994,17 +34670,6 @@
         {
           "kind": "person",
           "id": "early-plus-person-yan-zhitui"
-        }
-      ]
-    },
-    {
-      "title": "《類證活人書》",
-      "url": "https://zh.wikisource.org/wiki/類證活人書",
-      "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
-      "references": [
-        {
-          "kind": "person",
-          "id": "early-plus-person-zhu-gong"
         }
       ]
     },
@@ -34321,6 +34986,46 @@
         {
           "kind": "topic",
           "id": "chinese-literature-and-performance"
+        }
+      ]
+    },
+    {
+      "title": "《新唐书》卷一至十 · 本纪",
+      "url": "https://zh.wikisource.org/zh-hant/新唐書",
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "tang"
+        }
+      ]
+    },
+    {
+      "title": "《新唐书》卷十 · 昭宗、哀帝",
+      "url": "https://zh.wikisource.org/zh-hant/新唐書/卷010",
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "tang"
+        }
+      ]
+    },
+    {
+      "title": "《明史》卷一至二十四 · 本纪",
+      "url": "https://zh.wikisource.org/zh-hant/明史",
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "ming"
+        }
+      ]
+    },
+    {
+      "title": "《资治通鉴》卷二百九 · 710年",
+      "url": "https://zh.wikisource.org/zh-hant/資治通鑑/卷209",
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "tang"
         }
       ]
     },

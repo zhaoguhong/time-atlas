@@ -37,14 +37,17 @@ jobs:
           npm run test:e2e:smoke
 
   browser:
-    name: ${{ matrix.suite }} ${{ matrix.shard }}/3
+    name: ${{ matrix.suite }} ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         suite: [pillar, refinement]
-        shard: [1, 2, 3]
+        shard: ['1/3', '2/3', '3/3']
+        include:
+          - suite: mobile
+            shard: '1/1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -56,4 +59,4 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e:${{ matrix.suite }} -- --project chrome --fully-parallel --shard=${{ matrix.shard }}/3
+      - run: npm run test:e2e:${{ matrix.suite }} -- --project chrome --fully-parallel --shard=${{ matrix.shard }}

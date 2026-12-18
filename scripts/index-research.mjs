@@ -10,6 +10,7 @@ const server = await createServer({
 try {
   const { people, events } = await server.ssrLoadModule('/src/data/content.ts')
   const { dynasties } = await server.ssrLoadModule('/src/data/dynasties.ts')
+  const { rulerRosters } = await server.ssrLoadModule('/src/data/ruler-rosters.ts')
   const { worldPolities } = await server.ssrLoadModule('/src/data/world-polities.ts')
   const { silkNetworkRoutes } = await server.ssrLoadModule('/src/data/silk-network.ts')
   const { teaHorseRoutes, manilaGalleonRoutes } = await server.ssrLoadModule(
@@ -47,6 +48,7 @@ try {
     for (const record of records) {
       const recordSources = [
         ...(record.sources ?? []),
+        ...(kind === 'dynasty' ? (rulerRosters[record.id]?.sources ?? []) : []),
         ...(record.stops ?? []).flatMap((stop) => stop.sources ?? []),
         ...(record.article?.maps ?? []).flatMap((map) => map.sources ?? []),
         ...(record.article?.media ?? [])

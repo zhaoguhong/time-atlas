@@ -1,4 +1,5 @@
 import { earlyDynastySources } from './early-history'
+import { indexPolities } from '../lib/polity-index'
 import type { Dynasty, Source } from '../types'
 import { dynastyReading } from './dynasty-reading'
 const book = (name: string): Source => ({
@@ -673,9 +674,4 @@ export const dynasties: Dynasty[] = dynastyRecords.map((dynasty) => ({
     text,
   })),
 }))
-export const dynastyById = new Map(dynasties.map((dynasty) => [dynasty.id, dynasty]))
-export function dynastyForMap(name: string, year: number) {
-  return dynasties.find(
-    (dynasty) => dynasty.mapNames.includes(name) && dynasty.from <= year && dynasty.to >= year,
-  )
-}
+export const { byId: dynastyById, forMap: dynastyForMap } = indexPolities(dynasties)

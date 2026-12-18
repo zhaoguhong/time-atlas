@@ -1,4 +1,6 @@
 import { kangxiViews } from '../data/qing-rulers'
+import { rulerRosters } from '../data/ruler-rosters'
+import { readingQuestions } from '../data/reading-questions'
 import type { ReadingCatalog } from '../data/expand-catalog'
 import { journeyByPerson } from '../data/journeys'
 import trackDirectory from '../data/generated/track-search.json'
@@ -16,6 +18,20 @@ const routes = trackDirectory.map((collection) => ({
     names: [route.name, ...route.aliases].map(normalizeSearchText),
   })),
 }))
+
+const questionKey = (query: string) => normalizeSearchText(query).replace(/[，,？?。！!]/g, '')
+const questions = Object.entries(readingQuestions).map(([id, { title, keywords }]) => ({
+  id,
+  title,
+  matches: [title, ...keywords].map(questionKey),
+}))
+
+/** The remaining name must match a documented timeline before we show a visit. */
+export function whereaboutsSubject(text: string) {
+  return /^(?:请问|我想知道)?(.+?)(?:在|于)?(?:身在何处|在何处|在哪[里儿]?|都?去[了过]?哪(?:里|儿|些地方)?|到[了过]?哪(?:里|儿|些地方)?)[？?。！!]*$/.exec(
+    text,
+  )?.[1]
+}
 
 function trackResult(
   collection: (typeof routes)[number],
@@ -50,12 +66,67 @@ export function trackSearchResults(query: SearchQuery) {
   return results
 }
 
-const roster = {
-  type: 'rulers' as const,
-  id: 'qing',
-  title: '查看清朝历代皇帝',
-  sub: '按承继顺序，从努尔哈赤到溥仪',
-  rank: 0.5,
+function rosterResult(id: string, rank: number, entry?: number) {
+  const { name, entries } = rulerRosters[id]
+  return {
+    type: 'rulers' as const,
+    id,
+    entry,
+    title: entry === undefined ? '查看' + name + '历代皇帝' : entries[entry].label + ' · ' + name,
+    sub: `按承继顺序，从${entries[0].label}到${entries.at(-1)!.label}`,
+    rank,
+  }
+}
+
+// People without separate profiles can still be found in the succession list.
+// Temple names by themselves are ambiguous across dynasties.
+const rulerNames = Object.entries(rulerRosters).flatMap(([id, roster]) =>
+  roster.entries.flatMap(({ label, id: person }, entry) => {
+    const [temple, name] = label.split(' ').map(normalizeSearchText)
+    if (!name) return []
+    const names = new Set([temple + name])
+    if (!person) names.add(name)
+    for (const prefix of roster.aliases) {
+      names.add(prefix + temple)
+      names.add(prefix + name)
+    }
+    return [{ id, entry, names }]
+  }),
+)
+
+function rulerResults(query: string) {
+  const name = query.replace(/皇帝$/, '')
+  const ruler = rulerNames.find(({ names }) => names.has(name))
+  if (ruler) return [rosterResult(ruler.id, 0.75, ruler.entry)]
+  const results = []
+  for (const [id, roster] of Object.entries(rulerRosters)) {
+    const prefix = roster.aliases.find((name) => query.startsWith(name))
+    if (!prefix) continue
+    const question = query.slice(prefix.length).replace(/^的/, '')
+    if (!question) {
+      results.push(rosterResult(id, 0.5))
+      continue
+    }
+    const role = question.match(/^(.*?)(?:皇帝|君主|帝王)(.*)$/)
+    if (!role) continue
+    const count = /^(?:一共|共)?有?(?:几|多少)(?:位|个)?$/
+    const before = /^(?:都?有哪几位|都?有哪些|历代|历任|所有|全部)?$/
+    const after = /^(?:都有谁|都?有哪些|都?有哪几位|有谁|顺序表?|列表|名单|次序|一览表|一览)?$/
+    if (
+      (before.test(role[1]) || count.test(role[1])) &&
+      (after.test(role[2]) || count.test(role[2]))
+    )
+      results.push(rosterResult(id, -1))
+    else if (prefix.length > 1)
+      results.push({
+        type: 'dynasty' as const,
+        id,
+        title: roster.name,
+        sub: '相关政权档案 · 存续年代、都城与同时期大事',
+        rank: 3,
+      })
+  }
+  return results
 }
 export function createSearchActions(personById: ReadingCatalog['personById']) {
   const journeyNames = new Map<string, Set<string>>()
@@ -92,68 +163,81 @@ export function createSearchActions(personById: ReadingCatalog['personById']) {
       .replace(/^(?:请问|我想知道|我想看)/, '')
       .replace(/[？?。！!]+$/, '')
     if (!q) return []
-    if (q === '郑和船队各次航行去了哪里') return [trackResult(voyages)]
-    const qing = q.match(/^(?:清朝|清代|大清)(?:的)?(.*)$/)
-    if (qing) {
-      const question = qing[1]
-      if (!question) return [roster]
-      const role = question.match(/^(.*?)(?:皇帝|君主)(.*)$/)
-      if (role) {
-        const before = /^(?:都有哪几位|都?有哪些|一共有几位|有几位|有多少位|历代|历任|所有|全部)?$/
-        const after =
-          /^(?:都有谁|都?有哪些|都有哪几位|有谁|顺序|列表|名单|次序|有几位|有多少位|一览表|一览)?$/
-        if (before.test(role[1]) && after.test(role[2])) return [{ ...roster, rank: -1 }]
-        return [
-          {
-            type: 'dynasty' as const,
-            id: 'qing',
-            title: '清朝',
-            sub: '相关政权档案 · 存续年代、都城与同时期大事',
-            rank: 3,
-          },
-        ]
-      }
+    const key = questionKey(q)
+    const question = questions.find(({ matches }) => matches.includes(key))
+    if (question) {
+      return [
+        {
+          type: 'question' as const,
+          id: question.id,
+          title: question.title,
+          sub: '按顺序读三站，或从感兴趣的一站开始',
+          rank: -1,
+        },
+      ]
     }
+    if (q === '郑和船队各次航行去了哪里') return [trackResult(voyages)]
+    const rulers = rulerResults(q)
+    if (rulers.length) return rulers
     if (/^康熙(?:帝)?(?:在位时|时期)(?:的世界|世界发生了什么)$/.test(q))
       return [{ type: 'view' as const, id: 'kangxi-world', ...kangxiViews.world, rank: -1 }]
     if (/^康熙(?:帝)?(?:第一次|首次)南巡去了哪(?:里|儿|些地方)$/.test(q))
       return [{ type: 'view' as const, id: 'kangxi-first-tour', ...kangxiViews.tour, rank: -1 }]
-    const journey = q.match(
-      /^(.+?)(?:的)?(?:都?去过哪(?:里|儿|些地方)|到过哪(?:里|儿|些地方)|行迹|足迹|年谱|游历路线)$/,
-    )
-    const ids = journeyNames.get(journey?.[1] ?? q)
+    const person = whereaboutsSubject(q)
+    const journey = person ?? /^(.+?)(?:的)?(?:行迹|足迹|年谱|游历路线)$/.exec(q)?.[1]
+    const ids = journeyNames.get(journey ?? q)
     if (ids) return Array.from(ids, (id) => journeyResult(id, journey ? -1 : 0.5))
+    if (person) return []
+    return searchStops(journey ?? q)
+  }
 
-    // Only a documented stop may open the map at a particular place. An event
-    // mentioning both a name and a place is not evidence of a visit.
-    const search = journey?.[1] ?? q
-    if (search.length < 2) return []
-    return stations.flatMap(({ id, names, stops }) => {
-      const name = names.find((name) => search.startsWith(name) || search.endsWith(name))
-      const place = name ? search.replace(name, '') : search
-      if (place.length < 2) return []
-      const archive = placeBySearchName.get(place)
-      return stops
-        .filter(({ location, node }) =>
-          archive ? namesPlace(node.location, archive) : location.includes(place),
-        )
-        .map(({ node, location }) => ({
-          type: 'journey' as const,
-          id,
-          point: node.id,
-          title: `${personById.get(id)!.name} · ${node.title}`,
-          sub: `${node.dateApproximate ? '约' : ''}${compactYear(node.year)}年 · ${node.location}`,
-          reason: archive && !location.includes(place) ? `地点档案：${archive.name}` : undefined,
-          rank: name ? 0.75 : 2,
-        }))
-    })
+  // Match the stop itself. An event mentioning a person and a place doesn't
+  // establish a visit, even when it has the right year.
+  function searchStops(
+    search: string,
+    dates?: { year: number; reign?: string }[],
+    requirePerson = false,
+  ) {
+    const personOnly = journeyNames.get(search)
+    if ((requirePerson || search.length < 2) && !personOnly) return []
+    return stations
+      .flatMap(({ id, names, stops }) => {
+        if (personOnly && !personOnly.has(id)) return []
+        const name = names.find((name) => search.startsWith(name) || search.endsWith(name))
+        const place = name ? search.replace(name, '').replace(/^(?:在|到|去)(?=..)/u, '') : search
+        if (!personOnly && place.length < 2) return []
+        const archive = placeBySearchName.get(place)
+        return stops.flatMap(({ node, location }) => {
+          const date = dates?.find((candidate) => candidate.year === node.year)
+          if (dates && !date) return []
+          if (
+            !personOnly &&
+            !(archive ? namesPlace(node.location, archive) : location.includes(place))
+          )
+            return []
+          return [
+            {
+              type: 'journey' as const,
+              id,
+              point: node.id,
+              year: node.year,
+              title: `${personById.get(id)!.name} · ${node.title}`,
+              sub: `${node.dateApproximate ? '约' : ''}${compactYear(node.year)}年 · ${node.location}`,
+              reason:
+                archive && !location.includes(place) ? `地点档案：${archive.name}` : date?.reign,
+              rank: name ? 0.75 : 2,
+            },
+          ]
+        })
+      })
+      .sort((a, b) => a.year - b.year)
   }
 
   const voyages = routes.find(({ id }) => id === 'zheng-he-voyages')!
   const suggestedSearchActions = [
-    { ...roster, title: '清朝有哪些皇帝？' },
+    { ...rosterResult('qing', 0.5), title: '清朝有哪些皇帝？' },
     { ...journeyResult('sushi', 0), title: '苏轼去过哪里？' },
     { ...trackResult(voyages), title: '郑和船队各次航行去了哪里？' },
   ]
-  return { searchActions, suggestedSearchActions }
+  return { searchActions, searchStops, suggestedSearchActions }
 }

@@ -319,15 +319,22 @@ test('refreshed event returns to its source article with matching content and bo
     /\/topics\/silk-road\/$/,
   )
   await expect(chapter).toBeInViewport()
+  const panel = page.locator('#history-reading-content')
+  const position = () => panel.evaluate((element) => element.scrollTop)
+  const top = await position()
   await page.getByRole('button', { name: '收藏专题', exact: true }).click()
   const stored = () =>
     page.evaluate(() => JSON.parse(localStorage.getItem('time-atlas:v1')!).bookmarks)
   await expect.poll(stored).toContain('topic:silk-road')
   expect(await stored()).not.toContain('event:zhangqian')
+  expect(await position()).toBeCloseTo(top, 0)
+  await expect(chapter).toBeInViewport()
   await page.getByRole('button', { name: '分享专题', exact: true }).click()
   await expect
     .poll(() => page.evaluate(() => sessionStorage.getItem('copied-link')))
     .toBe(new URL('/topics/silk-road/', baseURL).href)
+  expect(await position()).toBeCloseTo(top, 0)
+  await expect(chapter).toBeInViewport()
   await page.goForward()
   await expect(page.locator('.reader-body h1')).toHaveText('张骞第一次出使西域')
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute(

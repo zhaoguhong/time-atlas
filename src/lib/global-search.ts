@@ -1,15 +1,14 @@
 import type { ReadingCatalog } from '../data/expand-catalog'
-import { dynasties } from '../data/dynasties'
-import { worldPolities } from '../data/world-polities'
+import { dynasties, worldPolities } from '../data/polity-catalog'
 import { readingArticles } from '../data/article-runtime'
 import { eventRegion } from './time-pillar'
 import { placeBySearchName, placeNames } from './search-places'
 import { formatYear, formatEventDate, compactYear } from './history'
 import { matchesFields, normalizeSearchText, prepareQuery } from './search-text'
 import { eventSearchMatch, personSearchRank } from './search'
-import { civilYear, searchYears } from './year-search'
+import { civilYear, dateQuestion, qualifiedYear, searchYears } from './year-search'
 import { personSlug } from './record-url'
-import { createSearchActions, trackSearchResults } from './search-actions'
+import { createSearchActions, trackSearchResults, whereaboutsSubject } from './search-actions'
 import { topicMatchesQuery } from './topic-directory'
 
 const governments = [...dynasties, ...worldPolities].map((record) => ({
@@ -45,12 +44,12 @@ function indexSpellings(people: ReadingCatalog['people']) {
 }
 
 export function createGlobalSearch({ events, people, personById }: ReadingCatalog) {
-  const { searchActions, suggestedSearchActions } = createSearchActions(personById)
+  const { searchActions, searchStops, suggestedSearchActions } = createSearchActions(personById)
   let romanized: ReturnType<typeof indexSpellings> | undefined
 
   return (query: string) => {
     const prepared = prepareQuery(query)
-    const { text } = prepared
+    const text = dateQuestion(prepared.text)
     if (!text) return suggestedSearchActions
 
     const dates = searchYears(text)
@@ -73,27 +72,24 @@ export function createGlobalSearch({ events, people, personById }: ReadingCatalo
       ]
     }
 
-    // In a qualified search the year narrows the candidate events; it is not a
-    // separate instruction to leave the current view and jump to that year.
-    if (!dates.length && prepared.terms.length > 1) {
-      const terms = [...prepared.terms]
-      for (let i = 0; i < terms.length; i++) {
-        if (/^(?:公元|前|公元前|-)$/.test(terms[i]) && /^\d+年?$/.test(terms[i + 1]))
-          terms.splice(i, 2, terms[i] + terms[i + 1])
-        const term = terms[i]
-        const candidates = searchYears(term)
-        if (!candidates.length && civilYear(term) === undefined) continue
-        terms.splice(i, terms[i + 1] === '年' ? 2 : 1)
-        const context = prepareQuery(terms.join(' '))
-        return events
-          .flatMap((event) => {
-            const date = candidates.find((candidate) => candidate.year === event.year)
-            if (!date) return []
-            const match = eventSearchMatch(event, context, personById, placeBySearchName)
-            return match ? [eventResult(event, match.rank, match.reason ?? date.reign)] : []
-          })
-          .sort((a, b) => a.rank - b.rank)
-      }
+    // Preserve the event ranking for dated queries, then include every
+    // independently documented stop, including repeated visits in one year.
+    const filter = !dates.length && qualifiedYear(prepared)
+    if (filter) {
+      const { candidates } = filter
+      if (!candidates.length) return []
+      const context = prepareQuery(filter.context)
+      const person = whereaboutsSubject(context.text)
+      if (person) return searchStops(person, candidates, true)
+      const matches = events
+        .flatMap((event) => {
+          const date = candidates.find((candidate) => candidate.year === event.year)
+          if (!date) return []
+          const match = eventSearchMatch(event, context, personById, placeBySearchName)
+          return match ? [eventResult(event, match.rank, match.reason ?? date.reign)] : []
+        })
+        .sort((a, b) => a.rank - b.rank)
+      return [...matches, ...searchStops(context.text, candidates)]
     }
 
     // Fold tone marks, spaces and syllable separators only for an exact spelling.

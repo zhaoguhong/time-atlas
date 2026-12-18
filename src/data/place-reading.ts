@@ -3,6 +3,69 @@ import { expandedPlaceReading } from './place-expansion'
 import { modernMapSources as ref } from './modern-map-sources'
 import { transitionSources } from './modern-transition-sources'
 
+const citySources: Record<string, Source[]> = {
+  pyongyang: [
+    {
+      title: '《三国史记》卷十八 · 长寿王',
+      url: 'https://zh.wikisource.org/wiki/三國史記/卷18',
+      note: '长寿王十五年条记迁都平壤。',
+    },
+    {
+      title: '《三国史记》卷十九 · 平原王',
+      url: 'https://zh.wikisource.org/wiki/三國史記/卷19',
+      note: '平原王二十八年条记迁都长安城。',
+    },
+    {
+      title: '世界遗产预备名单 · 平壤的高句丽都城遗迹',
+      url: 'https://whc.unesco.org/en/tentativelists/6964/',
+      note: '申报材料将都城城防体系的演变分为427至586年、586至668年两段。',
+    },
+  ],
+  changan: [
+    {
+      title: '山东大学 · 徐龙国讲汉长安城考古发现与研究',
+      url: 'https://klast.sdu.edu.cn/info/1011/1266.htm',
+    },
+    {
+      title: '朱祖希《沧桑巨变长安街》，《北京观察》2022年第5期',
+      url: 'https://www.bjzx.gov.cn/zxqk/bjgc/bjgc202205/202205/P020220519394167488436.pdf',
+      note: '第74页介绍唐长安城的明德门、朱雀大街与东西两市的位置。',
+    },
+    { title: '《唐六典》卷二十 · 市令', url: 'https://zh.wikisource.org/wiki/唐六典/卷20' },
+  ],
+  nanjing: [
+    {
+      title: '南京市人民政府 · 历史沿革',
+      url: 'https://www.nanjing.gov.cn/zjnj/lsyg/202609/t20260930_5920372.html',
+    },
+  ],
+  kaifeng: [
+    {
+      title: '故宫博物院 · 张择端清明上河图卷',
+      url: 'https://www.dpm.org.cn/collection/paint/228226.html',
+    },
+    {
+      title: '孟元老《东京梦华录》卷二 · 州桥夜市',
+      url: 'https://zh.wikisource.org/wiki/東京夢華錄/卷二',
+    },
+  ],
+  hangzhou: [
+    { title: '《宋史》卷三三八 · 苏轼传', url: 'https://zh.wikisource.org/wiki/宋史/卷338' },
+    { title: '《都城纪胜》· 市井', url: 'https://zh.wikisource.org/wiki/都城紀勝' },
+  ],
+  luoyang: [
+    {
+      title: '中华文明探源工程 · 汉魏洛阳故城遗址',
+      url: 'https://www.ndrc.gov.cn/xwdt/gdzt/dyhgjwhgy/202209/t20220921_1335876.html',
+    },
+    {
+      title: '杨衒之《洛阳伽蓝记》卷一 · 永宁寺',
+      url: 'https://zh.wikisource.org/wiki/洛陽伽藍記/卷一',
+    },
+  ],
+  dunhuang: [{ title: '敦煌研究院 · 莫高窟简介', url: 'https://www.dha.ac.cn/info/1425/3659.htm' }],
+}
+
 /** Regional introductions; labels and representative coordinates remain separate. */
 export const placeReading: Record<string, { text: string; sources: Source[] }> = {
   ...expandedPlaceReading,
@@ -66,25 +129,25 @@ export const placeReading: Record<string, { text: string; sources: Source[] }> =
     [
       [
         'changan',
-        '长安铺展在“八水绕长安”的关中平原，东扼函谷关、潼关，南越秦岭通巴蜀，西出河西连丝路。汉高祖营未央宫、长乐宫，隋唐筑大兴与长安城，百余里朱雀大街劈开一百零八坊与东西两市。胡商驼队、遣唐使与大雁塔梵音，让它成为中古欧亚的东端心脏。',
+        '汉代的长安和唐代的长安，城址并不重合。隋朝在汉长安城东南另建大兴城，唐朝沿用这座新都。朱雀大街从皇城正南通向城南的明德门，街道两旁分布着里坊，东市和西市分别在中轴线的两侧。',
         '漢書',
         '地理志',
       ],
       [
         'nanjing',
-        '南京踞长江下游南岸，钟山如龙盘东麓，石头城如虎踞西江，控扼江南门户与秦淮水网。孙吴建业、东晋与宋齐梁陈建康相继立都于此，乌衣巷与台城留下六朝烟水。明初朱元璋筑起绵延三十余公里的应天城墙，近代又见证《南京条约》与民国风云。',
+        '秦淮河在这里汇入长江。三国时，孙吴在长江南岸营建都城建业。东晋和南朝宋、齐、梁、陈相继定都建康。后来南唐、明朝也在这里建都。沿着江岸和秦淮河看，不同时代的城墙和宫城各有位置，不能把它们都放进今天的南京老城。',
         '晉書',
         '地理志',
       ],
       [
         'kaifeng',
-        '开封坐落于黄河冲积平原、汴渠与蔡河交会处，战国魏大梁城、五代梁晋汉周与北宋东京依次在此营建。北宋借汴河漕运岁输江南粮米数百万石，打破宵禁的州桥夜市与相国寺瓦舍尽入《清明上河图》；然平原无险可守，靖康兵祸与黄河屡次决口亦成宿命。',
+        '北宋人把开封称作东京，也叫汴京。汴河穿城而过，从东南运来的粮食和货物在这里卸船。《清明上河图》画下河道、桥梁和街市。至于夜里哪里还有买卖、逢年过节人们上哪儿去，孟元老在《东京梦华录》里记得更细。',
         '宋史',
         '地理志、河渠志',
       ],
       [
         'hangzhou',
-        '杭州左拥钱塘江入海口，右接京杭大运河南端，西湖山水嵌于城西。五代吴越王钱镠修海塘、疏西湖，夯实富庶根基；靖康后宋室南渡定都临安，御街十里茶坊酒肆彻夜灯火，岳飞墓、灵隐寺与南北瓷窑声名远播，成为江南最繁华的都会。',
+        '杭州城西是西湖，东南临钱塘江。江潮来时，城外要有海塘护岸。湖里淤塞了，城中取水、行船和城外灌溉都会受影响。南宋朝廷驻在临安的岁月里，湖上游船和街头夜市也成了笔记里常写的景象。',
         '宋史',
         '地理志',
       ],
@@ -108,7 +171,7 @@ export const placeReading: Record<string, { text: string; sources: Source[] }> =
       ],
       [
         'luoyang',
-        '洛阳居伊洛盆地中心，北依邙山、南望伊阙，东出虎牢、西扼函谷，素称“天下之中”。西周营成周，东周、东汉、曹魏、西晋、北魏相继定都，隋炀帝建东都开运河，武则天称神都。龙门石窟造像、白马寺钟声与汉魏故城遗址，叠印出十三朝沧桑。',
+        '北魏孝文帝从平城迁都时，沿用了东汉、曹魏和西晋都城的旧址。后来隋炀帝营建东都，在这座旧城以西另择新址。今天说起洛阳，杨衒之笔下的永宁寺和隋唐的宫城遗址，其实分属两座不同的都城。',
         '隋書',
         '地理志',
       ],
@@ -144,7 +207,7 @@ export const placeReading: Record<string, { text: string; sources: Source[] }> =
       ],
       [
         'dunhuang',
-        '敦煌踞河西走廊最西端、党河绿洲之上，玉门关与阳关分控通往塔里木南北两道的咽喉。汉武帝置敦煌郡、修长城障塞，丝路驼队在此补水换驼。自前秦乐僔在鸣沙山断崖开窟起，千余年间莫高窟绘就满壁飞天与经变，藏经洞数万卷文书更封存了中古丝路的鲜活记忆。',
+        '敦煌在河西走廊西端。古代行旅从这里向西，有经阳关或玉门关通往西域的道路。莫高窟在绿洲东南的崖壁上，一代代人开窟、塑像、绘制壁画。藏经洞里还保存过许多纸本文书，小到一份契约，也能让人看见当时的日常生活。',
         '漢書',
         '地理志、西域传',
       ],
@@ -162,7 +225,7 @@ export const placeReading: Record<string, { text: string; sources: Source[] }> =
       ],
       [
         'pyongyang',
-        '平壤盘踞大同江下游平原，背依牡丹峰，江水蜿蜒护城，兼具舟楫之利与险要地形。427年高句丽长寿王自国内城迁都于此，大修安鹤宫与长安城，使平壤跃为半岛北方政治中枢。此后高丽视作西京，壬辰倭乱与近代战火屡度席卷此城，1948年后成为朝鲜首都。',
+        '平壤在大同江畔。427年，高句丽长寿王迁都平壤。隔了一百五十多年，《三国史记》又记了一次迁都。586年，平原王把都城迁入长安城。这里的长安城也在平壤一带，和关中的长安相隔千里。今天平壤一带留存的高句丽城墙遗迹，分属不同的营建时期。',
         '三國史記',
         '高句丽本纪',
       ],
@@ -195,6 +258,7 @@ export const placeReading: Record<string, { text: string; sources: Source[] }> =
       {
         text,
         sources: [
+          ...(citySources[id] ?? []),
           { title: `《${book}》· ${section}`, url: `https://zh.wikisource.org/wiki/${book}` },
         ],
       },
@@ -209,7 +273,7 @@ export const placeReading: Record<string, { text: string; sources: Source[] }> =
     sources: [{ title: 'UNESCO · 雅典卫城', url: 'https://whc.unesco.org/en/list/404/' }],
   },
   baghdad: {
-    text: '762年，阿拔斯哈里发曼苏尔在底格里斯河畔筑起三重城墙环抱的圆形“和平之城”。河运与商道汇来波斯、印度与唐朝货物，智慧宫将希腊哲理、印度数字与波斯天文译为阿拉伯文，开启黄金时代。836—892年哈里发曾移驻萨马拉，1258年旭烈兀破城毁书，然学术余脉仍泽被欧亚。',
+    text: '底格里斯河流过巴格达。762年，阿拔斯王朝的曼苏尔在西岸营建一座圆城，取名“和平之城”。市集和居民区后来越出城墙，扩展到两岸。在这里做学问的人中，有研究算术的花剌子米，有翻译医书的侯奈因，也有在经学院里讲授法学的教师。',
     sources: [
       {
         title: '大都会艺术博物馆 · 阿拔斯时期的艺术（750—1258）',
@@ -250,7 +314,7 @@ export const placeReading: Record<string, { text: string; sources: Source[] }> =
     sources: [{ title: 'UNESCO · 巴黎塞纳河畔', url: 'https://whc.unesco.org/en/list/600/' }],
   },
   constantinople: {
-    text: '君士坦丁堡扼博斯普鲁斯海峡南口与金角湾良港，一城跨欧亚两洲，锁住黑海通往地中海的唯一水道。330年君士坦丁定都于此，狄奥多西三重城墙抵御外敌千年，圣索菲亚大教堂穹顶冠绝东罗马。1453年奥斯曼苏丹穆罕默德二世破城，新添蓝色清真寺与托普卡帕宫，今称伊斯坦布尔。',
+    text: '今天伊斯坦布尔的老城坐落在一座半岛上，北临金角湾，南向马尔马拉海。330年，罗马皇帝君士坦丁在这里为新都举行落成仪式。1453年，这座东罗马帝国的首都落入奥斯曼人手中。圣索菲亚教堂和后来的苏莱曼尼耶清真寺至今仍立在半岛上。',
     sources: [{ title: 'UNESCO · 伊斯坦布尔历史地区', url: 'https://whc.unesco.org/en/list/356/' }],
   },
 }

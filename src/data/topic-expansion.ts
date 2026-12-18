@@ -1583,7 +1583,7 @@ export const expandedTopicTours: Tour[] = [
         note: '史实与年代参考；中文叙述由本站独立编写。',
       },
       {
-        title: '大英百科全书 · 暹罗立法完成奴役身份的渐进废除',
+        title: '大英百科全书 · 朱拉隆功与暹罗的废奴改革',
         url: 'https://www.britannica.com/biography/Chulalongkorn',
         note: '参考入口待核：本轮未逐页重新核对网页链接及其对应段落。',
       },

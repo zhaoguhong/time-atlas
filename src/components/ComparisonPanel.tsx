@@ -6,7 +6,8 @@ import {
   TERRITORY_MAX_YEAR,
   toOrdinal,
 } from '../lib/history'
-import type { Dynasty, HistoryEvent } from '../types'
+import type { HistoryEvent } from '../types'
+import type { PolitySummary } from '../data/polity-catalog'
 
 export default function ComparisonPanel({
   year,
@@ -25,7 +26,7 @@ export default function ComparisonPanel({
   reference: number
   referenceNote: string
   events: HistoryEvent[]
-  dynasties: Dynasty[]
+  dynasties: PolitySummary[]
   onEvent: (id: string) => void
   onDynasty: (id: string) => void
   all: boolean

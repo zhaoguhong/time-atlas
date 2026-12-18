@@ -132,6 +132,25 @@ async function prepareReading({ catalogOnly }) {
     const { events, people } = await server.ssrLoadModule('/src/data/content.ts')
     const { dynasties } = await server.ssrLoadModule('/src/data/dynasties.ts')
     const { worldPolities } = await server.ssrLoadModule('/src/data/world-polities.ts')
+    // Keep the archive dates, labels, summaries and citations available offline
+    // once the atlas opens. Fetch the longer introductions only on demand.
+    const polityText = new Map()
+    function preview({ context, sections, ...summary }) {
+      if (polityText.has(summary.id)) throw new Error('Repeated archive ID: ' + summary.id)
+      polityText.set(summary.id, { context, sections })
+      return summary
+    }
+    await writeChanged(
+      resolve(root, 'src/data/generated/polity-catalog.json'),
+      JSON.stringify({
+        dynasties: dynasties.map(preview),
+        worldPolities: worldPolities.map(preview),
+      }),
+    )
+    await writeChanged(
+      resolve(root, 'src/data/generated/polity-reading.json'),
+      JSON.stringify(Object.fromEntries(polityText)),
+    )
     const { places } = await server.ssrLoadModule('/src/lib/exploration.ts')
     const routes = buildReadingRoutes(events, people, dynasties, worldPolities, places)
     await writeChanged(
@@ -230,8 +249,21 @@ async function prepareReading({ catalogOnly }) {
     const { readingArticles, articleGuides, articleTourCatalog } =
       await server.ssrLoadModule('/src/data/articles.ts')
     const { topicTours } = await server.ssrLoadModule('/src/data/topics.ts')
+    // Keep navigation and reading progress synchronous. Only an active map
+    // chapter needs its commentary, keyed by guide and checked against steps.
     const guides = articleGuides.map(
-      ({ article, introduction, conclusion, sources, ...guide }) => guide,
+      ({ article, introduction, conclusion, sources, chapters, ...guide }) => {
+        if (
+          chapters?.length !== guide.steps.length ||
+          !guide.steps.every((eventId, step) => chapters[step].eventId === eventId)
+        )
+          throw new Error('Mismatched map guide chapters: ' + guide.id)
+        return { ...guide, hasChapters: true }
+      },
+    )
+    await writeChanged(
+      resolve(root, 'src/data/generated/topic-chapters.json'),
+      JSON.stringify(Object.fromEntries(articleGuides.map(({ id, chapters }) => [id, chapters]))),
     )
     const { topicReadingStats } = await server.ssrLoadModule('/src/lib/topic-directory.ts')
     const { activityByTopic } = await server.ssrLoadModule('/src/data/article-activities.ts')

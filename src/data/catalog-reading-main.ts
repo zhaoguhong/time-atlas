@@ -1,5 +1,17 @@
 import type { Source } from '../types'
 
+const nightRevels: Source = {
+  title: '故宫博物院 · 顾闳中韩熙载夜宴图卷',
+  url: 'https://www.dpm.org.cn/collection/paint/228200.html',
+  note: '馆藏说明将此卷定为宋摹本，并列举有关创作缘由的两种说法。',
+}
+
+const xuanheCatalogue: Source = {
+  title: '《宣和画谱》卷七 · 顾闳中',
+  url: 'https://zh.wikisource.org/wiki/宣和畫譜_(四庫全書本)/卷07',
+  note: '顾闳中条记载奉命夜访、默记作画的说法。',
+}
+
 /** Authored short profiles with revision-matched reference entry points. */
 export const catalogMainReading: Record<
   string,
@@ -93,8 +105,15 @@ export const catalogMainReading: Record<
   q14945020: {
     summary: '五代南唐大臣、文学家，官至中书侍郎，以《韩熙载夜宴图》闻名于世。',
     biography:
-      '韩熙载原为北方士族，避乱南奔入仕南唐，历仕烈祖、元宗、后主三朝，曾献策联兵北伐并反对贬铸铁钱，与徐铉齐名“韩徐”。后主李煜因猜忌北人，屡欲拜其为相而又疑其有异心，韩熙载遂蓄妓纵酒、佯狂避祸，南唐画院顾闳中奉敕窥绘《韩熙载夜宴图》传世。',
+      '韩熙载字叔言，北海人。父亲获罪被杀后，他从中原南下，在江南做官，后来升至南唐中书侍郎。他擅长写文章，曾为朝廷起草诏书。陆游在《南唐书》里写到，李煜有意让他做宰相，他却对亲近的人说，自己放纵声色是为了避开这个职位。后人常把这段记载同《韩熙载夜宴图》联系起来，关于画家为何画下夜宴，古书中还有不同说法。',
     sources: [
+      {
+        title: '陆游《南唐书》卷十二 · 韩熙载传',
+        url: 'https://zh.wikisource.org/wiki/陸氏南唐書/卷12',
+        note: '记其南下、任职经过和晚年自述。',
+      },
+      nightRevels,
+      xuanheCatalogue,
       {
         title: 'Wikidata · 韩熙载 (Q14945020)',
         url: 'https://www.wikidata.org/w/index.php?title=Q14945020&oldid=2516270877',
@@ -179,8 +198,10 @@ export const catalogMainReading: Record<
   q740673: {
     summary: '顾闳中是南唐画家，擅长人物画。',
     biography:
-      '顾闳中是南唐画家，擅长人物画。传统上归于他的《韩熙载夜宴图》以连续场景组织宴饮、演奏与人物交往。今天所见传本及其与原作的关系，是研究画卷时需要保留的问题。',
+      '顾闳中是南唐人物画家。《韩熙载夜宴图》相传出自他手，北京故宫博物院收藏的这一卷是宋代摹本。展开长卷，韩熙载在听乐、观舞等几个场面里反复出现，屏风和床榻把场面隔开。《宣和画谱》说顾闳中曾奉李煜之命到韩家暗中观察，再凭记忆作画。这是关于画卷来历的一种说法。',
     sources: [
+      nightRevels,
+      xuanheCatalogue,
       {
         title: 'Wikidata · 顾闳中 (Q740673)',
         url: 'https://www.wikidata.org/w/index.php?title=Q740673&oldid=2516103937',

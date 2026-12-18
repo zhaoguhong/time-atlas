@@ -36,13 +36,15 @@ try {
   const { events, people } = await server.ssrLoadModule('/src/data/content.ts')
   const { formatEventDate, lifeDates, compactYear, MIN_YEAR } =
     await server.ssrLoadModule('/src/lib/history.ts')
-  const { qingRulers, qingRulerNote, qingRulerSource, kangxiViews } = await server.ssrLoadModule(
-    '/src/data/qing-rulers.ts',
-  )
+  const { kangxiViews } = await server.ssrLoadModule('/src/data/qing-rulers.ts')
+  const { pairedReading } = await server.ssrLoadModule('/src/data/person-pairs.ts')
+  const { rulerRosters } = await server.ssrLoadModule('/src/data/ruler-rosters.ts')
   const { dynasties } = await server.ssrLoadModule('/src/data/dynasties.ts')
   const { worldPolities } = await server.ssrLoadModule('/src/data/world-polities.ts')
   const { places, eventAtPlace, namesPlace } = await server.ssrLoadModule('/src/lib/exploration.ts')
-  const { cityGuides, cityStopMapUrl } = await server.ssrLoadModule('/src/data/city-guides.ts')
+  const { cityGuides, cityMapLabel, cityStopMapUrl } = await server.ssrLoadModule(
+    '/src/data/city-guides.ts',
+  )
   const { personEra, personEraUrl } = await server.ssrLoadModule('/src/lib/person-era.ts')
   const { placeReading } = await server.ssrLoadModule('/src/data/place-reading.ts')
   const { journeys, journeyByPerson } = await server.ssrLoadModule('/src/data/journeys.ts')
@@ -518,10 +520,17 @@ try {
           (world ? (event.endYear ?? event.year) : event.year) >= dynasty.from &&
           event.year <= dynasty.to,
       )
-      const roster =
-        dynasty.id === 'qing'
-          ? `<section><h2 id="qing-rulers">清朝历代皇帝</h2><p>${escape(qingRulerNote)}</p><ol>${qingRulers.map((r) => `<li><a href="${personHref(r.id)}">${escape(r.label)}</a></li>`).join('')}</ol><a href="${escape(qingRulerSource.url)}">${escape(qingRulerSource.title)}</a></section>`
-          : ''
+      const list = !world && rulerRosters[dynasty.id]
+      const roster = list
+        ? `<section class="reader-roster"><h2 id="${dynasty.id}-rulers">${escape(list.name)}历代皇帝</h2><p>${escape(list.note)}</p><ol>${list.entries
+            .map(
+              ({ id, label }) =>
+                `<li>${id ? `<a href="${personHref(id)}">${escape(label)}</a>` : escape(label)}</li>`,
+            )
+            .join(
+              '',
+            )}</ol>${list.sources.map(({ title, url }) => `<a href="${escape(url)}">${escape(title)}</a>`).join('')}</section>`
+        : ''
       const chronologyNote = world
         ? '列出档案时间范围内的世界历史节点，用于同时代对照，不表示这些事件都发生在这一政权境内。'
         : '覆盖这一政权的存续年份，包含同时并立政权和周边地区的事件；按时间顺序阅读。'
@@ -529,7 +538,7 @@ try {
         `${kind}/${routes[kind][dynasty.id]}/`,
         `${dynasty.name} · 山河纪`,
         dynasty.summary,
-        `<article><h1>${escape(dynasty.name)}</h1>${roster}${paragraphsHtml(dynasty.summary)}<p>政权档案纪年：${escape(compactYear(dynasty.from))}—${escape(compactYear(dynasty.to))}</p><p>都城与中心：${escape(dynasty.capital)}</p>${paragraphsHtml(dynasty.dateNote)}${paragraphsHtml(dynasty.context)}${(dynasty.sections ?? []).map((s) => `${s.title ? `<h2>${escape(s.title)}</h2>` : ''}${paragraphsHtml(s.text)}`).join('')}${dynasty.to < MIN_YEAR ? '<p>这一朝代早于本版地图范围（约前2070—1912年）；可阅读档案，暂不绘制这一时期的疆域。</p>' : ''}${related.length ? `<h2>同时期主要大事</h2><p>${chronologyNote}</p>${linkList(related, eventHref, (e) => `${formatEventDate(e)} · ${e.title}`)}` : ''}${sourcesHtml(dynasty.sources)}</article>`,
+        `<article><h1>${escape(dynasty.name)}</h1>${paragraphsHtml(dynasty.summary)}${roster}<p>政权档案纪年：${escape(compactYear(dynasty.from))}—${escape(compactYear(dynasty.to))}</p><p>都城与中心：${escape(dynasty.capital)}</p>${paragraphsHtml(dynasty.dateNote)}${paragraphsHtml(dynasty.context)}${(dynasty.sections ?? []).map((s) => `${s.title ? `<h2>${escape(s.title)}</h2>` : ''}${paragraphsHtml(s.text)}`).join('')}${dynasty.to < MIN_YEAR ? '<p>这一朝代早于本版地图范围（约前2070—1912年）；可阅读档案，暂不绘制这一时期的疆域。</p>' : ''}${related.length ? `<h2>同时期主要大事</h2><p>${chronologyNote}</p>${linkList(related, eventHref, (e) => `${formatEventDate(e)} · ${e.title}`)}` : ''}${sourcesHtml(dynasty.sources)}</article>`,
         true,
       )
     }
@@ -543,7 +552,7 @@ try {
           .map((stop) => {
             const e = related.find((e) => e.id === stop.eventId)
             if (!e) throw new Error('Missing city guide event: ' + stop.eventId)
-            return `<li><small>${escape(formatEventDate(e))}</small><h3>${escape(stop.title)}</h3><p>${escape(stop.text)}</p><div><a href="${eventHref(e.id)}">${escape(e.title)}</a><a href="${escape(cityStopMapUrl(base, e, place.coordinates))}">${compactYear(e.year)}年开封地图</a></div></li>`
+            return `<li><small>${escape(formatEventDate(e))}</small><h3>${escape(stop.title)}</h3><p>${escape(stop.text)}</p><div><a href="${eventHref(e.id)}">${escape(e.title)}</a><a href="${escape(cityStopMapUrl(base, e, place.coordinates))}">${escape(cityMapLabel(guide, stop, e.year))}</a></div></li>`
           })
           .join('')}</ol></section>`
       : ''
@@ -571,9 +580,19 @@ try {
               (p) => p.name,
             )}`
           : ''
-      }<h2>独立核对的行迹记录</h2>${visits.length ? visits.map(({ person, node }) => `<section><h3><a href="${personHref(person.id)}">${escape(person.name)}</a> · ${escape(compactYear(node.year))}年 · ${escape(node.kind)} · ${escape(node.location)}</h3>${paragraphsHtml(node.dateNote)}${paragraphsHtml(node.summary)}${paragraphsHtml(node.locationNote)}</section>`).join('') : '<p>本版尚无匹配的已核对行迹，不从关联事件推断到访。</p>'}${sourcesHtml(uniqueSources)}</article>`,
+      }<h2 id="place-visits">独立核对的行迹记录</h2>${visits.length ? visits.map(({ person, node }) => `<section><h3><a href="${personHref(person.id)}">${escape(person.name)}</a> · ${node.dateApproximate ? '约' : ''}${escape(compactYear(node.year))}年 · ${escape(node.kind)} · ${escape(node.location)}</h3>${paragraphsHtml(node.dateNote)}${paragraphsHtml(node.summary)}${paragraphsHtml(node.locationNote)}<a class="place-visit-map" href="${escape(trackHrefForPerson(person.id, base, node.id))}">在地图上看${escape(person.name)}这一站 →</a></section>`).join('') : '<p>本版尚无匹配的已核对行迹，不从关联事件推断到访。</p>'}${sourcesHtml(uniqueSources)}</article>`,
       true,
     )
+  }
+  const peopleById = new Map(people.map((p) => [p.id, p]))
+  function personPairHtml(id) {
+    const pair = pairedReading(id)
+    if (!pair) return ''
+    const other = peopleById.get(pair.personId)
+    const shared = pair.eventId && eventsById.get(pair.eventId)
+    const otherLink = `<a href="${personHref(other.id)}">读${escape(other.name)}的档案</a>`
+    const eventLink = shared ? `<a href="${eventHref(shared.id)}">${escape(shared.title)}</a>` : ''
+    return `<section class="person-pair" aria-label="人物对读"><h2>人物对读</h2><p>${escape(pair.question)}</p><div>${otherLink}${eventLink}</div></section>`
   }
   for (const person of people) {
     const related = events.filter((event) => event.people.includes(person.id))
@@ -639,7 +658,7 @@ try {
               )
               .join('')
           : ''
-      }${paragraphsHtml(person.biography)}${trackLinksHtml('相关航程', linksToTracks('person', person.id, base))}${itinerary}${related.length ? `<h2>相关事件</h2><ul>${related.map((event) => `<li><a href="${eventHref(event.id)}">${escape(event.title)}</a></li>`).join('')}</ul>` : ''}${sourcesHtml(person.sources)}</article>`,
+      }${paragraphsHtml(person.biography)}${personPairHtml(person.id)}${trackLinksHtml('相关航程', linksToTracks('person', person.id, base))}${itinerary}${related.length ? `<h2>相关事件</h2><ul>${related.map((event) => `<li><a href="${eventHref(event.id)}">${escape(event.title)}</a></li>`).join('')}</ul>` : ''}${sourcesHtml(person.sources)}</article>`,
       true,
     )
   }

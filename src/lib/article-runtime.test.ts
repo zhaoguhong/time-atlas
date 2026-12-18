@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import chaptersByGuide from '../data/generated/topic-chapters.json'
 import { readingArticles, articleGuides, articleTourCatalog } from '../data/article-runtime'
 import {
   readingArticles as originals,
@@ -23,9 +24,14 @@ test('workspace index preserves directory search, reading lengths and current an
       expect(topicMatchesQuery(article, term)).toBe(true)
     expect(article.cover?.src).not.toContain('/src/')
   }
-  expect(articleGuides.map(({ id, steps, chapters }) => ({ id, steps, chapters }))).toEqual(
-    guides.map(({ id, steps, chapters }) => ({ id, steps, chapters })),
-  )
+  expect(articleGuides.every((guide) => guide.hasChapters && !('chapters' in guide))).toBe(true)
+  expect(
+    articleGuides.map(({ id, steps }) => ({
+      id,
+      steps,
+      chapters: chaptersByGuide[id as keyof typeof chaptersByGuide],
+    })),
+  ).toEqual(guides.map(({ id, steps, chapters }) => ({ id, steps, chapters })))
   expect(articleTourCatalog.map(({ id, steps }) => ({ id, steps }))).toEqual(
     catalog.map(({ id, steps }) => ({ id, steps })),
   )

@@ -2,7 +2,7 @@ import { eventUrl, personUrl } from './record-url'
 import type { HistoryEvent, Person, PersonJourney } from '../types'
 import { compactYear, fromOrdinal, MIN_YEAR, periodAt, PILLAR_MAX_YEAR, toOrdinal } from './history'
 import { clampSpan } from './time-pillar'
-import { dynastyById } from '../data/dynasties'
+import { dynastyById } from '../data/polity-catalog'
 import { periods } from '../data/periods'
 
 export function personEra(person: Person, journey?: PersonJourney) {

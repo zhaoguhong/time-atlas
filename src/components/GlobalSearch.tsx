@@ -13,12 +13,15 @@ import {
 } from 'lucide-react'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { useReadingCatalog } from '../data/catalog-context'
-import { worldPolityById } from '../data/world-polities'
+import { worldPolityById } from '../data/polity-catalog'
 import { createGlobalSearch, type GlobalSearchResult } from '../lib/global-search'
 import { MIN_YEAR, PILLAR_MAX_YEAR, formatYear } from '../lib/history'
-import { civilYear } from '../lib/year-search'
+import { civilYear, dateQuestion, qualifiedYear } from '../lib/year-search'
+import { prepareQuery } from '../lib/search-text'
+import { whereaboutsSubject } from '../lib/search-actions'
 
 const resultTypes = {
+  question: { label: '推荐阅读', icon: BookOpen },
   view: { label: '探索', icon: Compass },
   rulers: { label: '皇帝名单', icon: BookOpen },
   journey: { label: '人物行迹', icon: Route },
@@ -33,12 +36,33 @@ const resultTypes = {
 
 const initialLimit = 12
 const pageSize = 24
-function emptyMessage(query: string) {
-  const year = civilYear(query)
-  if (year === 0) return '没有公元 0 年。试试“公元前 1 年”或“公元 1 年”。'
-  if (year !== undefined)
-    return `可查阅的年份从${formatYear(MIN_YEAR)}到${formatYear(PILLAR_MAX_YEAR)}。`
-  return '没有找到匹配的记录。试试更短的名称，或用空格分开人名和地点，如“苏轼 黄州”。'
+type SearchType = GlobalSearchResult['type']
+
+function emptySearch(query: string, search: ReturnType<typeof createGlobalSearch>) {
+  const prepared = prepareQuery(query)
+  const filter = qualifiedYear(prepared)
+  const year = civilYear(filter?.date ?? dateQuestion(prepared.text))
+  const person = filter && whereaboutsSubject(prepareQuery(filter.context).text)
+  let message = '没有找到匹配的记录。可以缩短名称，或用空格分开人名和地点。'
+  if (year === 0) message = '没有公元 0 年。试试“公元前 1 年”或“公元 1 年”。'
+  else if (year !== undefined && (year < MIN_YEAR || year > PILLAR_MAX_YEAR))
+    message = `可查阅的年份从${formatYear(MIN_YEAR)}到${formatYear(PILLAR_MAX_YEAR)}。`
+  else if (filter?.candidates.length && person) message = '没有查到这位人物在这一年的行迹记录。'
+
+  // Keep the explicit request for a timeline when broadening an unsuccessful year search.
+  if (civilYear(dateQuestion(prepared.text)) !== undefined) return { message, alternatives: [] }
+  const terms = filter ? [person ?? filter.context, filter.date] : prepared.terms.slice(0, 3)
+  const alternatives: string[] = []
+  for (const term of new Set(terms)) {
+    if (term.length > 32 || term === prepared.text) continue
+    if (
+      term === person &&
+      search(term + '年谱').some((hit) => hit.type === 'journey' && !hit.point)
+    )
+      alternatives.push(term + '年谱')
+    else if (search(term).length) alternatives.push(term)
+  }
+  return { message, alternatives }
 }
 
 interface Props {
@@ -60,19 +84,39 @@ export default function GlobalSearch({
 }: Props) {
   const catalog = useReadingCatalog()
   const search = useMemo(() => createGlobalSearch(catalog), [catalog])
-  const results = useMemo(() => search(query), [search, query])
+  const matches = useMemo(() => search(query), [search, query])
+  const [kind, setKind] = useState<SearchType | null>(null)
+  const counts = useMemo(() => {
+    const counts = new Map<SearchType, number>()
+    if (matches.length > initialLimit) {
+      for (const { type } of matches) counts.set(type, (counts.get(type) ?? 0) + 1)
+    }
+    return counts
+  }, [matches])
+  const results = useMemo(
+    () => (kind ? matches.filter((result) => result.type === kind) : matches),
+    [matches, kind],
+  )
+  const empty = useMemo(
+    () => (matches.length ? null : emptySearch(query, search)),
+    [matches, query, search],
+  )
   const [limit, setLimit] = useState(initialLimit)
   const [index, setIndex] = useState(-1)
   const input = useRef<HTMLInputElement>(null)
   const popup = useRef<HTMLDivElement>(null)
   const selected = open && index >= 0 && index < results.length ? index : -1
 
-  // Query text belongs to browser history. A highlight belongs only to this popup.
+  // Query text belongs to browser history. Filtering and focus are local to the popup.
+  useLayoutEffect(() => {
+    setKind(null)
+  }, [query, open])
+
   useLayoutEffect(() => {
     setIndex(-1)
     setLimit(initialLimit)
     if (popup.current) popup.current.scrollTop = 0
-  }, [query])
+  }, [query, kind])
 
   useEffect(() => {
     if (!open) {
@@ -187,12 +231,43 @@ export default function GlobalSearch({
       {open && (
         <div className="search-results" ref={popup} id="history-search-results">
           <span className="eyebrow" role="status">
-            {query.trim() ? `找到 ${results.length} 项结果` : '试着查一查'}
+            {query.trim()
+              ? `找到 ${results.length} 项${kind ? resultTypes[kind].label : '结果'}`
+              : '试着查一查'}
           </span>
-          {results.length === 0 && (
-            <p className="search-empty" role="status">
-              {emptyMessage(query)}
-            </p>
+          {counts.size > 1 && (
+            <div className="search-types" role="group" aria-label="按类型筛选搜索结果">
+              {([null, ...counts.keys()] as const).map((type) => (
+                <button
+                  key={type ?? 'all'}
+                  aria-pressed={kind === type}
+                  onClick={(event) => {
+                    setKind(type)
+                    if (event.detail === 0 || !window.matchMedia('(pointer: coarse)').matches)
+                      input.current?.focus({ preventScroll: true })
+                  }}
+                >
+                  {type ? resultTypes[type].label : '全部'}{' '}
+                  {type ? counts.get(type) : matches.length}
+                </button>
+              ))}
+            </div>
+          )}
+          {empty && (
+            <div className="search-empty">
+              <p role="status">{empty.message}</p>
+              {empty.alternatives.map((term) => (
+                <button
+                  key={term}
+                  onClick={() => {
+                    onQuery(term)
+                    input.current?.focus({ preventScroll: true })
+                  }}
+                >
+                  只查“{term}”<ChevronRight size={15} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
           )}
           <div role="listbox" id="history-search-options" aria-label="历史搜索结果">
             {results.slice(0, limit).map((result, position) => {

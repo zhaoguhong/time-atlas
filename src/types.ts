@@ -150,6 +150,8 @@ export interface Tour {
     eventIds: string[]
     mapStops?: { afterParagraph: number; eventId: string; label: string }[]
   }
+  /** The workspace index keeps membership while chapter text is loaded separately. */
+  hasChapters?: boolean
   chapters?: { eventId: string; explanation: string; mapReading: string }[]
   sources?: Source[]
 }

@@ -13,7 +13,7 @@ describe('person further reading', () => {
       ['李靖', '李靖'],
     ]) {
       const person = people.find((person) => person.name === name)!
-      const link = personReadingLinks(person)[0]
+      const link = personReadingLinks(person, wikipediaLinks)[0]
       expect(link.kind).toBe('百科介绍')
       expect(decodeURIComponent(new URL(link.url).pathname)).toBe(`/wiki/${title}`)
     }
@@ -34,7 +34,7 @@ describe('person further reading', () => {
       { wikidata: undefined, revision: undefined },
       { wikidata: person.wikidata, revision: -1 },
     ]) {
-      const links = personReadingLinks({ ...person, ...identity })
+      const links = personReadingLinks({ ...person, ...identity }, wikipediaLinks)
       expect(links.some((link) => link.kind === '百科介绍')).toBe(false)
       expect(links[0].provider).toBe('平顶山学院')
     }
@@ -42,21 +42,24 @@ describe('person further reading', () => {
 
   it('prioritizes chronologies and deduplicates original texts by their reading destination', () => {
     const person = personById.get('sushi')!
-    const links = personReadingLinks({
-      ...person,
-      sources: [
-        { title: '《宋史》卷338', url: 'https://zh.wikisource.org/wiki/宋史/卷338' },
-        { title: '重复引用', url: 'https://zh.wikisource.org/zh-hans/宋史/卷338' },
-        person.sources.find((source) => source.title.includes('年谱'))!,
-      ],
-    })
+    const links = personReadingLinks(
+      {
+        ...person,
+        sources: [
+          { title: '《宋史》卷338', url: 'https://zh.wikisource.org/wiki/宋史/卷338' },
+          { title: '重复引用', url: 'https://zh.wikisource.org/zh-hans/宋史/卷338' },
+          person.sources.find((source) => source.title.includes('年谱'))!,
+        ],
+      },
+      wikipediaLinks,
+    )
     expect(links.map((link) => link.kind)).toEqual(['百科介绍', '生平年谱', '原典阅读'])
     expect(new Set(links.map((link) => readingSourceUrl(link.url))).size).toBe(links.length)
   })
 
   it('offers bounded HTTPS links for every person without describing structured data as a biography', () => {
     for (const person of people) {
-      const links = personReadingLinks(person)
+      const links = personReadingLinks(person, wikipediaLinks)
       expect(links.length, person.name).toBeGreaterThan(0)
       expect(links.length, person.name).toBeLessThanOrEqual(3)
       for (const link of links) {

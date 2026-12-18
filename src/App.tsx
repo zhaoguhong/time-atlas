@@ -1,6 +1,7 @@
 import { rememberTrackStop } from './lib/track-progress'
 import { visibleLocationNote } from './lib/editorial-notes'
 import ReadingBackup from './components/ReadingBackup'
+import ReadingHint from './components/ReadingHint'
 import { mergeReading } from './lib/reading-backup'
 import GlobalSearch from './components/GlobalSearch'
 import type { GlobalSearchResult } from './lib/global-search'
@@ -15,7 +16,7 @@ import {
 } from './lib/person-era'
 import { breadcrumbData } from './lib/seo'
 import { mapUrl } from './lib/map-url'
-import { restorePanelPosition, useRecordPosition } from './hooks/use-record-position'
+import { useRecordPosition } from './hooks/use-record-position'
 import ReadingLink from './components/ReadingLink'
 import { placeReading } from './data/place-reading'
 import {
@@ -39,6 +40,7 @@ import { eventsAtYear } from './lib/current-events'
 import { formatEventDate, eventDateRelation } from './lib/history'
 import Sources from './components/Sources'
 import EventSources from './components/EventSources'
+import TopicChapterText from './components/TopicChapterText'
 import EventTopicPaths from './components/EventTopicPaths'
 import TrackReadingLinks from './components/TrackReadingLinks'
 import type { TrackMapView } from './components/TrackWorkspace'
@@ -95,7 +97,14 @@ import {
   worldPeriods,
   worldRegionBounds,
 } from './lib/world-history'
-import { worldPolities, worldPolityById, worldPolityForMap } from './data/world-polities'
+import {
+  dynasties,
+  dynastyById,
+  dynastyForMap,
+  worldPolities,
+  worldPolityById,
+  worldPolityForMap,
+} from './data/polity-catalog'
 import { Layers3, Map as MapIcon } from 'lucide-react'
 const emptyTrackEvents: HistoryEvent[] = []
 const TimePillar = lazy(() => import('./components/TimePillar'))
@@ -113,11 +122,13 @@ import GitHubIcon from './components/GitHubIcon'
 import JourneyPanel from './components/JourneyPanel'
 import DynastyPanel, { DynastyIntroduction } from './components/DynastyPanel'
 import ReadingText from './components/ReadingText'
+import PersonPair from './components/PersonPair'
 import PersonFurtherReading from './components/PersonFurtherReading'
 import WorkspaceTopicPanel from './components/WorkspaceTopicPanel'
 import AtlasNavigation, { DirectoryMenuLink } from './components/AtlasNavigation'
 import type { TopicAction } from './lib/topic-action'
 import TopicDirectory from './components/TopicDirectory'
+import PlaceDirectory from './components/PlaceDirectory'
 import PlacePanel from './components/PlacePanel'
 import ComparisonPanel from './components/ComparisonPanel'
 import ExplorationFilters from './components/ExplorationFilters'
@@ -155,7 +166,6 @@ import {
 } from './lib/article-migration'
 import { profiles, periodCourses } from './data/learning'
 import { journeyByPerson } from './data/journeys'
-import { dynasties, dynastyById, dynastyForMap } from './data/dynasties'
 import {
   TOPIC_CHAPTER_DURATION_MS,
   YEAR_DURATION_MS,
@@ -376,7 +386,7 @@ function initialState({ personById, eventById }: ReadingCatalog) {
       : undefined
   const step = topic
     ? Math.max(
-        topic.chapters ? -1 : 0,
+        topic.hasChapters ? -1 : 0,
         Math.min(topic.steps.length - 1, linkedStep ?? hash.step ?? -1),
       )
     : -1
@@ -527,6 +537,9 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
           (initial.sidebarView?.sidebarFirstEvent ? initial.sidebarView.mobileView : undefined) ??
           (initial.articleId ||
           !!recordFromPath(window.location.pathname) ||
+          (initial.view.mode === 'places' &&
+            !initial.selection &&
+            initial.view.visualization === 'map') ||
           initial.tour?.step === -1 ||
           initial.view.mode === 'tours'
             ? 'reading'
@@ -543,6 +556,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       ? 'events'
       : initial.view.playbackMode,
   )
+  const [placeQuery, setPlaceQuery] = useState('')
   const [archiveFilters, setArchiveFilters] = useState(initial.view.archiveFilters)
   const { progress, updateProgress, bookmarks, updateBookmarks, toggleSaved } =
     useReadingLibrary(allTours)
@@ -934,7 +948,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const liveReading = playbackReading && followYear && !trail && !tour
   const mapEvents = useMemo(() => {
     if (trail) return journeyEvents(visibleJourneyNodes(trail), trail.personId)
-    if (tour?.chapters) return tour.steps.map((id) => eventById.get(id)!).filter(Boolean)
+    if (tour?.hasChapters) return tour.steps.map((id) => eventById.get(id)!).filter(Boolean)
     const matches =
       playing || playbackReading ? eventsInScope(explorationEvents, year, 'nearby') : filteredEvents
     const selected =
@@ -1005,6 +1019,10 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       : undefined
 
   function chooseSearchResult(result: GlobalSearchResult) {
+    if (result.type === 'question') {
+      window.location.assign(siteBase + 'directory/#question-' + result.id)
+      return
+    }
     if (result.type === 'track') {
       openTrackPage(result.href)
       return
@@ -1014,7 +1032,16 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     else if (result.type === 'rulers') {
       openDynasty(result.id)
       setMobileView('reading')
-      requestAnimationFrame(() => document.getElementById('qing-rulers')?.focus())
+      requestAnimationFrame(() => {
+        const heading = document.getElementById(result.id + '-rulers')
+        const list = heading?.closest('details')
+        if (list) list.open = true
+        const target =
+          result.entry === undefined
+            ? heading
+            : document.getElementById(result.id + '-ruler-' + result.entry)
+        target?.focus()
+      })
     } else if (result.type === 'journey') startTrail(result.id, result.point)
     else if (result.type === 'event') openEvent(result.id)
     else if (result.type === 'person') openPerson(result.id)
@@ -1490,7 +1517,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setPlaybackReading(false)
     setReaderCollapsed(false)
     if (value.type === 'event') {
-      const chapter = tour?.chapters ? tour.steps.indexOf(value.id) : -1
+      const chapter = tour?.hasChapters ? tour.steps.indexOf(value.id) : -1
       if (chapter >= 0) openTourChapter(chapter)
       else openEvent(value.id)
     } else if (value.type === 'place') openPlace(value.id)
@@ -1636,7 +1663,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setMobileView('reading')
     setPlaybackReading(false)
     setReaderCollapsed(false)
-    if (item.chapters) {
+    if (item.hasChapters) {
       setSelection(null)
       setTrailPerson(null)
       setPlaying(false)
@@ -1764,7 +1791,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     if (!tourState || !tour) return
     const step = tourState.step + offset
     if (step >= tour.steps.length) {
-      if (tour.chapters) {
+      if (tour.hasChapters) {
         openArticle(tour.id)
         setToast('专题已读完，可以回顾导读与各章，也可以选择新的专题')
         return
@@ -1773,7 +1800,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setToast('这段旅程已完成，继续探索新的历史吧')
       return
     }
-    if (tour.chapters) {
+    if (tour.hasChapters) {
       openTourChapter(step)
       return
     }
@@ -1919,7 +1946,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setPlaybackReading(false)
     setPlaying(false)
     setTrailPerson(null)
-    if (tour?.chapters) openTourChapter(-1, false)
+    if (tour?.hasChapters) openTourChapter(-1, false)
     else {
       setSelection(null)
       setMode(
@@ -1935,7 +1962,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   }
   const togglePlayback = useCallback(() => {
     if (visualization !== 'map') return
-    if (tour?.chapters && tourState) {
+    if (tour?.hasChapters && tourState) {
       if (!playing && (tourState.step < 0 || tourState.step >= tour.steps.length - 1))
         openTourChapter(0)
       setPlaying((value) => !value)
@@ -2283,7 +2310,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     return () => window.removeEventListener('hashchange', hashChanged)
   }, [changeYear])
   useEffect(() => {
-    if (visualization !== 'map' || !playing || personJourney || tour?.chapters) return
+    if (visualization !== 'map' || !playing || personJourney || tour?.hasChapters) return
     let last = performance.now()
     const interval = window.setInterval(() => {
       const now = performance.now()
@@ -2319,7 +2346,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     exploration.range,
   ])
   useEffect(() => {
-    if (!playing || !tour?.chapters || !tourState) return
+    if (!playing || !tour?.hasChapters || !tourState) return
     const timeout = window.setTimeout(() => {
       if (tourState.step >= tour.steps.length - 1) setPlaying(false)
       else {
@@ -2383,20 +2410,6 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     if (dialog && !element?.open) element?.showModal()
     else if (!dialog && element?.open) element.close()
   }, [dialog])
-  useLayoutEffect(() => {
-    const top = pendingScroll.current ?? 0
-    pendingScroll.current = null
-    return restorePanelPosition(panelRef.current, top)
-  }, [
-    selection,
-    mode,
-    tourState?.id,
-    tourState?.step,
-    articleId,
-    trackPage,
-    trackEntry,
-    trailPerson,
-  ])
   useRecordPosition(
     panelRef,
     trackPage || trail ? null : recordUrl(selection),
@@ -2405,6 +2418,17 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       : selection?.type === 'person'
         ? !!personReading.record
         : selection?.type === 'dynasty' || selection?.type === 'place',
+    pendingScroll,
+    [
+      selection,
+      mode,
+      tourState?.id,
+      tourState?.step,
+      articleId,
+      trackPage,
+      trackEntry,
+      trailPerson,
+    ],
   )
   useReadingResize(panelRef, [
     articleId,
@@ -2668,7 +2692,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       data-topic-reading={!tracksActive && (topicReading || !canvasEnabled)}
       data-topic-overview={
         !tracksActive &&
-        (topicReading || !canvasEnabled || (tour?.chapters && tourState?.step === -1))
+        (topicReading || !canvasEnabled || (tour?.hasChapters && tourState?.step === -1))
       }
     >
       {focusMode && (
@@ -2694,7 +2718,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                 : undefined
           }
           topicsActive={
-            !tracksActive && topicEntrySelected && (mode === 'tours' || !!tour?.chapters)
+            !tracksActive && topicEntrySelected && (mode === 'tours' || !!tour?.hasChapters)
           }
           onHome={goHome}
           onTracks={() =>
@@ -2726,6 +2750,14 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         </button>
         <div className={`header-actions ${moreOpen ? 'mobile-open' : ''}`}>
           <DirectoryMenuLink base={siteBase} onNavigate={() => setMoreOpen(false)} />
+          <a
+            className="icon-button navigation-menu-entry"
+            href={siteBase + 'directory/#questions'}
+            aria-label="从哪里读起"
+            onClick={() => setMoreOpen(false)}
+          >
+            <BookOpen size={18} aria-hidden="true" />
+          </a>
           <button
             className="icon-button navigation-menu-entry"
             aria-label="返回自由探索"
@@ -3058,7 +3090,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         onCamera={onCamera}
         compareYear={compareYear}
         trail={trail}
-        topicSteps={tour?.chapters ? tour.steps : undefined}
+        topicSteps={tour?.hasChapters ? tour.steps : undefined}
         journeyResetToken={journeyResetToken}
         playing={playing}
         speed={speed}
@@ -3395,7 +3427,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
               </div>
               <div className="tour-navigation">
                 <button
-                  disabled={tourState.step <= (tour.chapters ? -1 : 0)}
+                  disabled={tourState.step <= (tour.hasChapters ? -1 : 0)}
                   aria-label="导览上一步"
                   onClick={() => tourStep(-1)}
                 >
@@ -3555,13 +3587,20 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         !articleId &&
         !tourState &&
         mode === 'events' &&
-        latest && (
+        (latest ? (
           <a className="home-resume" href={latest.hash}>
             <span>继续上次阅读</span>
             <strong>{latest.title}</strong>
             <ArrowRight size={16} />
           </a>
-        )}
+        ) : (
+          !initial.contextHash &&
+          year === defaultPreferences.year &&
+          !layersOpen &&
+          !explorationOpen &&
+          !searchOpen &&
+          !moreOpen && <ReadingHint base={siteBase} />
+        ))}
 
       <aside
         className="story-panel"
@@ -3701,7 +3740,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                                 ? '返回收藏'
                                 : navigation.previous?.mode === 'comparison'
                                   ? '返回对比'
-                                  : tour?.chapters
+                                  : tour?.hasChapters
                                     ? '返回专题'
                                     : '返回列表'}
                   </button>
@@ -3748,7 +3787,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                       : undefined
                   }
                 />
-              ) : tour?.chapters && tourState?.step === -1 ? (
+              ) : tour?.hasChapters && tourState?.step === -1 ? (
                 <article className="topic-map-summary">
                   <span className="eyebrow">历史专题 · 地点一览</span>
                   <h2>{tour.name}</h2>
@@ -3876,17 +3915,12 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                       </div>
                     </div>
                   )}
-                  {tour?.chapters && tourState && tourState.step >= 0 && (
+                  {tour?.hasChapters && tourState && tourState.step >= 0 && (
                     <section className="topic-chapter-context">
                       <span className="eyebrow">
                         {tour.name} · 第 {tourState.step + 1} / {tour.steps.length} 章
                       </span>
-                      <h3>这一章为什么重要？</h3>
-                      <p>{tour.chapters[tourState.step].explanation}</p>
-                      <div className="topic-map-reading">
-                        <strong>地图上看什么</strong>
-                        <p>{tour.chapters[tourState.step].mapReading}</p>
-                      </div>
+                      <TopicChapterText guideId={tour.id} step={tourState.step} />
                       <div className="topic-chapter-links">
                         <button onClick={() => fitTopicMap()}>重新定位专题地点</button>
                         <button onClick={() => openTourChapter(-1)}>专题导读与目录</button>
@@ -4074,7 +4108,14 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                     </a>
                   )}
                   {trail?.personId !== selectedPerson.id && (
-                    <PersonFurtherReading person={selectedPerson} />
+                    <>
+                      <PersonPair
+                        id={selectedPerson.id}
+                        onPerson={openPerson}
+                        onEvent={openEvent}
+                      />
+                      <PersonFurtherReading person={selectedPerson} />
+                    </>
                   )}
                   <TrackReadingLinks
                     label="相关航程"
@@ -4297,27 +4338,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                   onDynasty={openDynasty}
                 />
               ) : mode === 'places' ? (
-                <section className="places-panel">
-                  <span className="eyebrow">从熟悉的地方开始</span>
-                  <h2>沿着地点读历史</h2>
-                  <p>按现有记录中的地名汇集事件与已核对行迹。古今同一地区不等于古城范围相同。</p>
-                  <div className="place-directory">
-                    {places.map((place) => (
-                      <ReadingLink
-                        href={placeUrl(place.id)}
-                        key={place.id}
-                        onNavigate={() => openPlace(place.id)}
-                      >
-                        <strong>{place.name}</strong>
-                        <small>{place.modern}</small>
-                        <span>
-                          {events.filter((event) => eventAtPlace(event, place)).length} 件相关事件
-                        </span>
-                        <ArrowRight size={15} />
-                      </ReadingLink>
-                    ))}
-                  </div>
-                </section>
+                <PlaceDirectory query={placeQuery} onQuery={setPlaceQuery} onPlace={openPlace} />
               ) : mode === 'overview' ? (
                 <article className="period-overview">
                   <button className="overview-back" onClick={() => navigateMode('events')}>
@@ -4873,7 +4894,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
           selectedId={trail?.activeId ?? (selection?.type === 'event' ? selection.id : undefined)}
           year={year}
           playing={playing}
-          events={trail ? trailTimelineEvents : tour?.chapters ? mapEvents : explorationEvents}
+          events={trail ? trailTimelineEvents : tour?.hasChapters ? mapEvents : explorationEvents}
           range={exploration.range}
           playbackMode={playbackMode}
           onPlaybackMode={(value) => {
@@ -4896,7 +4917,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
             toggleComparison()
           }}
           topic={
-            tour?.chapters && tourState
+            tour?.hasChapters && tourState
               ? {
                   name: tour.name,
                   from: eventById.get(tour.steps[0])!.year,

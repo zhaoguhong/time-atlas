@@ -5,6 +5,7 @@ import { middleEventReading } from './event-reading-middle'
 import { lateEventReading } from './event-reading-late'
 import { addedEventReading } from './event-reading-additions'
 import { bookUrl } from './sources'
+import { eventReadingSources } from './supplemental-sources'
 import { eventNarratives } from './event-narratives'
 
 const eventAliases: Record<string, string[]> = {
@@ -297,6 +298,8 @@ export function enrichEventReading(events: HistoryEvent[]): HistoryEvent[] {
 export function enrichEventNarrative(event: HistoryEvent): HistoryEvent {
   const aliases = eventAliases[event.id]
   if (aliases) event = { ...event, aliases: [...new Set([...(event.aliases ?? []), ...aliases])] }
+  const references = eventReadingSources[event.id]
+  if (references) event = { ...event, sources: [...references, ...event.sources] }
   const article = eventNarratives[event.id]
   return article
     ? {

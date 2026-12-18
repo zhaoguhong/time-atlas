@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import * as catalog from '../data/catalog'
 import directory from '../data/generated/track-search.json'
 import { journeyByPerson } from '../data/journeys'
+import { rulerRosters } from '../data/ruler-rosters'
 import { eventAtPlace, placeById } from './exploration'
 import { createGlobalSearch } from './global-search'
 import { trackCollections, trackSearchDirectory } from './track-atlas'
@@ -77,6 +78,32 @@ describe('atlas search across catalogs', () => {
     expect(search('汴京')[0]).toMatchObject({ type: 'place', id: 'kaifeng' })
   })
 
+  it('keeps source-backed succession lists distinct across dynasties and restorations', () => {
+    expect(search('唐朝有哪些皇帝？')[0]).toMatchObject({ type: 'rulers', id: 'tang' })
+    expect(search('大明歷代帝王')[0]).toMatchObject({ type: 'rulers', id: 'ming' })
+    expect(search('宋朝的皇帝都有谁').map((r) => r.id)).toEqual(['northern-song', 'southern-song'])
+    expect(search('南宋皇帝顺序')[0]).toMatchObject({ type: 'rulers', id: 'southern-song' })
+    expect(search('清朝哪个皇帝最勤政')[0]).toMatchObject({ type: 'dynasty', id: 'qing' })
+    expect(search('唐朝皇帝顺序表')[0]).toMatchObject({ type: 'rulers', id: 'tang' })
+    expect(search('明朝有多少个皇帝')[0]).toMatchObject({ type: 'rulers', id: 'ming' })
+    for (const query of ['李旦', '唐睿宗', '唐朝睿宗', '唐睿宗皇帝', '睿宗 李旦']) {
+      expect(search(query)[0], query).toMatchObject({ type: 'rulers', id: 'tang', entry: 4 })
+    }
+    expect(search('宋光宗')[0]).toMatchObject({ type: 'rulers', id: 'southern-song' })
+    expect(search('光宗').some((r) => r.type === 'rulers')).toBe(false)
+    expect(search('唐太宗')[0]).toMatchObject({ type: 'person', id: 'lishimin' })
+    expect(search('唐朝')[0]).toMatchObject({ type: 'dynasty', id: 'tang' })
+    for (const roster of Object.values(rulerRosters)) {
+      expect(roster.sources.length).toBeGreaterThan(0)
+      for (const { id } of roster.entries) if (id) expect(catalog.personById.has(id), id).toBe(true)
+    }
+    for (const [index, { label }] of rulerRosters.ming.entries.entries()) {
+      const year = search(label.split(' ')[1] + '元年')[0]
+      expect(year, label).toMatchObject({ type: 'year' })
+      if (index === 7) expect(year.id).toBe('1457')
+    }
+  })
+
   it('opens only attested visits, with distinct identifiers for repeated places', () => {
     const points = journeyByPerson
       .get('sushi')!
@@ -98,6 +125,101 @@ describe('atlas search across catalogs', () => {
       'sushi-red-cliff',
     )
     expect(search('苏轼 罗马').some((result) => result.type === 'journey')).toBe(false)
+  })
+
+  it('finds every documented stop by name and year without adding undated visits', () => {
+    for (const [id, journey] of journeyByPerson) {
+      const name = catalog.personById.get(id)!.name
+      for (const year of new Set(journey.nodes.map((node) => node.year))) {
+        const query = name + ' ' + (year < 0 ? '前' + -year : year)
+        expect(
+          search(query)
+            .filter((row) => row.type === 'journey')
+            .map((row) => row.point),
+          query,
+        ).toEqual(journey.nodes.filter((node) => node.year === year).map((node) => node.id))
+      }
+    }
+  })
+
+  it('distinguishes a question about a year from a question about documented whereabouts', () => {
+    for (const q of [
+      '公元前221年发生了什么？',
+      '前221年有哪些大事',
+      '请问前221年有什么重要事件？',
+    ]) {
+      expect(search(q), q).toEqual(search('前221'))
+    }
+    expect(search('貞觀元年發生了什麼事？')).toEqual(search('贞观元年'))
+    expect(search('0年发生了什么')).toEqual([])
+    for (const q of [
+      '苏轼1080年在哪里',
+      '蘇軾在元豐三年去了哪裡？',
+      '请问1080年苏东坡在何处？',
+      '苏轼1080年在哪',
+      '元丰三年苏东坡去了哪',
+      '蘇軾在1080年去過哪些地方？',
+    ]) {
+      expect(search(q), q).toMatchObject([{ type: 'journey', point: 'sushi-huangzhou' }])
+    }
+    expect(search('苏轼1082年在哪儿')).toMatchObject([
+      { type: 'journey', point: 'sushi-red-cliff' },
+    ])
+    expect(search('苏轼1081年在哪里')).toEqual([])
+    expect(search('苏轼1081年在哪')).toEqual([])
+    expect(search('苏轼在哪里')[0]).toMatchObject({
+      type: 'journey',
+      id: 'sushi',
+      point: undefined,
+    })
+    expect(search('长安在哪里').some((row) => row.type === 'journey')).toBe(false)
+    expect(search('苏轼1080年去了罗马吗')).toEqual([])
+    const visits = search('长安').flatMap((hit) =>
+      hit.type === 'journey' && hit.point
+        ? [journeyByPerson.get(hit.id)!.nodes.find((node) => node.id === hit.point)!.year]
+        : [],
+    )
+    expect(visits.length).toBeGreaterThan(2)
+    expect(visits).toEqual([...visits].sort((a, b) => a - b))
+  })
+
+  it('keeps name, place and year together, including era names, aliases and joined dates', () => {
+    for (const q of [
+      '蘇軾 黃州 1080',
+      '黄州 1080 年 苏轼',
+      '蘇東坡 元豐三年',
+      '元丰三年 苏轼 黄州',
+      '1080年苏轼在黄州',
+      '苏轼1080年黄州',
+      '苏轼 黄州 元丰 三年',
+    ]) {
+      expect(
+        search(q)
+          .filter((entry) => entry.type === 'journey')
+          .map((entry) => entry.point),
+        q,
+      ).toEqual(['sushi-huangzhou'])
+    }
+    const chibi = search('苏轼 黄州 1082')
+    expect(chibi[0]).toMatchObject({ type: 'event', id: 'sushi-red-cliff' })
+    expect(chibi).toContainEqual(
+      expect.objectContaining({ type: 'journey', point: 'sushi-red-cliff' }),
+    )
+    expect(search('苏轼 西安 1064')).toContainEqual(
+      expect.objectContaining({ point: 'sushi-changan-1064' }),
+    )
+    for (const q of [
+      '苏轼 黄州 1081',
+      '苏轼 罗马 1080',
+      '苏轼 0年',
+      '苏轼 1080 1082',
+      '黄州 1080年 苏轼 0年',
+    ]) {
+      expect(
+        search(q).filter((entry) => entry.type === 'journey'),
+        q,
+      ).toEqual([])
+    }
   })
 
   it('leads with the archive and finds its existing event links under different place names', () => {

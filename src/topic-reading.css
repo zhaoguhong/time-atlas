@@ -21,13 +21,14 @@
 }
 .atlas-app[data-mobile-view][data-topic-reading='true'] .story-panel > .panel-scroll {
   --topic-reader-top-padding: 36px;
+  --topic-toolbar-height: 44px;
   display: block;
   padding: 36px clamp(24px, 5vw, 80px) 64px;
-  scroll-padding-top: 24px;
   overscroll-behavior: contain;
 }
 .atlas-app[data-topic-reading='true'] .panel-scroll:has(> .topic-directory) {
   padding: 0;
+  scroll-padding-top: 24px;
 }
 .topic-reader-layout {
   display: grid;
@@ -40,6 +41,11 @@
 }
 .topic-reader-layout .topic-introduction {
   min-width: 0;
+}
+/* Keep native fragment navigation and the contents menu aligned. Padding the
+   entire scroll panel would also displace its sticky bookmark/share buttons. */
+.topic-introduction [id] {
+  scroll-margin-top: 24px;
 }
 .topic-contents {
   position: sticky;
@@ -91,7 +97,7 @@
   margin-bottom: 42px;
 }
 .topic-reader-actions button {
-  min-height: 44px;
+  min-height: var(--topic-toolbar-height);
   color: var(--green);
   padding: 5px 0;
   font-size: 12px;
@@ -445,6 +451,9 @@
   grid-template-rows: env(safe-area-inset-top, 0px) minmax(0, 1fr);
 }
 @media (max-width: 900px) {
+  .topic-introduction [id] {
+    scroll-margin-top: calc(24px + var(--topic-toolbar-height));
+  }
   .topic-reader-layout {
     grid-template-columns: minmax(0, 700px);
     gap: 18px;
@@ -468,7 +477,7 @@
     gap: 8px;
     align-items: center;
     width: 100%;
-    min-height: 44px;
+    min-height: var(--topic-toolbar-height);
     padding: 10px 14px;
     font-size: 12px;
   }

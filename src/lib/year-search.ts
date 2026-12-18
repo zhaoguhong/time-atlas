@@ -1,8 +1,7 @@
 // Year-level concordance from the Chinese Academy of Sciences' 中国历代年号索引表.
 // https://agri-history.ihns.ac.cn/history/historic%20table.htm
 import { fromOrdinal, MIN_YEAR, PILLAR_MAX_YEAR, toOrdinal } from './history'
-
-import { normalizeSearchText } from './search-text'
+import { normalizeSearchText, type SearchQuery } from './search-text'
 
 const reigns = [
   ['西汉', '建元', -140, -135],
@@ -28,9 +27,19 @@ const reigns = [
   ['明', '洪武', 1368, 1398],
   ['明', '建文', 1399, 1402],
   ['明', '永乐', 1403, 1424],
+  ['明', '洪熙', 1425, 1425],
   ['明', '宣德', 1426, 1435],
+  ['明', '正统', 1436, 1449],
+  ['明', '景泰', 1450, 1457],
+  ['明', '天顺', 1457, 1464],
+  ['明', '成化', 1465, 1487],
+  ['明', '弘治', 1488, 1505],
+  ['明', '正德', 1506, 1521],
   ['明', '嘉靖', 1522, 1566],
+  ['明', '隆庆', 1567, 1572],
   ['明', '万历', 1573, 1620],
+  ['明', '泰昌', 1620, 1620],
+  ['明', '天启', 1621, 1627],
   ['明', '崇祯', 1628, 1644],
   ['清', '顺治', 1644, 1661],
   ['清', '雍正', 1723, 1735],
@@ -89,4 +98,49 @@ export function searchYears(input: string): { year: number; reign?: string }[] {
     const year = fromOrdinal(toOrdinal(from) + n - 1)
     return year <= to ? [{ year, reign: dynasty + name + match[2] + '年' }] : []
   })
+}
+
+// Only a recognized reign or an explicit 年 can be joined to another word.
+// Keep bare numbers in event names (e.g. 南海Ⅰ号) out of the date parser.
+const reignLabels = [
+  ...new Set(
+    reigns.flatMap(([dynasty, name]) =>
+      [name, dynasty + name, dynasty + '朝' + name].map(normalizeSearchText),
+    ),
+  ),
+].sort((a, b) => b.length - a.length)
+const dateInQuery = new RegExp(
+  '(?:' +
+    reignLabels.join('|') +
+    ')\\s*(?:元|[一二三四五六七八九十\\d]+)\\s*年' +
+    '|(?:公元前|前|公元|-)?\\d+\\s*年',
+)
+
+/** Strip the question only if what remains is just a date. */
+export function dateQuestion(text: string) {
+  const question =
+    /^(?:请问|我想知道)?(.+?)(?:发生了?什么(?:事|大事)?|有(?:哪些|什么)(?:重要)?(?:大事|事件|史事))[？?。！!]*$/.exec(
+      text,
+    )
+  return question && (civilYear(question[1]) !== undefined || searchYears(question[1]).length)
+    ? question[1]
+    : text
+}
+
+export function qualifiedYear({ terms }: SearchQuery) {
+  const query = terms
+    .join(' ')
+    .replace(/公元\s+前/g, '公元前')
+    .replace(/(公元前|公元|前|-)\s+(?=\d)/g, '$1')
+    .replace(/嘉佑/g, '嘉祐')
+  const match = dateInQuery.exec(query) ?? /(?:^|\s)(?:公元前|前|公元|-)?\d+(?=\s|$)/.exec(query)
+  if (!match) return
+  const context = (
+    query.slice(0, match.index) +
+    ' ' +
+    query.slice(match.index + match[0].length)
+  ).trim()
+  if (!context) return
+  const date = match[0].replace(/\s+/g, '')
+  return { date, context, candidates: searchYears(date) }
 }

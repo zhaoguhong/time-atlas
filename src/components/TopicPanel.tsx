@@ -250,7 +250,6 @@ export default function TopicPanel({
   }
   const [contentsOpen, setContentsOpen] = useState(false)
   const articleRef = useRef<HTMLElement>(null)
-  const contentsToggleRef = useRef<HTMLButtonElement>(null)
   useTopicPosition(topic.id, articleRef, panelRef, openingPosition)
   const related = (topic.relatedEventIds ?? []).flatMap((id, step) => {
     const event = eventById.get(id)
@@ -283,12 +282,9 @@ export default function TopicPanel({
         // A reader can already be pressing Space on a control when a fragment finishes opening.
         const focused = document.activeElement
         if (focused !== element && element.contains(focused)) return
-        const toggleHeight = contentsToggleRef.current?.getBoundingClientRect().height ?? 0
+        const inset = parseFloat(getComputedStyle(element).scrollMarginTop) || 0
         panelRef.current.scrollTop +=
-          element.getBoundingClientRect().top -
-          panelRef.current.getBoundingClientRect().top -
-          toggleHeight -
-          24
+          element.getBoundingClientRect().top - panelRef.current.getBoundingClientRect().top - inset
         element.focus({ preventScroll: true })
       })
     },
@@ -344,7 +340,6 @@ export default function TopicPanel({
         </div>
         <nav className="topic-contents" aria-label="文章目录" data-open={contentsOpen}>
           <button
-            ref={contentsToggleRef}
             className="topic-contents-toggle"
             aria-expanded={contentsOpen}
             onClick={() => setContentsOpen((value) => !value)}

@@ -19,6 +19,9 @@ coverage/
 /src/data/generated/reading-sources.json
 /src/data/generated/reading-routes.json
 /src/data/generated/article-runtime.json
+/src/data/generated/topic-chapters.json
+/src/data/generated/polity-catalog.json
+/src/data/generated/polity-reading.json
 /src/data/generated/map-windows/
 /src/data/generated/track-people.json
 /src/data/generated/track-search.json

@@ -2,6 +2,8 @@ import CityGuide from './CityGuide'
 import ReadingLink from './ReadingLink'
 import { eventUrl, personUrl } from '../lib/record-url'
 import { placeReading } from '../data/place-reading'
+import { cityGuides } from '../data/city-guides'
+import { trackHrefForPerson } from '../lib/track-links'
 import { MapPin, ArrowRight } from 'lucide-react'
 import type { HistoryEvent, Person, PersonJourney } from '../types'
 import { eventAtPlace, namesPlace, type Place } from '../lib/exploration'
@@ -52,6 +54,11 @@ export default function PlacePanel({
     ...(introduction?.sources ?? []),
     ...visits.flatMap((visit) => visit.node.sources),
   ]
+  function jumpTo(selector: string) {
+    const heading = document.querySelector<HTMLElement>('.place-detail ' + selector)
+    heading?.focus({ preventScroll: true })
+    heading?.scrollIntoView({ block: 'start' })
+  }
   return (
     <article className="place-detail">
       <span className="eyebrow">地点档案 · 本版收录的历史线索</span>
@@ -60,6 +67,19 @@ export default function PlacePanel({
         <MapPin size={14} />
         {place.modern}
       </p>
+      {(cityGuides[place.id] || visits.length > 0) && (
+        <nav className="place-sections" aria-label="跳到地点档案章节">
+          {cityGuides[place.id] && (
+            <button onClick={() => jumpTo('.city-guide h3')}>城市导读</button>
+          )}
+          {related.length > 0 && (
+            <button onClick={() => jumpTo('.archive-heading h3')}>相关事件 {related.length}</button>
+          )}
+          {visits.length > 0 && (
+            <button onClick={() => jumpTo('#place-visits')}>人物行迹 {visits.length}</button>
+          )}
+        </nav>
+      )}
       {introduction && <p className="detail-lead">{introduction.text}</p>}
       <p className="person-relation-note">
         不同年代的城址与行政范围有所变化，地图坐标为区域参照。以下汇集本版收录的事件与独立核对的行迹。
@@ -79,7 +99,7 @@ export default function PlacePanel({
         ))}
       </details>
       <div className="archive-heading">
-        <h3>相关事件 · {visible.length}</h3>
+        <h3 tabIndex={-1}>相关事件 · {visible.length}</h3>
         <select aria-label="地点档案时期" value={period} onChange={(e) => onPeriod(e.target.value)}>
           <option value="all">历代记录</option>
           {periods.map((p) => (
@@ -119,7 +139,9 @@ export default function PlacePanel({
           </div>
         </>
       )}
-      <h3>独立核对的行迹记录 · {visits.length}</h3>
+      <h3 id="place-visits" tabIndex={-1}>
+        独立核对的行迹记录 · {visits.length}
+      </h3>
       {!visits.length ? (
         <p>本版尚无匹配的已核对行迹，不从关联事件推断到访。</p>
       ) : (
@@ -130,9 +152,17 @@ export default function PlacePanel({
                 {person.name}
               </ReadingLink>
               <strong>
+                {node.dateApproximate && '约'}
                 {compactYear(node.year)}年 · {node.kind} · {node.location}
               </strong>
+              {node.dateNote && <small>{node.dateNote}</small>}
               <p>{node.summary}</p>
+              <a
+                className="place-visit-map"
+                href={trackHrefForPerson(person.id, import.meta.env.BASE_URL, node.id)}
+              >
+                在地图上看{person.name}这一站 <ArrowRight size={14} aria-hidden="true" />
+              </a>
               {visibleLocationNote(node.locationNote) && (
                 <small>{visibleLocationNote(node.locationNote)}</small>
               )}

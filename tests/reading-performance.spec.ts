@@ -383,14 +383,36 @@ for (const viewport of [
   )
 }
 
-test('home requests one catalog and keeps initial map scripts including the worker below 1 MiB', async ({
+test('home requests one catalog and keeps initial map scripts including the worker below 900 KiB', async ({
   page,
 }, info) => {
   const requests: string[] = []
   page.on('request', (r) => requests.push(new URL(r.url()).pathname))
   await page.goto('/')
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
-  expect(requests.filter((path) => path.includes('reading-catalog-'))).toHaveLength(1)
+  const catalogs = requests.filter((path) => path.includes('reading-catalog-'))
+  expect(catalogs).toHaveLength(1)
+  expect(
+    requests.filter((path) =>
+      /polity-reading-|topic-chapters-|person-reading-links-|reading-sources-/.test(path),
+    ),
+  ).toEqual([])
+  const catalogBytes = gzipSync(await readFile('dist' + catalogs[0])).byteLength
+  const geography = [...new Set(requests.filter((path) => path.endsWith('.geojson')))]
+  expect(geography).toEqual(
+    expect.arrayContaining([
+      '/data/land.geojson',
+      '/data/lakes.geojson',
+      '/data/rivers_lake_centerlines.geojson',
+    ]),
+  )
+  const geographyBytes = (
+    await Promise.all(
+      geography.map(async (path) => gzipSync(await readFile('dist' + path)).byteLength),
+    )
+  ).reduce((sum, size) => sum + size, 0)
+  expect(catalogBytes).toBeLessThanOrEqual(400 * 1024)
+  expect(geographyBytes).toBeLessThanOrEqual(320 * 1024)
   const scripts = [...new Set(requests.filter((path) => path.endsWith('.js')))]
   expect(scripts.some((path) => path.includes('maplibre-gl-worker'))).toBe(true)
   const sizes = await Promise.all(
@@ -398,10 +420,10 @@ test('home requests one catalog and keeps initial map scripts including the work
   )
   const bytes = sizes.reduce((sum, size) => sum + size, 0)
   await info.attach('map-initial-javascript', {
-    body: JSON.stringify({ bytes, scripts }),
+    body: JSON.stringify({ bytes, scripts, catalogBytes, geography, geographyBytes }),
     contentType: 'application/json',
   })
-  expect(bytes).toBeLessThanOrEqual(1024 * 1024)
+  expect(bytes).toBeLessThanOrEqual(900 * 1024)
 })
 
 test('a failed topic module keeps the static article usable and offers a working reload', async ({
@@ -417,4 +439,82 @@ test('a failed topic module keeps the static article usable and offers a working
   await retry.click()
   await expect(page.locator('.topic-introduction h2')).toBeVisible()
   await expect(retry).toHaveCount(0)
+})
+
+test('optional map commentary loads once, rejects mismatched steps and recovers without losing the event', async ({
+  page,
+}) => {
+  const chapters = /\/assets\/topic-chapters-.*\.json$/
+  let attempts = 0
+  await page.route(chapters, async (route) => {
+    attempts++
+    if (attempts === 1)
+      return route.fulfill({ status: 200, json: { 'silk-road': [{ eventId: 'wrong' }] } })
+    return route.continue()
+  })
+  await page.goto('/#tour=silk-road&step=0')
+  const panel = page.locator('.topic-chapter-context')
+  await expect(panel.getByRole('alert')).toContainText('本章导读暂时无法加载')
+  const address = page.url()
+  const title = await page.locator('.event-detail h2').first().innerText()
+  await panel.getByRole('button', { name: '重试加载导读' }).click()
+  await expect(panel.locator('.topic-map-reading p')).not.toHaveText('')
+  await expect(page).toHaveURL(address)
+  await expect(page.locator('.event-detail h2').first()).toHaveText(title)
+  expect(attempts).toBe(2)
+  await panel.getByRole('button', { name: '专题导读与目录' }).click()
+  await page.getByRole('button', { name: '继续第 1 则史事' }).click()
+  await expect(panel.locator('.topic-map-reading p')).not.toHaveText('')
+  expect(attempts).toBe(2)
+})
+
+test('optional encyclopedia links can retry while the biography and chronology remain usable', async ({
+  page,
+}) => {
+  let attempts = 0
+  await page.route(/\/assets\/person-reading-links-.*\.json$/, (route) =>
+    ++attempts === 1 ? route.fulfill({ status: 503 }) : route.continue(),
+  )
+  await page.goto('/people/su-shi/')
+  await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
+  const links = page.getByRole('region', { name: '苏轼的延伸阅读' })
+  const retry = links.getByRole('button', { name: '重试加载人物百科链接' })
+  await expect(retry).toBeVisible()
+  await expect(page.locator('.person-biography')).toContainText('苏轼')
+  const chronology = links.getByRole('link', { name: /生平年谱/ }).first()
+  await expect(chronology).toBeVisible()
+  const href = await chronology.getAttribute('href')
+  await retry.click()
+  await expect(links.getByRole('link', { name: /百科介绍/ })).toBeVisible()
+  await expect(chronology).toHaveAttribute('href', href!)
+  await expect(retry).toHaveCount(0)
+  expect(attempts).toBe(2)
+})
+
+test('polity introductions load on demand and preserve facts and sources on a failed request', async ({
+  page,
+}) => {
+  let requests = 0
+  await page.route(/\/assets\/polity-reading-.*\.json$/, (route) =>
+    ++requests === 1 ? route.fulfill({ status: 500 }) : route.continue(),
+  )
+  await page.goto('/polities/roman-empire/')
+  await expect(page.locator('.reader-body h1')).toHaveText('罗马帝国')
+  expect(requests).toBe(0)
+  await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
+  const detail = page.locator('.dynasty-detail')
+  await expect(detail.getByRole('alert')).toContainText('政权介绍暂时无法加载')
+  await expect(detail.locator('.dynasty-facts')).toContainText('罗马')
+  await expect(detail.locator('.reference-list a').first()).toBeVisible()
+  const address = page.url()
+  await detail.getByRole('button', { name: '重试加载政权介绍' }).click()
+  await expect(detail.locator('.dynasty-context')).not.toHaveText('')
+  await expect(detail.locator('.dynasty-reading-section').first()).toBeVisible()
+  await expect(page).toHaveURL(address)
+  const search = page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })
+  await search.fill('唐朝')
+  await search.press('Enter')
+  await expect(detail.locator('h2')).toHaveText('唐朝')
+  await expect(detail.locator('.dynasty-context')).not.toHaveText('')
+  expect(requests).toBe(2)
 })

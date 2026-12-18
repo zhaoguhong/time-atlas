@@ -10,6 +10,7 @@ export default defineConfig({
     'mobile-reading.spec.ts',
     'mobile-sheet.spec.ts',
     'mobile-landscape.spec.ts',
+    'person-reading.spec.ts',
     'display-mode.spec.ts',
     'smoke.spec.ts',
   ],
@@ -17,7 +18,10 @@ export default defineConfig({
   expect: { timeout: 15000 },
   use: { ...base.use, baseURL: externalURL || `http://127.0.0.1:${port}` },
   projects: [
-    { name: 'chrome', use: { browserName: 'chromium', channel: 'chrome' } },
+    {
+      name: 'chrome',
+      use: { browserName: 'chromium', channel: process.env.CI ? undefined : 'chrome' },
+    },
     { name: 'webkit', use: { browserName: 'webkit', channel: undefined } },
   ],
   webServer: externalURL

@@ -254,15 +254,16 @@
   display: grid;
   gap: 8px;
   padding: 16px;
-  border: 1px solid #dce1d4;
+  border: 1px solid var(--line);
   border-radius: 7px;
   text-align: left;
-  background: #fffefb;
+  background: var(--white);
+  color: var(--ink);
 }
 .place-directory > :is(button, a.reading-link):hover,
 .archive-event-list > :is(button, a.reading-link):hover {
   border-color: #91a183;
-  background: #f2f5ec;
+  background: var(--soft);
 }
 .archive-event-list strong {
   font-size: 15px;
@@ -270,15 +271,24 @@
 .archive-event-list span {
   font-size: 13px;
   line-height: 1.8;
-  color: #586653;
+  color: var(--muted);
 }
 .archive-event-list small,
 .place-directory small,
 .place-directory span {
-  color: #62735c;
-  font-size: 11px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.place-directory > a.reading-link {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.place-directory :is(small, span) {
+  grid-column: 1;
 }
 .place-directory svg {
+  grid-column: 2;
+  grid-row: 1 / span 3;
   justify-self: end;
 }
 .place-names {
@@ -648,4 +658,54 @@
 }
 .world-history-brief .outline-action {
   margin-top: 12px;
+}
+
+.places-panel > input {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  min-height: 44px;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: var(--control-radius);
+  border: 1px solid var(--line);
+  font-size: 16px;
+}
+.place-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 14px;
+}
+.place-sections > :is(a, button) {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--soft);
+  color: var(--green);
+  padding: 4px 10px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+}
+.place-sections > :is(a, button):hover {
+  border-color: currentColor;
+}
+.place-sections small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.place-detail .city-guide p {
+  font-size: 14px;
+  color: var(--ink);
+}
+.place-detail h3[tabindex] {
+  scroll-margin-block-start: 14px;
+}
+.place-detail .place-visit-map {
+  display: inline-flex;
+  gap: 6px;
+  color: var(--green);
+  font-size: 14px;
 }

@@ -30,6 +30,7 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height })
     await page.goto('/#person=sushi&year=1082')
     await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
+    await expect(page).toHaveURL('/people/su-shi/')
     const mobile = width <= 700 || (width <= 1000 && height <= 540)
     if (mobile) await setSheet(page, 'reading')
 
@@ -70,7 +71,7 @@ for (const [width, height] of [
     await expect(popup).toHaveURL(destination!)
     expect(await popup.evaluate(() => window.opener === null)).toBe(true)
     await popup.close()
-    await expect(page).toHaveURL(/person=sushi/)
+    await expect(page).toHaveURL('/people/su-shi/')
     await expect(page.locator('.year-title')).toContainText('1082')
     expect(await panel.evaluate((element) => element.scrollTop)).toBeCloseTo(scrollBefore, 0)
     if (mobile)
@@ -79,6 +80,7 @@ for (const [width, height] of [
 
     await page.goto('/#person=q890613&year=925')
     await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
+    await expect(page).toHaveURL('/people/dong-yuan/')
     if (mobile) await setSheet(page, 'reading')
     const catalog = page.getByRole('region', { name: '董源的延伸阅读', exact: true })
     await expect(catalog.getByRole('link')).toHaveCount(1)

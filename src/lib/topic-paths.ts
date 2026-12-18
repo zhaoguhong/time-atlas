@@ -9,7 +9,7 @@ export interface EventTopicPath {
 export function indexTopicPaths(topics: readonly Tour[]) {
   const index = new Map<string, EventTopicPath[]>()
   for (const topic of topics) {
-    if (!topic.chapters?.length) continue
+    if (!topic.hasChapters && !topic.chapters?.length) continue
     topic.steps.forEach((eventId, chapter) => {
       const paths = index.get(eventId) ?? []
       if (!paths.some((path) => path.topic.id === topic.id)) paths.push({ topic, chapter })

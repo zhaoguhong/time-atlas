@@ -154,6 +154,16 @@ export const modernWorldEvents: HistoryEvent[] = [
       '作品以白话叙事尖锐抨击传统礼教，很快引发新文学界热烈反响，推动白话小说在五四前后取代文言成为主流创作形式。',
     sources: [
       ref(
+        '北京大学档案馆 · 《新青年》刊登《狂人日记》',
+        'https://news.pku.edu.cn/wsbnztwz/tsws/9.htm',
+        '《新青年》第四卷第五号的图片说明注明发表时间是1918年5月。',
+      ),
+      ref(
+        '鲁迅《狂人日记》1918年本',
+        'https://zh.wikisource.org/wiki/狂人日記_(1918年本)',
+        '据《新青年》第四卷第五号录入。可对照文言小序和后面的白话日记。',
+      ),
+      ref(
         '香港中文大学图书馆 · 文学散步：鲁迅',
         'https://hklit.lib.cuhk.edu.hk/wp-content/uploads/2020/10/litwalkd.pdf',
         '鲁迅生平说明记1918年以鲁迅为笔名发表《狂人日记》；作品初刊见《新青年》4卷5号。',

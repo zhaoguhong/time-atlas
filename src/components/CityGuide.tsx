@@ -1,6 +1,6 @@
 import type { HistoryEvent } from '../types'
-import { cityGuides, cityStopMapUrl } from '../data/city-guides'
-import { compactYear, formatEventDate } from '../lib/history'
+import { cityGuides, cityMapLabel, cityStopMapUrl } from '../data/city-guides'
+import { formatEventDate } from '../lib/history'
 import { eventUrl } from '../lib/record-url'
 import type { Place } from '../lib/exploration'
 import ReadingLink from './ReadingLink'
@@ -18,7 +18,7 @@ export default function CityGuide({
   if (!guide) return null
   return (
     <section className="city-guide" id="city-guide">
-      <h3>{guide.title}</h3>
+      <h3 tabIndex={-1}>{guide.title}</h3>
       <ol>
         {guide.stops.map((stop) => {
           const e = events.find((e) => e.id === stop.eventId)!
@@ -32,7 +32,7 @@ export default function CityGuide({
                   {e.title}
                 </ReadingLink>
                 <a href={cityStopMapUrl(import.meta.env.BASE_URL, e, place.coordinates)}>
-                  {compactYear(e.year)}年开封地图
+                  {cityMapLabel(guide, stop, e.year)}
                 </a>
               </div>
             </li>

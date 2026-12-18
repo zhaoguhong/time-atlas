@@ -176,7 +176,10 @@ for (const width of [320, 390, 1440]) {
     await page.getByRole('searchbox').fill('开封')
     await expect(page.locator('.reader-body > ul > li:visible')).toHaveCount(1)
     await page.goBack()
-    await page.locator('.archive-city-guide').click()
+    await page
+      .getByRole('navigation', { name: '城市导读' })
+      .getByRole('link', { name: /开封/ })
+      .click()
     await expect(page.locator('#city-guide h2')).toBeInViewport()
     await expect(page.locator('#city-guide li')).toHaveCount(3)
     await page.goBack()
@@ -330,5 +333,107 @@ for (const [width, colorScheme] of [
     )
     await bar.getByRole('button', { name: '退出人物时空柱' }).click()
     await expect(page).not.toHaveURL(/life=/)
+  })
+}
+
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+  [844, 390],
+]) {
+  test(`city guide links, dated maps and visits stay connected at ${width}x${height}`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/directory/#city-guides')
+    const cities = page.getByRole('navigation', { name: '城市导读' })
+    await expect(cities.getByRole('link')).toHaveCount(8)
+    await page.screenshot({ path: info.outputPath('cities.png') })
+    await cities.getByRole('link', { name: /长安/ }).click()
+    const guide = page.locator('.city-guide')
+    await expect(guide.locator('h2')).toBeInViewport()
+    await expect(guide.getByRole('link', { name: '582年大兴城地图' })).toHaveAttribute(
+      'href',
+      /year=582&lng=108/,
+    )
+    await expect(guide.getByRole('link', { name: '645年长安地图' })).toHaveAttribute(
+      'href',
+      /year=645&lng=108/,
+    )
+    await expect(guide).not.toContainText('开封')
+    await page.screenshot({ path: info.outputPath('changan.png') })
+    const visit = page.getByRole('link', { name: /在地图上看苏轼这一站/ }).first()
+    await visit.click()
+    await expect(page).toHaveURL(/point=sushi-changan-1064/)
+    await expect(page.locator('.journey-active-card')).toContainText('1064')
+    await page.goBack()
+    await expect(visit).toBeInViewport()
+    await page.goto('/#view=places&year=645')
+    const find = page.getByRole('searchbox', { name: '查找地点档案' })
+    await find.fill('長安')
+    await expect(page.locator('.place-directory a')).toHaveCount(1)
+    await page.locator('.place-directory a').first().click()
+    const jump = page.getByRole('navigation', { name: '跳到地点档案章节' })
+    await jump.getByRole('button', { name: /人物行迹/ }).click()
+    await expect(page.locator('#place-visits')).toBeFocused()
+    await expect(page.locator('#place-visits')).toBeInViewport()
+    await page
+      .locator('.place-visits')
+      .getByRole('link', { name: /在地图上看苏轼这一站/ })
+      .first()
+      .click()
+    await expect(page.locator('.journey-active-card')).toContainText('1064')
+    await page.goBack()
+    await expect(page.locator('.place-detail h2')).toContainText('长安')
+    await jump.getByRole('button', { name: '城市导读' }).click()
+    await expect(guide.locator('h3')).toBeInViewport()
+    await guide.getByRole('link', { name: '645年长安地图' }).click()
+    await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
+    await expect(page).toHaveURL(/year=645/)
+  })
+}
+
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+  [844, 390],
+]) {
+  test(`paired profiles preserve evidence and shared events at ${width}x${height}`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const pair = page.getByRole('region', { name: '人物对读' })
+    await page.goto('/people/han-xi-zai/')
+    await expect(pair.getByRole('link')).toHaveCount(1)
+    await expect(page.locator('.reader-body')).toContainText('不同说法')
+    await pair.getByRole('link', { name: '读顾闳中的档案' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('顾闳中')
+    await expect(page.locator('.reader-body')).toContainText('宋代摹本')
+    await expect(pair.getByRole('link', { name: '读韩熙载的档案' })).toHaveAttribute(
+      'href',
+      '/people/han-xi-zai/',
+    )
+    await expect(page.getByRole('heading', { name: '相关事件', exact: true })).toHaveCount(0)
+    await pair.scrollIntoViewIfNeeded()
+    await page.screenshot({ path: info.outputPath('pair.png') })
+    await page.goto('/#year=744')
+    const search = page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })
+    await search.fill('杜甫')
+    await search.press('Enter')
+    await expect(pair).toContainText('李白和杜甫')
+    await pair.getByRole('link', { name: '读李白的档案' }).click()
+    await expect(page.locator('.person-hero h2')).toContainText('李白')
+    await expect(pair.getByRole('link', { name: '读杜甫的档案' })).toHaveAttribute(
+      'href',
+      '/people/du-fu/',
+    )
+    await pair.getByRole('link', { name: '李白与杜甫在洛阳相会' }).click()
+    await expect(page.locator('.event-detail h2')).toHaveText('李白与杜甫在洛阳相会')
+    await page.goBack()
+    await expect(page.locator('.person-hero h2')).toContainText('李白')
+    await page.goBack()
+    await expect(page.locator('.person-hero h2')).toContainText('杜甫')
   })
 }

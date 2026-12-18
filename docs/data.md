@@ -156,11 +156,19 @@ npm run data:audit:ci
 
 事件正文的语言、篇幅和叙述选择见[事件写作约定](event-writing.md)；人物、政权与导读遵守[介绍编辑约定](introduction-writing.md)。
 
+`src/data/city-guides.ts` 按地点编排事件和当时使用的地名。地点档案里的人物到访另从已有年谱筛选。`person-pairs.ts` 在两份人物档案间提供对读入口，只有事件同时关联两人时才展示共同史事。`reading-questions.ts` 保存问题和可检索的问法，三站的目标与说明在 `src/lib/archive-index.ts` 中维护。
+
+增补事件和人物的对读资料可用 `src/data/supplemental-sources.ts`，古籍卷次或版本有误时在原资料模块更正。皇帝名单单列的引用由 `scripts/index-research.mjs` 归入相应朝代。更新来源后重建索引，保留过往请求的成功、失败记录和旧快照。逐条核读与缓存验证见下文。
+
 `scripts/prepare-reading.mjs` 从 `src/data/content.ts` 导出轻量目录 `src/data/generated/reading-catalog.json`、事件来源索引 `src/data/generated/reading-sources.json`、公开路径映射 `src/data/generated/reading-routes.json`（也读取朝代、世界政权和地点目录） 和 `public/data/reading/` 下的完整事件／人物正文。另由同一准备过程生成 `src/data/generated/article-runtime.json`，预先完成专题归并并保留进度迁移所需的事件成员关系。这些运行生成物由 Git 忽略，在数据准备时自动生成。来源索引供时期与地点等聚合页面按需加载，不进入首屏目录。
 
 目录按列存储摘要、日期、检索和证据说明。高频重复文字在列内共用词表，缺失字段与明确未知的生卒年分开表示。`reading-links.json` 保存有序的记录 ID 和短路径，和目录共用 ID 顺序校验值。`reading-hashes.json` 仅用于开发和本地核验，按相同顺序记录正文哈希和必要的 ASCII 文件标识。生产浏览器直接按档案 URL 请求并缓存正文。`src/data/expand-catalog.ts` 负责还原记录，`src/lib/reading-catalog.test.ts` 和 `src/lib/record-url.test.ts` 将字段、来源、哈希和公开路径与权威输入逐项比对。
 
 专题页先输出可阅读的 HTML，再附上该篇交互所需的数据。旧进度迁移需要的全站导览索引由同一准备脚本生成到 `topic-guides.json`，随专题入口脚本加载，各篇共用。
+
+地图模式的专题讲解由准备脚本导出到 `topic-chapters.json`。调整章节顺序后，目录、逐章讲解和旧进度映射应一起重新生成。人物百科链接读取按实体和修订号匹配的 `person-reading-links.json`，不根据姓名猜测同名词条。
+
+准备脚本还将朝代和世界政权档案分为 `polity-catalog.json` 和 `polity-reading.json`。修改 `dynasties.ts`、`dynasty-reading.ts` 或 `world-polities.ts` 后，重新生成这两份数据。`polity-index.test.ts` 核对合并后的每条记录及其地图名称、适用年份。
 
 `scripts/reading-routes.mjs` 为人物姓名生成 ASCII 转写路径，为事件清理内部前缀并应用少量明确命名；同名路径使用记录 ID 区分，重复或不安全路径会中止数据准备。朝代、世界政权和地点采用简短 ASCII 名称；世界政权去除内部 `world-` 前缀，夏朝与西夏显式区分为 `xia` 与 `western-xia`。转写依赖只在构建阶段使用，客户端读取生成映射。`scripts/build-pages.mjs` 从权威记录输出人物、事件、专题、朝代、世界政权和地点 HTML、可抓取目录以及站点地图，保留正文、来源、年代与地点说明，不将简要人物记录扩写成传记。生产 HTML 还嵌入目录未包含的正文与来源字段，供地图工作区复用；`dist/data/reading/` 不再重复发布，`public/data/reading/` 继续用于开发与完整性校验。共享样式和压缩后的页面模板减少每篇页面的重复内容。生成物不可手改。
 

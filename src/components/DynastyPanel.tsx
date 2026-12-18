@@ -1,14 +1,42 @@
 import { matchesEvent } from '../lib/search'
 import ReadingLink from './ReadingLink'
-import { qingRulers, qingRulerSource, qingRulerNote } from '../data/qing-rulers'
+import { rulerRosters } from '../data/ruler-rosters'
 import { personUrl, eventUrl } from '../lib/record-url'
 import { ArrowRight } from 'lucide-react'
 import { useRef } from 'react'
-import type { Dynasty, HistoryEvent } from '../types'
+import type { HistoryEvent } from '../types'
+import {
+  dynasties,
+  worldPolities,
+  type PolitySummary,
+  type PolityText,
+} from '../data/polity-catalog'
+import readingUrl from '../data/generated/polity-reading.json?url'
+import { createReadingIndex } from '../hooks/use-reading-index'
 import ReadingText from './ReadingText'
 import Sources from './Sources'
 import { compactYear, MAX_YEAR, MIN_YEAR } from '../lib/history'
-export function DynastyIntroduction({ dynasty }: { dynasty: Dynasty }) {
+
+const usePolityText = createReadingIndex(
+  readingUrl,
+  (value): value is Record<string, PolityText> => {
+    if (!value || typeof value !== 'object') return false
+    const records = value as Record<string, PolityText>
+    return [...dynasties, ...worldPolities].every(({ id }) => {
+      const record = records[id]
+      return (
+        typeof record?.context === 'string' &&
+        Array.isArray(record.sections) &&
+        record.sections.length > 0 &&
+        record.sections.every((s) => typeof s?.text === 'string' && typeof s.title === 'string')
+      )
+    })
+  },
+)
+
+export function DynastyIntroduction({ dynasty }: { dynasty: PolitySummary }) {
+  const { index, failed, loading, retry } = usePolityText()
+  const text = index?.[dynasty.id]
   return (
     <div className="dynasty-introduction">
       <p className="detail-lead">{dynasty.summary}</p>
@@ -24,8 +52,21 @@ export function DynastyIntroduction({ dynasty }: { dynasty: Dynasty }) {
         </span>
       </div>
       {dynasty.dateNote && <p className="dynasty-date-note">{dynasty.dateNote}</p>}
-      {dynasty.context && <p className="dynasty-context">{dynasty.context}</p>}
-      {dynasty.sections?.map((section, index) => (
+      {loading && (
+        <p role="status" data-reading-pending>
+          正在加载政权介绍…
+        </p>
+      )}
+      {failed && (
+        <p role="alert">
+          政权介绍暂时无法加载。
+          <button type="button" className="outline-action" onClick={retry}>
+            重试加载政权介绍
+          </button>
+        </p>
+      )}
+      {text && <p className="dynasty-context">{text.context}</p>}
+      {text?.sections?.map((section, index) => (
         <section className="dynasty-reading-section" key={index}>
           {section.title && <h3>{section.title}</h3>}
           <ReadingText text={section.text} />
@@ -44,7 +85,7 @@ export default function DynastyPanel({
   onQuery,
   world = false,
 }: {
-  dynasty: Dynasty
+  dynasty: PolitySummary
   onPerson: (id: string) => void
   onYear: (year: number) => void
   events: HistoryEvent[]
@@ -54,6 +95,7 @@ export default function DynastyPanel({
   world?: boolean
 }) {
   const inRange = dynasty.from >= MIN_YEAR && dynasty.from <= MAX_YEAR
+  const roster = !world && rulerRosters[dynasty.id]
   const chronologyRef = useRef<HTMLElement>(null)
   const allEvents = events.filter(
     (event) =>
@@ -65,25 +107,40 @@ export default function DynastyPanel({
     <article className="dynasty-detail">
       <span className="eyebrow">{world ? '世界政权档案' : '朝代与政权档案'}</span>
       <h2>{dynasty.name}</h2>
-      {dynasty.id === 'qing' && (
-        <section className="dynasty-roster" aria-labelledby="qing-rulers">
-          <h3 id="qing-rulers" tabIndex={-1}>
-            清朝历代皇帝
-          </h3>
-          <p>{qingRulerNote}</p>
-          <ol>
-            {qingRulers.map((ruler, i) => (
-              <li key={ruler.id}>
-                <ReadingLink href={personUrl(ruler.id)} onNavigate={() => onPerson(ruler.id)}>
-                  <small>{i + 1}</small>
-                  {ruler.label}
-                </ReadingLink>
-              </li>
+      {roster && (
+        <section className="dynasty-roster" aria-labelledby={dynasty.id + '-rulers'}>
+          <details key={dynasty.id} open={dynasty.id === 'qing'}>
+            <summary id={dynasty.id + '-rulers'}>{roster.name}历代皇帝</summary>
+            <p>{roster.note}</p>
+            <ol>
+              {roster.entries.map(({ label, id }, i) => (
+                <li key={label} id={dynasty.id + '-ruler-' + i} tabIndex={-1}>
+                  {id ? (
+                    <ReadingLink href={personUrl(id)} onNavigate={() => onPerson(id)}>
+                      <small>{i + 1}</small>
+                      {label}
+                    </ReadingLink>
+                  ) : (
+                    <span>
+                      <small>{i + 1}</small>
+                      {label}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+            {roster.sources.map((source) => (
+              <a
+                key={source.url}
+                className="ruler-source"
+                href={source.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {source.title}
+              </a>
             ))}
-          </ol>
-          <a className="ruler-source" href={qingRulerSource.url} target="_blank" rel="noreferrer">
-            {qingRulerSource.title}
-          </a>
+          </details>
         </section>
       )}
       {allEvents.length > 0 && (

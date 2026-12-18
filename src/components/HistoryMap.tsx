@@ -700,7 +700,7 @@ function MapSurface(
         ...(
           container.current.closest('.atlas-app') ?? container.current.parentElement!
         ).querySelectorAll<HTMLElement>(
-          '.journey-traveler[data-phase=rest],.map-error,.layers-button,.map-legend,.layers-popover,.map-controls,.tour-banner,.comparison-controls,.trail-note,.map-event-popup,.city-popup,.focus-explanation[open] > div,.early-map-note,.maplibregl-ctrl-attrib,.focus-mode-exit,.visualization-switch,.history-track-label:not([hidden]),.history-track-point:not([hidden]),.history-track-hub',
+          '.journey-traveler[data-phase=rest],.map-error,.layers-button,.map-legend,.layers-popover,.map-controls,.tour-banner,.comparison-controls,.trail-note,.map-event-popup,.city-popup,.focus-explanation[open] > div,.early-map-note,.home-hint,.home-resume,.map-annotation,.maplibregl-ctrl-attrib,.focus-mode-exit,.visualization-switch,.history-track-label:not([hidden]),.history-track-point:not([hidden]),.history-track-hub',
         ),
       ]
         .filter((el) => el.offsetWidth > 0)

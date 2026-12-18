@@ -2693,7 +2693,7 @@ a.person-list-card {
 a.event-card {
   display: block;
 }
-.home-resume {
+:is(.home-resume, .home-hint) {
   position: fixed;
   top: calc(76px + env(safe-area-inset-top, 0px));
   left: 22px;
@@ -2726,7 +2726,7 @@ a.event-card {
   flex-shrink: 0;
 }
 @media (max-width: 700px), (max-height: 540px) {
-  .home-resume {
+  :is(.home-resume, .home-hint) {
     top: calc(var(--mobile-header-height, 60px) + 8px);
     left: calc(12px + env(safe-area-inset-left, 0px));
     max-width: calc(100vw - 96px - env(safe-area-inset-left, 0px));

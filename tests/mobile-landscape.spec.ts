@@ -181,9 +181,15 @@ test('retains the current paragraph when rotating a full-width biography', async
   const paragraph = page.locator('.person-biography p').nth(2)
   await expect(paragraph).toContainText('诗、词、散文')
   const text = await paragraph.innerText()
-  await paragraph.evaluate((element) => {
+  await paragraph.evaluate(async (element) => {
     const panel = element.closest('.panel-scroll')!
+    // Geometry changes immediately, but the reader captures its anchor on scroll.
+    // Rotate only after the browser has delivered that event at portrait width.
+    const scrolled = new Promise<void>((resolve) =>
+      panel.addEventListener('scroll', () => resolve(), { once: true }),
+    )
     panel.scrollTop += element.getBoundingClientRect().top - panel.getBoundingClientRect().top - 20
+    await scrolled
   })
   const offset = () =>
     paragraph.evaluate(

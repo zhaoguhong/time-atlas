@@ -470,6 +470,15 @@
 .dynasty-roster {
   margin: 12px 0 20px;
 }
+.dynasty-roster summary {
+  cursor: pointer;
+  padding: 12px 8px;
+  min-height: 44px;
+  background: var(--soft);
+  color: var(--green);
+  font-weight: 600;
+  border-radius: var(--control-radius);
+}
 .dynasty-roster p,
 .dynasty-roster .ruler-source {
   font-size: 13px;
@@ -477,25 +486,37 @@
 }
 .dynasty-roster ol {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
   padding: 0;
   gap: 4px;
   list-style: none;
 }
-.dynasty-roster li a {
+.dynasty-roster li > :is(a, span) {
   display: flex;
   align-items: center;
   gap: 6px;
   min-height: 44px;
   padding: 0 6px;
-  color: var(--green);
   border-bottom: 1px solid var(--line);
+}
+.dynasty-roster li:focus {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+}
+.dynasty-roster li a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
 }
 .dynasty-roster small {
   font-variant-numeric: tabular-nums;
   font-size: 11px;
 }
 .dynasty-roster .ruler-source {
+  display: block;
+  padding-block: 9px;
   color: var(--green);
   text-decoration: underline;
 }

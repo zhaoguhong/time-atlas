@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T03:55:55.655740+00:00",
+  "updatedAt": "2026-12-12T16:58:22.739304+00:00",
   "sources": [
     {
       "url": "https://1997-2001.state.gov/background_notes/southkorea_0006_bgn.html",
@@ -164,6 +164,59 @@
       "usage": "Local verification only; website contains project-authored summaries and links.",
       "textRefreshedAt": "2026-12-12T03:55:46.537449+00:00",
       "textReplacementCount": 0
+    },
+    {
+      "url": "https://agri-history.ihns.ac.cn/agriculturists/cf.htm",
+      "resolvedUrl": "https://agri-history.ihns.ac.cn/agriculturists/cf.htm",
+      "title": "中国科学院自然科学史研究所 · 陈旉",
+      "retrievedAt": "2026-12-12T16:58:20.916256+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/3ddb79c2f21ff82fd887f02b.html",
+      "textPath": "data/raw/research/3ddb79c2f21ff82fd887f02b.txt",
+      "sha256": "021a1250e6d5962ee993734ee37a7837336cab97956eb8f07d1d67372205adab",
+      "textSha256": "f3cd84535c8bb65ce4983c9f219c16d68c8a69f86aae770eca5aa077642c0a0f",
+      "bytes": 10354,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://agri-history.ihns.ac.cn/books/treatise%20records/cfns.htm",
+      "resolvedUrl": "https://agri-history.ihns.ac.cn/books/treatise%20records/cfns.htm",
+      "title": "中国科学院自然科学史研究所 · 陈旉农书",
+      "retrievedAt": "2026-12-12T16:58:20.964162+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/875b6dd9f240b698afcf4ca9.html",
+      "textPath": "data/raw/research/875b6dd9f240b698afcf4ca9.txt",
+      "sha256": "89744733ef4470834793df080f47df697b4cf7d902282f8491da33fa0d04b2dd",
+      "textSha256": "0a29ffe6629c0aeb669a352bc6a94b97dafd05ec4c8342151823b76fc06475e9",
+      "bytes": 63538,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://agri-history.ihns.ac.cn/history/historic%20table.htm",
+      "resolvedUrl": "https://agri-history.ihns.ac.cn/history/historic%20table.htm",
+      "title": "中国科学院自然科学史研究所《中国历代年号索引表》",
+      "retrievedAt": "2026-12-12T16:51:39.100212+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/a258d91e987430785c0fbd48.html",
+      "textPath": "data/raw/research/a258d91e987430785c0fbd48.txt",
+      "sha256": "13d01ab24c16be82a5c4df0edbeef80cf2d19b7c285462b8da206eec45f372a2",
+      "textSha256": "b8f60f091a1d3875480ca4ccb77150cdefe55db8874bceb2ce728680f8355993",
+      "bytes": 123651,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "ming"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://americanindian.si.edu/nk360/inka-water/timeline/timeline",
@@ -643,6 +696,22 @@
       ]
     },
     {
+      "url": "https://build.oracc.org/asbp/rlasb/AssemblingtheLibrary/index.html",
+      "title": "亚述巴尼拔图书馆研究项目 · Assembling the Library",
+      "attemptedAt": "2026-12-12T16:27:14.139790+00:00",
+      "error": "Network request failed (SSLCertVerificationError (EPERM))",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ashurbanipal-library"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-ashurbanipal"
+        }
+      ]
+    },
+    {
       "url": "https://buxdu.uz/ru/166-muzey/8153/8153-ya-xoll-6-ekspozitsiya-respublika-buxarskaya-narodnie-soveti/",
       "resolvedUrl": "https://buxdu.uz/ru/166-muzey/8153/8153-ya-xoll-6-ekspozitsiya-respublika-buxarskaya-narodnie-soveti/",
       "title": "布哈拉国立大学博物馆 · 布哈拉人民苏维埃共和国展厅",
@@ -794,6 +863,35 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2024/11/20241126690139104.pdf",
+      "resolvedUrl": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2024/11/20241126690139104.pdf",
+      "title": "印度教育家小传 · 萨维特丽拜·普勒",
+      "retrievedAt": "2026-12-12T16:46:22.909387+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/26c7259be7cf4674681f4a34.pdf",
+      "textPath": "data/raw/research/26c7259be7cf4674681f4a34.txt",
+      "sha256": "3de9992d40167a4c98bb5f057e8cba677b62c6be30f53edf7f5c4981907f8374",
+      "textSha256": "929701d03282f89982c54beead8de043077adc21dcfb012835f62ac8625ce5f7",
+      "bytes": 2259782,
+      "contentType": "application/pdf",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-phule-girls-school"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-savitribai"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-jyotirao"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
       "resolvedUrl": "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
       "title": "Museo del Cenacolo Vinciano · The Last Supper",
@@ -901,6 +999,22 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://chinese.xmu.edu.cn/info/1491/27391.htm",
+      "resolvedUrl": "https://chinese.xmu.edu.cn/info/1491/27391.htm",
+      "title": "厦门大学中文系 · 中古汉语的文献来源",
+      "retrievedAt": "2026-12-12T16:57:50.584879+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/cd217be622319dd050edeb95.html",
+      "textPath": "data/raw/research/cd217be622319dd050edeb95.txt",
+      "sha256": "e0372dee6c0dcf242e4d8e830fcfe9bd48a424c005a2a9377ca47850201735a5",
+      "textSha256": "fe6040bbbd306680556978d45f07d54acfc09c1677dbcb8c26556001ee421463",
+      "bytes": 53853,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://ci.nii.ac.jp/ncid/BA0822464X",
       "resolvedUrl": "https://ci.nii.ac.jp/ncid/BA0822464X",
       "title": "CiNii Books · Sein und Zeit, 1. Hälfte (1927)",
@@ -969,6 +1083,31 @@
       "attemptedAt": "2026-10-23T06:46:24.588149+00:00",
       "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1010)>",
       "references": []
+    },
+    {
+      "url": "https://classes.bnf.fr/dossitsm/ninive.htm",
+      "resolvedUrl": "https://classes.bnf.fr/dossitsm/ninive.htm",
+      "title": "法国国家图书馆 · 尼尼微的亚述巴尼拔图书馆",
+      "retrievedAt": "2026-12-12T16:30:45.178868+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/217e43411a850d1d19bb38fb.html",
+      "textPath": "data/raw/research/217e43411a850d1d19bb38fb.txt",
+      "sha256": "3eaac3e9821955b809e6b2d324ca2ed4f42e5a1f7f4c3963fee164eb7c830403",
+      "textSha256": "b35fffdf65f8a6b3db2caba14de39b200db207806cbf3e904b3b801f7cfd2240",
+      "bytes": 5995,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ashurbanipal-library"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-ashurbanipal"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://collaborate.princeton.edu/en/publications/saul-kripke-naming-and-necessity/",
@@ -1343,6 +1482,31 @@
         {
           "kind": "topic",
           "id": "opium-wars"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://collections.penn.museum/collections/object/293415",
+      "resolvedUrl": "https://collections.penn.museum/collections/object/293415",
+      "title": "宾夕法尼亚大学博物馆 · 恩赫杜安娜圆盘浮雕",
+      "retrievedAt": "2026-12-12T16:27:15.289910+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/78a171275e17ea8455d5b874.html",
+      "textPath": "data/raw/research/78a171275e17ea8455d5b874.txt",
+      "sha256": "bc363aec487f0055d73d8db0f193769cb746fb1e459e89ee18469a916164c82d",
+      "textSha256": "5b37c6275671a371699f046011328ddcf7ff4457eff393c5868973912394375a",
+      "bytes": 31305,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-enheduanna-hymns"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-enheduanna"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -1789,6 +1953,18 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://constitucion1917.gob.mx/work/models/Constitucion1917/Resource/251/1/images/29_Diario_Oficial.pdf",
+      "title": "墨西哥宪法百年档案 · 1917年2月5日《官方公报》",
+      "attemptedAt": "2026-12-12T16:24:06.949717+00:00",
+      "error": "Network request failed (gaierror (ENOEXEC))",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-mexico-constitution-1917"
+        }
+      ]
+    },
+    {
       "url": "https://content.www.wellcomecollection.org/works/tjqq6j65",
       "resolvedUrl": "https://content.www.wellcomecollection.org/works/tjqq6j65",
       "title": "惠康收藏 · 南丁格尔在克里米亚战争期间致比特森的书信",
@@ -1931,6 +2107,31 @@
         {
           "kind": "event",
           "id": "early-plus-arch-yanshi-city"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://culture.ssru.ac.th/en/news/view/news443",
+      "resolvedUrl": "https://culture.ssru.ac.th/en/news/view/news443",
+      "title": "泰国宣素那他皇家大学 · 1905年4月1日",
+      "retrievedAt": "2026-12-12T16:23:12.308796+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/9d6cb3b45cd877d9e7c26723.html",
+      "textPath": "data/raw/research/9d6cb3b45cd877d9e7c26723.txt",
+      "sha256": "f42d7045fd3cc8c4977a32b5676d6e6e3147ea4cb62a4c23891379d36b090b64",
+      "textSha256": "ba795524475a3c89d620d57b6bfdd02da128382efaa6eed8cc578df87e5bc51e",
+      "bytes": 67192,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-siam-slavery-abolition"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-chulalongkorn"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -2383,6 +2584,22 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://dfz.nanjing.gov.cn/gzdt/202601/t20260116_5770651.html",
+      "resolvedUrl": "https://dfz.nanjing.gov.cn/gzdt/202601/t20260116_5770651.html",
+      "title": "南京市地方志工作办公室 · 元代中后期的金陵诗词",
+      "retrievedAt": "2026-12-12T16:57:49.882829+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/98982bee76b44d3a6ee44e16.html",
+      "textPath": "data/raw/research/98982bee76b44d3a6ee44e16.txt",
+      "sha256": "063def4697a4b69141009cfac13d4c8c0c604cb7f3f3296e8a2db594661307aa",
+      "textSha256": "da34114c47e77c53cec6d958ce27fdfc0e1eba7c5d7282054f875f69d585ab58",
+      "bytes": 36719,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201404/P020240923616206405975.pdf",
       "resolvedUrl": "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201404/P020240923616206405975.pdf",
       "title": "陕西省地方志 · 半坡类型仰韶文化年代",
@@ -2499,6 +2716,54 @@
           "id": "song-zhezong"
         }
       ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=165729&la=0&powerMode=0",
+      "resolvedUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=165729&la=0&powerMode=0",
+      "title": "《重编国语辞典修订本》· 韵镜",
+      "retrievedAt": "2026-12-12T16:56:03.055707+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/e3a7f3987a24932016ae34ae.html",
+      "textPath": "data/raw/research/e3a7f3987a24932016ae34ae.txt",
+      "sha256": "c6f0570f707316f5144547762562e28da6f90f94ad938fa4c8ee596c33f5e83d",
+      "textSha256": "1eca87e6b73d4b74c7c1689cdde1502edf5ea2e8d6525e52bb444f0f2d7fef3f",
+      "bytes": 8262,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=66134&la=0&powerMode=0",
+      "resolvedUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=66134&la=0&powerMode=0",
+      "title": "《重编国语辞典修订本》· 陆法言",
+      "retrievedAt": "2026-12-12T16:56:02.751103+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/3b94e727595c8a6761fdecea.html",
+      "textPath": "data/raw/research/3b94e727595c8a6761fdecea.txt",
+      "sha256": "4d928b6809cd5512132f7236245e45caa90cfb4dcac5931c4e296db5f86cccd9",
+      "textSha256": "04f806b88f625c68872340b06b73d9a53c76dbf5e33bd0b440dbf2064d83de42",
+      "bytes": 8460,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=99685&la=0&powerMode=0",
+      "resolvedUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=99685&la=0&powerMode=0",
+      "title": "《重编国语辞典修订本》· 切韵",
+      "retrievedAt": "2026-12-12T16:56:02.750939+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/c769c3b76f3d3135604b2a97.html",
+      "textPath": "data/raw/research/c769c3b76f3d3135604b2a97.txt",
+      "sha256": "df5d97219bab8780575746b4fad95a897c0b7dc6743541201a847ac06c371a3a",
+      "textSha256": "4ab1a5996d7c829342ed07d85bc2edab04e4060294f4bab36c9a44ccbfc77bc8",
+      "bytes": 8555,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
@@ -2996,6 +3261,26 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://ebooks.inflibnet.ac.in/socp13/chapter/193/",
+      "title": "印度高校数字教材《教育与社会》· 乔蒂拉奥与萨维特丽拜·普勒",
+      "attemptedAt": "2026-12-12T16:24:32.592213+00:00",
+      "error": "Network request failed (Reference request timed out)",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-phule-girls-school"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-savitribai"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-jyotirao"
+        }
+      ]
+    },
+    {
       "url": "https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/caldb_s.cgi?year=754",
       "resolvedUrl": "https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/caldb_s.cgi?year=754",
       "title": "日本国立天文台历计算室 · 754年历月与节月",
@@ -3272,6 +3557,18 @@
       ]
     },
     {
+      "url": "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1942-1945/german-defeat-at-stalingrad",
+      "title": "美国大屠杀纪念馆 · 德军在斯大林格勒战败",
+      "attemptedAt": "2026-12-12T16:24:32.592276+00:00",
+      "error": "Network request failed (Reference request timed out)",
+      "references": [
+        {
+          "kind": "event",
+          "id": "modern-stalingrad"
+        }
+      ]
+    },
+    {
       "url": "https://english.sse.com.cn/aboutsse/overview/",
       "resolvedUrl": "https://english.sse.com.cn/aboutsse/overview/",
       "title": "上海证券交易所 · Overview",
@@ -3339,6 +3636,31 @@
         {
           "kind": "topic",
           "id": "disease-medicine-public-health"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://etcsl.orinst.ox.ac.uk/section4/tr4072.htm",
+      "resolvedUrl": "https://etcsl.orinst.ox.ac.uk/section4/tr4072.htm",
+      "title": "牛津大学苏美尔文学电子文库 · 《伊南娜颂》英译",
+      "retrievedAt": "2026-12-12T16:27:15.925783+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/2a29562438bb40285bcfae94.html",
+      "textPath": "data/raw/research/2a29562438bb40285bcfae94.txt",
+      "sha256": "19fcf12c42828f4405804872708ecf0b69ab77f82d80c14bb084119328ffc1e5",
+      "textSha256": "ca981eaf67a3c8e29399ed688cd45aa0520c7b3508a9ca222b71305fbb3ec2a0",
+      "bytes": 13488,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-enheduanna-hymns"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-enheduanna"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -3418,6 +3740,22 @@
       "attemptedAt": "2026-10-23T06:46:13.882602+00:00",
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
       "references": []
+    },
+    {
+      "url": "https://fh.pku.edu.cn/docs/2018-11/20181108192531842452.pdf",
+      "resolvedUrl": "https://fh.pku.edu.cn/docs/2018-11/20181108192531842452.pdf",
+      "title": "张玉娘《兰雪集》刊刻与传抄研究",
+      "retrievedAt": "2026-12-12T16:56:09.403161+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/5a351a656cac349f6dbccbfe.pdf",
+      "textPath": "data/raw/research/5a351a656cac349f6dbccbfe.txt",
+      "sha256": "d0d0d5493509c69208a8b088191a5cc40c657c58c9c5d60e06433e59a872e6a3",
+      "textSha256": "267e200539a42edea72df14f110e19f25010f2350c24d30b2f06dbb75a0c9045",
+      "bytes": 2281845,
+      "contentType": "application/pdf",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://fns.pdsu.edu.cn/info/1062/1655.htm",
@@ -4253,6 +4591,31 @@
         {
           "kind": "event",
           "id": "world-berlin-congress"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://history.state.gov/historicaldocuments/frus1905/d930",
+      "resolvedUrl": "https://history.state.gov/historicaldocuments/frus1905/d930",
+      "title": "美国国务院历史文献集 · 1905年暹罗废奴法英译",
+      "retrievedAt": "2026-12-12T16:33:00.021294+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/2891dce50e4e55661ba46134.html",
+      "textPath": "data/raw/research/2891dce50e4e55661ba46134.txt",
+      "sha256": "4ec9f63aee10e8c75fcc43d9c84bbb524359399645e89c2d280447c8840c473c",
+      "textSha256": "ad3851e4e9b7b7be3ebd8e2694ed583b904d915e7b72a087c2a9a1bf4d23c4a2",
+      "bytes": 101577,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-siam-slavery-abolition"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-chulalongkorn"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -5555,6 +5918,16 @@
       "lastCacheCheckAt": "2026-10-07T06:45:13.899623+00:00"
     },
     {
+      "url": "https://journal.scu.edu.cn/info/1109/15631.htm",
+      "title": "四川大学期刊社 · 试论散曲文献整理与散曲文学研究",
+      "attemptedAt": "2026-12-12T16:56:04.917065+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "status": 403,
+      "failureRawPath": "data/raw/research/d5da3864e1137a0b55a46ee5-error-403-4bf85c3fd78d.html",
+      "failureSha256": "4bf85c3fd78dc21d63dab30a215916ec479aa5180b16dc25cd65e0311367df6a",
+      "references": []
+    },
+    {
       "url": "https://journal.uia.gov.kg/index.php/main/en/article/view/772",
       "title": "吉尔吉斯斯坦国际创新大学《学报》 · 1916年起义的开端与领导者",
       "attemptedAt": "2026-11-20T04:53:44.629381+00:00",
@@ -5681,6 +6054,27 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://klast.sdu.edu.cn/info/1011/1266.htm",
+      "resolvedUrl": "https://klast.sdu.edu.cn/info/1011/1266.htm",
+      "title": "山东大学 · 徐龙国讲汉长安城考古发现与研究",
+      "retrievedAt": "2026-12-12T16:30:43.767484+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/b7faaa2b9e7c4f3de5695f6e.html",
+      "textPath": "data/raw/research/b7faaa2b9e7c4f3de5695f6e.txt",
+      "sha256": "54a27d3bedff9293a060b96723d2acbc65ebfd39ae77529df4234320974014e6",
+      "textSha256": "b9c26e9bd7bef08045792287171fe6b9c91c8071d4d4e6961366058e3c6c6039",
+      "bytes": 39340,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "place",
+          "id": "changan"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://kokusho.nijl.ac.jp/biblio/100391144/",
       "resolvedUrl": "https://kokusho.nijl.ac.jp/biblio/100391144/",
       "title": "国文学研究资料馆 · 《辨道》国书数据库",
@@ -5781,6 +6175,27 @@
         {
           "kind": "event",
           "id": "category-kokinshu"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://loc.gov/exhibits/mexican-revolution-and-the-united-states/constitution-of-1917.html",
+      "resolvedUrl": "https://loc.gov/exhibits/mexican-revolution-and-the-united-states/constitution-of-1917.html",
+      "title": "美国国会图书馆 · The Constitution of 1917",
+      "retrievedAt": "2026-12-12T16:27:16.028769+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/41474091a23dc3d38485d2fc.html",
+      "textPath": "data/raw/research/41474091a23dc3d38485d2fc.txt",
+      "sha256": "125fb82fc0294422a42bf99cc346855893330fc672a028167500580857e7b11f",
+      "textSha256": "462d66fe1127a335c1951e5748cd55b1abbfc6edb8c581594dc8eb8ca2e57a97",
+      "bytes": 21351,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-mexico-constitution-1917"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -5953,6 +6368,31 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+      "resolvedUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+      "title": "圣安德鲁斯大学数学史档案 · Al-Khwarizmi",
+      "retrievedAt": "2026-12-12T16:23:21.747718+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/4eacbe052f3ce3a5255d0d15.html",
+      "textPath": "data/raw/research/4eacbe052f3ce3a5255d0d15.txt",
+      "sha256": "548eb35af3d68db3f17e5fafd5987bf29ce3b9a39685fc545edb1c1c6c685b42",
+      "textSha256": "f1e5f069b9d814810fdda2158aff5de676650154ab10632a5df33d754a666770",
+      "bytes": 105922,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "category-algebra"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-khwarizmi"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/",
       "resolvedUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/",
       "title": "University of St Andrews · MacTutor · Albert Einstein",
@@ -6037,6 +6477,22 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Li_Zhi/",
+      "resolvedUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Li_Zhi/",
+      "title": "圣安德鲁斯大学数学史档案 · 李冶",
+      "retrievedAt": "2026-12-12T16:56:04.599754+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/a4ce1f5b6f41810aab0a3bf8.html",
+      "textPath": "data/raw/research/a4ce1f5b6f41810aab0a3bf8.txt",
+      "sha256": "7b076282bdf2124fc0ebb7bd17fc724f219a2146515079d397e813cca9ef519b",
+      "textSha256": "2d324a205f54ace4c39c2bda917b9bfa2ca99db92793233415bde2849a7050e3",
+      "bytes": 52701,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Newton/",
       "resolvedUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Newton/",
       "title": "University of St Andrews · MacTutor · Isaac Newton",
@@ -6055,6 +6511,54 @@
           "id": "category-person-newton"
         }
       ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Qin_Jiushao/",
+      "resolvedUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Qin_Jiushao/",
+      "title": "圣安德鲁斯大学数学史档案 · 秦九韶",
+      "retrievedAt": "2026-12-12T16:56:04.752770+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/cbfa290daa199251b3fed362.html",
+      "textPath": "data/raw/research/cbfa290daa199251b3fed362.txt",
+      "sha256": "770d639127ebb63b166c559ac0e9fbe1bf4da3fe073d14164cdb186a08c745c3",
+      "textSha256": "51666e34bfb385c47436d3e8a096fab507a82be5e9bcbbbb74f055681ec526e6",
+      "bytes": 70082,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Yang_Hui/",
+      "resolvedUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Yang_Hui/",
+      "title": "圣安德鲁斯大学数学史档案 · 杨辉",
+      "retrievedAt": "2026-12-12T16:56:06.377295+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/d492a36340029cd9243412cb.html",
+      "textPath": "data/raw/research/d492a36340029cd9243412cb.txt",
+      "sha256": "afd6372292c267e316f91fad9989033aa7138f124a0e50fdb8da34e6b9decc63",
+      "textSha256": "9c1863b19937e3d4c63074dc0211a5c7a168f836707822b4b11829e5f1de72f3",
+      "bytes": 72394,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Zhu_Shijie/",
+      "resolvedUrl": "https://mathshistory.st-andrews.ac.uk/Biographies/Zhu_Shijie/",
+      "title": "圣安德鲁斯大学数学史档案 · 朱世杰",
+      "retrievedAt": "2026-12-12T16:56:04.600517+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/8e53ae51ad0308a7a2816019.html",
+      "textPath": "data/raw/research/8e53ae51ad0308a7a2816019.txt",
+      "sha256": "4bfff4a5427e820653def564d766ab4c9169eaa8c08253706739a78aa76aaad2",
+      "textSha256": "2eaae59c0eeea3ed8c8d16bbf74b44c883fd3bb3a250f3a633002d0be11b327d",
+      "bytes": 145157,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
@@ -6244,6 +6748,31 @@
         {
           "kind": "topic",
           "id": "constitutions-rights-and-participation"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://mjp.univ-perp.fr/constit/ht1805.htm",
+      "resolvedUrl": "https://mjp.univ-perp.fr/constit/ht1805.htm",
+      "title": "佩皮尼昂大学法律与政治文献库 · 1805年海地帝国宪法",
+      "retrievedAt": "2026-12-12T16:27:18.029162+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/f7dcdbcb92b30435996e56c3.html",
+      "textPath": "data/raw/research/f7dcdbcb92b30435996e56c3.txt",
+      "sha256": "090541208ec6f5df0a0ea3ded2a714b44070ee200ca5b1472e187975d94feaeb",
+      "textSha256": "076378f565164d94f7c8d2a5ee79f8d2a80794509d5b2546bcdd24ea284a2236",
+      "bytes": 26569,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-haiti-constitution"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-dessalines"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -6497,6 +7026,22 @@
       ],
       "usage": "Local verification only; website contains project-authored summaries and links.",
       "lastCacheCheckAt": "2026-11-18T17:36:46.928036+00:00"
+    },
+    {
+      "url": "https://news.pku.edu.cn/wsbnztwz/tsws/9.htm",
+      "resolvedUrl": "https://news.pku.edu.cn/wsbnztwz/tsws/9.htm",
+      "title": "北京大学档案馆 · 《新青年》刊登《狂人日记》",
+      "retrievedAt": "2026-12-12T16:56:00.105750+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/3c03b36501330c665c4949c3.html",
+      "textPath": "data/raw/research/3c03b36501330c665c4949c3.txt",
+      "sha256": "b133b3ec642c34ab3a141cf0c10cb611888a92085505b7f573684b16aa228914",
+      "textSha256": "20d59825ad743b6ebaaa9ac52f2d27a9019e5316f1843b2e2551be7ce2012fa1",
+      "bytes": 20131,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://news.pku.edu.cn/ztwz111/bnws/wsps/fd36130f9fd64d1e8e4ce4c5461f6487.htm",
@@ -8483,6 +9028,22 @@
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://oracc.museum.upenn.edu/asbp/whatisthelibrary/index.html",
+      "title": "亚述巴尼拔图书馆研究项目 · What is the Library?",
+      "attemptedAt": "2026-12-12T16:24:07.515944+00:00",
+      "error": "Network request failed (SSLCertVerificationError (EPERM))",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ashurbanipal-library"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-ashurbanipal"
+        }
+      ]
     },
     {
       "url": "https://ostiaantica.cultura.gov.it/en/sites/imperial-harbours-of-claudius-and-trajan/",
@@ -12275,6 +12836,18 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://tlpl.moj.gov.vn/Pages/chi-tiet-de-tai.aspx?CategoryDT=DT&ItemID=84",
+      "title": "越南司法部法律科学资料库 · 黎朝《国朝刑律》的形成、内容和价值",
+      "attemptedAt": "2026-12-12T16:24:07.563584+00:00",
+      "error": "Network request failed (gaierror (ENOEXEC))",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-hongduc-law"
+        }
+      ]
+    },
+    {
       "url": "https://tolstoymuseum.ru/news/2025/09/25/80115/",
       "title": "State Museum of Leo Tolstoy · Fifteen beginnings of War and Peace",
       "attemptedAt": "2026-10-25T17:17:18.318193+00:00",
@@ -12520,6 +13093,35 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://unipune.ac.in/chairs/mahatma_phule_chair/mphule_webfiles/life_sketch.htm",
+      "resolvedUrl": "https://unipune.ac.in/chairs/mahatma_phule_chair/mphule_webfiles/life_sketch.htm",
+      "title": "浦那大学普勒研究讲席 · 乔蒂拉奥·普勒生平年表",
+      "retrievedAt": "2026-12-12T16:27:17.158570+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/58c79c9c19649e0a310bc3ad.html",
+      "textPath": "data/raw/research/58c79c9c19649e0a310bc3ad.txt",
+      "sha256": "9eb487e270d1ad1ab2aebc09faa561b9fb06437d38cddf0a20cb775e6f490aaf",
+      "textSha256": "15780843c0f745c75d8d6336f8458133198dc07dfa784649b2872a04900c643b",
+      "bytes": 29696,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-phule-girls-school"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-savitribai"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-jyotirao"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/NCCULIB-9900008776_%E4%B8%AD%E5%9C%8B%E7%AE%97%E5%AD%B8%E5%8F%B2.pdf",
       "title": "钱宝琮等《中国算学史》 · 程大位条（馆藏扫描）",
       "attemptedAt": "2026-11-19T17:25:38.259278+00:00",
@@ -12598,6 +13200,18 @@
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://vietnamlawmagazine.vn/inheritance-of-ancestral-worshiping-heritage-under-ancient-laws-of-vietnam-4526.html",
+      "title": "《越南法律与法律论坛》· 古代法律中的祭产继承",
+      "attemptedAt": "2026-12-12T16:27:34.060988+00:00",
+      "error": "Network request failed (Reference request timed out)",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-hongduc-law"
+        }
+      ]
     },
     {
       "url": "https://vietnamtourism.gov.vn/en/post/17725",
@@ -13439,6 +14053,27 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://whc.unesco.org/en/list/1459/",
+      "resolvedUrl": "https://whc.unesco.org/en/list/1459/",
+      "title": "联合国教科文组织世界遗产中心 · 卡帕克南，安第斯道路系统",
+      "retrievedAt": "2026-12-12T16:23:26.634081+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/624b53e34cf2094ed20e15b4.html",
+      "textPath": "data/raw/research/624b53e34cf2094ed20e15b4.txt",
+      "sha256": "17269fe3b8645e97ae78ee7ee5da78a436501bcff151f6e1180c4d5adf3698ab",
+      "textSha256": "0b920051b9eb113feb86ba1704fc15b41f67ae8d8c26075af97cdb86f6372014",
+      "bytes": 161936,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-inca-roads"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://whc.unesco.org/en/list/148/",
       "resolvedUrl": "https://whc.unesco.org/en/list/148/",
       "title": "UNESCO · 耶路撒冷古城及其城墙",
@@ -13455,6 +14090,27 @@
         {
           "kind": "place",
           "id": "jerusalem"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1481/",
+      "resolvedUrl": "https://whc.unesco.org/en/list/1481/",
+      "title": "联合国教科文组织世界遗产中心 · 伊拉克南部沼泽与两河流域城市遗址",
+      "retrievedAt": "2026-12-12T16:32:58.459499+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/20905b822ea742c74e0bc50d.html",
+      "textPath": "data/raw/research/20905b822ea742c74e0bc50d.txt",
+      "sha256": "f8e0e0560e02eed1d25747ffb3daf85e254471b208c011565dcfddb1d0393d97",
+      "textSha256": "1273a866484ddaa5fc1723a63b2b545466ca837f9c5fa4f0273db32091f4268d",
+      "bytes": 161504,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "uruk-city"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -14606,6 +15262,27 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://whc.unesco.org/en/tentativelists/5466/",
+      "resolvedUrl": "https://whc.unesco.org/en/tentativelists/5466/",
+      "title": "印度尼西亚提交的世界遗产预备名单 · 满者伯夷故都特罗武兰",
+      "retrievedAt": "2026-12-12T16:23:27.496506+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/fa88e17050cea6df3e8a1ab0.html",
+      "textPath": "data/raw/research/fa88e17050cea6df3e8a1ab0.txt",
+      "sha256": "86b3b0ba6b2bd608984c55de50187f44d89457f0d06673bd7ff6782de268ba9c",
+      "textSha256": "6d3ce3a5af90fadaeaf9566e145685dad90c954ac88afb232a830a992f8c785c",
+      "bytes": 123661,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-majapahit-foundation"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://whc.unesco.org/en/tentativelists/5803/",
       "resolvedUrl": "https://whc.unesco.org/en/tentativelists/5803/",
       "title": "UNESCO预备清单 · Wooden Structures of Liao Dynasty",
@@ -14622,6 +15299,27 @@
         {
           "kind": "event",
           "id": "category-yingxian"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://whc.unesco.org/en/tentativelists/5918/",
+      "resolvedUrl": "https://whc.unesco.org/en/tentativelists/5918/",
+      "title": "印度提交的世界遗产预备名单 · 洛塔尔港口聚落遗址",
+      "retrievedAt": "2026-12-12T16:23:28.403001+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/162e7081e42ea765f4152ecd.html",
+      "textPath": "data/raw/research/162e7081e42ea765f4152ecd.txt",
+      "sha256": "e0bcd7cb5f36b5693a576a9f6697c8498a2830136748649ef489e044461786fa",
+      "textSha256": "e518fdbd03b18924ca44b217ebc4be23d842679d52e90e42220fa810d8557595",
+      "bytes": 111663,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-lothal-crafts"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -14645,6 +15343,22 @@
           "id": "silk-fergana"
         }
       ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://whc.unesco.org/en/tentativelists/6964/",
+      "resolvedUrl": "https://whc.unesco.org/en/tentativelists/6964/",
+      "title": "世界遗产预备名单 · 平壤的高句丽遗迹",
+      "retrievedAt": "2026-12-12T16:56:02.117207+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/191a97ec309ad0492b62e9b6.html",
+      "textPath": "data/raw/research/191a97ec309ad0492b62e9b6.txt",
+      "sha256": "64c1c6ca9422c4a0614f168ed06c6564f6e5062d25311bb819f408196b6fafaf",
+      "textSha256": "ebc85e817893e122342db08bdaabd376124b6a9d885a0c0f573efda414972254",
+      "bytes": 131374,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
@@ -14724,6 +15438,22 @@
           "id": "constitutions-rights-and-participation"
         }
       ]
+    },
+    {
+      "url": "https://wszg.xmu.edu.cn/pdf/%E5%8E%A6%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%A6%E6%8A%A5%EF%BC%88%E7%AC%AC%E4%B8%89%E8%BE%91%EF%BC%89.pdf",
+      "resolvedUrl": "https://wszg.xmu.edu.cn/pdf/%E5%8E%A6%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%A6%E6%8A%A5%EF%BC%88%E7%AC%AC%E4%B8%89%E8%BE%91%EF%BC%89.pdf",
+      "title": "《厦大中文学报》第三辑 · 中古音研究",
+      "retrievedAt": "2026-12-12T16:57:54.763564+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/d1b405f5764278db1ca77553.pdf",
+      "textPath": "data/raw/research/d1b405f5764278db1ca77553.txt",
+      "sha256": "8bd1a220d570d5805eabb43378a644116e970400e35f86cd24ac0171eee88bae",
+      "textSha256": "208b8b6412784d76e4f7afaa6f5f02c19dbfeba4ed187fa2ac5436bc0a105f68",
+      "bytes": 5944026,
+      "contentType": "application/pdf",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://wwj.beijing.gov.cn/bjww/362771/362778/364359/",
@@ -14979,6 +15709,27 @@
           "id": "wu-parity-experiment"
         }
       ]
+    },
+    {
+      "url": "https://www.archives.go.jp/exhibition/digital/woman/contents/22.html",
+      "resolvedUrl": "https://www.archives.go.jp/exhibition/digital/woman/contents/22.html",
+      "title": "日本国立公文书馆 · 众议院议员选举法的修改与女性参政权的实现",
+      "retrievedAt": "2026-12-12T16:23:30.796809+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/d3af13d13cf615fb1c46135d.html",
+      "textPath": "data/raw/research/d3af13d13cf615fb1c46135d.txt",
+      "sha256": "4463f7e3f1907d996c4b80f61024df9caa1ddc8b926b62c4c4b3e5c09071dee6",
+      "textSha256": "9ff95a109c47366849e802c3f56ff79dc3cc313cec2813ae626b71f7aec43253",
+      "bytes": 18362,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-japan-women-suffrage"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://www.archives.gov/education/lessons/hawaii-petition",
@@ -15467,6 +16218,27 @@
         {
           "kind": "event",
           "id": "modern-berlin-wall-built"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://www.bjzx.gov.cn/zxqk/bjgc/bjgc202205/202205/P020220519394167488436.pdf",
+      "resolvedUrl": "https://www.bjzx.gov.cn/zxqk/bjgc/bjgc202205/202205/P020220519394167488436.pdf",
+      "title": "《北京观察》2022年第5期 · 唐长安城的中轴与坊市",
+      "retrievedAt": "2026-12-12T16:46:22.492651+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/2c1e8403f943cec7def7b3dc.pdf",
+      "textPath": "data/raw/research/2c1e8403f943cec7def7b3dc.txt",
+      "sha256": "f762a3a7836dc4c1ae8ef6870b7f45dc67f5e3bfa4116c61d03823be2be7fc8d",
+      "textSha256": "6e67a7348faf3d8180020cedb7aa24d7d8f7c08de4c6bf28669e6fc1df510d21",
+      "bytes": 10579123,
+      "contentType": "application/pdf",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "place",
+          "id": "changan"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -23564,6 +24336,31 @@
       ]
     },
     {
+      "url": "https://www.britishmuseum.org/sites/default/files/2020-11/British_Museum_Magazine_Autumn2020_reducedsize.pdf",
+      "resolvedUrl": "https://www.britishmuseum.org/sites/default/files/2020-11/British_Museum_Magazine_Autumn2020_reducedsize.pdf",
+      "title": "《大英博物馆杂志》2020年秋季号 · 《吉尔伽美什史诗》第十一块泥板",
+      "retrievedAt": "2026-12-12T16:46:24.319028+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/4113c95a84fef76c83c3eebf.pdf",
+      "textPath": "data/raw/research/4113c95a84fef76c83c3eebf.txt",
+      "sha256": "8e336150732e737774e6dc75f9ca723dba2baa511edfd0248a31ff52f570ce05",
+      "textSha256": "7854f4d27572a5685e6afa8d5b565e5cf7f45eb99626054e5d2320fc9a4038ce",
+      "bytes": 9429813,
+      "contentType": "application/pdf",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ashurbanipal-library"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-ashurbanipal"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.bundesarchiv.de/im-archiv-recherchieren/archivgut-recherchieren/nach-themen/preussische-und-deutsche-streitkraefte-1867-bis-1918/",
       "resolvedUrl": "https://www.bundesarchiv.de/im-archiv-recherchieren/archivgut-recherchieren/nach-themen/preussische-und-deutsche-streitkraefte-1867-bis-1918/",
       "title": "Bundesarchiv · Preußische und deutsche Streitkräfte 1867 bis 1918",
@@ -23753,6 +24550,31 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://www.cambridge.org/core/journals/iraq/article/abs/british-museums-ashurbanipal-library-project/7C28D97A9B23569B7A0037AFA196A859",
+      "resolvedUrl": "https://www.cambridge.org/core/journals/iraq/article/abs/british-museums-ashurbanipal-library-project/7C28D97A9B23569B7A0037AFA196A859",
+      "title": "《伊拉克》学刊 · 大英博物馆亚述巴尼拔图书馆研究项目",
+      "retrievedAt": "2026-12-12T16:46:28.071684+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/18d8cf729488bb50a7728ed7.html",
+      "textPath": "data/raw/research/18d8cf729488bb50a7728ed7.txt",
+      "sha256": "3d8df32b09913a4ce4814517c1fbc43baca6e254e63d5f577b94175789657a52",
+      "textSha256": "7046444fb3f4c0594e27c0933433310499bdd900ab5c673b50b22647b00e3dbc",
+      "bytes": 950093,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ashurbanipal-library"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-ashurbanipal"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.cambridge.org/core/journals/revista-de-historia-economica-journal-of-iberian-and-latin-american-economic-history/article/manila-correspondencia-and-the-institutional-underpinnings-of-the-transpacific-silver-trade-in-the-long-eighteenth-century/E47FEA5FE9C9E0B73968B8F2E6581D8D",
       "resolvedUrl": "https://www.cambridge.org/core/journals/revista-de-historia-economica-journal-of-iberian-and-latin-american-economic-history/article/manila-correspondencia-and-the-institutional-underpinnings-of-the-transpacific-silver-trade-in-the-long-eighteenth-century/E47FEA5FE9C9E0B73968B8F2E6581D8D",
       "title": "Cambridge · The Manila correspondencia and the institutional underpinnings of the trans-Pacific silver trade（马尼拉与跨太平洋白银交换）",
@@ -23930,6 +24752,27 @@
       ],
       "usage": "Local verification only; website contains project-authored summaries and links.",
       "lastCacheCheckAt": "2026-10-07T06:45:07.110132+00:00"
+    },
+    {
+      "url": "https://www.chateauversailles.fr/grands-formats/exposition-visiteurs-de-versailles/kosa-pan",
+      "resolvedUrl": "https://www.chateauversailles.fr/grands-formats/exposition-visiteurs-de-versailles/kosa-pan",
+      "title": "凡尔赛宫 · 暹罗使臣科萨潘在法国宫廷",
+      "retrievedAt": "2026-12-12T16:23:36.320530+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/e5b62f3606611039044c43b1.html",
+      "textPath": "data/raw/research/e5b62f3606611039044c43b1.txt",
+      "sha256": "68f00f6f8e4ceaadc1f1fe8afe7472fba1e5699032dad7a78cb494acd82b1d5d",
+      "textSha256": "72a146f3a9b4d1ae21dd7b0a4549d1826962f22eae446d5c02f93321c3e4444a",
+      "bytes": 41934,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ayutthaya-diplomacy"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://www.chinanews.com/cul/2016/02-26/7773969.shtml",
@@ -24606,6 +25449,25 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://www.college.columbia.edu/sites/default/files/1805%20Haitian%20Constitution.pdf",
+      "title": "哥伦比亚大学藏教学文本 · 1805年海地宪法英译",
+      "attemptedAt": "2026-12-12T16:23:32.137082+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "status": 403,
+      "failureRawPath": "data/raw/research/06ae05024ae1910e48e1de88-error-403-cd7eadead371.html",
+      "failureSha256": "cd7eadead3715b05ffaf46184568dc706fd4ea26ad66d728832bba607f46b924",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-haiti-constitution"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-dessalines"
+        }
+      ]
+    },
+    {
       "url": "https://www.computerhistory.org/tdih/february/16/",
       "resolvedUrl": "https://www.computerhistory.org/tdih/february/16/",
       "title": "Computer History Museum · ENIAC dedication",
@@ -25054,6 +25916,27 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://www.dha.ac.cn/info/1425/3659.htm",
+      "resolvedUrl": "https://www.dha.ac.cn/info/1425/3659.htm",
+      "title": "敦煌研究院 · 莫高窟简介",
+      "retrievedAt": "2026-12-12T16:27:17.571083+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/0de7509086bfd4d5729ecef6.html",
+      "textPath": "data/raw/research/0de7509086bfd4d5729ecef6.txt",
+      "sha256": "b532d9e42696f965812cedd0e4c95283c0de5adfa11fc73e3ba2a2fd54648cc1",
+      "textSha256": "a0388a3aa19e57ffe3d303701291cf7d5a542aefba5176d945efd70c282cace3",
+      "bytes": 35290,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "place",
+          "id": "dunhuang"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.dhm.de/archiv/ausstellungen/heiliges-roemisches-reich/index_3.html",
       "resolvedUrl": "https://www.dhm.de/archiv/ausstellungen/heiliges-roemisches-reich/index_3.html",
       "title": "德国历史博物馆 · 神圣罗马帝国（962—1806）",
@@ -25070,6 +25953,18 @@
         "world-holy-roman"
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/schlacht-um-stalingrad-194243",
+      "title": "德国历史博物馆 · 1942至1943年斯大林格勒战役",
+      "attemptedAt": "2026-12-12T16:31:01.410956+00:00",
+      "error": "Network request failed (Reference request timed out)",
+      "references": [
+        {
+          "kind": "event",
+          "id": "modern-stalingrad"
+        }
+      ]
     },
     {
       "url": "https://www.dhm.de/lemo/kapitel/vormaerz-und-revolution/revolution-1848",
@@ -25248,6 +26143,31 @@
       ],
       "usage": "Local verification only; website contains project-authored summaries and links.",
       "lastCacheCheckAt": "2026-11-18T17:37:23.713781+00:00"
+    },
+    {
+      "url": "https://www.dpm.org.cn/collection/paint/228200.html",
+      "resolvedUrl": "https://www.dpm.org.cn/collection/paint/228200.html",
+      "title": "故宫博物院 · 顾闳中韩熙载夜宴图卷",
+      "retrievedAt": "2026-12-12T16:27:17.910363+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/2cecc7a91619e1b3188001d4.html",
+      "textPath": "data/raw/research/2cecc7a91619e1b3188001d4.txt",
+      "sha256": "6919f587cfc1a1286cf15ae88961c1497c6143333a0436e261dd197027c200b4",
+      "textSha256": "a4850a3567d03ad7018a4d5456a92295c4256481dd0907babbbce7a086c7ac4c",
+      "bytes": 122067,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "person",
+          "id": "q14945020"
+        },
+        {
+          "kind": "person",
+          "id": "q740673"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://www.dpm.org.cn/collection/paint/228226.html",
@@ -26547,6 +27467,13 @@
       ]
     },
     {
+      "url": "https://www.gdfao.gov.cn/zwgk/zdly/czs/content/post_1333422.html",
+      "title": "广东省人民政府外事办公室 · 潮州古城文化旅游区",
+      "attemptedAt": "2026-12-12T16:57:49.840608+00:00",
+      "error": "Network request failed (SSLCertVerificationError (EPERM))",
+      "references": []
+    },
+    {
       "url": "https://www.gdmuseum.org.cn/cn/col61/1328",
       "title": "广东省博物馆 · 大海道——“南海Ⅰ号”沉船与南宋海贸",
       "attemptedAt": "2026-11-18T17:30:20.733332+00:00",
@@ -26581,6 +27508,22 @@
           "id": "linzexu-record-humen"
         }
       ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://www.gdwsw.gov.cn/shsy/content/post_26083.html",
+      "resolvedUrl": "https://www.gdwsw.gov.cn/shsy/content/post_26083.html",
+      "title": "广东省政协文史资料 · 广济桥，鉎牛",
+      "retrievedAt": "2026-12-12T16:57:50.037962+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/bd38a6597c31f106e4160095.html",
+      "textPath": "data/raw/research/bd38a6597c31f106e4160095.txt",
+      "sha256": "899cd17195f1e7bab52ab4a3498d4ca44abff3ca25aa9092392a6885fabb66f1",
+      "textSha256": "dcd2f6914beea8ea38f3ece27cf0f4c46338da1f9e5130eed3bae6295060b632",
+      "bytes": 21792,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
@@ -27453,6 +28396,31 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://www.iranicaonline.org/articles/abu-eshaq-al-sirazi-ebrahim-b/",
+      "resolvedUrl": "https://www.iranicaonline.org/articles/abu-eshaq-al-sirazi-ebrahim-b/",
+      "title": "《伊朗百科全书》· 法学家设拉子与巴格达尼扎米亚学院",
+      "retrievedAt": "2026-12-12T16:23:34.928065+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/87997223a6c6002bb945c152.html",
+      "textPath": "data/raw/research/87997223a6c6002bb945c152.txt",
+      "sha256": "83d2425aa3be96586e7845554add34263e9d1467f7ed2ab1a070758150a13ff5",
+      "textSha256": "a8fbef5ed07d99cc91eddf8a373cf64f106205a492ed686452219842ef0bbcaa",
+      "bytes": 379241,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-nizamiyya-baghdad"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-nizamulmulk"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.iranicaonline.org/articles/bactria/bactria-i-pre-islamic-period/",
       "resolvedUrl": "https://www.iranicaonline.org/articles/bactria/bactria-i-pre-islamic-period/",
       "title": "《伊朗百科全书》· Bactria i. Pre-Islamic Period",
@@ -27478,6 +28446,31 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://www.iranicaonline.org/articles/biruni-abu-rayhan-index/biruni-abu-rayhan-viii/",
+      "resolvedUrl": "https://www.iranicaonline.org/articles/biruni-abu-rayhan-index/biruni-abu-rayhan-viii/",
+      "title": "《伊朗百科全书》· 比鲁尼的印度研究",
+      "retrievedAt": "2026-12-12T16:23:35.067285+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/a85dad8022cd0f0439652019.html",
+      "textPath": "data/raw/research/a85dad8022cd0f0439652019.txt",
+      "sha256": "554bf33c5f2874883bcc5fd26e606637d395962b5633bd9ebd86970fe72cfe16",
+      "textSha256": "9d41ac0f564a741a165f9a50b1bb7d0878adcd2964c2f1c8774cfe7d6966a3e6",
+      "bytes": 381362,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-biruni-india"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-biruni"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.iranicaonline.org/articles/constitutional-revolution-iii/",
       "resolvedUrl": "https://www.iranicaonline.org/articles/constitutional-revolution-iii/",
       "title": "Encyclopaedia Iranica · Constitutional Revolution: The Constitution",
@@ -27491,6 +28484,31 @@
       "contentType": "text/html",
       "revisionId": null,
       "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/isfahan-ii-historical-geography/",
+      "resolvedUrl": "https://www.iranicaonline.org/articles/isfahan-ii-historical-geography/",
+      "title": "《伊朗百科全书》· 伊斯法罕的历史地理",
+      "retrievedAt": "2026-12-12T16:23:38.651712+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/f640deba602734ddcdf22a0b.html",
+      "textPath": "data/raw/research/f640deba602734ddcdf22a0b.txt",
+      "sha256": "d08dae7a6c8962c81b44818b3cdda0515b8bdf6915a0d4145ce2ac6ac35ede3b",
+      "textSha256": "3901cef360a0a9b30123f234f1d43cb458a8696422a735263ec3d3b4b69aad8b",
+      "bytes": 396695,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-shah-abbas-isfahan"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-abbas"
+        }
+      ],
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
@@ -27700,6 +28718,48 @@
       ]
     },
     {
+      "url": "https://www.legislation.gov.uk/aep/WillandMarSess2/1/2/body/enacted",
+      "resolvedUrl": "https://www.legislation.gov.uk/aep/WillandMarSess2/1/2/body/enacted",
+      "title": "英国立法档案 · Bill of Rights",
+      "retrievedAt": "2026-12-12T16:27:18.556833+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/3ade124dcbd1c96bcfe30093.html",
+      "textPath": "data/raw/research/3ade124dcbd1c96bcfe30093.txt",
+      "sha256": "382156ce6271cd4e9921bbd35ec2a534cabfb30aa97a7a15d125f6990875746e",
+      "textSha256": "7cba7339a087f5680dc835bd770b8ac2e9bd2b1e295c525b0ed173de41e42cea",
+      "bytes": 47758,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-glorious-revolution"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/Geo3Sess1/47/36/pdfs/ukpga_18070036_en.pdf",
+      "resolvedUrl": "https://www.legislation.gov.uk/ukpga/Geo3Sess1/47/36/pdfs/ukpga_18070036_en.pdf",
+      "title": "英国立法档案 · 1807年废除奴隶贸易法",
+      "retrievedAt": "2026-12-12T16:23:38.478152+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/a914ea32b90c1c03598eafce.pdf",
+      "textPath": "data/raw/research/a914ea32b90c1c03598eafce.txt",
+      "sha256": "1756ebb8e6ce6ed8078f5de1452c3b7139996331b40b1ebc6aaac2e5506a0fb7",
+      "textSha256": "3837dc4aeedc1265f5809259ee3b14dfce95dcd18421c3ebf6025356d0881cf2",
+      "bytes": 1181701,
+      "contentType": "application/pdf",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-slave-trade-abolition"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.legislation.govt.nz/act/public/1964/0069/latest/DLM354260.html",
       "resolvedUrl": "https://www.legislation.govt.nz/act/public/1964/0069/latest/DLM354260.html",
       "title": "新西兰立法网 · Cook Islands Constitution Act 1964",
@@ -27718,6 +28778,22 @@
           "id": "cook-islands-self-government"
         }
       ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://www.lib.kmutt.ac.th/en/king-taksin-history/",
+      "resolvedUrl": "https://www.lib.kmutt.ac.th/en/king-taksin-history/",
+      "title": "泰国国王科技大学图书馆 · 郑昭生平",
+      "retrievedAt": "2026-12-12T16:56:02.352795+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/cf46fba12c6299ab9c4b9f17.html",
+      "textPath": "data/raw/research/cf46fba12c6299ab9c4b9f17.txt",
+      "sha256": "3a8796778e22dc5a754b859300f2282bca00655cf108e74a741fefb2d96dd453",
+      "textSha256": "850a6994a07a2a88cfa43b1234c2f31cddd29e8530c8e4bd89c72e50eb74ff0c",
+      "bytes": 226797,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
@@ -28560,6 +29636,25 @@
       ]
     },
     {
+      "url": "https://www.metmuseum.org/essays/nineveh",
+      "title": "大都会艺术博物馆 · 尼尼微",
+      "attemptedAt": "2026-12-12T16:30:44.054621+00:00",
+      "error": "HTTP Error 429: Too Many Requests",
+      "status": 429,
+      "failureRawPath": "data/raw/research/903f07c6a8ceebfbb57b630e-error-429-856fc27712f7.html",
+      "failureSha256": "856fc27712f7034d9106ecd55bc4b5ed547064245b09951a21ceb571f0ee03c7",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ashurbanipal-library"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-ashurbanipal"
+        }
+      ]
+    },
+    {
       "url": "https://www.metmuseum.org/essays/the-art-of-the-abbasid-period-750-1258",
       "title": "大都会艺术博物馆 · 阿拔斯时期的艺术（750—1258）",
       "attemptedAt": "2026-11-02T15:57:51.509584+00:00",
@@ -29365,6 +30460,27 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://www.nanjing.gov.cn/zjnj/lsyg/202609/t20260930_5920372.html",
+      "resolvedUrl": "https://www.nanjing.gov.cn/zjnj/lsyg/202609/t20260930_5920372.html",
+      "title": "南京市人民政府 · 历史沿革",
+      "retrievedAt": "2026-12-12T16:27:18.349845+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/f7d48783747aa1ac06470bf3.html",
+      "textPath": "data/raw/research/f7d48783747aa1ac06470bf3.txt",
+      "sha256": "4b29257bfce36f494b7377d3e94a93b99d32cf0502b88cabf686c01e3d27ff16",
+      "textSha256": "bace886a691b3ad03c223493b1a6f709f00a6008f0d302830a41a525c7fc85a0",
+      "bytes": 64941,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "place",
+          "id": "nanjing"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.napoleon.org/en/history-of-the-two-empires/close-up/a-close-up-on-the-duchy-of-warsaw/",
       "resolvedUrl": "https://www.napoleon.org/en/history-of-the-two-empires/close-up/a-close-up-on-the-duchy-of-warsaw/",
       "title": "拿破仑基金会 · The Duchy of Warsaw: The Gradual Disappearance of Poland",
@@ -29609,6 +30725,27 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://www.nationalarchives.gov.uk/education/teaching-resources/what-was-chartism/",
+      "resolvedUrl": "https://www.nationalarchives.gov.uk/education/teaching-resources/what-was-chartism/",
+      "title": "英国国家档案馆 · What was Chartism?",
+      "retrievedAt": "2026-12-12T16:23:39.425850+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/1c02e55b675b78e8d0a5c627.html",
+      "textPath": "data/raw/research/1c02e55b675b78e8d0a5c627.txt",
+      "sha256": "5f0d2e7e68d861bddc1a2a4ee843110dda22b27cd3f856c95343aa2bd6c6309b",
+      "textSha256": "1fb3e4be3933bbeaae0f344d36826f377d7dc32becbfced9b3bb01dc49c50ae0",
+      "bytes": 122857,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-peoples-charter"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/",
       "resolvedUrl": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/",
       "title": "英国国家档案馆 · Magna Carta",
@@ -29697,6 +30834,21 @@
       "usage": "Local verification only; website contains project-authored summaries and links.",
       "textRefreshedAt": "2026-12-12T03:55:54.339299+00:00",
       "textReplacementCount": 0
+    },
+    {
+      "url": "https://www.nationalww2museum.org/war/articles/stalingrad-experimentation-adaptation-implementation",
+      "title": "美国国家二战博物馆 · 斯大林格勒战役研究",
+      "attemptedAt": "2026-12-12T16:27:18.869919+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "status": 403,
+      "failureRawPath": "data/raw/research/eb2818091fbdcb799c7e4ed7-error-403-b8689137bacb.html",
+      "failureSha256": "b8689137bacb1a9fadf9ed92bf4dab4bb05d2a8e9a6cb6c4e6977f279b71aa6e",
+      "references": [
+        {
+          "kind": "event",
+          "id": "modern-stalingrad"
+        }
+      ]
     },
     {
       "url": "https://www.nature.com/articles/s41477-021-00962-6.pdf",
@@ -29860,6 +31012,27 @@
       "usage": "Local verification only; website contains project-authored summaries and links.",
       "textRefreshedAt": "2026-12-12T03:55:54.434896+00:00",
       "textReplacementCount": 0
+    },
+    {
+      "url": "https://www.ndrc.gov.cn/xwdt/gdzt/dyhgjwhgy/202209/t20220921_1335876.html",
+      "resolvedUrl": "https://www.ndrc.gov.cn/xwdt/gdzt/dyhgjwhgy/202209/t20220921_1335876.html",
+      "title": "中华文明探源工程 · 汉魏洛阳故城遗址",
+      "retrievedAt": "2026-12-12T16:27:18.979072+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/9b1ba93b57d15c74d16b2807.html",
+      "textPath": "data/raw/research/9b1ba93b57d15c74d16b2807.txt",
+      "sha256": "66a5d089e88f3da0bd43c7c53f7955adadb4a06fbb24fbdb32cc6f1e8cd3a855",
+      "textSha256": "641de71634af8ec0205a3835f6295f18e82cc616a32118c98870503f0b9c5d86",
+      "bytes": 8745,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "place",
+          "id": "luoyang"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://www.neac.gov.cn/seac/c103391/202306/1164738.shtml",
@@ -30323,6 +31496,22 @@
       "textReplacementCount": 0
     },
     {
+      "url": "https://www.nopss.gov.cn/n1/2020/0610/c430755-31741994.html",
+      "resolvedUrl": "https://www.nopss.gov.cn/n1/2020/0610/c430755-31741994.html",
+      "title": "逯铭昕《宋金元伤寒著述的文献学考察》",
+      "retrievedAt": "2026-12-12T16:56:09.830160+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/cbccdfabdd5d496fab6376ba.html",
+      "textPath": "data/raw/research/cbccdfabdd5d496fab6376ba.txt",
+      "sha256": "b8f4fc188a5d894c1224a20ac5004631f0a958a3746a6c95030af6b070bc825f",
+      "textSha256": "d86137a35646c6432b1e4a1f4ed10639299593772a7a3b1518adf423656a3708",
+      "bytes": 17702,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.nopss.gov.cn/n1/2024/0904/c458483-40313012.html",
       "resolvedUrl": "https://www.nopss.gov.cn/n1/2024/0904/c458483-40313012.html",
       "title": "霍宏伟 · 隋唐洛阳城空间体系研究",
@@ -30654,6 +31843,21 @@
         {
           "kind": "topic",
           "id": "constitutions-rights-and-participation"
+        }
+      ]
+    },
+    {
+      "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/overview/billofrights/",
+      "title": "英国议会 · The Convention and Bill of Rights",
+      "attemptedAt": "2026-12-12T16:23:39.370840+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "status": 403,
+      "failureRawPath": "data/raw/research/1c7c876e7378986d5daf7c14-error-403-6a1bbd5171d5.html",
+      "failureSha256": "6a1bbd5171d5c503928f148fa2e9670ee748d25d83797dbf1d6b8f6b7d7ce1c2",
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-glorious-revolution"
         }
       ]
     },
@@ -31020,6 +32224,27 @@
       "textReplacementCount": 0
     },
     {
+      "url": "https://www.prlib.ru/history/619395",
+      "resolvedUrl": "https://www.prlib.ru/history/619395",
+      "title": "俄罗斯总统图书馆 · 斯大林格勒战役开始",
+      "retrievedAt": "2026-12-12T16:30:50.978744+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/5bf54081ee35762aad6b743a.html",
+      "textPath": "data/raw/research/5bf54081ee35762aad6b743a.txt",
+      "sha256": "03f842f51e420c10d81480598053b00535224376b52b275be1d823286b4897db",
+      "textSha256": "7f901b29712f12a124f96813ea658cc5ac1565e2122e99b641924a870360cf79",
+      "bytes": 54051,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "modern-stalingrad"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.pumch.cn/detail/27615.html",
       "resolvedUrl": "https://www.pumch.cn/detail/27615.html",
       "title": "北京协和医院 · 林巧稚诞辰纪念与院史资料",
@@ -31039,6 +32264,13 @@
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://www.qb.gd.gov.cn/jrqx/content/post_269707.html",
+      "title": "广东省人民政府侨务办公室 · 一座桥，一座城",
+      "attemptedAt": "2026-12-12T16:56:05.102882+00:00",
+      "error": "Network request failed (SSLCertVerificationError (EPERM))",
+      "references": []
     },
     {
       "url": "https://www.quanzhou.gov.cn/gastronomy/en/about/unesco-heritage/202412/t20241228_3123995.htm",
@@ -32012,6 +33244,27 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://www.sypm.org.cn/shjy_4/6.html",
+      "resolvedUrl": "https://www.sypm.org.cn/shjy_4/6.html",
+      "title": "沈阳故宫博物院《清朝皇帝简表》",
+      "retrievedAt": "2026-12-12T16:51:38.758428+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/b0ace7a5177931d6b3c82bb2.html",
+      "textPath": "data/raw/research/b0ace7a5177931d6b3c82bb2.txt",
+      "sha256": "fc3f2b8844736c0cf4b9c5aa659a5f85cde2bb03fa5ec06ccf9e768d2bb8dc37",
+      "textSha256": "8b26022a6ec5aefd92b0de4cb1ee7fe0c18ec7ea25a12376b8d3b215908c9962",
+      "bytes": 81408,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "qing"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_98517.html",
       "title": "深圳市档案馆 · 深圳的建制沿革：从边陲小镇到国际化大都市",
       "attemptedAt": "2026-11-02T15:58:07.203070+00:00",
@@ -32043,6 +33296,25 @@
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://www.themorgan.org/exhibitions/online/she-who-wrote/tablet-exaltation-inanna",
+      "title": "摩根图书馆与博物馆 · 刻有《伊南娜颂》的泥板",
+      "attemptedAt": "2026-12-12T16:23:39.167620+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "status": 403,
+      "failureRawPath": "data/raw/research/fa62d42c821feaca932899f5-error-403-d9115e6473b2.html",
+      "failureSha256": "d9115e6473b250e082d49540da807ce0590de23536291e7a3e4c172a182ff4e8",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-enheduanna-hymns"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-enheduanna"
+        }
+      ]
     },
     {
       "url": "https://www.tianmen.gov.cn/csly/cwh/201611/t20161130_1932216.shtml",
@@ -32342,6 +33614,27 @@
         {
           "kind": "event",
           "id": "modern-iraq-mandate-ends"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://www.un.org/zh/about-us/universal-declaration-of-human-rights",
+      "resolvedUrl": "https://www.un.org/zh/about-us/universal-declaration-of-human-rights",
+      "title": "联合国 · 《世界人权宣言》中文全文",
+      "retrievedAt": "2026-12-12T16:23:40.826262+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/e9e15fa382aa84f6a14ef0d8.html",
+      "textPath": "data/raw/research/e9e15fa382aa84f6a14ef0d8.txt",
+      "sha256": "410d7ce54197bbb3e2dfa3a666e05851b8498db6726fc141f93186c0f4ff393d",
+      "textSha256": "c7082cac18f61ad1c789a3262aa4b69dbba255087386ddac5f53cd84c43d58a6",
+      "bytes": 99165,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "modern-human-rights-declaration"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -33485,6 +34778,27 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://www7.zzu.edu.cn/cictsmr_zzub/info/1040/1316.htm",
+      "resolvedUrl": "https://www7.zzu.edu.cn/cictsmr_zzub/info/1040/1316.htm",
+      "title": "郑州大学越南研究所 · 周佳荣《越南汉文著作提要》",
+      "retrievedAt": "2026-12-12T16:30:45.547433+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/68863847c78a000df95eb7b1.html",
+      "textPath": "data/raw/research/68863847c78a000df95eb7b1.txt",
+      "sha256": "b2fdebde47ffdb4b2f1f1feec4ba13055f795392a95ea3f8f3f7ab9f8241a606",
+      "textSha256": "e10bf8f96d376ffb6b59bd44fcde55c112590dfe889b0e5b8b72c774ba338016",
+      "bytes": 27940,
+      "contentType": "text/html",
+      "revisionId": null,
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-hongduc-law"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://wwwe.lib.cam.ac.uk/CUL/exhibitions/Footprints_of_the_Lion/gravity_glory.html",
       "resolvedUrl": "https://wwwe.lib.cam.ac.uk/CUL/exhibitions/Footprints_of_the_Lion/gravity_glory.html",
       "title": "剑桥大学图书馆 · Newton: Gravity and Glory",
@@ -33619,6 +34933,21 @@
       ],
       "usage": "Local verification only; website contains project-authored summaries and links.",
       "lastCacheCheckAt": "2026-11-18T17:37:43.726998+00:00"
+    },
+    {
+      "url": "https://xadfz.xa.gov.cn/xadq/rwxa/1960625284585664514.html",
+      "title": "西安市地方志办公室 · 隋大兴城、唐长安城遗址",
+      "attemptedAt": "2026-12-12T16:27:19.387499+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "status": 403,
+      "failureRawPath": "data/raw/research/26d0ed0ca09ffe1f41639b58-error-403-a9691e8513d5.html",
+      "failureSha256": "a9691e8513d585c34e3ebfa30c5a6cb61bd8914cd166605f242ef8a950602e7f",
+      "references": [
+        {
+          "kind": "place",
+          "id": "changan"
+        }
+      ]
     },
     {
       "url": "https://xbbjb.ucass.edu.cn/__local/0/42/DD/7F8FAA0AB0D00177659EB143818_070B9074_144F63.pdf",
@@ -33889,6 +35218,38 @@
           "id": "pyongyang"
         }
       ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷18",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E5%8D%B718",
+      "title": "《三国史记》卷十八 · 长寿王",
+      "retrievedAt": "2026-12-12T16:56:01.780701+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/4986de187e832e1df3ba26b5.html",
+      "textPath": "data/raw/research/4986de187e832e1df3ba26b5.txt",
+      "sha256": "5cb0ac8cbc5d333cd2dee20f27ca6a2466db277cacf0f79baae891e984afea1c",
+      "textSha256": "2349d5469970d7a0f27b60b43b7875842797fd37c38d9476fa5148a18aeef192",
+      "bytes": 84276,
+      "contentType": "text/html",
+      "revisionId": 2270202,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷19",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E5%8D%B719",
+      "title": "《三国史记》卷十九 · 平原王",
+      "retrievedAt": "2026-12-12T16:56:01.399033+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/85506b8303b2d389a3550aa3.html",
+      "textPath": "data/raw/research/85506b8303b2d389a3550aa3.txt",
+      "sha256": "3a874d6584cd5d015b5dbbe928f25a8a644c7602e93b717c0388b37d65ddba2f",
+      "textSha256": "08bbbc1f80e17afb2e4fea6a09cd7c1f494730acfa8b92fa176cc70ad80c665f",
+      "bytes": 81563,
+      "contentType": "text/html",
+      "revisionId": 2150510,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://zh.wikisource.org/wiki/三國志",
@@ -34666,6 +36027,22 @@
       "textSha256": "8665bcfd5bd464df7e78b9cff2fe6140611b96142ee5622c61de13c21dbbc4f8"
     },
     {
+      "url": "https://zh.wikisource.org/wiki/三晉詩萃",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E4%B8%89%E6%99%89%E8%A9%A9%E8%90%83",
+      "title": "《三晋诗萃》· 乔吉",
+      "retrievedAt": "2026-12-12T16:57:51.136742+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/6b27e2acb382389d5fd293de.html",
+      "textPath": "data/raw/research/6b27e2acb382389d5fd293de.txt",
+      "sha256": "047bae19381e564bb595d8c99667133de4e10acca4798d551e1a9948c4fb5e23",
+      "textSha256": "574f66e942aa8fa49dd92e2b96bffc97aec78e94c6abc284f1763471153794d5",
+      "bytes": 175368,
+      "contentType": "text/html",
+      "revisionId": 13744708,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/世說新語",
       "resolvedUrl": "https://zh.wikisource.org/wiki/%E4%B8%96%E8%AA%AA%E6%96%B0%E8%AA%9E",
       "title": "《世說新語》",
@@ -34883,6 +36260,22 @@
       "lastCacheCheckAt": "2026-11-18T17:37:43.903399+00:00"
     },
     {
+      "url": "https://zh.wikisource.org/wiki/人月圓_(張可久)",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E4%BA%BA%E6%9C%88%E5%9C%93_%28%E5%BC%B5%E5%8F%AF%E4%B9%85%29",
+      "title": "张可久《人月圆》",
+      "retrievedAt": "2026-12-12T16:57:50.295499+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/db286849a94a3cae238d5360.html",
+      "textPath": "data/raw/research/db286849a94a3cae238d5360.txt",
+      "sha256": "08ef4f6c1d61d67dcab2eef2ede1de83c8b94c2eda0d7989f6a4290cd99d7d0d",
+      "textSha256": "1d275586ad78aac4fc57fe71ff2ee35ae63b5cf53979e1e439932e238eba6407",
+      "bytes": 72124,
+      "contentType": "text/html",
+      "revisionId": 11118807,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/佛國記",
       "resolvedUrl": "https://zh.wikisource.org/wiki/%E4%BD%9B%E5%9C%8B%E8%A8%98",
       "title": "法显 ·《佛国记》",
@@ -35006,6 +36399,22 @@
       ],
       "usage": "Local verification only; website contains project-authored summaries and links.",
       "lastCacheCheckAt": "2026-10-08T18:12:49.674344+00:00"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/傷寒類證活人書",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E5%82%B7%E5%AF%92%E9%A1%9E%E8%AD%89%E6%B4%BB%E4%BA%BA%E6%9B%B8",
+      "title": "朱肱《伤寒类证活人书》",
+      "retrievedAt": "2026-12-12T16:56:11.655842+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/4e625d1b5792d628f7ca1c30.html",
+      "textPath": "data/raw/research/4e625d1b5792d628f7ca1c30.txt",
+      "sha256": "f3f147a63586edb33226632a31d176ca061acaecbd361c15f2601fdf9cacb1bd",
+      "textSha256": "bbb8ef02b37378fa4189f726ca8df1dee1deaa0916179852fefc603c9505bba1",
+      "bytes": 383732,
+      "contentType": "text/html",
+      "revisionId": 2187320,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://zh.wikisource.org/wiki/儒門事親",
@@ -35786,6 +37195,22 @@
           "id": "early-plus-person-sikong-shu"
         }
       ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/全隋文/卷二十七",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E5%85%A8%E9%9A%8B%E6%96%87/%E5%8D%B7%E4%BA%8C%E5%8D%81%E4%B8%83",
+      "title": "《全隋文》卷二十七 · 切韵序",
+      "retrievedAt": "2026-12-12T16:57:52.417953+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/30d374c2fe34d3f5afd459bd.html",
+      "textPath": "data/raw/research/30d374c2fe34d3f5afd459bd.txt",
+      "sha256": "60d6995557b142a04b51da91e7c12f6f31556ad03d6ffcfb866c1fca6fbcff07",
+      "textSha256": "821edf19c1af17351c7d547b26d841a7a000d95146ed3c398618c56900bea9be",
+      "bytes": 124354,
+      "contentType": "text/html",
+      "revisionId": 2581996,
+      "references": [],
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
@@ -41548,6 +42973,52 @@
       "usage": "Local verification only; project-authored summaries are published."
     },
     {
+      "url": "https://zh.wikisource.org/wiki/宋史_(四庫全書本)",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29",
+      "title": "《宋史》卷一至四十七 · 本纪",
+      "retrievedAt": "2026-12-12T16:51:39.256180+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/748fc3470ae24e1024128879.html",
+      "textPath": "data/raw/research/748fc3470ae24e1024128879.txt",
+      "sha256": "4323eb913c3843ffcd1d29f2d2fe6851df384d58d57e02946f3a3f8e34f0702b",
+      "textSha256": "cc2801a69457be5d679df82a747ab1679c2c3f3dac503e571257ce179ac1d8ca",
+      "bytes": 191889,
+      "contentType": "text/html",
+      "revisionId": 14165378,
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "northern-song"
+        },
+        {
+          "kind": "dynasty",
+          "id": "southern-song"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/宋史_(四庫全書本)/卷047",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B7047",
+      "title": "《宋史》卷四十七 · 瀛国公、二王",
+      "retrievedAt": "2026-12-12T16:51:39.570467+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/bb62c780b84eeb2a9d2b8f10.html",
+      "textPath": "data/raw/research/bb62c780b84eeb2a9d2b8f10.txt",
+      "sha256": "b2a7f618dad55ed98adf89216f86ca166a8c8eb143cafb56edfb05e4fe67ed98",
+      "textSha256": "45b2cb4fe7e0f0281dc6529bec0fc4539bf4562c59987a48795025a8e23fc78c",
+      "bytes": 125081,
+      "contentType": "text/html",
+      "revisionId": 14161690,
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "southern-song"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/宋書",
       "resolvedUrl": "https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8",
       "title": "《宋書》· 本纪与相关传记",
@@ -41966,6 +43437,22 @@
       ]
     },
     {
+      "url": "https://zh.wikisource.org/wiki/宣和畫譜/卷七",
+      "title": "《宣和画谱》卷七 · 顾闳中",
+      "attemptedAt": "2026-12-12T16:34:15.118579+00:00",
+      "error": "Network request failed (Reference request timed out)",
+      "references": [
+        {
+          "kind": "person",
+          "id": "q14945020"
+        },
+        {
+          "kind": "person",
+          "id": "q740673"
+        }
+      ]
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/宣和畫譜/卷六",
       "resolvedUrl": "https://zh.wikisource.org/wiki/%E5%AE%A3%E5%92%8C%E7%95%AB%E8%AD%9C/%E5%8D%B7%E5%85%AD",
       "title": "《宣和畫譜》卷6",
@@ -42003,6 +43490,31 @@
         {
           "kind": "event",
           "id": "early-plus-dongyuan-landscape"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/宣和畫譜_(四庫全書本)/卷07",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E5%AE%A3%E5%92%8C%E7%95%AB%E8%AD%9C_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B707",
+      "title": "《宣和画谱》卷七 · 顾闳中",
+      "retrievedAt": "2026-12-12T16:46:37.710907+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/e0cf5e77d67d1c0748374304.html",
+      "textPath": "data/raw/research/e0cf5e77d67d1c0748374304.txt",
+      "sha256": "6aa2f242663463504944410f97414d5844d144a34d0f999096d6c10a5dcba251",
+      "textSha256": "13c2bd27082538cae50c972a5e2e40779b44a5f28129584c0886e40081d7b0ae",
+      "bytes": 73318,
+      "contentType": "text/html",
+      "revisionId": 777521,
+      "references": [
+        {
+          "kind": "person",
+          "id": "q14945020"
+        },
+        {
+          "kind": "person",
+          "id": "q740673"
         }
       ],
       "usage": "Local verification only; website contains project-authored summaries and links."
@@ -43409,6 +44921,22 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://zh.wikisource.org/wiki/揚州慢",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E6%8F%9A%E5%B7%9E%E6%85%A2",
+      "title": "姜夔《扬州慢》",
+      "retrievedAt": "2026-12-12T16:56:08.296968+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/90a463c9348943908b40f2b1.html",
+      "textPath": "data/raw/research/90a463c9348943908b40f2b1.txt",
+      "sha256": "d1032a469de215e617c2216ffd0533c1ad862b9eccd888833ebe489fa838c699",
+      "textSha256": "dd973ae0be06ba48c5d6d359f416a4cea0a6145135901441a512852e672a33d0",
+      "bytes": 58357,
+      "contentType": "text/html",
+      "revisionId": 2494074,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/教坊記",
       "resolvedUrl": "https://zh.wikisource.org/wiki/%E6%95%99%E5%9D%8A%E8%A8%98",
       "title": "《教坊記》",
@@ -44073,6 +45601,22 @@
           "id": "early-plus-person-pi-rixiu"
         }
       ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/斷腸詞_(四庫全書本)",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E6%96%B7%E8%85%B8%E8%A9%9E_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29",
+      "title": "《断肠词》四库全书本",
+      "retrievedAt": "2026-12-12T16:56:06.949770+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/099362d5b7cd9ed59323d72a.html",
+      "textPath": "data/raw/research/099362d5b7cd9ed59323d72a.txt",
+      "sha256": "47dc644359260c7a397459fb4e5dae500bee3a5cb9e1d551d1cc10a63c362d11",
+      "textSha256": "b45203d25ef8fe490af98265e8ffc0e80f245e3f4a6aacf623ddd3426c418196",
+      "bytes": 83862,
+      "contentType": "text/html",
+      "revisionId": 12796747,
+      "references": [],
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
@@ -44999,6 +46543,22 @@
       ],
       "usage": "Local verification only; website contains project-authored summaries and links.",
       "lastCacheCheckAt": "2026-10-08T18:12:49.847282+00:00"
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/春江花月夜_(張若虛)",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E6%98%A5%E6%B1%9F%E8%8A%B1%E6%9C%88%E5%A4%9C_%28%E5%BC%B5%E8%8B%A5%E8%99%9B%29",
+      "title": "张若虚《春江花月夜》",
+      "retrievedAt": "2026-12-12T16:56:02.511684+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/6ef4e7b35755da390cacf7ca.html",
+      "textPath": "data/raw/research/6ef4e7b35755da390cacf7ca.txt",
+      "sha256": "d7c6a3bf83a6a23355c6e6041b964b6db11ad59dc2091ab14a40c7081d301468",
+      "textSha256": "b1cd581768e3a84eacf06986f196e60aea75e9ba2c4f3a5069be0be7731fa4dc",
+      "bytes": 66364,
+      "contentType": "text/html",
+      "revisionId": 9685993,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://zh.wikisource.org/wiki/春秋左氏傳",
@@ -46165,6 +47725,27 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://zh.wikisource.org/wiki/東京夢華錄/卷二",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E6%9D%B1%E4%BA%AC%E5%A4%A2%E8%8F%AF%E9%8C%84/%E5%8D%B7%E4%BA%8C",
+      "title": "孟元老《东京梦华录》卷二 · 州桥夜市",
+      "retrievedAt": "2026-12-12T16:27:20.936820+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/f54c9e03633a07a2981c838b.html",
+      "textPath": "data/raw/research/f54c9e03633a07a2981c838b.txt",
+      "sha256": "34496b9d3e38dd61e0836eea99eb7449f62452cecd2050240b4b87adf8a714da",
+      "textSha256": "cce0191fd8da3df6d4dbfc84c28528c3ae92fc7388ba2b1d82d735b68cb4f1f4",
+      "bytes": 74656,
+      "contentType": "text/html",
+      "revisionId": 1503040,
+      "references": [
+        {
+          "kind": "place",
+          "id": "kaifeng"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/松漠紀聞",
       "resolvedUrl": "https://zh.wikisource.org/wiki/%E6%9D%BE%E6%BC%A0%E7%B4%80%E8%81%9E",
       "title": "《松漠紀聞》",
@@ -46694,6 +48275,22 @@
       ]
     },
     {
+      "url": "https://zh.wikisource.org/wiki/樂府雅詞_(四部叢刊本)/詞下",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E6%A8%82%E5%BA%9C%E9%9B%85%E8%A9%9E_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E8%A9%9E%E4%B8%8B",
+      "title": "曾慥《乐府雅词》四部丛刊本 · 词下",
+      "retrievedAt": "2026-12-12T16:56:07.749553+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/4b3b707edf33362707a49e12.html",
+      "textPath": "data/raw/research/4b3b707edf33362707a49e12.txt",
+      "sha256": "67374ea45e0443f6dd505bd0de58c0a7553eddb400b85e5b21b0b1213cbf1cdf",
+      "textSha256": "8ce105e7a9a27d8d5a4613b4c1c9a7b3798181cabdf5341cc71b7750626d1a41",
+      "bytes": 357215,
+      "contentType": "text/html",
+      "revisionId": 2661680,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/樊川文集/卷1",
       "title": "《樊川文集》卷1",
       "attemptedAt": "2026-11-02T17:53:30.905904+00:00",
@@ -47072,6 +48669,22 @@
       "lastCacheCheckAt": "2026-10-08T18:12:49.865873+00:00"
     },
     {
+      "url": "https://zh.wikisource.org/wiki/沉醉東風·秋景",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E6%B2%89%E9%86%89%E6%9D%B1%E9%A2%A8%C2%B7%E7%A7%8B%E6%99%AF",
+      "title": "卢挚《沉醉东风·秋景》",
+      "retrievedAt": "2026-12-12T16:56:07.273956+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/936bf5c5dad2229ce747a1eb.html",
+      "textPath": "data/raw/research/936bf5c5dad2229ce747a1eb.txt",
+      "sha256": "99b9771e1ad9a1de4f7d222cf5251a62c7a34d88146aaed84b43aaa17e736036",
+      "textSha256": "387b4f0239b9be64b1f99765ab7395e203e92acac3f03e0fc0a0145431ab4c4a",
+      "bytes": 53658,
+      "contentType": "text/html",
+      "revisionId": 336120,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/注解傷寒論",
       "resolvedUrl": "https://zh.wikisource.org/wiki/%E6%B3%A8%E8%A7%A3%E5%82%B7%E5%AF%92%E8%AB%96",
       "title": "《注解傷寒論》",
@@ -47157,6 +48770,27 @@
           "id": "early-plus-yongning-temple"
         }
       ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/洛陽伽藍記/卷一",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E6%B4%9B%E9%99%BD%E4%BC%BD%E8%97%8D%E8%A8%98/%E5%8D%B7%E4%B8%80",
+      "title": "杨衒之《洛阳伽蓝记》卷一 · 永宁寺",
+      "retrievedAt": "2026-12-12T16:27:20.684041+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/3e3832e0740035c6b0db4408.html",
+      "textPath": "data/raw/research/3e3832e0740035c6b0db4408.txt",
+      "sha256": "1b335a19143d75b33f59691a6e39698480352b80f699dd8bf68ea85e0fc8d807",
+      "textSha256": "968ecc95c1424e6c2fb0059777aca045b19dc712d73997a1bdc727fccbecdfc4",
+      "bytes": 90229,
+      "contentType": "text/html",
+      "revisionId": 2526397,
+      "references": [
+        {
+          "kind": "place",
+          "id": "luoyang"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://zh.wikisource.org/wiki/海國圖志/原敘",
@@ -49569,6 +51203,22 @@
       "lastCacheCheckAt": "2026-10-08T18:12:49.915170+00:00"
     },
     {
+      "url": "https://zh.wikisource.org/wiki/狂人日記_(1918年本)",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E7%8B%82%E4%BA%BA%E6%97%A5%E8%A8%98_%281918%E5%B9%B4%E6%9C%AC%29",
+      "title": "鲁迅《狂人日记》1918年本",
+      "retrievedAt": "2026-12-12T16:56:00.738898+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/57dd7f8d7bf97736f4ed0054.html",
+      "textPath": "data/raw/research/57dd7f8d7bf97736f4ed0054.txt",
+      "sha256": "f235d79c4c58c9c76e1443b2e4ded63d7b92b0ed747ab7929db3e73a3112186d",
+      "textSha256": "2296c640882f494587eac7c9674a94b395d9dac5366eab47493133f8431fee19",
+      "bytes": 88007,
+      "contentType": "text/html",
+      "revisionId": 2570802,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/狂人日记",
       "resolvedUrl": "https://zh.wikisource.org/wiki/%E7%8B%82%E4%BA%BA%E6%97%A5%E8%AE%B0",
       "title": "鲁迅《狂人日记》",
@@ -50025,6 +51675,22 @@
           "id": "q318998-record-chaozhou"
         }
       ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/秋興八首",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E7%A7%8B%E8%88%88%E5%85%AB%E9%A6%96",
+      "title": "杜甫《秋兴八首》",
+      "retrievedAt": "2026-12-12T16:56:06.091284+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/e4d2ab32566ce49de57ce6f6.html",
+      "textPath": "data/raw/research/e4d2ab32566ce49de57ce6f6.txt",
+      "sha256": "859f4f075232c086ed6d27ba5c429df5c458da84ce4e7d31839a01b57bd324a6",
+      "textSha256": "97920beffb42ee5d390868f31730e9d282bbdf687cee46f7d33c24bace062285",
+      "bytes": 76339,
+      "contentType": "text/html",
+      "revisionId": 1748148,
+      "references": [],
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
@@ -53030,6 +54696,48 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://zh.wikisource.org/wiki/農書",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E8%BE%B2%E6%9B%B8",
+      "title": "陈旉《农书》",
+      "retrievedAt": "2026-12-12T16:56:08.024556+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/d0e2751d9ab27b3b876c936e.html",
+      "textPath": "data/raw/research/d0e2751d9ab27b3b876c936e.txt",
+      "sha256": "7e819c5ef2df23a534ff15e8ff1f0ef88da1a4f6a41020571684db49f0bfdd3d",
+      "textSha256": "9b33bc946ec1e61b948c54c74b32e5aed6cca33193b369d83d026dbbb551a869",
+      "bytes": 48836,
+      "contentType": "text/html",
+      "revisionId": 14153229,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/農書/後序_(陳旉)",
+      "title": "陈旉《农书》后序",
+      "attemptedAt": "2026-12-12T16:56:09.461986+00:00",
+      "error": "HTTP Error 404: Not Found",
+      "status": 404,
+      "failureRawPath": "data/raw/research/e55f2dfedadb7fc24b21e828-error-404-1b652355a9e7.html",
+      "failureSha256": "1b652355a9e7c9d1ed1fb5f3cb1fa77eaf32df733bb3d21b960def93195709be",
+      "references": []
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/農書_(四庫全書本)/卷上",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E8%BE%B2%E6%9B%B8_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B7%E4%B8%8A",
+      "title": "《农书》四库全书本 · 卷上",
+      "retrievedAt": "2026-12-12T16:58:22.738465+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/67f17ed2ce2138d16d501bb5.html",
+      "textPath": "data/raw/research/67f17ed2ce2138d16d501bb5.txt",
+      "sha256": "77061f55c95d675639b9ca2f17f2cb69e491546237888935e4e9529c6680afd2",
+      "textSha256": "f6d5afe3c9885286061660e3b29de0821a814f8f565cb95c9152294e4da874bf",
+      "bytes": 84132,
+      "contentType": "text/html",
+      "revisionId": 793515,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/農書_(王禎)",
       "title": "《農書_(王禎)》",
       "attemptedAt": "2026-10-06T12:20:16.247886+00:00",
@@ -53758,6 +55466,27 @@
       "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
+      "url": "https://zh.wikisource.org/wiki/陸氏南唐書/卷12",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E9%99%B8%E6%B0%8F%E5%8D%97%E5%94%90%E6%9B%B8/%E5%8D%B712",
+      "title": "陆游《南唐书》卷十二 · 韩熙载传",
+      "retrievedAt": "2026-12-12T16:27:21.462751+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/addc155e8cf014f1f9ef8017.html",
+      "textPath": "data/raw/research/addc155e8cf014f1f9ef8017.txt",
+      "sha256": "bcad147f4af265940041be0a9331d55ea0b569ab550a6b204327d667116d18b0",
+      "textSha256": "e12e6ab17f547ee144e6dc2e9e058d0d1fe879ca808fe9791d4eee2e86f81bf2",
+      "bytes": 67356,
+      "contentType": "text/html",
+      "revisionId": 2073901,
+      "references": [
+        {
+          "kind": "person",
+          "id": "q14945020"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/隋書",
       "resolvedUrl": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8",
       "title": "《隋書》· 本纪与相关传记",
@@ -54231,6 +55960,22 @@
           "id": "early-plus-jiyun"
         }
       ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/集韻_(四庫全書本)/提要",
+      "resolvedUrl": "https://zh.wikisource.org/wiki/%E9%9B%86%E9%9F%BB_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E6%8F%90%E8%A6%81",
+      "title": "《集韵》四库全书本 · 提要",
+      "retrievedAt": "2026-12-12T16:56:09.128268+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/5b6563182e642c4392f812cd.html",
+      "textPath": "data/raw/research/5b6563182e642c4392f812cd.txt",
+      "sha256": "adf6b60605dd3252c055b034f791bcde7ff42cefd4d8b41392c3f0589e01fa39",
+      "textSha256": "326e815b06b498c06e14864959b5ac423746a4a06e64a34159481925937dbb72",
+      "bytes": 63099,
+      "contentType": "text/html",
+      "revisionId": 11130206,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://zh.wikisource.org/wiki/韓非子/五蠹",
@@ -54935,6 +56680,106 @@
       ],
       "usage": "Local verification only; website contains project-authored summaries and links.",
       "lastCacheCheckAt": "2026-11-18T17:37:52.202005+00:00"
+    },
+    {
+      "url": "https://zh.wikisource.org/zh-hant/新唐書",
+      "resolvedUrl": "https://zh.wikisource.org/zh-hant/%E6%96%B0%E5%94%90%E6%9B%B8",
+      "title": "《新唐书》卷一至十 · 本纪",
+      "retrievedAt": "2026-12-12T16:51:40.285992+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/8aeb5df94015c8961873714a.html",
+      "textPath": "data/raw/research/8aeb5df94015c8961873714a.txt",
+      "sha256": "2ad7b2954f2683e71fa95c07d99968f45f0fee00ae38d69a8ace34bfa499186a",
+      "textSha256": "1dd22046b61a2a3b1469981acb3583c8289d0ba1e6c286a40e0c5d44edb7dc71",
+      "bytes": 67833,
+      "contentType": "text/html",
+      "revisionId": 14169542,
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "tang"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://zh.wikisource.org/zh-hant/新唐書/卷010",
+      "resolvedUrl": "https://zh.wikisource.org/zh-hant/%E6%96%B0%E5%94%90%E6%9B%B8/%E5%8D%B7010",
+      "title": "《新唐书》卷十 · 昭宗、哀帝",
+      "retrievedAt": "2026-12-12T16:51:40.025972+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/213d1468ef180b2dd6490d4b.html",
+      "textPath": "data/raw/research/213d1468ef180b2dd6490d4b.txt",
+      "sha256": "7896f718fa499ba6e2cc4e8fd1ffea092e58adb07efafec506e7b95076ee5195",
+      "textSha256": "ad8ff99ca1876548ca42e5858f0aa6858608a23c9f40f2511ee646143c8b0fb0",
+      "bytes": 97846,
+      "contentType": "text/html",
+      "revisionId": 14168999,
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "tang"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://zh.wikisource.org/zh-hant/明史",
+      "resolvedUrl": "https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2",
+      "title": "《明史》卷一至二十四 · 本纪",
+      "retrievedAt": "2026-12-12T16:51:40.328037+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/3f6d68aededb8f843fba5d82.html",
+      "textPath": "data/raw/research/3f6d68aededb8f843fba5d82.txt",
+      "sha256": "a2d08c86d22041d77b69318bfffea5f416044440ad96153de0fe5a0036675859",
+      "textSha256": "bd98e76737923b9fb6df8c92cc29a5ca4b52e0f5f315589361bdf8486729874d",
+      "bytes": 61694,
+      "contentType": "text/html",
+      "revisionId": 14172723,
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "ming"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://zh.wikisource.org/zh-hant/資治通鑑/卷209",
+      "resolvedUrl": "https://zh.wikisource.org/zh-hant/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7209",
+      "title": "《资治通鉴》卷二百九 · 710年",
+      "retrievedAt": "2026-12-12T16:51:40.776722+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/5817d1e6ebf21427c55d2853.html",
+      "textPath": "data/raw/research/5817d1e6ebf21427c55d2853.txt",
+      "sha256": "5dfbcb2bc9b6085769f4f51cb8209bdbf82082eb217d0024854f86bda7118618",
+      "textSha256": "be98c7f81f0b5f56b980e1f59ba72ddca4db95cb58afdb5816828b0323d4bf5f",
+      "bytes": 107170,
+      "contentType": "text/html",
+      "revisionId": 1954945,
+      "references": [
+        {
+          "kind": "dynasty",
+          "id": "tang"
+        }
+      ],
+      "usage": "Local verification only; website contains project-authored summaries and links."
+    },
+    {
+      "url": "https://zh.wikisource.org/zh-hant/農書_(陳旉)",
+      "resolvedUrl": "https://zh.wikisource.org/zh-hant/%E8%BE%B2%E6%9B%B8_%28%E9%99%B3%E6%97%89%29",
+      "title": "陈旉《农书》",
+      "retrievedAt": "2026-12-12T16:57:52.645111+00:00",
+      "status": 200,
+      "rawPath": "data/raw/research/31d3d70d4a56b70bd321b6de.html",
+      "textPath": "data/raw/research/31d3d70d4a56b70bd321b6de.txt",
+      "sha256": "1e6241c516d5e2209abf4163b75d6ae2619a8243bced6c2edc33be521973699f",
+      "textSha256": "9847b796996d21a404ceb33792fcaf7ef40e06b6498dc7d71025c18fdf10d64b",
+      "bytes": 50998,
+      "contentType": "text/html",
+      "revisionId": 14153172,
+      "references": [],
+      "usage": "Local verification only; website contains project-authored summaries and links."
     },
     {
       "url": "https://zjdy.zjdafw.gov.cn/art/2017/12/27/art_15_45723.html",

@@ -1,7 +1,7 @@
 import windowFiles from '../data/generated/map-windows/index.json'
 import type { PolityFeature, PolityProperties } from '../types'
 import type { FillLayerSpecification, Map as MapInstance } from 'maplibre-gl'
-import { worldPolityForMap } from '../data/world-polities'
+import { worldPolityForMap } from '../data/polity-catalog'
 import { taiwanReturnedByYearEnd } from '../data/modern-map-places'
 import { fromOrdinal, periodAt, TERRITORY_MAX_YEAR, toOrdinal } from './history'
 

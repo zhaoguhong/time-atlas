@@ -1,4 +1,5 @@
 import type { Dynasty, HistoryRegion, Source } from '../types'
+import { indexPolities } from '../lib/polity-index'
 
 export type WorldPolity = Dynasty & { region: Exclude<HistoryRegion, 'china'> }
 
@@ -980,18 +981,4 @@ export const worldPolities: WorldPolity[] = [
   ),
 ]
 
-const byMapName = new Map<string, WorldPolity[]>()
-for (const polity of worldPolities) {
-  for (const name of polity.mapNames) {
-    const matches = byMapName.get(name) ?? []
-    matches.push(polity)
-    byMapName.set(name, matches)
-  }
-}
-
-/** Exact upstream aliases only, with a separate editorial date gate. */
-export function worldPolityForMap(name: string, year: number): WorldPolity | undefined {
-  return byMapName.get(name)?.find((polity) => polity.from <= year && polity.to >= year)
-}
-
-export const worldPolityById = new Map(worldPolities.map((polity) => [polity.id, polity]))
+export const { byId: worldPolityById, forMap: worldPolityForMap } = indexPolities(worldPolities)

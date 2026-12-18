@@ -33,6 +33,7 @@ import { canonicalSources } from './sources'
 import { createReviewedEvents, reviewEventRelations } from './reviewed-events'
 import { enrichReviewedPeople } from './reviewed-people'
 import { createDepthEvents } from './depth-events'
+import { personReadingSources } from './supplemental-sources'
 import { enrichEventReading, enrichEventNarrative } from './event-reading'
 import { enrichPersonReading } from './person-reading'
 import { enrichDepthPeople } from './depth-people'
@@ -2133,7 +2134,10 @@ export const people: Person[] = enrichCatalogReading(
     continuityPeople,
     newExpandedPeople,
   ),
-).map((person) => ({ ...person, sources: canonicalSources(person.sources) }))
+).map((person) => ({
+  ...person,
+  sources: canonicalSources([...(personReadingSources[person.id] ?? []), ...person.sources]),
+}))
 
 export const events: HistoryEvent[] = linkExpandedPersonEvents(
   enrichEventReading(

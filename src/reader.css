@@ -265,6 +265,28 @@ body:has(.static-reader, .seo-content) {
 .reader-body li[hidden] {
   display: none;
 }
+.reader-roster ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+  padding: 0;
+  list-style-position: inside;
+  gap: 0 14px;
+  font-size: 16px;
+}
+.reader-roster li {
+  margin: 0;
+  line-height: 44px;
+  border-bottom: 1px solid var(--reader-line);
+}
+.reader-roster li::marker {
+  font: 13px var(--sans, sans-serif);
+  color: var(--reader-muted);
+}
+.reader-roster > a {
+  display: block;
+  padding: 7px 0;
+  font-size: 15px;
+}
 .reader-event-relations li > p {
   margin: 0;
   color: var(--reader-muted);
@@ -466,10 +488,11 @@ body:has(.static-reader, .seo-content) {
   gap: 5px 16px;
   flex-wrap: wrap;
 }
+.place-visit-map,
 .city-guide li a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -509,22 +532,43 @@ body:has(.static-reader, .seo-content) {
   color: var(--reader-ink);
   font-size: 21px;
   line-height: 1.6;
+  text-wrap: balance;
 }
 .archive-grid span,
-.archive-city-guide small,
-.archive-city-guide span {
+.archive-city-guide small {
   font:
     14px/1.6 system-ui,
     sans-serif;
   color: var(--reader-muted);
 }
 .archive-city-guide {
-  margin: 20px 0;
   border-inline-start: 4px solid var(--reader-accent);
   background: color-mix(in srgb, var(--reader-accent) 6%, var(--reader-bg));
 }
-.archive-city-guide span {
-  color: var(--reader-accent);
+#city-guides {
+  scroll-margin-top: 90px;
+}
+.reader-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1.5em;
+}
+.reader-cities a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--reader-line);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 16px;
+}
+.reader-cities a:hover {
+  border-color: currentColor;
+}
+.reader-main:has(.reader-filter input:not(:placeholder-shown)) #city-guides {
+  display: none;
 }
 .reader-layout:has(.archive-hub) {
   display: block;
@@ -592,4 +636,105 @@ body:has(.static-reader, .seo-content) {
   .reader-header .reader-brand {
     display: none;
   }
+}
+
+#questions,
+.reading-question {
+  scroll-margin-top: 72px;
+}
+.question-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+}
+.reading-question {
+  border-block-start: 2px solid var(--reader-accent);
+  padding: 18px 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+.reading-question:target {
+  background: color-mix(in srgb, var(--reader-accent) 8%, var(--reader-bg));
+}
+.reader-main .reading-question h3 {
+  color: var(--reader-ink);
+  line-height: 1.45;
+  margin: 0;
+  font-size: 21px;
+  text-wrap: balance;
+}
+.reader-main .reading-question p {
+  color: var(--reader-muted);
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 8px 0 12px;
+}
+.reader-main .reading-question ol {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: auto 0 0;
+  counter-reset: step;
+}
+.reader-main .reading-question li {
+  margin: 0;
+  counter-increment: step;
+}
+.reading-question a {
+  display: inline-flex;
+  min-height: 44px;
+  gap: 6px;
+  align-items: center;
+  padding-inline: 9px;
+  border: 1px solid var(--reader-line);
+  border-radius: 6px;
+  font-size: 15px;
+  text-decoration: none;
+}
+.reading-question a::before {
+  content: counter(step);
+  color: var(--reader-muted);
+  font:
+    14px Georgia,
+    serif;
+}
+.reading-question a:hover {
+  border-color: currentColor;
+  text-decoration: underline;
+}
+
+.person-pair {
+  margin-block: 18px;
+  padding: 16px 18px 12px;
+  border-inline-start: 3px solid var(--reader-accent, var(--green));
+  background: color-mix(in srgb, var(--reader-accent, var(--green)) 6%, transparent);
+  border-radius: 0 8px 8px 0;
+}
+section.person-pair :is(h2, h3) {
+  margin: 0;
+  color: var(--reader-accent, var(--green));
+  font-size: 14px;
+  font-weight: 600;
+}
+section.person-pair p {
+  margin: 6px 0;
+  color: var(--reader-ink, var(--ink));
+  font-size: 16px;
+  line-height: 1.75;
+}
+.person-pair > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.person-pair > div a {
+  color: var(--reader-accent, var(--green));
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

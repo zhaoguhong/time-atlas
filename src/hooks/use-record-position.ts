@@ -1,29 +1,36 @@
-import { useEffect, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, type DependencyList, type RefObject } from 'react'
 
-// A freshly reloaded route has no cached references. The browser clamps a
-// return position near the end of the article until those rows have arrived.
-export function restorePanelPosition(panel: HTMLElement | null, top: number) {
-  if (!panel) return
-  panel.scrollTop = top
-  if (top <= panel.scrollTop + 1) return
-  const loading = panel.querySelector('.reference-list[aria-busy="true"]')
-  if (!loading) return
+// Scrolling to a link in the summary would anchor it to the viewport when
+// the article is inserted above it. Restore against the finished layout once.
+function restorePanelPosition(panel: HTMLElement, top: number) {
+  const pending = () => panel.querySelector('[data-reading-pending]')
+  const clamped = () =>
+    top > panel.scrollTop + 1 && panel.querySelector('.reference-list[aria-busy="true"]')
+  const waitForBody = top > 0 && pending()
+  panel.scrollTop = waitForBody ? 0 : top
+  if (!waitForBody && !clamped()) return
 
-  const clamped = panel.scrollTop
+  let initial = panel.scrollTop
   const observer = new MutationObserver(() => {
-    if (loading.isConnected && loading.getAttribute('aria-busy') === 'true') return
-    stop()
-    if (panel.scrollTop === clamped) panel.scrollTop = top
+    if (panel.scrollTop !== initial) return stop()
+    if (pending()) return
+    panel.scrollTop = top
+    initial = panel.scrollTop
+    if (!clamped()) stop()
   })
   const stop = () => {
     observer.disconnect()
     panel.removeEventListener('scroll', moved)
   }
   const moved = () => {
-    if (panel.scrollTop !== clamped) stop()
+    if (panel.scrollTop !== initial) stop()
   }
   panel.addEventListener('scroll', moved, { passive: true })
-  observer.observe(panel, { childList: true, subtree: true, attributeFilter: ['aria-busy'] })
+  observer.observe(panel, {
+    childList: true,
+    subtree: true,
+    attributeFilter: ['aria-busy', 'data-reading-pending'],
+  })
   return stop
 }
 
@@ -31,7 +38,17 @@ export function useRecordPosition(
   panelRef: RefObject<HTMLDivElement | null>,
   key: string | null,
   ready: boolean,
+  pendingScroll: RefObject<number | null>,
+  contentIdentity: DependencyList,
 ) {
+  const fromHistory = useRef(false)
+  useLayoutEffect(() => {
+    const top = pendingScroll.current
+    pendingScroll.current = null
+    fromHistory.current = top !== null
+    if (panelRef.current) return restorePanelPosition(panelRef.current, top ?? 0)
+  }, [panelRef, pendingScroll, ...contentIdentity])
+
   useEffect(() => {
     const panel = panelRef.current
     if (!panel || !key || !ready) return
@@ -45,12 +62,16 @@ export function useRecordPosition(
         /* Optional storage. */
       }
     }
+    let cancelRestore: (() => void) | undefined
     const frame = requestAnimationFrame(() => {
-      try {
-        const top = Number(localStorage.getItem(storageKey))
-        if (Number.isFinite(top) && top > 0) panel.scrollTop = top
-      } catch {
-        /* Optional storage. */
+      // A Back action, even to the top, takes precedence over another tab's progress.
+      if (!fromHistory.current && panel.scrollTop === 0) {
+        try {
+          const top = Number(localStorage.getItem(storageKey))
+          if (Number.isFinite(top) && top > 0) cancelRestore = restorePanelPosition(panel, top)
+        } catch {
+          /* Optional storage. */
+        }
       }
       restored = true
     })
@@ -58,6 +79,7 @@ export function useRecordPosition(
     window.addEventListener('pagehide', save)
     return () => {
       cancelAnimationFrame(frame)
+      cancelRestore?.()
       panel.removeEventListener('scroll', save)
       window.removeEventListener('pagehide', save)
     }
