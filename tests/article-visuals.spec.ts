@@ -2,6 +2,16 @@ import { articleSlugs } from '../src/data/article-slugs'
 import { expect, test, type Locator } from '@playwright/test'
 import { articleGroups } from '../src/data/article-groups'
 
+async function checkArticleImage(figure: Locator) {
+  // The caption can be on screen while the lazy image is still outside the panel.
+  const image = figure.locator('.topic-image-preview img')
+  await image.scrollIntoViewIfNeeded()
+  await expect(image).toBeInViewport()
+  await expect
+    .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+    .toBe(true)
+}
+
 async function openChapterMap(map: Locator, defaultOpen = false) {
   await map.scrollIntoViewIfNeeded()
   if (!defaultOpen) {
@@ -35,14 +45,7 @@ for (const width of [1440, 390]) {
       const figures = page.locator('.topic-article-figure')
       expect(await figures.count()).toBeGreaterThan(0)
       for (const figure of await figures.all()) {
-        await figure.scrollIntoViewIfNeeded()
-        await expect
-          .poll(() =>
-            figure
-              .locator('.topic-image-preview img')
-              .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
-          )
-          .toBe(true)
+        await checkArticleImage(figure)
         await expect(figure.locator('figcaption')).not.toBeEmpty()
       }
       const maps = page.locator('.topic-map-figure')
@@ -94,16 +97,7 @@ for (const width of [1440, 320]) {
       await expect(page.locator('.topic-introduction h2')).toBeVisible()
       const figures = page.locator('.topic-article-figure')
       expect(await figures.count(), id).toBeGreaterThan(0)
-      for (const figure of await figures.all()) {
-        await figure.scrollIntoViewIfNeeded()
-        await expect
-          .poll(() =>
-            figure
-              .locator('.topic-image-preview img')
-              .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
-          )
-          .toBe(true)
-      }
+      for (const figure of await figures.all()) await checkArticleImage(figure)
       for (const map of await page.locator('.topic-map-figure').all()) {
         await openChapterMap(map, id === 'silk-road')
         expect(

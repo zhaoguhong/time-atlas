@@ -177,15 +177,22 @@ for (const viewport of [
     await expect(page.locator('.map-canvas')).toHaveAttribute('data-map-year', '-121')
     await page.getByRole('button', { name: '专题导读与目录', exact: true }).click()
     await expect(page.locator('.atlas-app')).toHaveAttribute('data-topic-reading', 'true')
-    await expect(
-      article.locator('[data-article-block="map-hexi-corridor"] .topic-inline-map'),
-    ).toBeVisible()
+    const figure = article.locator('[data-article-block="map-hexi-corridor"]')
+    const mount = figure.locator('.topic-map-inline-mount')
+    const inlineMap = figure.locator('.topic-inline-map')
+    // In landscape the restored link leaves only the bottom edge of the
+    // preceding map in view. Check the restored position before scrolling.
+    if (viewport.height > 540) await expect(inlineMap).toBeVisible()
     await expect
       .poll(async () =>
         Math.abs((await panel.evaluate((element) => element.scrollTop)) - mapPosition),
       )
       .toBeLessThan(5)
     await expect(mapStop).toBeInViewport()
+    if (viewport.height <= 540) await mount.scrollIntoViewIfNeeded()
+    await expect(mount).toBeInViewport({ ratio: 0.2 })
+    await expect(inlineMap).toBeVisible()
+    await expect(inlineMap).toHaveAttribute('data-ready', 'true')
     await page.screenshot({
       path: info.outputPath(`article-reader-${viewport.width}.png`),
       fullPage: true,
