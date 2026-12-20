@@ -5,7 +5,7 @@ import { eventRegion } from './time-pillar'
 import { placeBySearchName, placeNames } from './search-places'
 import { formatYear, formatEventDate, compactYear } from './history'
 import { matchesFields, normalizeSearchText, prepareQuery } from './search-text'
-import { eventSearchMatch, personSearchRank } from './search'
+import { eventSearchMatch, personSearchRank, type EventSearchMatch } from './search'
 import { civilYear, dateQuestion, qualifiedYear, searchYears } from './year-search'
 import { personSlug } from './record-url'
 import { createSearchActions, trackSearchResults, whereaboutsSubject } from './search-actions'
@@ -16,35 +16,49 @@ const governments = [...dynasties, ...worldPolities].map((record) => ({
   names: [record.name, ...record.aliases].map(normalizeSearchText),
 }))
 
-function eventResult(event: ReadingCatalog['events'][number], rank: number, reason?: string) {
+function eventResult(event: ReadingCatalog['events'][number], match: EventSearchMatch) {
   return {
     type: 'event' as const,
     id: event.id,
     title: event.title,
     sub: `${formatEventDate(event)} · ${event.location}`,
-    rank,
-    reason,
+    ...match,
   }
 }
 
+function foldSpelling(text: string) {
+  return text
+    .normalize('NFD')
+    .replace(/[\p{M}'’\s-]/gu, '')
+    .toLowerCase()
+}
+
 function indexSpellings(people: ReadingCatalog['people']) {
-  // Person URLs already contain the romanized name. Collision suffixes identify
-  // records and are not part of a person's spelling.
   const romanized = new Map<string, Set<string>>()
+  function add(spelling: string, id: string) {
+    if (!/^[a-z]{2,}$/.test(spelling)) return
+    const ids = romanized.get(spelling) ?? new Set<string>()
+    ids.add(id)
+    romanized.set(spelling, ids)
+  }
   for (const person of people) {
-    if (!/^\p{Script=Han}+$/u.test(person.name)) continue
-    const syllables = personSlug(person.id).split('-').slice(0, Array.from(person.name).length)
-    for (const spelling of [syllables.join(''), syllables.map((s) => s[0]).join('')]) {
-      const ids = romanized.get(spelling) ?? new Set<string>()
-      ids.add(person.id)
-      romanized.set(spelling, ids)
+    const name = person.name.replace(/（[^（）]+）$/u, '')
+    if (!/^\p{Script=Han}+$/u.test(name)) continue
+    // Omit URL collision suffixes and parenthesized disambiguators. Published
+    // slugs are stable even when the default transliteration misreads a name.
+    const syllables = personSlug(person.id).split('-').slice(0, Array.from(name).length)
+    add(syllables.join(''), person.id)
+    add(syllables.map((s) => s[0]).join(''), person.id)
+    for (const alias of person.aliases ?? []) {
+      if (/^[a-z]/i.test(alias)) add(foldSpelling(alias), person.id)
     }
   }
   return romanized
 }
 
 export function createGlobalSearch({ events, people, personById }: ReadingCatalog) {
-  const { searchActions, searchStops, suggestedSearchActions } = createSearchActions(personById)
+  const { searchActions, searchStops, profileAlternatives, suggestedSearchActions } =
+    createSearchActions(personById, events)
   let romanized: ReturnType<typeof indexSpellings> | undefined
 
   return (query: string) => {
@@ -68,7 +82,7 @@ export function createGlobalSearch({ events, people, personById }: ReadingCatalo
         ...years,
         ...events
           .filter((event) => event.year === dates[0].year)
-          .map((event) => eventResult(event, 1)),
+          .map((event) => eventResult(event, { rank: 1 })),
       ]
     }
 
@@ -80,13 +94,16 @@ export function createGlobalSearch({ events, people, personById }: ReadingCatalo
       if (!candidates.length) return []
       const context = prepareQuery(filter.context)
       const person = whereaboutsSubject(context.text)
-      if (person) return searchStops(person, candidates, true)
+      if (person) {
+        const stops = searchStops(person, candidates, true)
+        return stops.length ? stops : profileAlternatives(person, candidates)
+      }
       const matches = events
         .flatMap((event) => {
           const date = candidates.find((candidate) => candidate.year === event.year)
           if (!date) return []
           const match = eventSearchMatch(event, context, personById, placeBySearchName)
-          return match ? [eventResult(event, match.rank, match.reason ?? date.reign)] : []
+          return match ? [eventResult(event, { ...match, reason: match.reason ?? date.reign })] : []
         })
         .sort((a, b) => a.rank - b.rank)
       return [...matches, ...searchStops(context.text, candidates)]
@@ -94,7 +111,7 @@ export function createGlobalSearch({ events, people, personById }: ReadingCatalo
 
     // Fold tone marks, spaces and syllable separators only for an exact spelling.
     // Keep the original query for names with punctuation or non-Latin scripts.
-    const spelling = text.normalize('NFD').replace(/[\p{M}'’\-]/gu, '')
+    const spelling = foldSpelling(text)
     const bySpelling = /^[a-z]{2,}$/.test(spelling)
       ? (romanized ??= indexSpellings(people)).get(spelling)
       : undefined
@@ -125,7 +142,7 @@ export function createGlobalSearch({ events, people, personById }: ReadingCatalo
           event.year <= dynasty.to
             ? eventSearchMatch(event, qualified, personById, placeBySearchName)
             : undefined))
-      if (match) eventResults.push(eventResult(event, match.rank, match.reason))
+      if (match) eventResults.push(eventResult(event, match))
     }
     const peopleResults = []
     for (const person of people) {

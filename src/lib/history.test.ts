@@ -8,6 +8,7 @@ import {
   eventsInPeriod,
   eventsInScope,
   eventRelation,
+  eventObservationYear,
   formatYear,
   fromOrdinal,
   MAX_YEAR,
@@ -25,6 +26,13 @@ describe('historical chronology', () => {
     expect(fromOrdinal(toOrdinal(1) - 1)).toBe(-1)
     for (let year = MIN_YEAR; year <= MAX_YEAR; year++)
       if (year !== 0) expect(fromOrdinal(toOrdinal(year))).toBe(year)
+  })
+  it('keeps an observed year within a dated interval and falls back to the event start', () => {
+    const period = { year: -2, endYear: 3 }
+    for (const value of [-2, -1, 1, 3]) expect(eventObservationYear(period, value)).toBe(value)
+    for (const value of [-3, 0, 4]) expect(eventObservationYear(period, value)).toBe(-2)
+    expect(eventObservationYear({ year: 1082 }, 1080)).toBe(1082)
+    expect(eventObservationYear({ year: 650, endYear: 1100 }, 1082)).toBe(1082)
   })
   it('formats BCE dates and clamps out-of-range years', () => {
     expect(formatYear(-138)).toBe('公元前 138 年')

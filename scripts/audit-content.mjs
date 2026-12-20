@@ -2,7 +2,12 @@ import { createServer } from 'vite'
 import { writeFile, readFile, mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
-import { failedSourceSummary, snapshotWarnings } from './source-review.mjs'
+import {
+  failedSourceSummary,
+  snapshotWarnings,
+  roleTargetsByHash,
+  checkRoleTargets,
+} from './source-review.mjs'
 const args = new Set(process.argv.slice(2))
 for (const arg of args)
   assert(['--metadata-only', '--check'].includes(arg), `Unknown option: ${arg}`)
@@ -36,7 +41,8 @@ const server = await createServer({
 })
 try {
   const { events, people, personById } = await server.ssrLoadModule('/src/data/content.ts')
-  const { eventRegion, historyRegions } = await server.ssrLoadModule('/src/lib/time-pillar.ts')
+  const { eventRegion, historyRegions, eventsForPerson } =
+    await server.ssrLoadModule('/src/lib/time-pillar.ts')
   const { MIN_YEAR, MAX_YEAR, TERRITORY_MAX_YEAR, PILLAR_MAX_YEAR, modernReadingPeriod } =
     await server.ssrLoadModule('/src/lib/history.ts')
   const { eventCategories, matchesEventCategory } = await server.ssrLoadModule(
@@ -575,7 +581,7 @@ try {
       `Missing major person: ${name}`,
     )
   const personRecords = people.map((person) => {
-    const related = events.filter((event) => event.people.includes(person.id))
+    const related = eventsForPerson(events, person.id)
     const outsideMap =
       (person.death !== null && person.death < MIN_YEAR) ||
       (person.birth !== null && person.birth > MAX_YEAR)
@@ -609,6 +615,10 @@ try {
   const sourceRecords = []
   const snapshotReviewQueue = []
   const inventory = JSON.parse(await readFile('data/research/source-inventory.json', 'utf8'))
+  const fetchedByUrl = new Map(fetches.sources.map((source) => [source.url, source]))
+  const inventoryByUrl = new Map(inventory.sources.map((source) => [source.url, source]))
+  assert.equal(fetchedByUrl.size, fetches.sources.length, 'Duplicate URL in fetch index')
+  assert.equal(inventoryByUrl.size, inventory.sources.length, 'Duplicate URL in source inventory')
   const referenceCounts = new Map()
   for (const { references } of inventory.sources) {
     for (const { kind, id } of references) {
@@ -617,6 +627,12 @@ try {
     }
   }
   const claimReviews = JSON.parse(await readFile('data/research/claim-reviews.json', 'utf8'))
+  const targets = roleTargetsByHash(events, claimReviews)
+  async function verifyOriginal(file, hash) {
+    const raw = await verifySnapshot(file, hash)
+    checkRoleTargets(raw, targets.get(hash))
+    return raw
+  }
   for (const review of claimReviews) {
     assert(
       /^\d{4}-\d{2}-\d{2}$/.test(review.reviewedOn) &&
@@ -624,7 +640,7 @@ try {
         review.claim?.trim(),
       'Incomplete claim review',
     )
-    const source = inventory.sources.find((item) => item.url === review.url)
+    const source = inventoryByUrl.get(review.url)
     assert(
       source?.references.some((ref) => ref.kind === review.kind && ref.id === review.id),
       'Uncited review source for ' + review.id,
@@ -632,16 +648,16 @@ try {
     assert.match(review.rawPath, /^data\/raw\/research\/[a-zA-Z0-9_.-]+$/)
     assert.match(review.sha256, /^[a-f0-9]{64}$/)
     // Check the version actually read, including when a newer response is archived separately.
-    const retained = fetches.sources.find((item) => item.url === review.url)
+    const retained = fetchedByUrl.get(review.url)
     if (retained?.sha256 === review.sha256) assert.equal(retained.rawPath, review.rawPath)
-    else await verifySnapshot(review.rawPath, review.sha256)
+    else await verifyOriginal(review.rawPath, review.sha256)
   }
   for (const source of references.sources) {
-    const retained = fetches.sources.find((entry) => entry.url === source.url)
+    const retained = fetchedByUrl.get(source.url)
     assert(retained, `Unrecorded reference request: ${source.url}`)
     let verified = true
     if (retained.sha256) {
-      const raw = await verifySnapshot(retained.rawPath, retained.sha256)
+      const raw = await verifyOriginal(retained.rawPath, retained.sha256)
       const extracted = await verifySnapshot(retained.textPath, retained.textSha256)
       verified = !!(raw && extracted)
       const warnings = snapshotWarnings(source.url, raw, extracted)

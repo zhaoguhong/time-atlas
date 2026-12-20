@@ -5,6 +5,62 @@ import { canonicalSources } from './sources'
 // Chronological order alone does not establish influence, causation or personal travel.
 export const expandedConnectedReadings: [string, string, string, string, string][] = [
   [
+    'guandu',
+    'hefei-xiaoyao',
+    '张辽后来怎样守住合肥',
+    '回看张辽与关羽在白马解围',
+    '白马之战中，张辽与关羽在前开路。十五年后守合肥，他又领兵抢在对手立足之前发起进攻。',
+  ],
+  [
+    'hanzhong',
+    'northern-expedition',
+    '张郃在街亭怎样击败马谡',
+    '张郃怎样接过汉中守军的指挥权',
+    '汉中一役，张郃在夏侯渊战死后统率曹军。九年后，蜀军从汉中北上，又遇到张郃。',
+  ],
+  [
+    'early-plus-zhuge-south',
+    'northern-expedition',
+    '马谡领兵到了街亭',
+    '马谡在南征前提出了什么建议',
+    '南征前，马谡送行献策。三年后，他奉诸葛亮之命统率前军。',
+  ],
+  [
+    'world-ashoka',
+    'region-ashoka-inscriptions',
+    '国王如何把主张刻在石头上',
+    '回看羯陵伽的战争与离散',
+    '第十三号摩崖诏令追述战争，其他诏令则把“法”讲到日常待人接物上。',
+  ],
+  [
+    'world-hastings',
+    'durham-walcher',
+    '威廉怎样统治英格兰北方',
+    '威廉与奥多渡海参战',
+    '黑斯廷斯战后，国王把伯爵的权力交给主教。北方的危机让两位主教先后卷入冲突。',
+  ],
+  [
+    'durham-walcher',
+    'odo-imprisoned',
+    '领兵的奥多后来为何失势',
+    '回看奥多受命出兵',
+    '编年史记下了奥多被捕的年份。对照他此前受命出兵的经历，再看记载对失势原因留下了哪些空白。',
+  ],
+  [
+    'odo-imprisoned',
+    'gualba-count',
+    '共治的兄弟怎样分权',
+    '威廉如何让弟弟代掌政务',
+    '威廉离开英格兰时，奥多代行权力。巴塞罗那两兄弟从父亲那里继承了同一个头衔，他们怎样安排共治？',
+  ],
+  [
+    'exp-em-royal-society',
+    'depth-boyle-chymist',
+    '波义耳怎样解释实验',
+    '波义耳参加的伦敦聚会',
+    '学会让人当面观看实验。看完实验，凭什么认定受热分离出来的物质就是元素？波义耳在书里追问了这一步。',
+  ],
+  [
     'early-plus-ban-gu-history',
     'chen-shou-history',
     '从断代史到三国纪传',

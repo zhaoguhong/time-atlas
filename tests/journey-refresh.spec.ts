@@ -116,3 +116,79 @@ test('person permalink exposes sourced activity records before opening the journ
   await expect(page).toHaveURL(/\/#/)
   await expectExploration(page, { journey: 'sushi', year: '1037', overview: '1', point: null })
 })
+
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+  [844, 390],
+]) {
+  test.describe(`Huangzhou with world history at ${width}x${height}`, () => {
+    const touch = width < 1000
+    test.use({ viewport: { width, height }, hasTouch: touch })
+    test('returns to the filtered station and scroll position via the pillar', async ({
+      page,
+    }, info) => {
+      const input = page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })
+      const stops = page
+        .getByRole('listbox', { name: '历史搜索结果' })
+        .getByRole('option')
+        .filter({ hasText: '人物行迹' })
+      const section = page.getByRole('region', { name: '同时代史事' })
+      const panel = page.locator('.panel-scroll')
+      const pillar = page.locator('.pillar-stage')
+      for (const [q, year, point, title] of [
+        ['苏轼 黄州 1082', '1082', 'sushi-red-cliff', '英王威廉拘禁巴约主教奥多'],
+        ['元丰三年苏轼在哪里', '1080', 'sushi-huangzhou', '达勒姆主教沃尔彻遇害'],
+      ]) {
+        await page.goto('/#year=1079&range=1070,1090&category=文学艺术')
+        await input.fill(q)
+        await expect(stops).toHaveCount(1)
+        if (touch) await stops.tap()
+        else {
+          await input.press('ArrowDown')
+          if (year === '1082') await input.press('ArrowDown')
+          await expect(stops).toHaveAttribute('aria-selected', 'true')
+          await input.press('Enter')
+        }
+        const expected = { year, point, journey: 'sushi', category: '文学艺术', range: '1070,1090' }
+        await expectExploration(page, expected)
+        if (touch) await setSheet(page, 'reading')
+        await expect(page.locator('.journey-active-card')).toContainText('黄州')
+        await expect(section).toContainText('世界史')
+        const exact = '巴塞罗那伯爵拉蒙·贝伦格尔二世遇害'
+        if (year === '1082') {
+          await expect(section.getByRole('heading', { name: /1082.*世界史/ })).toBeVisible()
+          await expect(section).toContainText('大越钦圣公主')
+        }
+        for (const item of [...(year === '1082' ? [exact] : []), title, '室利佛逝与海峡贸易']) {
+          const target = section.getByRole('button', { name: new RegExp(item) })
+          await target.scrollIntoViewIfNeeded()
+          await expect(target).toBeInViewport()
+          await expect(page.locator('[data-reading-pending]')).toHaveCount(0)
+          const offset = await panel.evaluate((el) => el.scrollTop)
+          expect(offset).toBeGreaterThan(0)
+          if (item === title)
+            await page.screenshot({ path: info.outputPath(year + '-context.png') })
+          if (touch) await target.tap()
+          else await target.press('Enter')
+          await expect(page.locator('.event-detail h2')).toHaveText(item)
+          const mode = page
+            .getByRole('group', { name: '探索模式', exact: true })
+            .getByRole('button', { name: '时空柱', exact: true })
+          if (touch) await mode.tap()
+          else await mode.click()
+          await expect(pillar).toHaveAttribute('data-year', year)
+          await page.goBack()
+          await expect(pillar).toBeHidden()
+          await expect(page.locator('.event-detail h2')).toHaveText(item)
+          await page.goBack()
+          await expectExploration(page, expected)
+          await expect(target).toBeInViewport()
+          await expect.poll(() => panel.evaluate((el) => el.scrollTop)).toBeCloseTo(offset, 0)
+        }
+        await page.goBack()
+        await expectExploration(page, { ...expected, year: '1079', journey: null, point: null })
+      }
+    })
+  })
+}

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Route } from '@playwright/test'
 
 for (const [width, height] of [
   [1440, 900],
@@ -37,6 +37,208 @@ for (const [width, height] of [
     await expect(page.locator('.event-detail h2')).toHaveText('鲁国初税亩')
   })
 }
+
+for (const width of [1440, 390]) {
+  test.describe('documented roles at ' + width, () => {
+    test.use({ viewport: { width, height: 844 }, hasTouch: width === 390 })
+    test('narrows a reused reign title and recovers from an invalid year', async ({
+      page,
+    }, info) => {
+      await page.goto('/#year=200')
+      const search = page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })
+      const options = page.getByRole('listbox').getByRole('option')
+      await search.fill('建興元年')
+      await expect(options.nth(0)).toContainText('蜀汉建兴元年')
+      await expect(options.nth(1)).toContainText('孙吴建兴元年')
+      await expect(options.nth(2)).toContainText('西晋建兴元年')
+      await search.fill('东吴建兴三年')
+      await expect(options).toHaveCount(0)
+      await expect(page.locator('.search-empty')).toContainText('孙吴建兴（252—253年）')
+      const retry = page.getByRole('button', { name: '只查“建兴三年”' })
+      if (width === 390) await retry.tap()
+      else await retry.click()
+      await expect(options.nth(0)).toContainText('225')
+      await expect(options.nth(1)).toContainText('315')
+      await page.screenshot({ path: info.outputPath('jianxing.png') })
+      await search.fill('蜀汉 建兴三年诸葛亮在哪里')
+      await expect(options).toHaveCount(1)
+      await expect(options).toContainText('滇池')
+      if (width === 390) await options.tap()
+      else await search.press('Enter')
+      await expect(page).toHaveURL(/point=zhugeliang-dianchi/)
+      await expect(page.locator('.journey-active-card')).toContainText('滇池')
+    })
+
+    test('opens tone-marked spellings on stable person links and shows dating evidence', async ({
+      page,
+    }, info) => {
+      await page.goto('/#year=200')
+      const search = page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })
+      const options = page.getByRole('listbox').getByRole('option')
+      for (const [spelling, name, path] of [
+        ['Shěn Kuò', '沈括', 'shen-gua'],
+        ['Zhāng Hé', '张郃', 'zhang-he'],
+        ['Zēng Shēn', '曾参', 'ceng-can'],
+      ]) {
+        await search.fill(spelling)
+        await expect(options.first().locator('strong')).toHaveText(name)
+        if (width === 390) await options.first().tap()
+        else await search.press('Enter')
+        await expect(page).toHaveURL('/people/' + path + '/')
+        await expect(page.locator('.person-detail h2')).toContainText(name)
+      }
+      const note = page.locator('.person-date-note')
+      await expect(note).toContainText('前507年')
+      await expect(note).toContainText('前436年')
+      await note.scrollIntoViewIfNeeded()
+      await expect(note).toBeInViewport({ ratio: 1 })
+      await page.screenshot({ path: info.outputPath('person-date-note.png') })
+    })
+    test('offers a profile without inventing a visit and preserves the requested year', async ({
+      page,
+    }, info) => {
+      await page.goto('/#visual=pillar&year=1082&span=80')
+      const search = page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })
+      const results = page.getByRole('listbox', { name: '历史搜索结果' }).getByRole('option')
+      await search.fill('马忠在哪里')
+      await expect(results).toHaveCount(2)
+      await expect(results.filter({ hasText: '牂牁太守' })).toContainText('马忠（蜀）')
+      await expect(results.filter({ hasText: '潘璋' })).toContainText('马忠（吴）')
+      await search.fill('建安五年荀彧在哪里')
+      await expect(results).toHaveCount(1)
+      await expect(results).toContainText('人物 ·')
+      await expect(results).toContainText('尚未整理个人行迹')
+      await expect(results).toContainText('官渡之战')
+      await expect(results).toBeInViewport({ ratio: 1 })
+      await page.screenshot({ path: info.outputPath('profile-alternative.png') })
+      if (width === 390) await results.tap()
+      else {
+        await search.press('ArrowDown')
+        await search.press('Enter')
+      }
+      await expect(page.locator('.person-detail h2')).toContainText('荀彧')
+      await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '200')
+      await expect(page.locator('.person-record-status')).toContainText('尚未整理')
+      await expect(page.locator('.person-events a').filter({ hasText: '官渡之战' })).toContainText(
+        '后方',
+      )
+      await expect(page.locator('.journey-active-card')).toHaveCount(0)
+      await page.goBack()
+      await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1082')
+      await expect(search).toHaveValue('建安五年荀彧在哪里')
+    })
+
+    test('finds the adviser by action and does not transfer that action to a namesake', async ({
+      page,
+      browserName,
+    }, info) => {
+      await page.goto('/#year=200')
+      const search = page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })
+      const results = page.getByRole('listbox', { name: '历史搜索结果' }).getByRole('option')
+      await search.fill('荀彧 留守大营')
+      await expect(page.locator('.search-empty')).toBeVisible()
+      await expect(results).toHaveCount(0)
+      await search.fill('文和 支持许攸')
+      await expect(results.first()).toContainText('参与说明 · 贾诩')
+      await search.fill('波义耳 十二人集会')
+      await expect(results.first()).toContainText('伦敦皇家学会成立')
+      await search.fill('公达 留守大營')
+      await expect(results.first()).toContainText('参与说明 · 荀攸')
+      await expect(results.first()).toContainText('与曹洪留守大营')
+      await expect(results.first()).toBeInViewport({ ratio: 1 })
+      await page.screenshot({ path: info.outputPath('participation-search.png') })
+      if (width === 390) await results.first().tap()
+      else await search.press('Enter')
+      await expect(page.locator('.event-detail h2')).toHaveText('官渡之战')
+      const adviser = page
+        .locator('.related-people a')
+        .filter({ has: page.locator('strong', { hasText: '荀攸' }) })
+      await expect(adviser).toBeInViewport({ ratio: 1 })
+      await expect(adviser).toBeFocused()
+      const reference = page.getByRole('group', { name: '荀攸的出处' }).getByRole('link')
+      await expect(reference).toBeInViewport({ ratio: 1 })
+      await expect(reference).toContainText('荀攸传')
+      await expect(reference).toHaveAttribute('rel', 'noopener noreferrer')
+      await page.screenshot({ path: info.outputPath('participation-target.png') })
+      await page
+        .context()
+        .route('https://zh.wikisource.org/**', (route) => route.fulfill({ body: 'book' }))
+      if (width !== 390) {
+        // WebKit on macOS uses Option-Tab to include links in keyboard navigation.
+        await page.keyboard.press(
+          browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab',
+        )
+        await expect(reference).toBeFocused()
+      }
+      const [book] = await Promise.all([
+        page.waitForEvent('popup'),
+        width === 390 ? reference.tap() : page.keyboard.press('Enter'),
+      ])
+      await expect
+        .poll(() => decodeURI(book.url()))
+        .toBe('https://zh.wikisource.org/zh-hans/三國志/卷10#荀攸')
+      await book.close()
+      await expect(adviser).toBeInViewport({ ratio: 1 })
+      if (width !== 390) await adviser.focus()
+      if (width === 390) await adviser.tap()
+      else await page.keyboard.press('Enter')
+      await expect(page.locator('.person-detail h2')).toContainText('荀攸')
+      await page.goBack()
+      await expect(adviser).toBeInViewport({ ratio: 1 })
+      await page.goBack()
+      await expect(search).toHaveValue('公达 留守大營')
+      await search.click()
+      await expect(results.first()).toContainText('参与说明 · 荀攸')
+    })
+  })
+}
+
+test.describe('reading a role on a short screen', () => {
+  test.use({ viewport: { width: 844, height: 390 }, hasTouch: true })
+
+  test('keeps the error visible and focuses a dated role after retry', async ({ page }) => {
+    const body = /\/(?:events\/guandu\/|data\/reading\/events\/guandu-.*\.json)$/
+    await page.route(body, (route) => route.fulfill({ status: 503, body: 'Unavailable' }), {
+      times: 1,
+    })
+    await page.goto('/#visual=pillar&year=230')
+    const search = page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })
+    await search.fill('建安五年 公达 留守大营')
+    await page.getByRole('option').filter({ hasText: '参与说明 · 荀攸' }).tap()
+    const retry = page.getByRole('button', { name: '重新加载正文' })
+    await expect(retry).toBeVisible()
+    const link = page
+      .locator('.related-people a')
+      .filter({ has: page.getByText('荀攸', { exact: true }) })
+    await expect(link).not.toBeFocused()
+    await retry.tap()
+    await expect(page.locator('.event-article')).toBeAttached()
+    await expect(link).toBeFocused()
+    await expect(link).toBeInViewport({ ratio: 1 })
+  })
+
+  test('a delayed role match does not take over after the reader scrolls', async ({ page }) => {
+    let held: Route | undefined
+    await page.route(/\/(?:events\/guandu\/|data\/reading\/events\/guandu-.*\.json)$/, (route) => {
+      held = route
+    })
+    await page.goto('/#visual=pillar&year=230')
+    const search = page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })
+    await search.fill('公达 留守大营')
+    await page.getByRole('option').filter({ hasText: '参与说明 · 荀攸' }).tap()
+    await expect(page.locator('.event-detail .reading-status')).toBeAttached()
+    await expect.poll(() => !!held).toBe(true)
+    const panel = page.locator('.panel-scroll')
+    await panel.evaluate((el) => {
+      el.scrollTop = 64
+    })
+    expect(await panel.evaluate((el) => el.scrollTop)).toBe(64)
+    await held!.continue()
+    await expect(page.locator('.event-article')).toBeAttached()
+    await expect(page.locator('.related-people a:focus')).toHaveCount(0)
+    expect(await panel.evaluate((el) => el.scrollTop)).toBe(64)
+  })
+})
 
 test('a reloaded person article returns to its original pillar observation', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -139,6 +341,30 @@ for (const width of [390, 1440]) {
     await expect(search).toBeFocused()
   })
 }
+
+test('corrupted participation links leave the static article readable and retryable', async ({
+  page,
+}) => {
+  const catalog = /\/assets\/reading-catalog-[\w-]+\.json/
+  await page.route(
+    catalog,
+    async (route) => {
+      const response = await route.fetch()
+      const data = await response.json()
+      data.events.people[0] = [-1]
+      await route.fulfill({ response, json: data })
+    },
+    { times: 1 },
+  )
+  await page.goto('/events/guandu/')
+  await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
+  await expect(page.locator('[data-reader-status]')).toContainText('重试')
+  await expect(page.locator('.reader-body h1')).toHaveText('官渡之战')
+  await expect(page.locator('.reader-body')).toContainText('留守大营')
+  await page.getByRole('button', { name: '重新打开地图' }).click()
+  await expect(page.locator('.event-detail h2')).toHaveText('官渡之战')
+  await expect(page.locator('.related-people')).toContainText('留守大营')
+})
 
 test('keyboard search resets virtual focus across history, composition and pagination', async ({
   page,

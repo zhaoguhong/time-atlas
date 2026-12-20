@@ -1388,18 +1388,24 @@ svg {
   flex: 1;
 }
 .related-people strong {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   display: block;
 }
 .related-people small {
   display: block;
-  font-size: 9px;
-  color: #a0ab90;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
   margin-top: 5px;
 }
 .related-people > :is(button, a.reading-link) > svg {
   color: #a7b297;
+}
+.related-people > a[data-participant]:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 .related-people :is(button, a.reading-link):hover {
   background: #f5f7ed;
@@ -1497,17 +1503,25 @@ svg {
 }
 .person-hero h2 > small {
   font-family: 'PingFang SC', system-ui, sans-serif;
-  font-size: 10px;
+  font-size: var(--meta-size);
   font-weight: 400;
-  color: #9baa8a;
+  color: var(--muted);
   display: block;
   letter-spacing: 1px;
   margin-top: 8px;
 }
 .person-hero p {
-  font-size: 9px;
-  color: #a3ae93;
-  line-height: 1.9;
+  font-size: var(--meta-size);
+  color: var(--muted);
+  line-height: 1.7;
+}
+.person-date-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  border-left: 2px solid var(--line);
+  padding-left: 12px;
+  margin: 14px 0;
 }
 .person-hero p > span {
   margin: 0 6px;
@@ -1531,22 +1545,24 @@ svg {
   border-bottom: 1px solid #ecf0e2;
 }
 .person-event-year {
-  font-size: 10px;
-  color: #9baa88;
-  width: 34px;
+  font-size: var(--meta-size);
+  color: var(--muted);
+  width: 5.5em;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
 .person-events :is(button, a.reading-link) > span:nth-child(2) {
   flex: 1;
 }
 .person-events strong {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
   display: block;
 }
 .person-events small {
-  font-size: 9px;
-  color: #a5b197;
+  font-size: var(--meta-size);
+  color: var(--muted);
   display: block;
   margin-top: 6px;
 }
@@ -1557,9 +1573,9 @@ svg {
   background: #f4f8ec;
 }
 .uncertain-date {
-  font-size: 9px;
+  font-size: var(--meta-size);
   line-height: 1.8;
-  color: #adb69f;
+  color: var(--muted);
   margin-top: 20px;
 }
 .polity-swatch {

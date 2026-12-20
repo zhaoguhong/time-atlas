@@ -5,6 +5,8 @@ import type { ReadingCatalog } from '../data/expand-catalog'
 import { journeyByPerson } from '../data/journeys'
 import trackDirectory from '../data/generated/track-search.json'
 import { compactYear } from './history'
+import { personSearchRank } from './search'
+import { eventsForPerson } from './time-pillar'
 import { matchesFields, normalizeSearchText, type SearchQuery } from './search-text'
 import { trackHref } from './track-links'
 import { namesPlace } from './exploration'
@@ -128,7 +130,10 @@ function rulerResults(query: string) {
   }
   return results
 }
-export function createSearchActions(personById: ReadingCatalog['personById']) {
+export function createSearchActions(
+  personById: ReadingCatalog['personById'],
+  events: ReadingCatalog['events'],
+) {
   const journeyNames = new Map<string, Set<string>>()
   const stations = Array.from(journeyByPerson, ([id, journey]) => {
     const person = personById.get(id)!
@@ -156,6 +161,34 @@ export function createSearchActions(personById: ReadingCatalog['personById']) {
       sub: journeyByPerson.get(id)!.nodes.length + ' 条已核对的活动记录',
       rank,
     }
+  }
+
+  // An exact identity can still lead to a profile. A matching event provides
+  // reading context only and must never be returned as a journey or a stop.
+  function profileAlternatives(subject: string, dates?: { year: number }[]) {
+    if (journeyNames.has(subject)) return []
+    const query = { text: subject, terms: [subject] }
+    return Array.from(personById.values())
+      .flatMap((person) => {
+        if (personSearchRank(person, query) !== 0) return []
+        const related = eventsForPerson(events, person.id).find(
+          (event) => !dates || dates.some(({ year }) => event.year === year),
+        )
+        return [
+          {
+            type: 'person' as const,
+            id: person.id,
+            title: person.name,
+            sub: person.role,
+            rank: related ? 0 : 1,
+            focusYear: dates?.length === 1 ? related?.year : undefined,
+            reason: related
+              ? `尚未整理个人行迹。档案中有${dates ? '该年' : ''}相关事件「${related.title}」。`
+              : '尚未整理个人行迹，可先查看人物档案。',
+          },
+        ]
+      })
+      .sort((a, b) => a.rank - b.rank)
   }
 
   function searchActions(query: string) {
@@ -187,7 +220,10 @@ export function createSearchActions(personById: ReadingCatalog['personById']) {
     const journey = person ?? /^(.+?)(?:的)?(?:行迹|足迹|年谱|游历路线)$/.exec(q)?.[1]
     const ids = journeyNames.get(journey ?? q)
     if (ids) return Array.from(ids, (id) => journeyResult(id, journey ? -1 : 0.5))
-    if (person) return []
+    if (journey) {
+      const profiles = profileAlternatives(journey)
+      if (person || profiles.length) return profiles
+    }
     return searchStops(journey ?? q)
   }
 
@@ -239,5 +275,5 @@ export function createSearchActions(personById: ReadingCatalog['personById']) {
     { ...journeyResult('sushi', 0), title: '苏轼去过哪里？' },
     { ...trackResult(voyages), title: '郑和船队各次航行去了哪里？' },
   ]
-  return { searchActions, searchStops, suggestedSearchActions }
+  return { searchActions, searchStops, profileAlternatives, suggestedSearchActions }
 }

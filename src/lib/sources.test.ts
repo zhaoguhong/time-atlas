@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { bookUrl, canonicalSource, canonicalSources } from '../data/sources'
-import { events, people } from '../data/content'
+import { events, people, eventById, personById } from '../data/content'
+import { visibleSourceNote } from './editorial-notes'
 
 describe('canonical source references', () => {
   it('resolves authored citations and legacy links to the same checked volume', () => {
@@ -69,4 +70,41 @@ describe('canonical source references', () => {
     )
     expect(chibi.sources).toHaveLength(3)
   })
+})
+
+describe('role-specific references', () => {
+  it('pairs each citation with its event source and the same role in both records', () => {
+    for (const event of events) {
+      for (const [personId, citations] of Object.entries(event.roleSources ?? {})) {
+        expect(event.peopleNotes?.[personId]).toBeTruthy()
+        expect(personById.get(personId)?.roleSources?.[event.id]).toEqual(citations)
+        for (const { url } of citations) {
+          const original = url.split('#')[0]
+          expect(event.sources.map((source) => source.url)).toContain(original)
+        }
+      }
+    }
+    for (const person of people) {
+      for (const [eventId, citations] of Object.entries(person.roleSources ?? {}))
+        expect(eventById.get(eventId)?.roleSources?.[person.id]).toEqual(citations)
+    }
+  })
+
+  it('keeps similar names, different passages and unassigned roles distinct', () => {
+    const roles = eventById.get('guandu')!.roleSources!
+    expect(roles.q1275315[0].url).toMatch(/卷10#荀彧$/)
+    expect(roles.q1325053[0].url).toMatch(/卷10#荀攸$/)
+    expect(roles.q559700.map((s) => s.url.split('#')[1])).toEqual(['賈詡', '荀攸'])
+    expect(eventById.get('dongzhuo')!.roleSources?.q450370).toBeUndefined()
+    expect(personById.get('q450370')!.roleSources?.dongzhuo).toBeUndefined()
+  })
+})
+
+it('omits only complete boilerplate from merged notes and retains qualifications', () => {
+  const redundant = '原典参考；本站介绍为现代中文编写，未复制原文。'
+  const caveat = '地点待考；两书纪年有异。'
+  expect(visibleSourceNote(redundant)).toBeUndefined()
+  expect(visibleSourceNote(caveat + '；' + redundant)).toBe(caveat)
+  expect(visibleSourceNote(redundant + '；' + caveat + '\n' + caveat)).toBe(caveat)
+  expect(visibleSourceNote('尚未核验；原典参考')).toBe('尚未核验；原典参考')
 })

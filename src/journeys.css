@@ -157,6 +157,8 @@
   color: #837a70;
 }
 .person-record-status {
+  font-size: var(--meta-size);
+  color: var(--muted);
   padding: 10px 12px;
   background: #f2eee5;
   border-radius: 4px;
@@ -593,8 +595,12 @@
 .journey-other-visits button svg {
   flex: none;
 }
+.journey-era-events button {
+  font-size: 13px;
+}
 .journey-era-events small {
   display: block;
+  font-size: var(--meta-size);
   color: var(--muted);
 }
 .journey-era-events p {

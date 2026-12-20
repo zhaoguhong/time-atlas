@@ -2,7 +2,8 @@ import { prepareQuery, type SearchQuery } from './search-text'
 import { personSearchRank } from './search'
 import type { FeatureCollection, LineString } from 'geojson'
 import type { HistoryEvent, JourneyNode, JourneyView, Person, PersonJourney } from '../types'
-import { clampYear, MAX_YEAR, toOrdinal } from './history'
+import { clampYear, eventHasCertainYear, formatYear, MAX_YEAR, toOrdinal } from './history'
+import { eventRegion } from './time-pillar'
 import { periods } from '../data/periods'
 import { shortMapLabel } from './map-labels'
 import { splitMapLeg } from './topic-routes'
@@ -28,22 +29,47 @@ export function journeyEraEvents(
       local: place.length > 0 && event.location.includes(place),
     }))
     .filter((item) => item.distance <= 5)
-  const exact = nearby.some((item) => item.distance === 0)
-  return {
-    exact,
-    events: nearby
-      .filter((item) => !exact || item.distance === 0)
-      .sort(
-        (a, b) =>
-          a.distance - b.distance ||
-          Number(b.personal) - Number(a.personal) ||
-          Number(b.local) - Number(a.local) ||
-          b.event.importance - a.event.importance ||
-          a.event.year - b.event.year ||
-          a.event.id.localeCompare(b.event.id),
-      )
-      .map((item) => item.event),
+  nearby.sort(
+    (a, b) =>
+      a.distance - b.distance ||
+      Number(b.personal) - Number(a.personal) ||
+      Number(b.local) - Number(a.local) ||
+      b.event.importance - a.event.importance ||
+      a.event.year - b.event.year ||
+      a.event.id.localeCompare(b.event.id),
+  )
+  const groups = {
+    china: { title: `${formatYear(year)} · 中国史`, events: [] as HistoryEvent[] },
+    world: { title: `${formatYear(year)} · 世界史`, events: [] as HistoryEvent[] },
+    uncertainChina: { title: '中国史 · 约略或有争议的纪年', events: [] as HistoryEvent[] },
+    uncertainWorld: { title: '世界史 · 约略或有争议的纪年', events: [] as HistoryEvent[] },
+    context: { title: '跨越这一年的史事', events: [] as HistoryEvent[] },
+    nearby: { title: `${formatYear(year)}前后五年的史事`, events: [] as HistoryEvent[] },
   }
+  for (const { event, distance } of nearby) {
+    if (distance) groups.nearby.events.push(event)
+    else if (event.endYear && event.endYear !== event.year) groups.context.events.push(event)
+    else {
+      const china = eventRegion(event) === 'china'
+      const section = eventHasCertainYear(event)
+        ? china
+          ? groups.china
+          : groups.world
+        : china
+          ? groups.uncertainChina
+          : groups.uncertainWorld
+      section.events.push(event)
+    }
+  }
+  // Keep the five-year fallback for years without an overlapping record.
+  const current = [
+    groups.china,
+    groups.world,
+    groups.uncertainChina,
+    groups.uncertainWorld,
+    groups.context,
+  ].filter((group) => group.events.length)
+  return current.length ? current : groups.nearby.events.length ? [groups.nearby] : []
 }
 
 export function activeJourneyNode(nodes: JourneyNode[], year: number, selectedId?: string | null) {
@@ -102,6 +128,7 @@ export function personFocusYear(
   year: number,
   journey?: PersonJourney,
   maximum = MAX_YEAR,
+  related: readonly HistoryEvent[] = [],
 ) {
   const era = periods.find((period) => period.id === person.era)
   const inLife =
@@ -109,10 +136,16 @@ export function personFocusYear(
     (person.death === null || year <= person.death)
   const completeDates = person.birth !== null && person.death !== null
   if (inLife && (completeDates || (era && year >= era.from && year <= era.to))) return year
-  return clampYear(
-    journey?.nodes[0]?.year ?? person.birth ?? person.death ?? era?.focus ?? year,
-    maximum,
+  // A related event anchors the view only. It cannot supply a lifespan or a journey stop.
+  if (
+    inLife &&
+    related.some((event) => event.year <= year && year <= (event.endYear ?? event.year))
   )
+    return year
+  const anchor = journey?.nodes[0]?.year ?? person.birth ?? person.death ?? era?.focus
+  if (anchor !== undefined) return clampYear(anchor, maximum)
+  const dates = related.map((event) => event.year).filter((date) => date <= maximum)
+  return dates.length ? Math.min(...dates) : clampYear(year, maximum)
 }
 export function matchesPerson(person: Person, query: string | SearchQuery) {
   return (

@@ -1408,5 +1408,825 @@
     "sha256": "fc3f2b8844736c0cf4b9c5aa659a5f85cde2bb03fa5ec06ccf9e768d2bb8dc37",
     "locator": "沈阳故宫博物院《清朝皇帝简表》，世祖与圣祖两行。",
     "claim": "顺治之后是康熙，康熙元年对应1662年。"
+  },
+  {
+    "kind": "event",
+    "id": "guandu",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷01",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/7a47c7a639a0dc643694cdcc.html",
+    "sha256": "df554a9ca855676a91407ba53beadb804a4327eff80906deb75ca2c1dc5a8549",
+    "locator": "武帝纪建安五年夏四月、相持连月及冬十月各段，乌巢地名见裴注引《曹瞒传》。",
+    "claim": "荀攸献计解白马之围，曹操与荀彧议退，徐晃、史涣截粮。许攸献策袭粮屯，荀攸、贾诩赞成，曹操亲自领兵出击。"
+  },
+  {
+    "kind": "event",
+    "id": "guandu",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷10",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/bf4f09e3a99136721fa7f343.html",
+    "sha256": "ebfca6578d4e4acd6847aa664860ebd78c9a022441e5d1a46bb6ae3d11ac0019",
+    "locator": "荀彧传建安五年书信、荀攸传白马至张郃来降、贾诩传留参司空军事后。",
+    "claim": "荀彧劝留，荀攸推荐徐晃截粮。贾诩劝曹操决断，与荀攸同意袭击淳于琼，荀攸与曹洪留守。"
+  },
+  {
+    "kind": "event",
+    "id": "guandu",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷36",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/5aea25af7cb6124bc12850d9.html",
+    "sha256": "25e593ad258da8e0022dc299c1f8f19586379571f761946c8c742c9197bc5424",
+    "locator": "关羽传建安五年白马解围至辞曹一段。",
+    "claim": "关羽与张辽为前锋，关羽斩颜良后离开曹操，投奔刘备。"
+  },
+  {
+    "kind": "event",
+    "id": "xuchang",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷10",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/bf4f09e3a99136721fa7f343.html",
+    "sha256": "ebfca6578d4e4acd6847aa664860ebd78c9a022441e5d1a46bb6ae3d11ac0019",
+    "locator": "荀彧传建安元年议奉迎都许。",
+    "claim": "荀彧劝迎献帝，后任侍中，守尚书令。"
+  },
+  {
+    "kind": "person",
+    "id": "q1275315",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷10",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/bf4f09e3a99136721fa7f343.html",
+    "sha256": "ebfca6578d4e4acd6847aa664860ebd78c9a022441e5d1a46bb6ae3d11ac0019",
+    "locator": "荀彧传首段及建安元年、五年、十七年各段。",
+    "claim": "荀彧字文若，劝迎献帝，官渡相持时劝留，后来反对曹操进爵国公。"
+  },
+  {
+    "kind": "person",
+    "id": "q1325053",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷10",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/bf4f09e3a99136721fa7f343.html",
+    "sha256": "ebfca6578d4e4acd6847aa664860ebd78c9a022441e5d1a46bb6ae3d11ac0019",
+    "locator": "荀攸传首段、任军师及建安五年白马与官渡各段。",
+    "claim": "荀攸字公达，是荀彧从子，曾为军师，建议截粮，支持袭击淳于琼并留守曹营。"
+  },
+  {
+    "kind": "person",
+    "id": "q559700",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷10",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/bf4f09e3a99136721fa7f343.html",
+    "sha256": "ebfca6578d4e4acd6847aa664860ebd78c9a022441e5d1a46bb6ae3d11ac0019",
+    "locator": "贾诩传首段、张绣归曹至官渡问计及文帝即位一段，互见荀攸传。",
+    "claim": "贾诩字文和，劝张绣归曹，官渡时与荀攸支持许攸的建议，文帝即位后任太尉。"
+  },
+  {
+    "kind": "event",
+    "id": "gobekli-tepe",
+    "url": "https://whc.unesco.org/en/list/1572/",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/e7abcd3f28dc34108e7b6f2b.html",
+    "sha256": "9c69807016f6fadd2f24d342223c495e946be846a5c0b0cb350400912cf7fe2b",
+    "locator": "Göbekli Tepe，英文遗产简介首段。",
+    "claim": "前9600年至前8200年间，狩猎采集群体营建巨石建筑，材料未指明个人姓名。"
+  },
+  {
+    "kind": "event",
+    "id": "world-ashoka",
+    "url": "https://www.columbia.edu/itc/religion/f2001/docs/edicts_asoka.pdf",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/e30f5a63e48ade2042f3bf5f.pdf",
+    "sha256": "a9c15962486601c9078418f18430b10a2a2317ce8259ce45d15f522b265811ce",
+    "locator": "The Edicts of Asoka 英译第2—4页，尤其第十三号摩崖诏令第1—5段及结尾。",
+    "claim": "阿育王在诏文中回顾征服羯陵伽，谈及亲友受害带来的痛苦、对林地居民的警告及对子孙的告诫。"
+  },
+  {
+    "kind": "event",
+    "id": "region-ashoka-inscriptions",
+    "url": "https://sourcebooks.fordham.edu/india/ashoka-edicts.asp",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/abd11ac9a632eaa34af5acb0.html",
+    "sha256": "5c3bae824132c344da50190d12c4a1175cf61ee016fc773511147611be479926",
+    "locator": "Tappan Introduction 及 The Fruit of Exertion。",
+    "claim": "阿育王把诏文刻在岩石和柱上，国王以诏文劝诫臣民。"
+  },
+  {
+    "kind": "event",
+    "id": "exp-em-royal-society",
+    "url": "https://royalsociety.org/blog/2021/11/on-this-day/",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/85886da27bcd20936d1f57e7.html",
+    "sha256": "3aa6a6e861f82f1ef22b695d79465878a5ee0d7032a492fa0547e8931115e4d2",
+    "locator": "第二次会议的签名图附近，格雷沙姆学院讲座后十二人名单。",
+    "claim": "雷恩是讲座主讲人，他和波义耳均在讲座后的十二人之列。"
+  },
+  {
+    "kind": "event",
+    "id": "exp-em-royal-society",
+    "url": "https://royalsociety.org/about-us/who-we-are/history/",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ad7348a786e46132c27189d2.html",
+    "sha256": "8bcc1771a97d4945c4107eda5bea529134b9daca24f83aa07bacbfde80e60ece",
+    "locator": "首次会议、每周例会和1662年职务段，另见第一份特许状的格言说明。",
+    "claim": "1660年11月28日集会，1662年已有秘书奥尔登堡和负责实验演示的胡克。"
+  },
+  {
+    "kind": "event",
+    "id": "exp-em-royal-society",
+    "url": "https://royalsociety.org/journals/publishing-activities/publishing350/publishing360/",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/54c432132eeb612b4a0f4240.html",
+    "sha256": "05256cb8b9ac04ee18139a25fdc003aab9e58dbe9ea97abe5e1c6e5fa7cb9cbe",
+    "locator": "History of the Philosophical Transactions 首段。",
+    "claim": "奥尔登堡创刊用于传递来信中的消息，系统同行评审始于1832年。"
+  },
+  {
+    "kind": "event",
+    "id": "depth-boyle-chymist",
+    "url": "https://www.sciencehistory.org/education/scientific-biographies/robert-boyle/",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/78410c687725e29686792077.html",
+    "sha256": "2d6417c00323ba4f5d8a629205a0d028cddecd20eb2534c69b69a67a1a7ae2b5",
+    "locator": "Sceptical Chymist (1661) 及 Alchemists, Unite! 两处。",
+    "claim": "波义耳的《怀疑的化学家》于1661年在伦敦出版。"
+  },
+  {
+    "kind": "event",
+    "id": "world-hastings",
+    "url": "https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ddf43fa2d56efa4e33861496.html",
+    "sha256": "f23ed7fec219e69e687f193273b83d70b453ed3c1d800b16471edd5d3e5e10dc",
+    "locator": "战斗结束段，哈罗德之死至威廉加冕。",
+    "claim": "哈罗德在交战中死亡，威廉在1066年圣诞节加冕。"
+  },
+  {
+    "kind": "event",
+    "id": "world-hastings",
+    "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Odo_%28d.1097%29",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/a581a32c2ef4058310450ab9.html",
+    "sha256": "36e519093dde78b02c00596af3e45409b2e487fcbfdf3d123f6a74003824d17e",
+    "locator": "第41卷 Odo 条，Hastings 及 Bayeux tapestry 所在段。",
+    "claim": "巴约主教奥多参加黑斯廷斯之战，挂毯表现他鼓舞军队。"
+  },
+  {
+    "kind": "event",
+    "id": "durham-walcher",
+    "url": "https://avalon.law.yale.edu/medieval/ang11.asp",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/e4c7a4f3d2a6f44bd8d259cc.html",
+    "sha256": "81c7d1cf86fa6e053254baed17ae967b10b3f27180aa4ea02740481f097e8ce0",
+    "locator": "A.D. 1080 条，英译为 Bishop Walker。",
+    "claim": "1080年五月主教及随从在集会时遇害。"
+  },
+  {
+    "kind": "event",
+    "id": "durham-walcher",
+    "url": "https://www.durhamworldheritagesite.com/learn/history/prince-bishops/early-bishops",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/84ede5c2c172f1b314438aaa.html",
+    "sha256": "711f001e37645b9507cb51939bf969638ca45ba4dbf2d110cb8ff96af8ae6be8",
+    "locator": "Bishop Walcher 和 Walcher as a Leader 两节。",
+    "claim": "沃尔彻取得伯爵权力，利古尔夫被杀后发生反抗，威廉派军队镇压。"
+  },
+  {
+    "kind": "event",
+    "id": "durham-walcher",
+    "url": "https://www.newcastle.gov.uk/sites/default/files/2018-12/Gateshead%20reduced.pdf",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ea74a4b7722d843f352220fd.pdf",
+    "sha256": "3de0a4391500ba11d9ffd6ffb8201397a963885b3583a8b2325ccf3768d7215d",
+    "locator": "PDF第13页第3.1节、第21页及第35页。",
+    "claim": "西缅记沃尔彻在盖茨黑德教堂外被杀。与现存教堂旧址的对应尚不确定。"
+  },
+  {
+    "kind": "event",
+    "id": "durham-walcher",
+    "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Odo_%28d.1097%29",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/a581a32c2ef4058310450ab9.html",
+    "sha256": "36e519093dde78b02c00596af3e45409b2e487fcbfdf3d123f6a74003824d17e",
+    "locator": "第41卷 Odo 条，1080年北征段落。",
+    "claim": "威廉派奥多报复，劫掠波及未参与的居民。"
+  },
+  {
+    "kind": "event",
+    "id": "odo-imprisoned",
+    "url": "https://avalon.law.yale.edu/medieval/ang11.asp",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/e4c7a4f3d2a6f44bd8d259cc.html",
+    "sha256": "81c7d1cf86fa6e053254baed17ae967b10b3f27180aa4ea02740481f097e8ce0",
+    "locator": "A.D. 1082 与 A.D. 1087 追述威廉生平的段落。",
+    "claim": "编年史在1082年记国王拘捕主教奥多，1087年条回顾奥多在国王离开时的权势。"
+  },
+  {
+    "kind": "event",
+    "id": "odo-imprisoned",
+    "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Odo_%28d.1097%29",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/a581a32c2ef4058310450ab9.html",
+    "sha256": "36e519093dde78b02c00596af3e45409b2e487fcbfdf3d123f6a74003824d17e",
+    "locator": "Odo 条，怀特岛被捕、鲁昂监禁与威廉临终释放的段落。",
+    "claim": "奥多在怀特岛被捕，监禁地点在鲁昂。国王临终前经人求情同意释放他。"
+  },
+  {
+    "kind": "person",
+    "id": "odo-bayeux",
+    "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Odo_%28d.1097%29",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/a581a32c2ef4058310450ab9.html",
+    "sha256": "36e519093dde78b02c00596af3e45409b2e487fcbfdf3d123f6a74003824d17e",
+    "locator": "Odo 条开篇家世、1080年北征、鲁昂监禁及巴勒莫去世段。",
+    "claim": "奥多与威廉同母，兼任巴约主教与肯特伯爵，1097年在巴勒莫去世。"
+  },
+  {
+    "kind": "person",
+    "id": "william-conqueror",
+    "url": "https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ddf43fa2d56efa4e33861496.html",
+    "sha256": "f23ed7fec219e69e687f193273b83d70b453ed3c1d800b16471edd5d3e5e10dc",
+    "locator": "战役结束后的即位及在位时间说明。",
+    "claim": "威廉在1066年圣诞节加冕，1087年去世。"
+  },
+  {
+    "kind": "person",
+    "id": "walcher-durham",
+    "url": "https://www.durhamworldheritagesite.com/learn/history/prince-bishops/early-bishops",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/84ede5c2c172f1b314438aaa.html",
+    "sha256": "711f001e37645b9507cb51939bf969638ca45ba4dbf2d110cb8ff96af8ae6be8",
+    "locator": "Bishop Walcher: The First Prince Bishop。",
+    "claim": "沃尔彻来自列日，1071年任达勒姆主教，1076年取得伯爵权力，1080年遇害。"
+  },
+  {
+    "kind": "event",
+    "id": "vi-long-marriage",
+    "url": "https://zh.wikisource.org/wiki/越史略/卷中",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/bfd2ba0a00f3fe6e0269d357.html",
+    "sha256": "dcb0b9fe2e635f5eff7c0ae3520f2d62f57e17a1f06d540c3eea31c639ff72d2",
+    "locator": "仁宗，壬戌英武昭胜七年春二月条",
+    "claim": "钦圣公主下嫁渭龙州牧何彝庆，条文未载婚礼地点。"
+  },
+  {
+    "kind": "event",
+    "id": "vi-long-marriage",
+    "url": "https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/1/1213/UserFiles/Dai-Viet-Su-Ky-Toan-Thu---nhieu-tac-gia-53877159-cc78-40e2-8157-c64e7f4e90a7.pdf",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/5cbe61397f7e698295a44eef.pdf",
+    "sha256": "921057f88cef19b6dcda1e908cdb8745767adcc5ea4775c4e75d404b34bab4f2",
+    "locator": "PDF第266页，Nhâm Tuất [1082]，Tống Nguyên Phong năm thứ 5",
+    "claim": "译本亦在壬戌年春记两人婚事，旁列宋元丰五年。只取干支与年份，不据此本推算年号序数。"
+  },
+  {
+    "kind": "event",
+    "id": "vi-long-marriage",
+    "url": "https://chiemhoa.gov.vn/tin-tuc-su-kien/xa-hoi/lang-tay-duoi-chan-nui-dan-han-8709.html",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/cdc030cfed6a4c77a2672416.html",
+    "sha256": "4a65429752a78f0bcac2df98f1bb83ea8f1b9de73a8edc8f73ccef30549cae9b",
+    "locator": "Giữ gìn bảo vật Quốc gia，含 châu Vị Long 一段",
+    "claim": "以占化一带指示渭龙州，地方报道另记1083年，保留异说。"
+  },
+  {
+    "kind": "person",
+    "id": "kham-thanh",
+    "url": "https://zh.wikisource.org/wiki/越史略/卷中",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/bfd2ba0a00f3fe6e0269d357.html",
+    "sha256": "dcb0b9fe2e635f5eff7c0ae3520f2d62f57e17a1f06d540c3eea31c639ff72d2",
+    "locator": "仁宗，英武昭胜七年春二月",
+    "claim": "公主称号、配偶与夫家的州名。未据此添加行程。"
+  },
+  {
+    "kind": "person",
+    "id": "ha-di-khanh",
+    "url": "https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/1/1213/UserFiles/Dai-Viet-Su-Ky-Toan-Thu---nhieu-tac-gia-53877159-cc78-40e2-8157-c64e7f4e90a7.pdf",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/5cbe61397f7e698295a44eef.pdf",
+    "sha256": "921057f88cef19b6dcda1e908cdb8745767adcc5ea4775c4e75d404b34bab4f2",
+    "locator": "PDF第266页，Nhâm Tuất [1082] 条",
+    "claim": "何彝庆的越南文姓名、州名与州牧身份。"
+  },
+  {
+    "kind": "event",
+    "id": "gualba-count",
+    "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/ramon-berenguer-ii-de-barcelona",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/9dee0da3a91aca5b027a514a.html",
+    "sha256": "02db86b8dd34eae2c62d10c837fe8c9dace9251b8b3b37c9569460136f39cd82",
+    "locator": "生卒年表、遗嘱与船只分配（Restarien en indivís）段",
+    "claim": "父命两人共治，已有的船只不分，战利品平分。拉蒙于1082年12月5日遇害。"
+  },
+  {
+    "kind": "event",
+    "id": "gualba-count",
+    "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/berenguer-ramon-ii-de-barcelona",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/169dcdf13d6934cba8d2039b.html",
+    "sha256": "26f44abf4d49472536097d4c4e3310c7474d5f23226a912a1f782705a11349f9",
+    "locator": "El 5 de desembre de 1082 至 juny del 1086 数段",
+    "claim": "遇害者是拉蒙，有人怀疑贝伦格尔指使但当时缺乏证据。两次集会后贝伦格尔取得侄子的监护权。"
+  },
+  {
+    "kind": "person",
+    "id": "ramon-berenguer-ii",
+    "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/ramon-berenguer-ii-de-barcelona",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/9dee0da3a91aca5b027a514a.html",
+    "sha256": "02db86b8dd34eae2c62d10c837fe8c9dace9251b8b3b37c9569460136f39cd82",
+    "locator": "条首纪年及父亲遗嘱段",
+    "claim": "生卒年、1076年起出任伯爵及其与共治兄弟的身份区别。"
+  },
+  {
+    "kind": "person",
+    "id": "berenguer-ramon-ii",
+    "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/berenguer-ramon-ii-de-barcelona",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/169dcdf13d6934cba8d2039b.html",
+    "sha256": "26f44abf4d49472536097d4c4e3310c7474d5f23226a912a1f782705a11349f9",
+    "locator": "会商监护权、1089年叔侄共治、末段卒年异说",
+    "claim": "受指控的共治者，后来成为侄子的监护人。1097年、1099年两说均不定为卒年。"
+  },
+  {
+    "kind": "event",
+    "id": "dongzhuo",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷09",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ff080e85ac4b6ecf7f2740ac.html",
+    "sha256": "487ee7fbe809cfddd1e25d7cfb0e821c764de266df7554cbfbcb01998df4a30c",
+    "locator": "曹洪传开篇，荥阳兵败至渡汴水",
+    "claim": "徐荣击败曹操，曹洪让出坐骑并沿河寻船，和曹操渡水脱险。"
+  },
+  {
+    "kind": "event",
+    "id": "guandu",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷17",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ccbc3926e9968a811b015280.html",
+    "sha256": "5ec6231237e217ef54d76b8b4ceffe14d000add96ea378639ea79faba5c19101",
+    "locator": "徐晃传故市段，张郃传官渡段及裴松之按语",
+    "claim": "徐晃、史涣击运车在故市。张郃主张急救乌巢，归降曹操与袁军溃败的先后在纪传中有出入。"
+  },
+  {
+    "kind": "event",
+    "id": "hefei-xiaoyao",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷17",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ccbc3926e9968a811b015280.html",
+    "sha256": "5ec6231237e217ef54d76b8b4ceffe14d000add96ea378639ea79faba5c19101",
+    "locator": "张辽传建安二十年，封教至追击孙权",
+    "claim": "守合肥的分工、张辽募八百人出击，十余日后孙权退兵时又遭追击。"
+  },
+  {
+    "kind": "event",
+    "id": "hefei-xiaoyao",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷47",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/0d00e836bca46fa174e3d12b.html",
+    "sha256": "a8f09530d268a9ac3f8f69771787cd56d3ddcae797acb2e75bc94ef8ed34d339",
+    "locator": "吴主传建安二十年，合肥退兵遇袭",
+    "claim": "大军先行，孙权等在后遇袭，孙权乘马过桥脱身。"
+  },
+  {
+    "kind": "event",
+    "id": "hefei-xiaoyao",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷55",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/2981dcaf8a12dee0d9eee4ec.html",
+    "sha256": "222e8b0ef01e719c0fa79abf4e3e10257b9685ed397a72ee41a4dc93411b8ea3",
+    "locator": "甘宁传建安二十年及凌统传从攻合肥段",
+    "claim": "军中疫病、逍遥津北甘宁持弓、凌统率三百人护卫孙权和负伤撤走。"
+  },
+  {
+    "kind": "event",
+    "id": "hanzhong",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷17",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ccbc3926e9968a811b015280.html",
+    "sha256": "5ec6231237e217ef54d76b8b4ceffe14d000add96ea378639ea79faba5c19101",
+    "locator": "张郃传，夏侯渊战死后郭淮等推举张郃",
+    "claim": "张郃在诸将推举下接手指挥，整顿军队。"
+  },
+  {
+    "kind": "event",
+    "id": "hanzhong",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷32",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/b0c1bf34ad4d79403d148a30.html",
+    "sha256": "df7df099df7b0e747d920e2bc62cedea69425dd4a8f2cef7c8dffa94581c0487",
+    "locator": "先主传建安二十四年春，定军山至撤军",
+    "claim": "刘备依山扎营，黄忠乘高进击。曹操南下来援，刘备据险不战。"
+  },
+  {
+    "kind": "event",
+    "id": "yanzhou-guan",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷17",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ccbc3926e9968a811b015280.html",
+    "sha256": "5ec6231237e217ef54d76b8b4ceffe14d000add96ea378639ea79faba5c19101",
+    "locator": "徐晃传，偃城之后围头、四冢段",
+    "claim": "徐晃声言攻围头而转攻四冢，击退关羽，追入围阵。"
+  },
+  {
+    "kind": "event",
+    "id": "yanzhou-guan",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷36",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/5aea25af7cb6124bc12850d9.html",
+    "sha256": "25e593ad258da8e0022dc299c1f8f19586379571f761946c8c742c9197bc5424",
+    "locator": "关羽传，建安二十四年围樊至父子身亡",
+    "claim": "大雨、汉水泛滥、于禁投降，江陵失守后军队散去。"
+  },
+  {
+    "kind": "event",
+    "id": "yanzhou-guan",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷47",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/0d00e836bca46fa174e3d12b.html",
+    "sha256": "a8f09530d268a9ac3f8f69771787cd56d3ddcae797acb2e75bc94ef8ed34d339",
+    "locator": "吴主传建安二十四年闰月及十二月",
+    "claim": "退守麦城、设旗脱身、朱然潘璋断路，马忠于章乡获关羽等。"
+  },
+  {
+    "kind": "event",
+    "id": "yanzhou-guan",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷54",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ed552789e3107f381fbb8cbc.html",
+    "sha256": "14860e39ad2aecfb6c70cf41533a1bfdcc4d1376812d8252c356f56ea893649c",
+    "locator": "吕蒙传，寻阳隐兵、江边屯候与守将降",
+    "claim": "吕蒙令摇橹者穿商人衣服，收捕哨兵，士仁和麋芳投降。"
+  },
+  {
+    "kind": "event",
+    "id": "yanzhou-guan",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷55",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/2981dcaf8a12dee0d9eee4ec.html",
+    "sha256": "222e8b0ef01e719c0fa79abf4e3e10257b9685ed397a72ee41a4dc93411b8ea3",
+    "locator": "潘璋传，随孙权征关羽",
+    "claim": "断路后由潘璋部下司马马忠擒获关羽、关平和赵累等。"
+  },
+  {
+    "kind": "event",
+    "id": "early-plus-zhuge-south",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷35",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/5706a5efb720cff5681a8c15.html",
+    "sha256": "756c1b3803cc77fb3ea4ed14c919f635ce17d6c633f712394a4ff118242166f5",
+    "locator": "诸葛亮传建兴三年及裴注引《汉晋春秋》",
+    "claim": "正文记春天出征、入秋平定。七擒纵和到滇池见裴注所引材料。"
+  },
+  {
+    "kind": "event",
+    "id": "early-plus-zhuge-south",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷39",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/3f8e5ca2d3a1cc4784471da2.html",
+    "sha256": "e45b148bdd04b5fc4d3969d7945950f05d0445bed02ee2c2f821fe9f7d302cd7",
+    "locator": "马良传附马谡，裴注引《襄阳记》送行段",
+    "claim": "马谡送行数十里，主张服人心。不能据送行认定他到了南中。"
+  },
+  {
+    "kind": "event",
+    "id": "early-plus-zhuge-south",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷43",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/0840df89b363439d62c9ae40.html",
+    "sha256": "5ec26156cd75dd7907f31ee89c7c789d8404b7fbaba41c9eb844e445621579c7",
+    "locator": "李恢传分兵向建宁、撤军之后，马忠传建兴三年",
+    "claim": "李恢突围及再平叛，迁徙豪帅并征收军资。马忠任牂牁太守并安抚郡民。"
+  },
+  {
+    "kind": "event",
+    "id": "early-plus-zhuge-south",
+    "url": "https://zh.wikisource.org/wiki/華陽國志/卷四",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/28cf4599439b247537b04d26.html",
+    "sha256": "10a7d271735ed9ebdbabc6e264029427c16228eb56eb7887cd4c30aa971f1ffb",
+    "locator": "南中志建兴三年秋平四郡段",
+    "claim": "益州郡改为建宁郡，郡治移至味县。未用这段断定李恢领建宁太守的确切年份。"
+  },
+  {
+    "kind": "event",
+    "id": "early-plus-zhuge-south",
+    "url": "https://www.qjdwgk.gov.cn/content/202302/13/c685091.html",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/3d5898c4c55cbfdb516375ac.html",
+    "sha256": "73005fc0817b4273e6d90866aebc0aee50cb447443d6d00871187c7ec945e98d",
+    "locator": "曲靖市概况历史沿革中味县段",
+    "claim": "核对味县与今曲靖、南中治所的联系，坐标只作区域参照。"
+  },
+  {
+    "kind": "event",
+    "id": "early-plus-zhuge-south",
+    "url": "https://shandong-chorography.org/database/zzmj/section/9/article/8/",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/6182271e11a21447e05920f3.html",
+    "sha256": "0ce4fbac4cca64e431024c0e1e0ed5a9c0ba75547cd8718cf28595227640a6d1",
+    "locator": "第四辑平定南中，李恢所部段括注",
+    "claim": "原文注明味县在今云南曲靖，事件据此选用地域参照。"
+  },
+  {
+    "kind": "event",
+    "id": "northern-expedition",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷17",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ccbc3926e9968a811b015280.html",
+    "sha256": "5ec6231237e217ef54d76b8b4ceffe14d000add96ea378639ea79faba5c19101",
+    "locator": "张郃传，街亭之战",
+    "claim": "马谡依南山，张郃截断汲道，破马谡并收复三郡。"
+  },
+  {
+    "kind": "event",
+    "id": "northern-expedition",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷35",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/5706a5efb720cff5681a8c15.html",
+    "sha256": "756c1b3803cc77fb3ea4ed14c919f635ce17d6c633f712394a4ff118242166f5",
+    "locator": "诸葛亮传建兴六年春、街亭后上疏及冬围陈仓",
+    "claim": "箕谷疑兵、主力攻祁山、迁西县千余家、自贬及冬季再出兵。传中记戮谡以谢众。"
+  },
+  {
+    "kind": "event",
+    "id": "northern-expedition",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷39",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/3f8e5ca2d3a1cc4784471da2.html",
+    "sha256": "e45b148bdd04b5fc4d3969d7945950f05d0445bed02ee2c2f821fe9f7d302cd7",
+    "locator": "马良传附马谡，建兴六年出祁山段",
+    "claim": "众议推老将，诸葛亮选马谡。街亭兵败，传中记马谡下狱物故。"
+  },
+  {
+    "kind": "person",
+    "id": "xu-you",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷12",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/2a8dc49ba0456dd2dfbe225d.html",
+    "sha256": "56f8b81891491b20f510846651630e2aeca5c37040721304ace0e886947e99d4",
+    "locator": "崔琰传附孔融事后南阳许攸段及裴注引《魏略》",
+    "claim": "南阳人，字子远，早年与曹操、袁绍相识，曹操取冀州后被杀，未设确切卒年。"
+  },
+  {
+    "kind": "person",
+    "id": "xu-you",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷01",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/7a47c7a639a0dc643694cdcc.html",
+    "sha256": "df554a9ca855676a91407ba53beadb804a4327eff80906deb75ca2c1dc5a8549",
+    "locator": "武帝纪建安五年冬十月",
+    "claim": "许攸转投曹操，建议袭击粮屯。此处归因于袁绍不能满足许攸的财物要求。"
+  },
+  {
+    "kind": "person",
+    "id": "xu-you",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷10",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/bf4f09e3a99136721fa7f343.html",
+    "sha256": "ebfca6578d4e4acd6847aa664860ebd78c9a022441e5d1a46bb6ae3d11ac0019",
+    "locator": "荀彧传，审配拘捕许攸家属",
+    "claim": "在许攸转投的缘由上保留家人被捕的说法，与武帝纪对读。"
+  },
+  {
+    "kind": "person",
+    "id": "cao-hong",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷09",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ff080e85ac4b6ecf7f2740ac.html",
+    "sha256": "487ee7fbe809cfddd1e25d7cfb0e821c764de266df7554cbfbcb01998df4a30c",
+    "locator": "曹洪传开篇、太和六年卒",
+    "claim": "曹操从弟曹洪字子廉，荥阳败退让马、寻船，卒于232年。"
+  },
+  {
+    "kind": "person",
+    "id": "cao-hong",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷01",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/7a47c7a639a0dc643694cdcc.html",
+    "sha256": "df554a9ca855676a91407ba53beadb804a4327eff80906deb75ca2c1dc5a8549",
+    "locator": "武帝纪建安五年分兵袭粮",
+    "claim": "曹操留下曹洪守营，自率步骑夜出。荀攸同留的记载另见卷十。"
+  },
+  {
+    "kind": "person",
+    "id": "chunyu-qiong",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷01",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/7a47c7a639a0dc643694cdcc.html",
+    "sha256": "df554a9ca855676a91407ba53beadb804a4327eff80906deb75ca2c1dc5a8549",
+    "locator": "武帝纪建安五年二月和冬十月，裴注引《曹瞒传》",
+    "claim": "奉命进攻白马，后护运军粮，兵败被杀。裴注引文称淳于仲简。"
+  },
+  {
+    "kind": "person",
+    "id": "xu-huang",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷17",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ccbc3926e9968a811b015280.html",
+    "sha256": "5ec6231237e217ef54d76b8b4ceffe14d000add96ea378639ea79faba5c19101",
+    "locator": "徐晃传，故市运车、救樊及太和元年卒",
+    "claim": "字公明，故市截粮与救樊是不同战事，卒于227年。"
+  },
+  {
+    "kind": "person",
+    "id": "zhang-liao",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷17",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ccbc3926e9968a811b015280.html",
+    "sha256": "5ec6231237e217ef54d76b8b4ceffe14d000add96ea378639ea79faba5c19101",
+    "locator": "张辽传，降曹、合肥战事及江都病卒",
+    "claim": "张辽字文远，合肥守军出战，晚年与吕范交战，病卒江都。"
+  },
+  {
+    "kind": "person",
+    "id": "zhang-liao",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷47",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/0d00e836bca46fa174e3d12b.html",
+    "sha256": "a8f09530d268a9ac3f8f69771787cd56d3ddcae797acb2e75bc94ef8ed34d339",
+    "locator": "吴主传黄武元年秋，魏军分路出兵",
+    "claim": "张辽等出洞口与吕范交战的年份，与张辽传晚年段对照。"
+  },
+  {
+    "kind": "person",
+    "id": "zhang-he",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷17",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/ccbc3926e9968a811b015280.html",
+    "sha256": "5ec6231237e217ef54d76b8b4ceffe14d000add96ea378639ea79faba5c19101",
+    "locator": "张郃传，官渡、汉中、街亭、木门段及裴松之注",
+    "claim": "劝袁绍救乌巢，在汉中主持军务，街亭断汲道，后在木门中箭而死。"
+  },
+  {
+    "kind": "person",
+    "id": "zhang-he",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷35",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/5706a5efb720cff5681a8c15.html",
+    "sha256": "756c1b3803cc77fb3ea4ed14c919f635ce17d6c633f712394a4ff118242166f5",
+    "locator": "诸葛亮传建兴九年",
+    "claim": "蜀军退兵、张郃身亡在建兴九年。"
+  },
+  {
+    "kind": "person",
+    "id": "ma-su",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷39",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/3f8e5ca2d3a1cc4784471da2.html",
+    "sha256": "e45b148bdd04b5fc4d3969d7945950f05d0445bed02ee2c2f821fe9f7d302cd7",
+    "locator": "马良传附马谡，含裴注引《襄阳记》",
+    "claim": "字幼常，参军，送行进言、领前军与街亭败后下狱身亡。"
+  },
+  {
+    "kind": "person",
+    "id": "ma-su",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷35",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/5706a5efb720cff5681a8c15.html",
+    "sha256": "756c1b3803cc77fb3ea4ed14c919f635ce17d6c633f712394a4ff118242166f5",
+    "locator": "诸葛亮传建兴六年",
+    "claim": "马谡违令及戮谡以谢众，与卷三十九用语有别。"
+  },
+  {
+    "kind": "person",
+    "id": "ling-tong",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷55",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/2981dcaf8a12dee0d9eee4ec.html",
+    "sha256": "222e8b0ef01e719c0fa79abf4e3e10257b9685ed397a72ee41a4dc93411b8ea3",
+    "locator": "凌统传，凌操身后接兵和合肥退兵两段",
+    "claim": "凌统字公绩，少年接掌父亲的部众，逍遥津护孙权脱围，负伤失去亲兵。"
+  },
+  {
+    "kind": "person",
+    "id": "gan-ning",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷55",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/2981dcaf8a12dee0d9eee4ec.html",
+    "sha256": "222e8b0ef01e719c0fa79abf4e3e10257b9685ed397a72ee41a4dc93411b8ea3",
+    "locator": "甘宁传，进说取黄祖、逍遥津、裴注引《吴书》",
+    "claim": "甘宁字兴霸，逍遥津持弓迎敌。与凌统的私怨见裴注引文。"
+  },
+  {
+    "kind": "person",
+    "id": "ma-zhong-wu",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷55",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/2981dcaf8a12dee0d9eee4ec.html",
+    "sha256": "222e8b0ef01e719c0fa79abf4e3e10257b9685ed397a72ee41a4dc93411b8ea3",
+    "locator": "潘璋传，朱然、潘璋断路段",
+    "claim": "擒获关羽的马忠是潘璋部下的司马，生卒年留空。"
+  },
+  {
+    "kind": "person",
+    "id": "ma-zhong-wu",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷47",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/0d00e836bca46fa174e3d12b.html",
+    "sha256": "a8f09530d268a9ac3f8f69771787cd56d3ddcae797acb2e75bc94ef8ed34d339",
+    "locator": "吴主传建安二十四年十二月",
+    "claim": "在章乡擒获关羽、关平和赵累等人。"
+  },
+  {
+    "kind": "person",
+    "id": "ma-zhong-shu",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷43",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/0840df89b363439d62c9ae40.html",
+    "sha256": "5ec26156cd75dd7907f31ee89c7c789d8404b7fbaba41c9eb844e445621579c7",
+    "locator": "马忠传，家世与曾用名、建兴三年、十一年及延熙十二年",
+    "claim": "字德信，曾用名狐笃，出任牂牁太守，后任庲降都督，卒于249年。"
+  },
+  {
+    "kind": "person",
+    "id": "li-hui-shu",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷43",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/0840df89b363439d62c9ae40.html",
+    "sha256": "5ec26156cd75dd7907f31ee89c7c789d8404b7fbaba41c9eb844e445621579c7",
+    "locator": "李恢传，诸葛亮南征至建兴九年",
+    "claim": "字德昂，分兵向建宁、被围突围和蜀军撤走后再用兵，后移居汉中，卒于231年。"
+  },
+  {
+    "kind": "person",
+    "id": "cao-hong",
+    "url": "https://zh.wikisource.org/wiki/三國志/卷10",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/bf4f09e3a99136721fa7f343.html",
+    "sha256": "ebfca6578d4e4acd6847aa664860ebd78c9a022441e5d1a46bb6ae3d11ac0019",
+    "locator": "荀攸传，许攸来降、劝太祖与留守段",
+    "claim": "荀攸和贾诩劝曹操采纳许攸之策，荀攸与曹洪一同留下守营。"
+  },
+  {
+    "kind": "event",
+    "id": "odo-imprisoned",
+    "url": "https://theses.gla.ac.uk/1218/1/2009allenphd%5Bedited%5D.pdf",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/6732600bd36cff281bb4e205.pdf",
+    "sha256": "c8c2bc823b542917169cda4368272cb09950c9d58acf7ad66ee8e825afc62444",
+    "locator": "Richard Allen，The Norman Episcopate，第149页（PDF第165页），注195至203",
+    "claim": "作者将怀特岛被捕系于1082年末或1083年初，记鲁昂囚禁与威廉临终前同意释放。谋求教皇之位的故事出自事后近四十年的叙述。"
+  },
+  {
+    "kind": "person",
+    "id": "early-plus-person-zengshen",
+    "url": "https://zh.wikisource.org/wiki/史記/卷067",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/de7e67eb622ac544456d1952.html",
+    "sha256": "2948b2fff503c29597795016cb4382f735a2029fee643bf86fc608a374e3684e",
+    "locator": "仲尼弟子列传曾参段",
+    "claim": "曾参字子舆，南武城人，比孔子小四十六岁。本段未给出确切卒年。"
+  },
+  {
+    "kind": "person",
+    "id": "early-plus-person-zengshen",
+    "url": "https://zh.wikisource.org/wiki/論語/學而第一",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/f78b7962996bf748e8496cbc.html",
+    "sha256": "e02b34a5489aef1bea38c607e57fd0374104b79a3f69fe09b3c5ba2de999260c",
+    "locator": "学而第一，一之四",
+    "claim": "曾子自省的三个问题涉及替人谋事、朋友交往、所学温习。"
+  },
+  {
+    "kind": "person",
+    "id": "early-plus-person-zengshen",
+    "url": "https://zgjnds.jining.gov.cn/art/2025/4/15/art_62661_2657032.html",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/86397df3b217ccd5588ee5c0.html",
+    "sha256": "8478241894634264b7355e8d26c853deeaef96a915d7d512f9a4cf72adbc6c68",
+    "locator": "济宁党史史志网曾参条，首段",
+    "claim": "时间轴沿用前505年至前435年的纪年，字子舆，尊称曾子。"
+  },
+  {
+    "kind": "person",
+    "id": "early-plus-person-zengshen",
+    "url": "https://shandong-chorography.org/database/a/section/70/article/185/",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/bf660d583e055eb32d95d877.html",
+    "sha256": "aef5d5cf0e68582768891e7f3704d687d3dfea68fca88cbac2d22a90bc7e77fb",
+    "locator": "山东省情资料库曾子墓，墓址之后人物段",
+    "claim": "此处采用前507年至前435年。保留不同生年，不据此确定故址。"
+  },
+  {
+    "kind": "person",
+    "id": "early-plus-person-zengshen",
+    "url": "https://www.chinakongzi.org/rw/xszj/zzy/201705/t20170504_129448.htm",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/a98c287ebfc289ff0da4bf35.html",
+    "sha256": "79dcead00f340f664d533b2303e318814c8bf634b25cd31701cc04c3826996f9",
+    "locator": "曾振宇文第一节开头，转引钱穆第694页及《论语·子张》",
+    "claim": "转引钱穆所考前505年至前436年。曾子转述孔子关于孟庄子延用旧臣、旧政的评价。"
+  },
+  {
+    "kind": "person",
+    "id": "early-plus-person-zengshen",
+    "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=139076&la=0&powerMode=0",
+    "reviewedOn": "2026-12-20",
+    "rawPath": "data/raw/research/4fbfc2b21ec6b3b6dc6785d5.html",
+    "sha256": "6398bf1f1b1740ea7e209f98ac5080e597a2bf58443fc6514f6d1ff08df1ef99",
+    "locator": "《重编国语辞典修订本》标题曾參注音",
+    "claim": "标题注音ㄗㄥ ㄕㄣ，用于按 Zeng Shen 查找该人。"
   }
 ]

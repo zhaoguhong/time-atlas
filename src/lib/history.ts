@@ -75,6 +75,10 @@ export function eventHasCertainYear(event: HistoryEvent) {
     (!event.dateLabel || labelledYear === compactYear(event.year))
   )
 }
+// A dated link into an interval belongs to that year, not just its first year.
+export function eventObservationYear(event: Pick<HistoryEvent, 'year' | 'endYear'>, year: number) {
+  return year && event.year <= year && year <= (event.endYear ?? event.year) ? year : event.year
+}
 export function eventDateRelation(event: HistoryEvent, year: number) {
   if ((event.endYear ?? event.year) > event.year) return '阶段记录'
   return eventHasCertainYear(event) ? eventRelation(event.year, year) : '约定纪年'
@@ -87,7 +91,7 @@ export const periodAt = (year: number) =>
     ? modernReadingPeriod
     : (periods.find((p) => year >= p.from && year <= p.to) ?? periods[0])
 export const lifeDates = (person: Person) =>
-  `${person.birth === null ? '?' : compactYear(person.birth)} — ${person.death === null ? '?' : compactYear(person.death)}`
+  `${person.birth === null ? '?' : compactYear(person.birth)} — ${person.death === null ? '?' : compactYear(person.death)}${person.lifeDateNote ? '（纪年有异说）' : ''}`
 
 export function eventsInPeriod(events: HistoryEvent[], year: number) {
   const period = periodAt(year)

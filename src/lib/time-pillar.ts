@@ -275,87 +275,130 @@ export function layoutPillarWindow(
   return result
 }
 
+// A catalog is immutable for the lifetime of the page. Keep the index local
+// to its array so filtered catalogs and newly loaded data never share links.
+const readingIndexes = new WeakMap<HistoryEvent[], ReturnType<typeof indexReadings>>()
+const generalThemes = new Set(['政治', '战争', '文化', '交流', '社会'])
+function indexReadings(events: HistoryEvent[]) {
+  const byId = new Map<string, HistoryEvent>()
+  const order = new Map<HistoryEvent, number>()
+  const byPerson = new Map<string, HistoryEvent[]>()
+  const byPlace = new Map<string, HistoryEvent[]>()
+  const byTheme = new Map<string, HistoryEvent[]>()
+  const china: HistoryEvent[] = []
+  const world: HistoryEvent[] = []
+  function add(index: Map<string, HistoryEvent[]>, key: string, event: HistoryEvent) {
+    const list = index.get(key)
+    if (list) list.push(event)
+    else index.set(key, [event])
+  }
+  events.forEach((event, i) => {
+    byId.set(event.id, event)
+    order.set(event, i)
+    const side = eventRegion(event) === 'china' ? china : world
+    side.push(event)
+    for (const person of event.people) add(byPerson, person, event)
+    add(byPlace, event.location, event)
+    for (const theme of event.themes ?? []) {
+      if (!generalThemes.has(theme)) add(byTheme, theme, event)
+    }
+  })
+  return { byId, order, byPerson, byPlace, byTheme, china, world }
+}
+function readingIndex(events: HistoryEvent[]) {
+  let index = readingIndexes.get(events)
+  if (!index) {
+    index = indexReadings(events)
+    readingIndexes.set(events, index)
+  }
+  return index
+}
+export function eventsForPerson(events: HistoryEvent[], id: string): readonly HistoryEvent[] {
+  return readingIndex(events).byPerson.get(id) ?? []
+}
+
 export function relatedReading(
   event: HistoryEvent,
   events: HistoryEvent[],
   people: Pick<Person, 'id' | 'name'>[] = [],
 ) {
+  const index = readingIndex(events)
   const explicit = (event.relatedEvents ?? []).flatMap((relation) => {
-    const target = events.find((e) => e.id === relation.id)
+    const target = index.byId.get(relation.id)
     return target ? [{ event: target, label: relation.label, note: relation.note }] : []
   })
   const used = new Set([event.id, ...explicit.map((r) => r.event.id)])
   const distance = (e: HistoryEvent) => Math.abs(toOrdinal(e.year) - toOrdinal(event.year))
-  const contextual = events
-    .filter((e) => !used.has(e.id))
-    .flatMap((e) => {
-      const sharedPeople = e.people.filter((id) => event.people.includes(id))
-      if (sharedPeople.length) {
-        const names = sharedPeople
-          .map((id) => people.find((person) => person.id === id)?.name)
-          .filter(Boolean)
-        return [
-          {
-            event: e,
-            label: '同一人物',
-            note: `共同关联${names.length ? `：${names.join('、')}` : '人物'}；事件关联不代表本人到访。`,
-            rank: 0,
-          },
-        ]
-      }
-      if (
-        e.location === event.location &&
-        eventRegion(e) === eventRegion(event) &&
-        distance(e) <= 100
-      )
-        return [
-          {
-            event: e,
-            label: '同一地点',
-            note: `同样以${event.location}为地点参照，不表示两件事存在因果关系。`,
-            rank: 1,
-          },
-        ]
-      const themes = e.themes?.filter(
-        (theme) =>
-          event.themes?.includes(theme) &&
-          !['政治', '战争', '文化', '交流', '社会'].includes(theme),
-      )
-      return themes?.length
-        ? [
-            {
-              event: e,
-              label: '主题对照',
-              note: `共同主题：${themes.join('、')}。主题相近，不表示同一历史过程或因果关系。`,
-              rank: 2,
-            },
-          ]
-        : []
-    })
+  // First match wins. Restore catalog order on ties even when two different
+  // people or themes contributed the candidates in a different order.
+  const candidates = new Map<HistoryEvent, number>()
+  function include(list: HistoryEvent[] | undefined, rank: number) {
+    if (!list) return
+    for (const other of list) {
+      if (used.has(other.id) || candidates.has(other)) continue
+      if (rank === 1 && (eventRegion(other) !== eventRegion(event) || distance(other) > 100))
+        continue
+      candidates.set(other, rank)
+    }
+  }
+  for (const id of event.people) include(index.byPerson.get(id), 0)
+  include(index.byPlace.get(event.location), 1)
+  for (const theme of event.themes ?? []) include(index.byTheme.get(theme), 2)
+  const contextual = [...candidates]
     .sort(
-      (a, b) =>
-        a.rank - b.rank ||
-        distance(a.event) - distance(b.event) ||
-        b.event.importance - a.event.importance,
+      ([a, rankA], [b, rankB]) =>
+        rankA - rankB ||
+        distance(a) - distance(b) ||
+        b.importance - a.importance ||
+        index.order.get(a)! - index.order.get(b)!,
     )
     .slice(0, 3)
+    .map(([e, rank]) => {
+      if (rank === 0) {
+        const names = e.people
+          .filter((id) => event.people.includes(id))
+          .map((id) => people.find((person) => person.id === id)?.name)
+          .filter(Boolean)
+        return {
+          event: e,
+          label: '同一人物',
+          note: `共同关联${names.length ? `：${names.join('、')}` : '人物'}；事件关联不代表本人到访。`,
+          rank,
+        }
+      }
+      if (rank === 1)
+        return {
+          event: e,
+          label: '同一地点',
+          note: `同样以${event.location}为地点参照，不表示两件事存在因果关系。`,
+          rank,
+        }
+      const themes = e.themes!.filter(
+        (theme) => event.themes?.includes(theme) && !generalThemes.has(theme),
+      )
+      return {
+        event: e,
+        label: '主题对照',
+        note: `共同主题：${themes.join('、')}。主题相近，不表示同一历史过程或因果关系。`,
+        rank,
+      }
+    })
   contextual.forEach((r) => used.add(r.event.id))
   const start = toOrdinal(event.year)
   const end = toOrdinal(event.endYear ?? event.year)
   const certainYear = eventHasCertainYear(event)
   const isChina = eventRegion(event) === 'china'
-  const others = events
-    .flatMap((e) => {
-      if (used.has(e.id) || (eventRegion(e) === 'china') === isChina) return []
-      const otherStart = toOrdinal(e.year)
-      const otherEnd = toOrdinal(e.endYear ?? e.year)
-      const gap = Math.abs(otherStart - start)
-      const overlaps =
-        end > start && otherEnd > otherStart && start <= otherEnd && otherStart <= end
-      if (gap > 30 && !overlaps) return []
-      const sameYear = gap === 0 && certainYear && eventHasCertainYear(e)
-      return [{ event: e, gap, rank: sameYear ? 0 : overlaps ? 1 : 2 }]
-    })
+  const comparisons: { event: HistoryEvent; gap: number; rank: number }[] = []
+  for (const other of isChina ? index.world : index.china) {
+    const otherStart = toOrdinal(other.year)
+    const gap = Math.abs(otherStart - start)
+    const otherEnd = toOrdinal(other.endYear ?? other.year)
+    const overlaps = end > start && otherEnd > otherStart && start <= otherEnd && otherStart <= end
+    if ((gap > 30 && !overlaps) || used.has(other.id)) continue
+    const sameYear = gap === 0 && certainYear && eventHasCertainYear(other)
+    comparisons.push({ event: other, gap, rank: sameYear ? 0 : overlaps ? 1 : 2 })
+  }
+  const others = comparisons
     .sort((a, b) => a.rank - b.rank || a.gap - b.gap || b.event.importance - a.event.importance)
     .slice(0, 2)
     .map(({ event, rank }) => ({

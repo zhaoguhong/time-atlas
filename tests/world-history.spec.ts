@@ -687,3 +687,105 @@ test('the comparison stays readable when the browser cannot initialize WebGL', a
   await expect(page.locator('.map-canvas')).toHaveAttribute('data-reference-rendered', 'true')
   await expect(controls).toContainText('蓝色虚线')
 })
+
+for (const [width, height, visual, id, lng, lat] of [
+  [1440, 900, 'map', 'gualba-count', '2.5', '41.73'],
+  [390, 844, 'pillar', 'gualba-count', '2.5', '41.73'],
+  [844, 390, 'pillar', 'world-srivijaya', '104.75', '-2.99'],
+] as const) {
+  test(`event footer opens the observed year at the event location and returns to reading at ${width}`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width, height })
+    await page.goto(`/#year=1082&visual=${visual}&event=${id}&range=1070,1090&lng=14&lat=32&zoom=3`)
+    const footer = page.getByRole('button', { name: '回到这一年的地图', exact: true })
+    await sheet(page, 'reading')
+    await expect(page.locator('.event-detail .reference-list a').first()).toBeAttached()
+    await footer.scrollIntoViewIfNeeded()
+    const panel = page.locator('.panel-scroll')
+    const top = await panel.evaluate((el) => el.scrollTop)
+    expect(top).toBeGreaterThan(0)
+    if (width < 1000) await footer.tap()
+    else await footer.press('Enter')
+    await expect(page.locator('.event-detail')).toHaveCount(0)
+    await expect(page.locator('.map-canvas')).toBeInViewport()
+    await expectExploration(page, { year: '1082', range: '1070,1090', lng, lat })
+    await mapReady(page, 1082)
+    await noPageOverflow(page)
+    await page.screenshot({ path: info.outputPath('event-location.png') })
+    await page.goBack()
+    await expect(page).toHaveURL(recordPath('events', id))
+    await expect(footer).toBeInViewport()
+    await expect.poll(() => panel.evaluate((el) => el.scrollTop)).toBeCloseTo(top, 0)
+    if (visual === 'pillar')
+      await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1082')
+    else await expectExploration(page, { lng: '14', lat: '32' })
+  })
+}
+
+test('switching from a multi-year event to the map keeps the observed year and the article', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/#year=1082&visual=pillar&event=world-srivijaya&range=1070,1090')
+  const article = page.locator('.event-detail')
+  await article.getByRole('button', { name: '在地图中查看', exact: true }).press('Enter')
+  await mapReady(page, 1082)
+  await expect(article).toBeVisible()
+  await expectExploration(page, { year: '1082', range: '1070,1090' })
+  await noPageOverflow(page)
+})
+
+test('modern event footer leaves the reference map for the event year on the pillar', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#year=1969&visual=pillar&event=modern-apollo11&range=1960,1980')
+  await sheet(page, 'reading')
+  await page.locator('.event-map-link').tap()
+  await mapReady(page)
+  await sheet(page, 'reading')
+  await expect(page.locator('.modern-map-note')).toContainText('本事件发生于1969年')
+  const button = page.getByRole('button', { name: '回到这一年的时空柱', exact: true })
+  await button.tap()
+  await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1969')
+  await expectExploration(page, { range: '1960,1980' })
+  await expect(page.locator('.pillar-stage')).toBeInViewport()
+  await expect(page.locator('.event-detail')).toHaveCount(0)
+  await expect(page.locator('.map-canvas')).toHaveCount(0)
+  await noPageOverflow(page)
+})
+
+for (const [width, height, year, range, mapYear] of [
+  [1440, 900, 825, '820,850', 825],
+  [390, 844, 1969, '1960,1980', 1950],
+] as const) {
+  test(`place location opens a map from the pillar and remembers the observation at ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto(
+      `/#visual=pillar&year=${year}&place=baghdad&view=places&range=${range}&lng=14&lat=32&zoom=3`,
+    )
+    await sheet(page, 'reading')
+    const archive = page.locator('.place-detail')
+    await expect(archive.locator('h2')).toHaveText('巴格达')
+    const button = archive.getByRole('button', { name: '在地图上查看此地', exact: true })
+    if (width === 390) await button.tap()
+    else await button.press('Enter')
+    await expect(page.locator('.map-canvas')).toBeInViewport()
+    await mapReady(page, mapYear)
+    await expectExploration(page, {
+      lng: '44.37',
+      lat: '33.32',
+      year: String(mapYear),
+      range: year === mapYear ? range : null,
+    })
+    await expect(archive.locator('h2')).toHaveText('巴格达')
+    await noPageOverflow(page)
+    await page.goBack()
+    await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', String(year))
+    await expectExploration(page, { range })
+    await expect(button).toBeInViewport()
+  })
+}

@@ -1,4 +1,5 @@
 import type { HistoryEvent, Source } from '../types'
+import { odoBiography } from './historical-additions-world'
 
 export const laterWorldNarratives: Record<
   string,
@@ -748,14 +749,15 @@ export const laterWorldNarratives: Record<
       sections: [
         {
           paragraphs: [
-            '1066年，诺曼底公爵威廉渡海争夺英格兰王位，在黑斯廷斯击败并杀死哈罗德。英王忏悔者爱德华去世后的继承争议，使英格兰同时面对来自不同方向的军事竞争。',
-            '哈罗德此前在北方击败另一支入侵军，随后南下迎战威廉。诺曼军结合步兵、弓手和骑兵作战，英军防线最终瓦解；古代叙事对具体战术和国王死法仍有不同说法。',
+            '1066年，诺曼底公爵威廉渡海争夺英格兰王位，在黑斯廷斯击败英军，英王哈罗德战死。英王忏悔者爱德华去世后的继承争议，使英格兰同时面对来自不同方向的军事竞争。',
+            '哈罗德此前在北方击败另一支入侵军，随后南下迎战威廉。诺曼军结合步兵、弓手和骑兵作战，英军防线最终瓦解；中世纪的叙述对具体战术和国王死法仍有不同说法。威廉的弟弟、巴约主教奥多也参加了战斗，巴约挂毯上有他鼓舞军队的场面。',
             '威廉同年加冕，但征服没有在会战后立即完成。各地抵抗、土地重新分配、城堡营建和行政接收继续多年，改变了英格兰精英结构及其与欧洲大陆的关系。',
           ],
         },
       ],
     },
     sources: [
+      odoBiography,
       {
         title: '英国历史遗产委员会 · History of Battle Abbey and Battlefield',
         url: 'https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/',

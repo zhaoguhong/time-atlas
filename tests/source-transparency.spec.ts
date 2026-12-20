@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page, type Route } from '@playwright/test'
 import { setSheet } from './mobile-sheet-helpers'
 import { readingSourceUrl } from '../src/lib/source-links'
 import { placeReading } from '../src/data/place-reading'
@@ -82,6 +82,48 @@ for (const [width, height] of [
       width,
     )
     await page.screenshot({ path: info.outputPath(`period-sources-${width}.png`) })
+  })
+
+  test(`period sources reject missing entries and stay separate during rapid navigation at ${width}x${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height })
+    let held: Route | undefined
+    const requests: string[] = []
+    await page.route(sourceIndex, async (route) => {
+      requests.push(route.request().url())
+      if (requests.length === 1) held = route
+      else if (requests.length === 2) await route.fulfill({ json: {} })
+      else await route.continue()
+    })
+    await page.goto('/#year=750&view=overview')
+    await readOnMobile(page)
+    const overview = page.locator('.period-overview')
+    const references = overview.locator('.reference-list')
+    const tang = references.locator(`a[href="${tangSource}"]`)
+    const prehistory = references.locator('a[href="https://whc.unesco.org/en/list/1572/"]')
+    await expect(references.getByRole('status')).toBeAttached()
+    await expect.poll(() => Boolean(held)).toBe(true)
+    await page.evaluate(() => {
+      location.hash = 'year=-7000&view=overview'
+    })
+    await expect(references.getByRole('alert')).toContainText('事件参考资料暂未加载')
+    expect(requests[1]).not.toBe(requests[0])
+    await readOnMobile(page)
+    await references.getByRole('button', { name: '重新加载参考资料' }).click()
+    await expect(prehistory).toBeAttached()
+    expect(requests[2]).toBe(requests[1])
+    const finished = page.waitForResponse(requests[0])
+    await held!.continue()
+    await (await finished).finished()
+    await expect(prehistory).toBeAttached()
+    await expect(tang).toHaveCount(0)
+    await page.evaluate(() => {
+      location.hash = 'year=750&view=overview'
+    })
+    await expect(tang).toBeAttached()
+    await expect(prehistory).toHaveCount(0)
+    expect(requests).toHaveLength(3)
   })
 
   test(`retains place references and retries failed event sources at ${width}x${height}`, async ({

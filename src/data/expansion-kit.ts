@@ -30,6 +30,7 @@ export type PersonDraft = {
   name: string
   birth: number | null
   death: number | null
+  lifeDateNote?: string
   role: string
   summary: string
   text: string

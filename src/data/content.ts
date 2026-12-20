@@ -1,5 +1,6 @@
+import { lateHanPeople } from './late-han-people'
 import { historicalAdditionsChina } from './historical-additions-china'
-import { historicalAdditionsWorld } from './historical-additions-world'
+import { historicalAdditionsWorld, historicalWorldPeople } from './historical-additions-world'
 import { cityHistory } from './city-history'
 import { maritimeHistory } from './maritime-history'
 import { continuityEvents, continuityPeople } from './continuity-content'
@@ -30,6 +31,7 @@ import { personEnrichment } from './people-enrichment'
 import { createExpandedEvents } from './expanded-events'
 import { enrichAdditionalPeople } from './people-additions'
 import { canonicalSources } from './sources'
+import { linkParticipationSources } from './participation-sources'
 import { createReviewedEvents, reviewEventRelations } from './reviewed-events'
 import { enrichReviewedPeople } from './reviewed-people'
 import { createDepthEvents } from './depth-events'
@@ -547,7 +549,7 @@ const coreEvents: HistoryEvent[] = [
     '战争',
     '官渡',
     [114.02, 34.75],
-    '曹操与袁绍在官渡一带决战，曹操取得胜利。对粮运的争夺和双方组织能力影响了战争进程。',
+    '曹操和袁绍在官渡相持数月。曹军的粮食快吃完时，袁绍的一名谋士带来消息，指明了袁军存粮的地方。',
     '为曹操进一步控制北方奠定基础。',
     ['caocao', 'yuanshao'],
     [cao],
@@ -643,8 +645,8 @@ const coreEvents: HistoryEvent[] = [
     '战争',
     '祁山',
     [105.2, 34.25],
-    '诸葛亮率蜀军向北进攻魏，尝试改变蜀汉的战略处境。街亭失守后，蜀军撤退。',
-    '展示蜀汉进取关陇地区的战略方向。',
+    '诸葛亮领兵到祁山，三郡响应。张郃在街亭打败马谡，蜀军只得退回汉中。',
+    '魏军收复三郡，诸葛亮请求降职，此后仍主持蜀汉军政。',
     ['zhugeliang'],
     [zhuge],
     4,
@@ -2132,6 +2134,8 @@ export const people: Person[] = enrichCatalogReading(
     categoryPeople,
     completenessPeople,
     continuityPeople,
+    lateHanPeople,
+    historicalWorldPeople,
     newExpandedPeople,
   ),
 ).map((person) => ({
@@ -2195,3 +2199,4 @@ export const events: HistoryEvent[] = linkExpandedPersonEvents(
 
 export const eventById = new Map(events.map((event) => [event.id, event]))
 export const personById = new Map(people.map((person) => [person.id, person]))
+linkParticipationSources(eventById, personById)

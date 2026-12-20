@@ -4,7 +4,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
-import { archiveUnusedReading, compactColumns } from './prepare-reading.mjs'
+import { archiveUnusedReading, compactColumns, compactEventLinks } from './prepare-reading.mjs'
 
 async function fixture(t) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'time-atlas-reading-'))
@@ -25,6 +25,30 @@ async function fixture(t) {
   }
   return { root, article }
 }
+
+test('event links use the shared order without mutating records or inventing notes', () => {
+  const relatedEvents = [{ id: 'earlier', label: '回看', note: '出处' }]
+  const records = [
+    { people: ['b', 'a'], peopleNotes: { a: '书信' }, relatedEvents },
+    { people: [], peopleNotes: {} },
+    { people: ['b'] },
+  ]
+  const ids = ['current', 'earlier', 'later']
+  const pack = (rows) => compactEventLinks(rows, ids, ['a', 'b'])
+  assert.deepEqual(pack(records), [
+    { people: [1, 0], peopleNotes: [null, '书信'], relatedEvents: [[1, '回看', '出处']] },
+    { people: [], peopleNotes: [] },
+    { people: [1] },
+  ])
+  assert.deepEqual(records[0].people, ['b', 'a'])
+  assert.equal(relatedEvents[0].id, 'earlier')
+  assert.throws(() => pack([{ people: ['c'] }]), /Unknown reading link/)
+  assert.throws(
+    () => pack([{ people: [], relatedEvents: [{ id: 'unknown' }] }]),
+    /Unknown reading link/,
+  )
+  assert.throws(() => pack([{ people: ['a'], peopleNotes: { b: '误连' } }]), /Unlinked person note/)
+})
 
 test('compact columns distinguish absent values, explicit nulls, empty lists and unknown dates', () => {
   const rows = [

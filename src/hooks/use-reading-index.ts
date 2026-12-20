@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { fetchJson } from '../lib/fetch-json'
 
 /** One request per optional index, shared by readers and retried after failure. */
-export function createReadingIndex<T>(url: string, valid: (value: unknown) => value is T) {
+export function createReadingResource<T>(url: string, valid: (value: unknown) => value is T) {
   let cached: T | undefined
   let pending: Promise<T> | undefined
 
@@ -20,33 +20,45 @@ export function createReadingIndex<T>(url: string, valid: (value: unknown) => va
     return pending
   }
 
-  return function useReadingIndex(needed = true) {
-    const [index, setIndex] = useState(cached)
-    const [failed, setFailed] = useState(false)
-    const [attempt, setAttempt] = useState(0)
-    useEffect(() => {
-      if (!needed || index) return
-      let current = true
-      void load().then(
-        (value) => {
-          if (current) setIndex(value)
-        },
-        () => {
-          if (current) setFailed(true)
-        },
-      )
-      return () => {
-        current = false
-      }
-    }, [needed, index, attempt])
-    return {
-      index,
-      loading: needed && !index && !failed,
-      failed: needed && !index && failed,
-      retry: () => {
-        setFailed(false)
-        setAttempt((value) => value + 1)
+  return { load, read: () => cached }
+}
+
+type Resource<T> = ReturnType<typeof createReadingResource<T>>
+
+export function useReadingResource<T>(resource: Resource<T> | undefined, needed = true) {
+  const [result, setResult] = useState<{ resource: Resource<T>; failed: boolean }>()
+  const [attempt, setAttempt] = useState(0)
+  const index = resource?.read()
+  const failed = !index && (!resource || (result?.resource === resource && result.failed))
+  useEffect(() => {
+    if (!needed || !resource || index) return
+    let current = true
+    void resource.load().then(
+      () => {
+        if (current) setResult({ resource, failed: false })
       },
+      () => {
+        if (current) setResult({ resource, failed: true })
+      },
+    )
+    return () => {
+      current = false
     }
+  }, [resource, needed, index, attempt])
+  return {
+    index,
+    loading: needed && !index && !failed,
+    failed: needed && failed,
+    retry: () => {
+      setResult(undefined)
+      setAttempt((value) => value + 1)
+    },
+  }
+}
+
+export function createReadingIndex<T>(url: string, valid: (value: unknown) => value is T) {
+  const resource = createReadingResource(url, valid)
+  return function useReadingIndex(needed = true) {
+    return useReadingResource(resource, needed)
   }
 }

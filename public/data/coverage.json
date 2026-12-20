@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:06:54.795Z",
+  "generatedAt": "2026-12-20T03:11:41.132Z",
   "mapRange": {
     "from": -10000,
     "to": 1950
@@ -13,40 +13,40 @@
     "to": 2000
   },
   "people": {
-    "total": 1523,
+    "total": 1542,
     "importedSnapshot": 591,
-    "curatedIntroductions": 1523,
+    "curatedIntroductions": 1542,
     "basicRecords": 0,
-    "unknownBirth": 431,
-    "unknownDeath": 293,
-    "noLinkedEvents": 505,
-    "oneLinkedEvent": 795,
+    "unknownBirth": 449,
+    "unknownDeath": 300,
+    "noLinkedEvents": 503,
+    "oneLinkedEvent": 806,
     "outsideMapRange": 1,
     "outsideReadingRange": 0
   },
   "events": {
-    "total": 2133,
-    "world": 1081,
-    "withoutLinkedPeople": 1036,
+    "total": 2138,
+    "world": 1085,
+    "withoutLinkedPeople": 1032,
     "byRegion": {
-      "china": 1052,
-      "europe": 432,
+      "china": 1053,
+      "europe": 435,
       "west-asia": 102,
       "central-asia": 35,
       "south-asia": 106,
       "east-asia": 76,
-      "southeast-asia": 61,
+      "southeast-asia": 62,
       "africa": 114,
       "americas": 110,
       "oceania": 45
     },
     "byFilterCategory": {
       "战争": {
-        "total": 297,
-        "china": 180,
+        "total": 298,
+        "china": 181,
         "world": 117,
         "byRegion": {
-          "china": 180,
+          "china": 181,
           "europe": 30,
           "west-asia": 21,
           "central-asia": 2,
@@ -59,17 +59,17 @@
         }
       },
       "政治": {
-        "total": 658,
-        "china": 304,
-        "world": 354,
+        "total": 663,
+        "china": 305,
+        "world": 358,
         "byRegion": {
-          "china": 304,
-          "europe": 84,
+          "china": 305,
+          "europe": 87,
           "west-asia": 46,
           "central-asia": 12,
           "south-asia": 25,
           "east-asia": 28,
-          "southeast-asia": 38,
+          "southeast-asia": 39,
           "africa": 46,
           "americas": 47,
           "oceania": 28
@@ -229,17 +229,17 @@
         }
       },
       "社会": {
-        "total": 557,
+        "total": 560,
         "china": 257,
-        "world": 300,
+        "world": 303,
         "byRegion": {
           "china": 257,
-          "europe": 100,
+          "europe": 102,
           "west-asia": 18,
           "central-asia": 7,
           "south-asia": 34,
           "east-asia": 23,
-          "southeast-asia": 16,
+          "southeast-asia": 17,
           "africa": 39,
           "americas": 46,
           "oceania": 17
@@ -247,13 +247,13 @@
       }
     },
     "byCategory": {
-      "政治": 523,
-      "战争": 234,
+      "政治": 526,
+      "战争": 235,
       "文化": 908,
       "交流": 107,
-      "社会": 361
+      "社会": 362
     },
-    "withCuratedRelatedReading": 207,
+    "withCuratedRelatedReading": 219,
     "withExplicitPlaces": 148
   },
   "dynasties": {
@@ -677,9 +677,9 @@
     {
       "id": "han",
       "name": "两汉",
-      "events": 130,
+      "events": 131,
       "byRegion": {
-        "china": 105,
+        "china": 106,
         "europe": 6,
         "west-asia": 2,
         "central-asia": 1,
@@ -691,8 +691,8 @@
         "oceania": 0
       },
       "byFilterCategory": {
-        "战争": 19,
-        "政治": 42,
+        "战争": 20,
+        "政治": 43,
         "哲学": 10,
         "宗教": 9,
         "文学艺术": 11,
@@ -901,22 +901,22 @@
     {
       "id": "song",
       "name": "宋 · 辽 · 金 · 西夏",
-      "events": 230,
+      "events": 234,
       "byRegion": {
         "china": 169,
-        "europe": 8,
+        "europe": 11,
         "west-asia": 14,
         "central-asia": 6,
         "south-asia": 7,
         "east-asia": 7,
-        "southeast-asia": 5,
+        "southeast-asia": 6,
         "africa": 7,
         "americas": 4,
         "oceania": 3
       },
       "byFilterCategory": {
         "战争": 36,
-        "政治": 53,
+        "政治": 57,
         "哲学": 15,
         "宗教": 20,
         "文学艺术": 39,
@@ -926,9 +926,9 @@
         "工程建筑": 25,
         "文化": 123,
         "交流": 17,
-        "社会": 42
+        "社会": 45
       },
-      "people": 162
+      "people": 163
     },
     {
       "id": "yuan",
@@ -1312,11 +1312,11 @@
     }
   ],
   "sourceRetention": {
-    "references": 2411,
-    "retained": 1707,
+    "references": 2441,
+    "retained": 1737,
     "unavailable": 0,
     "failed": 704,
-    "recordsWithSoleSourceFailed": 630,
+    "recordsWithSoleSourceFailed": 628,
     "detailedAudit": "data/research/content-audit.json"
   },
   "importUnresolved": [

@@ -5,6 +5,7 @@ import type { ArticleMap } from '../types'
 import type { TopicEvent } from '../lib/topic-reading-presentation'
 import { formatYear } from '../lib/history'
 import CanvasBoundary from './CanvasBoundary'
+import { useFigureVisibility } from '../hooks/use-figure-visibility'
 import '../topic-inline-map.css'
 const TopicInlineMap = lazy(() => import('./TopicInlineMap'))
 
@@ -30,7 +31,7 @@ export default function ArticleMapFigure({
     element.className = 'topic-map-host'
     return element
   })
-  const [near, setNear] = useState(false)
+  const [near, setNear] = useFigureVisibility(silkRoad ? inlineMount : ref, silkRoad)
   const [collapsed, setCollapsed] = useState(!silkRoad)
   const [enlarged, setEnlarged] = useState(false)
   const [inlineHeight, setInlineHeight] = useState(450)
@@ -55,18 +56,6 @@ export default function ArticleMapFigure({
     },
     [mapHost],
   )
-  useEffect(() => {
-    const element = ref.current
-    if (!element) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setNear(entries.some((entry) => entry.isIntersecting))
-      },
-      { rootMargin: silkRoad ? '0px' : '240px' },
-    )
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [silkRoad])
   const placeholder = (
     <div className="topic-map-placeholder" role="status">
       <strong>{map.title}</strong>

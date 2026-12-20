@@ -73,6 +73,7 @@ function copyPublicAssets(territoryOnly: boolean): Plugin {
       // Production reads records from their generated HTML pages.
       const developmentRecords = resolve(publicDir, 'data/reading')
       const mapInputs = resolve(publicDir, 'data/maps')
+      const sourceInputs = resolve(publicDir, 'data/reading-sources')
       const previewLand = resolve(publicDir, 'data/modern-island-land.geojson')
       cpSync(publicDir, dir, {
         recursive: true,
@@ -82,8 +83,22 @@ function copyPublicAssets(territoryOnly: boolean): Plugin {
         filter: (file) =>
           file !== developmentRecords &&
           file !== mapInputs &&
+          file !== sourceInputs &&
           (!territoryOnly || file !== previewLand),
       })
+      // A previous build may have left older citations in the development cache.
+      const manifest = resolve(root, 'src/data/generated/reading-sources.json')
+      const hashes: Record<string, string> = JSON.parse(readFileSync(manifest, 'utf8'))
+      const output = resolve(dir, 'data/reading-sources')
+      mkdirSync(output, { recursive: true })
+      for (const hash of new Set(Object.values(hashes))) {
+        if (!/^[a-f0-9]{16}$/.test(hash)) throw new Error('Invalid source index hash')
+        const name = `reading-sources-${hash}.json`
+        const data = readFileSync(resolve(sourceInputs, name))
+        if (!createHash('sha256').update(data).digest('hex').startsWith(hash))
+          throw new Error(`Stale source index: ${name}`)
+        writeFileSync(resolve(output, name), data)
+      }
       publishMaps(root, publicDir, dir, territoryOnly)
       if (territoryOnly) {
         const coveragePath = resolve(dir, 'data/coverage.json')
@@ -110,6 +125,8 @@ export default defineConfig(({ mode }) => ({
   worker: { format: 'es' },
   build: {
     target: 'es2022',
+    // Keep min/max-width media queries readable by older in-app browsers.
+    cssTarget: ['chrome102', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
     chunkSizeWarningLimit: 900,
     copyPublicDir: false,
     rolldownOptions: {

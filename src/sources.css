@@ -22,9 +22,36 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.related-people > .role-sources {
+  margin-left: 46px;
+}
+.person-events a.reading-link:has(+ .role-sources),
+.related-people > a.reading-link:has(+ .role-sources) {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.person-events .role-sources {
+  padding: 0 0 6px calc(5.5 * var(--meta-size) + 12px);
+  border-bottom: 1px solid var(--line);
+}
+.role-sources > a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+.role-sources > a > svg,
 .reference-list > a > svg {
   flex-shrink: 0;
 }
+.role-sources > a > span {
+  word-break: keep-all;
+}
+.role-sources > a > span,
 .reference-list > a > span {
   min-width: 0;
   overflow-wrap: anywhere;

@@ -3,6 +3,37 @@ import type { Source } from '../types'
 // The notes identify what each text or collection documents. Keep the original
 // references too, including earlier requests that could not be archived.
 export const eventReadingSources: Record<string, Source[]> = {
+  'world-ashoka': [
+    {
+      title: '哥伦比亚大学教学资料 · The Edicts of Asoka',
+      url: 'https://www.columbia.edu/itc/religion/f2001/docs/edicts_asoka.pdf',
+      note: '英译第3—4页第十三号摩崖诏令，征服、亲友离散、林地居民和对子孙的告诫。另见第2页第十一、十二号。',
+    },
+  ],
+  'region-ashoka-inscriptions': [
+    {
+      title: '福特汉姆大学史料库 · Ashoka, The Rock Edicts',
+      url: 'https://sourcebooks.fordham.edu/india/ashoka-edicts.asp',
+      note: '导言说明摩崖和石柱上的诏令，下附诏令英译选段。',
+    },
+  ],
+  'exp-em-royal-society': [
+    {
+      title: '英国皇家学会 · On this day',
+      url: 'https://royalsociety.org/blog/2021/11/on-this-day/',
+      note: '1660年11月28日讲座后的十二人名单，列出雷恩和波义耳。',
+    },
+    {
+      title: '英国皇家学会 · History of the Royal Society',
+      url: 'https://royalsociety.org/about-us/who-we-are/history/',
+      note: '首次集会、每周例会、1662年特许状、秘书及实验演示负责人。',
+    },
+    {
+      title: '英国皇家学会 · 360 years of Royal Society Publishing',
+      url: 'https://royalsociety.org/journals/publishing-activities/publishing350/publishing360/',
+      note: 'History of the Philosophical Transactions 一节，区分创刊与1832年引入系统同行评审。',
+    },
+  ],
   'uruk-city': [
     {
       title: '联合国教科文组织世界遗产中心 · 伊拉克南部沼泽与两河流域城市遗址',
@@ -198,6 +229,20 @@ export const eventReadingSources: Record<string, Source[]> = {
 
 // Only link a biography if that source discusses the person directly.
 export const personReadingSources: Record<string, Source[]> = {
+  'region-person-ashoka': [
+    {
+      title: '哥伦比亚大学教学资料 · The Edicts of Asoka',
+      url: 'https://www.columbia.edu/itc/religion/f2001/docs/edicts_asoka.pdf',
+      note: '第十三号摩崖诏令，英译第3—4页，国王回顾羯陵伽战争及对子孙的告诫。',
+    },
+  ],
+  'exp-em-boyle': [
+    {
+      title: '科学史研究所 · Robert Boyle',
+      url: 'https://www.sciencehistory.org/education/scientific-biographies/robert-boyle/',
+      note: '空气实验及1661年出版的《怀疑的化学家》。',
+    },
+  ],
   'region-person-enheduanna': eventReadingSources['region-enheduanna-hymns'],
   'region-person-ashurbanipal': eventReadingSources['region-ashurbanipal-library'],
   'region-person-khwarizmi': eventReadingSources['category-algebra'],

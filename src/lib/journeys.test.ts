@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { journeys, journeyByPerson } from '../data/journeys'
-import { people, personById } from '../data/content'
+import { events, people, personById } from '../data/content'
 import {
   activeJourneyNode,
+  journeyEraEvents,
   journeySegments,
   matchesPerson,
   personFocusYear,
@@ -22,6 +23,54 @@ function view(id: string, year: number, point: string | null = null, future = fa
   }
 }
 describe('evidence-based person journeys', () => {
+  it('does not copy a campaign marker or advice given before departure into a journey', () => {
+    const south = events.find((e) => e.id === 'early-plus-zhuge-south')!
+    const stop = journeyByPerson.get('zhugeliang')!.nodes.find((n) => n.year === 225)!
+    expect(stop.location).toContain('滇池')
+    expect(stop.coordinates).not.toEqual(south.coordinates)
+    expect(journeyByPerson.get('ma-su')?.nodes.some((n) => n.year === 225)).toBeFalsy()
+  })
+
+  it('separates the observation year from disputed dating and spanning records', () => {
+    const groups = journeyEraEvents(events, 'sushi', 1082, '黄州')
+    const section = (id: string) =>
+      groups.find((g) => g.events.some((event) => event.id === id))?.title
+    expect(section('sushi-red-cliff')).toMatch(/1082.*中国史/)
+    expect(section('gualba-count')).toMatch(/1082.*世界史/)
+    expect(section('vi-long-marriage')).toMatch(/世界史.*争议/)
+    expect(section('odo-imprisoned')).toMatch(/世界史.*争议/)
+    expect(section('world-srivijaya')).toContain('跨越')
+    expect(section('durham-walcher')).toBeUndefined()
+    expect(
+      journeyEraEvents(events, 'sushi', 1080, '黄州')
+        .find((g) => g.title.includes('世界史'))
+        ?.events.map((e) => e.id),
+    ).toContain('durham-walcher')
+  })
+
+  it('spans the BCE/CE boundary without a year zero and keeps the five-year fallback', () => {
+    const sample = { ...events[0], endYear: undefined, year: -1 }
+    expect(journeyEraEvents([sample], '', 5, '')[0].events).toEqual([sample])
+    expect(journeyEraEvents([sample], '', 6, '')).toEqual([])
+    expect(journeyEraEvents([{ ...sample, endYear: 2 }], '', 1, '')[0].title).toContain('跨越')
+  })
+
+  it('uses a linked event for navigation without supplying missing life dates', () => {
+    const focus = (id: string, year: number) =>
+      personFocusYear(
+        personById.get(id)!,
+        year,
+        undefined,
+        1950,
+        events.filter((e) => e.people.includes(id)),
+      )
+    expect(focus('kham-thanh', 200)).toBe(1082)
+    expect(focus('berenguer-ramon-ii', 200)).toBe(1082)
+    expect(focus('william-conqueror', 1080)).toBe(1080)
+    expect(focus('william-conqueror', 200)).toBe(1087)
+    expect(journeyByPerson.has('kham-thanh')).toBe(false)
+  })
+
   it('labels the whole documented life without using the map year', () => {
     expect(journeyEraLabel(personById.get('sushi')!, journeyByPerson.get('sushi')!)).toBe('北宋')
     expect(journeyEraLabel(personById.get('liqingzhao')!, journeyByPerson.get('liqingzhao')!)).toBe(

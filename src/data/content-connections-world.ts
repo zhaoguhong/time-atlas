@@ -1,6 +1,20 @@
 // These links use the existing event and person records and their cited sources.
 // They describe specific roles, not inferred attendance or new journey records.
 export const worldPersonEventConnections: Record<string, Record<string, string>> = {
+  'world-hastings': {
+    'william-conqueror': '诺曼底公爵威廉率军渡海，击败哈罗德，当年圣诞节在英格兰加冕。',
+    'odo-bayeux': '巴约主教奥多随威廉参战，巴约挂毯描绘了他鼓舞军队的情景。',
+  },
+  'world-ashoka': {
+    'region-person-ashoka':
+      '阿育王率领的孔雀王朝征服羯陵伽。他后来在诏文中谈到战乱造成的伤亡和离散，表达了悔意。',
+  },
+  'exp-em-royal-society': {
+    'exp-em-boyle': '1660年11月28日，波义耳参加雷恩讲座后的十二人集会，参与发起学会。',
+  },
+  'depth-boyle-chymist': {
+    'exp-em-boyle': '波义耳是这部对话体著作的作者。他质疑用加热分解的产物来判定物质的基本组成。',
+  },
   'world-hunminjeongeum': {
     'region-person-sejong':
       '朝鲜世宗于1443年完成新文字的创制，三年后颁布《训民正音》。书中解释用法、列举实例的《解例》由集贤殿学者撰写。',

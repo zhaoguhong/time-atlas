@@ -1,9 +1,10 @@
 import type { Source } from '../types'
+import { bookUrl } from './sources'
 
 /** Individually authored short biographies; source revisions remain attached to each record. */
 export const catalogClassicReading: Record<
   string,
-  { summary: string; biography: string; sources: Source[] }
+  { summary: string; biography: string; courtesy?: string; sources: Source[] }
 > = {
   q837295: {
     summary: '汉文帝皇后、汉初宫廷政治人物。',
@@ -342,10 +343,17 @@ export const catalogClassicReading: Record<
     ],
   },
   q559700: {
-    summary: '汉末至曹魏政治人物，以谋划和局势判断著称。',
+    courtesy: '文和',
+    summary: '先后辅佐张绣、曹操的谋士，入魏后任太尉。',
     biography:
-      '贾诩先后处于董卓旧部、张绣与曹操等政治军事环境中，曾为军队进退、归附和继承问题提出意见。他在不断变化的联盟中判断实力与利益，晚年进入曹魏中枢。谋略带来的后果也涉及战争与居民损失，其政治谨慎与实际责任需要一并理解。',
+      '袁绍和曹操相争，张绣兵少，又和曹操结过仇。贾诩却劝张绣归附曹操。他判断，袁绍兵多，未必看重这支援军。曹操兵少，反倒更愿意接纳旧敌，借此取信于人。张绣听从了他的建议。贾诩此后参与曹操的军务。官渡相持，曹军缺粮，贾诩劝曹操及时决断。许攸来投，提出袭击袁军粮屯，贾诩和荀攸都赞成出兵。',
     sources: [
+      {
+        title: '《三国志》卷10 · 贾诩传',
+        url: bookUrl('三國志', '10'),
+        note: '贾诩传载劝张绣归曹、官渡问计及入魏任职。支持袭粮屯见同卷荀攸传。',
+      },
+      { title: '《三国志》卷1 · 武帝纪（建安五年）', url: bookUrl('三國志', '1') },
       {
         title: 'Wikidata · 贾诩 (Q559700)',
         url: 'https://www.wikidata.org/w/index.php?title=Q559700&oldid=2432734383',
@@ -390,10 +398,17 @@ export const catalogClassicReading: Record<
     ],
   },
   q1325053: {
-    summary: '曹操重要谋士，参与多次战争筹划。',
+    courtesy: '公达',
+    summary: '曹操的军师，参与白马解围与官渡截粮的谋划。',
     biography:
-      '荀攸在汉末进入曹操集团，参与攻吕布、官渡等战争的谋划，重视敌我处境与行动时机。其作用常通过与统帅和其他谋士的协同呈现，许多具体计策由传记选择保存。军事判断与曹操组织资源的能力相结合，构成北方扩张的一部分。',
+      '荀攸是荀彧的同族晚辈。曹操任他为军师，出征时常同他商议军情。建安五年，袁绍围攻白马，荀攸建议先在延津佯作渡河，调开一部分袁军，再急行救援。两军转到官渡相持后，他推荐徐晃截击袁军粮车。后来袁绍的谋士许攸来投，提出袭击淳于琼的粮屯。荀攸和贾诩都支持这个建议，曹操亲自出击，荀攸留下守营。',
     sources: [
+      {
+        title: '《三国志》卷10 · 荀攸传',
+        url: bookUrl('三國志', '10'),
+        note: '荀攸传开篇及建安五年白马、官渡两段。延津分兵之计详见卷1武帝纪。',
+      },
+      { title: '《三国志》卷1 · 武帝纪（建安五年）', url: bookUrl('三國志', '1') },
       {
         title: 'Wikidata · 荀攸 (Q1325053)',
         url: 'https://www.wikidata.org/w/index.php?title=Q1325053&oldid=2474788214',
@@ -422,10 +437,17 @@ export const catalogClassicReading: Record<
     ],
   },
   q1275315: {
-    summary: '曹操重要政治顾问，参与组织北方政务与人才。',
+    courtesy: '文若',
+    summary: '汉末主持朝廷政务的尚书令，曾劝曹操迎奉献帝。',
     biography:
-      '荀彧在汉末选择支持曹操，参与迎奉汉献帝、举荐人才和协调军政，为北方政权建立官僚与资源基础。他对汉室名义的理解，与曹操后来政治地位的变化存在张力。其去世前后的关系记载带有不同解释，治政与用人贡献则贯穿长期任职。',
+      '汉献帝辗转回到洛阳，曹操手下有人担心迎驾会招来新的敌手。荀彧认为，天子正需要援助，此时迎奉有助于争取各地支持。朝廷迁到许后，荀彧任侍中，代理尚书令。曹操领兵在外，常与他商议大事。官渡相持时，曹操写信说想退回许县，荀彧劝他守住阵地。后来有人提议曹操进爵国公，荀彧表示反对，两人由此生隙。',
     sources: [
+      {
+        title: '《三国志》卷10 · 荀彧传',
+        url: bookUrl('三國志', '10'),
+        note: '荀彧传建安元年迎帝、五年议退、十七年进爵之议。',
+      },
+      { title: '《三国志》卷1 · 武帝纪（建安五年）', url: bookUrl('三國志', '1') },
       {
         title: 'Wikidata · 荀彧 (Q1275315)',
         url: 'https://www.wikidata.org/w/index.php?title=Q1275315&oldid=2374224642',

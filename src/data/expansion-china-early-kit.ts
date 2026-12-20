@@ -1,11 +1,12 @@
 import { bookSource, makeEvents, makePeople, webSource } from './expansion-kit'
-import type { Category, HistoryEvent } from '../types'
+import type { Category, HistoryEvent, Person } from '../types'
 
 const sites: Record<string, [string, [number, number]]> = {
   changan: ['长安一带', [108.94, 34.26]],
   luoyang: ['洛阳一带', [112.45, 34.62]],
   kaifeng: ['开封一带', [114.31, 34.8]],
   nanjing: ['建康、金陵一带', [118.78, 32.05]],
+  weixian: ['南中 · 建宁郡味县（今云南曲靖一带）', [103.79, 25.5]],
   chengdu: ['成都平原', [104.07, 30.67]],
   hangzhou: ['杭州一带', [120.15, 30.27]],
   beijing: ['燕京、大都一带', [116.4, 39.9]],
@@ -55,17 +56,31 @@ type ER = [
   string,
   string,
   string,
-  string,
+  string | string[],
   string,
   string[]?,
   number?,
 ]
-type PR = [string, string, number | null, number | null, string, string, string, string]
+type PR = [
+  string,
+  string,
+  number | null,
+  number | null,
+  string,
+  string,
+  string,
+  string,
+  Pick<Person, 'aliases' | 'courtesy' | 'lifeDateNote'>?,
+]
 const category: Record<string, Category> = { P: '政治', S: '社会', C: '文化', W: '战争', X: '交流' }
 const eventMetadata: Record<
   string,
-  Pick<HistoryEvent, 'dateLabel' | 'dateNote' | 'peopleNotes'>
+  Pick<HistoryEvent, 'dateLabel' | 'dateNote' | 'peopleNotes' | 'locationNote'>
 > = {
+  'zhuge-south': {
+    locationNote:
+      '以战后建宁郡治味县所在的今曲靖一带为参照。南征分路进行，标记不代表决战地点或诸葛亮个人的行程。',
+  },
   'fuchun-scroll': {
     dateLabel: '1347年动笔，1350年题记',
     dateNote:
@@ -91,6 +106,46 @@ const eventMetadata: Record<
   },
 }
 const external = {
+  '@lunyu-xueer': webSource(
+    '《论语》学而第一',
+    'https://zh.wikisource.org/wiki/論語/學而第一',
+    '第一篇第四章，曾子论每日反省。',
+  ),
+  '@zeng-jining': webSource(
+    '济宁党史史志网 · 曾参',
+    'https://zgjnds.jining.gov.cn/art/2025/4/15/art_62661_2657032.html',
+    '首段列生卒年、字及尊称。',
+  ),
+  '@zeng-shandong': webSource(
+    '山东省情资料库 · 曾子墓',
+    'https://shandong-chorography.org/database/a/section/70/article/185/',
+    '墓址说明之后的人物小传，生年另作前507年。',
+  ),
+  '@zeng-chronology': webSource(
+    '曾振宇 · “爱而敬”：曾子对孔子孝道的继承与发展',
+    'https://www.chinakongzi.org/rw/xszj/zzy/201705/t20170504_129448.htm',
+    '第一节开头转引钱穆《先秦诸子系年》第694页，又引《论语·子张》讨论孟庄子之孝。',
+  ),
+  '@zeng-name': webSource(
+    '《重编国语辞典修订本》· 曾参',
+    'https://dict.revised.moe.edu.tw/dictView.jsp?ID=139076&la=0&powerMode=0',
+    '词条标题标注「曾參」读音为ㄗㄥ ㄕㄣ。',
+  ),
+  '@huayang-nanzhong': webSource(
+    '《华阳国志》卷四 · 南中志',
+    'https://zh.wikisource.org/wiki/華陽國志/卷四',
+    '建兴三年秋平四郡，改益州郡为建宁郡，移治味县。',
+  ),
+  '@qujing': webSource(
+    '曲靖党务公开网 · 曲靖市概况',
+    'https://www.qjdwgk.gov.cn/content/202302/13/c685091.html',
+    '历史沿革中味县与南中各地治所。',
+  ),
+  '@zhuge-nanzhong': webSource(
+    '山东省情资料库 · 《诸葛亮志》第四辑 平定南中',
+    'https://shandong-chorography.org/database/zzmj/section/9/article/8/',
+    '分路进兵一段注味县在今云南曲靖。只取古今地名对照。',
+  ),
   '@qieyun': webSource(
     '《全隋文》卷二十七 · 陆法言《切韵序》',
     'https://zh.wikisource.org/wiki/全隋文/卷二十七',
@@ -315,9 +370,10 @@ export function earlyEvents(rows: ER[]) {
 }
 export function earlyPeople(rows: PR[]) {
   return makePeople(
-    rows.map(([id, name, birth, death, role, reference, summary, text]) => ({
+    rows.map(([id, name, birth, death, role, reference, summary, text, metadata]) => ({
       id: `early-plus-person-${id}`,
       name,
+      ...metadata,
       birth,
       death,
       role,

@@ -1,6 +1,297 @@
-import type { HistoryEvent } from '../types'
+import type { HistoryEvent, Source } from '../types'
+import { makePeople } from './expansion-kit'
+
+const chronicle = (note: string): Source => ({
+  title: '耶鲁大学阿瓦隆项目 · 《盎格鲁－撒克逊编年史》11世纪英译',
+  url: 'https://avalon.law.yale.edu/medieval/ang11.asp',
+  note,
+})
+export const durhamBishops = {
+  title: '达勒姆世界遗产地 · Early Bishops',
+  url: 'https://www.durhamworldheritagesite.com/learn/history/prince-bishops/early-bishops',
+  note: 'Bishop Walcher 和 Walcher as a Leader 两节，记取得伯爵权力、利古尔夫被杀和国王出兵。',
+}
+export const gateshead = {
+  title: '泰恩与威尔历史城镇调查 · Gateshead',
+  url: 'https://www.newcastle.gov.uk/sites/default/files/2018-12/Gateshead%20reduced.pdf',
+  note: 'PDF第13、21、35页。中世纪文献记盖茨黑德教堂外，今圣玛丽教堂是否位于同一旧址尚待考证。',
+}
+
+export const odoBiography = {
+  title: '英国《国家传记辞典》初版第41卷 · Odo (d.1097)',
+  url: 'https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Odo_%28d.1097%29',
+  note: 'C. L. Kingsford 撰，见黑斯廷斯、1080年北征、怀特岛被捕与鲁昂监禁各段。',
+}
+
+export const viLongAnnal = {
+  title: '《越史略》卷中 · 仁宗',
+  url: 'https://zh.wikisource.org/wiki/越史略/卷中',
+  note: '壬戌英武昭胜七年春二月条，见“降欽聖公主於渭龍州牧何彛慶”。',
+}
+export const daiViet = {
+  title: '《大越史记全书》越南文译本 · 李仁宗纪',
+  url: 'https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/1/1213/UserFiles/Dai-Viet-Su-Ky-Toan-Thu---nhieu-tac-gia-53877159-cc78-40e2-8157-c64e7f4e90a7.pdf',
+  note: 'PDF 第266页，Nhâm Tuất [1082] 条记春季联姻，旁注宋元丰五年。',
+}
+const chiemHoa = {
+  title: '占化地方政府 · Đán Hán 山下的岱族村落',
+  url: 'https://chiemhoa.gov.vn/tin-tuc-su-kien/xa-hoi/lang-tay-duoi-chan-nui-dan-han-8709.html',
+  note: 'Giữ gìn bảo vật Quốc gia 一节以占化一带说明渭龙州方位。报道将婚事写作1083年，与两部史书有别。',
+}
+export const ramonBerenguer = {
+  title: '《加泰罗尼亚大百科全书》 · Ramon Berenguer II de Barcelona',
+  url: 'https://www.enciclopedia.cat/gran-enciclopedia-catalana/ramon-berenguer-ii-de-barcelona',
+  note: '人物纪年及父亲遗嘱、共治与分权约定各段。',
+}
+export const berenguerRamon = {
+  title: '《加泰罗尼亚大百科全书》 · Berenguer Ramon II de Barcelona',
+  url: 'https://www.enciclopedia.cat/gran-enciclopedia-catalana/berenguer-ramon-ii-de-barcelona',
+  note: '1082年12月5日遇害、1085年与1086年两次集会、叔侄共同执政各段，末段讨论卒年异说。',
+}
+
+export const historicalWorldPeople = makePeople([
+  {
+    id: 'kham-thanh',
+    name: '钦圣公主',
+    aliases: ['欽聖公主', 'Khâm Thánh', 'Công chúa Khâm Thánh'],
+    birth: null,
+    death: null,
+    role: '大越李朝公主',
+    summary: '李仁宗在位时，钦圣公主与渭龙州的何彝庆成婚。',
+    text: '钦圣是大越李朝公主，越南语称 Khâm Thánh。《越史略》在李仁宗英武昭胜七年（1082年）春二月记下她与何彝庆的婚事。《大越史记全书》也把这件事记在壬戌年春。两书都交代了夫家的州名，未写她何日启程、沿途经过哪里。',
+    sources: [viLongAnnal, daiViet, chiemHoa],
+  },
+  {
+    id: 'ha-di-khanh',
+    name: '何彝庆',
+    aliases: ['何彛慶', '何彝慶', 'Hà Di Khánh'],
+    birth: null,
+    death: null,
+    role: '大越渭龙州牧',
+    summary: '《越史略》称何彝庆为渭龙州牧，记他与李朝钦圣公主联姻。',
+    text: '何彝庆的名字见于《越史略》李仁宗朝的记事。书中说钦圣公主嫁给他，在他的姓名前冠以“渭龙州牧”。越南文译本写作 Hà Di Khánh，渭龙州写作 Vị Long。今天越南宣光省占化一带仍有记述当地何氏家族的保宁崇福寺碑。',
+    sources: [viLongAnnal, daiViet, chiemHoa],
+  },
+  {
+    id: 'ramon-berenguer-ii',
+    name: '拉蒙·贝伦格尔二世',
+    aliases: ['Ramon Berenguer II', 'Ramón Berenguer II', 'Cap d’Estopes'],
+    birth: 1053,
+    death: 1082,
+    role: '巴塞罗那伯爵',
+    summary: '与兄弟贝伦格尔·拉蒙二世共治，1082年在瓜尔瓦一带遇害。',
+    text: '1076年起，拉蒙·贝伦格尔二世与兄弟共同执掌巴塞罗那伯爵领。两人起初地位并不相当，拉蒙占了上风。几经交涉，他在主教等人面前承诺分权。1082年12月，拉蒙遇害，留下年幼的儿子。此子后来也做了伯爵，即拉蒙·贝伦格尔三世。',
+    sources: [ramonBerenguer, berenguerRamon],
+  },
+  {
+    id: 'berenguer-ramon-ii',
+    name: '贝伦格尔·拉蒙二世',
+    aliases: ['Berenguer Ramon II', 'Berenguer Ramón II'],
+    birth: null,
+    death: null,
+    role: '巴塞罗那伯爵',
+    summary: '共治的兄弟拉蒙遇害后，贝伦格尔独掌大权，后来又成了侄子的监护人。',
+    text: '贝伦格尔·拉蒙二世约生于1053年。他和兄弟拉蒙·贝伦格尔二世都继承了伯爵头衔。拉蒙遇害后，有人指控贝伦格尔谋杀兄弟。围绕由谁监护拉蒙年幼的儿子，地方权贵意见不一。1086年，贝伦格尔取得监护权。几年后，叔侄开始一同处理政务。1097年以后，贝伦格尔的行踪难以追索，卒年也有不同说法。',
+    sources: [berenguerRamon, ramonBerenguer],
+  },
+  {
+    id: 'odo-bayeux',
+    name: '巴约主教奥多',
+    aliases: ['奥多', 'Odo of Bayeux', '肯特伯爵奥多'],
+    birth: null,
+    death: 1097,
+    role: '巴约主教、肯特伯爵',
+    summary: '征服者威廉的同母异父弟弟，参与诺曼征服，曾受命在英格兰掌权。',
+    text: '奥多在诺曼底担任巴约主教，随威廉渡海参加黑斯廷斯之战。征服以后，他在英格兰又有了肯特伯爵的身份。威廉回到诺曼底时，奥多是留在英格兰掌权的人之一。1080年，达勒姆主教被杀，国王派他北上镇压。几年间，他从奉命出兵的重臣变成国王的囚徒，直到威廉临终前才获释。1097年，奥多在西西里的巴勒莫去世。',
+    sources: [odoBiography, chronicle('1082年和1087年条，后者追述奥多掌权及被囚。')],
+  },
+  {
+    id: 'william-conqueror',
+    name: '征服者威廉',
+    aliases: ['威廉一世', '诺曼底的威廉', 'William the Conqueror'],
+    birth: null,
+    death: 1087,
+    role: '诺曼底公爵、英格兰国王',
+    summary: '1066年渡海争夺英格兰王位，在黑斯廷斯取胜，同年加冕。',
+    text: '威廉原是诺曼底公爵。1066年，他率军渡过海峡，在黑斯廷斯击败英王哈罗德，圣诞节加冕。此后，他要统治分处海峡两岸的领地。他回诺曼底时，兄弟巴约主教奥多在英格兰掌握重权。北方的达勒姆主教沃尔彻也从威廉手中买得诺森布里亚伯爵的权力。沃尔彻遇害后，威廉出兵镇压，后来他又下令拘禁奥多。威廉于1087年去世。',
+    sources: [
+      {
+        title: '英国历史遗产委员会 · History of Battle Abbey and Battlefield',
+        url: 'https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/',
+        note: '黑斯廷斯之战、1066年圣诞节加冕及1087年去世。',
+      },
+      chronicle('1066年、1082年及1087年对威廉统治的回顾，后者记奥多的权力。'),
+      durhamBishops,
+    ],
+  },
+  {
+    id: 'walcher-durham',
+    name: '沃尔彻',
+    aliases: ['William Walcher', 'Walcher', '达勒姆主教沃尔彻'],
+    birth: null,
+    death: 1080,
+    role: '达勒姆主教、诺森布里亚伯爵',
+    summary: '1071年出任达勒姆主教，后来又取得诺森布里亚伯爵的权力。',
+    text: '沃尔彻来自列日。担任达勒姆主教后，他又在1076年从威廉手中买得诺森布里亚伯爵的权力。当地的教会领袖由此还要负责一方的防务与秩序。苏格兰军队入侵后，他手下的人又发生内讧。与地方贵族关系密切的利古尔夫遇害，愤怒的人群转而向主教追责。1080年，沃尔彻在盖茨黑德遇害。',
+    sources: [durhamBishops, gateshead, chronicle('1080年五月条，英译作 Walker。')],
+  },
+])
 
 export const historicalAdditionsWorld: HistoryEvent[] = [
+  {
+    id: 'durham-walcher',
+    year: 1080,
+    dateLabel: '1080年5月',
+    title: '达勒姆主教沃尔彻遇害',
+    region: 'europe',
+    category: '政治',
+    themes: ['社会'],
+    location: '盖茨黑德 · 英格兰北部',
+    coordinates: [-1.6, 54.97],
+    locationNote:
+      '以泰恩河南岸的盖茨黑德为参照。记载中的教堂是否就在今圣玛丽教堂原址，尚不能确定。',
+    importance: 3,
+    people: ['walcher-durham', 'william-conqueror', 'odo-bayeux'],
+    peopleNotes: {
+      'walcher-durham': '沃尔彻兼任主教和伯爵，在盖茨黑德集会时遇害。',
+      'william-conqueror': '威廉在事后派奥多率军北上。',
+      'odo-bayeux': '奥多受命率军镇压，北方居民遭到劫掠。',
+    },
+    summary: '达勒姆主教兼诺森布里亚伯爵沃尔彻被杀，英王威廉派巴约主教奥多领兵镇压。',
+    background:
+      '沃尔彻从国王手中取得伯爵的权力，兼管地方政务。1079年苏格兰军队入侵，他没能阻止劫掠。',
+    impact: '威廉派奥多北上报复，镇压波及大批当地居民。',
+    narrative: {
+      sections: [
+        {
+          paragraphs: [
+            '1080年5月，英格兰北部的诺森布里亚人在一次集会上杀死了达勒姆主教沃尔彻。与他一同丧生的还有不少随从。《盎格鲁－撒克逊编年史》把这件事记在达勒姆，达勒姆的西缅写得更具体，地点在泰恩河南岸盖茨黑德的一座教堂外。',
+            '当地人为何把矛头指向一位主教？四年前，沃尔彻从英王威廉手中买得诺森布里亚伯爵的权力，地方防务也落到他肩上。苏格兰军队入侵，他没能阻止劫掠。接着，他的部下又起了内讧，与当地贵族交往密切的利古尔夫和家人被杀。居民起而反抗，沃尔彻也死于这场冲突。',
+            '威廉派另一位主教领兵北上。巴约主教奥多同时也是肯特伯爵。他的军队沿途劫掠，连没有参与杀害沃尔彻的居民也遭了殃。',
+          ],
+        },
+      ],
+    },
+    sources: [
+      chronicle('1080年五月条，英译将沃尔彻写作 Walker。'),
+      durhamBishops,
+      gateshead,
+      odoBiography,
+    ],
+  },
+  {
+    id: 'odo-imprisoned',
+    year: 1082,
+    dateLabel: '1082年（编年史系年）',
+    dateNote: '《盎格鲁－撒克逊编年史》记在1082年。另有研究将被捕时间放在1082年末或1083年初。',
+    title: '英王威廉拘禁巴约主教奥多',
+    region: 'europe',
+    category: '政治',
+    location: '怀特岛 · 英格兰南岸外海',
+    coordinates: [-1.3, 50.68],
+    locationNote: '标记取怀特岛一带，具体拘捕地点未定。奥多被囚的鲁昂在海峡另一边。',
+    importance: 3,
+    people: ['william-conqueror', 'odo-bayeux'],
+    peopleNotes: {
+      'william-conqueror': '威廉下令拘禁曾替他在英格兰掌权的弟弟奥多。',
+      'odo-bayeux': '奥多在怀特岛被捕，随后被囚于诺曼底的鲁昂。',
+    },
+    summary:
+      '征服者威廉拘禁了自己的弟弟奥多。奥多身兼巴约主教与肯特伯爵，曾是国王在英格兰最倚重的人之一。',
+    background: '威廉往返于海峡两岸，留在英格兰的奥多曾代他行使权力，1080年还奉命领军北上。',
+    impact: '奥多失去了在英格兰主持政务的权力，被囚在鲁昂数年，威廉临终前才获释。',
+    narrative: {
+      sections: [
+        {
+          paragraphs: [
+            '《盎格鲁－撒克逊编年史》在1082年条下只用一句话记下国王拘捕奥多主教的事。到1087年回顾威廉的一生时，编年史作者才说起这位囚徒从前有多大的权力。威廉回诺曼底时，在英格兰几乎无人能与奥多相比。',
+            '奥多的主教座在海峡南岸的巴约。他跟随威廉征服英格兰，又在北岸当上肯特伯爵。就在被捕前两年，达勒姆主教遇害，威廉还派他带兵去北方镇压。',
+            '奥多在怀特岛被捕后，被押回诺曼底，关在鲁昂。威廉为什么要拘禁他？当年的编年史没有交代。有人说奥多想当教皇，甚至在罗马备下了房子。历史学者理查德·艾伦指出，写下这段故事时，离奥多被捕已经过去了将近四十年。威廉临终前，经人求情才同意释放弟弟。',
+          ],
+        },
+      ],
+    },
+    sources: [
+      chronicle('1082年条载拘捕，1087年条回顾国王在诺曼底时奥多在英格兰的权势。'),
+      odoBiography,
+      {
+        title: 'Richard Allen · The Norman Episcopate, 989–1110',
+        url: 'https://theses.gla.ac.uk/1218/1/2009allenphd%5Bedited%5D.pdf',
+        note: '格拉斯哥大学博士论文，第149页（PDF 第165页），注195—203。被捕时间系于1082年末或1083年初，另辨谋求教皇之位的后出记述。',
+      },
+    ],
+  },
+  {
+    id: 'vi-long-marriage',
+    year: 1082,
+    dateLabel: '1082年春（两部史书记载）',
+    dateNote:
+      '《越史略》记壬戌年春二月，《大越史记全书》也记在壬戌年春。占化一篇地方报道另作1083年。',
+    title: '大越钦圣公主与渭龙州的何彝庆联姻',
+    aliases: ['Khâm Thánh', 'Hà Di Khánh', 'Vị Long', '英武昭胜七年'],
+    region: 'southeast-asia',
+    category: '社会',
+    themes: ['政治'],
+    location: '渭龙州 · 今越南宣光省占化一带',
+    coordinates: [105.27, 22.14],
+    locationNote: '以今占化（Chiêm Hóa）一带指示何氏所在的渭龙州，婚礼地点及公主的行程未定。',
+    importance: 3,
+    people: ['kham-thanh', 'ha-di-khanh'],
+    peopleNotes: {
+      'kham-thanh': '钦圣公主是大越李朝的皇室成员，嫁给了何彝庆。',
+      'ha-di-khanh': '何彝庆是公主的夫婿，两部史书都称他为渭龙州牧。',
+    },
+    summary: '大越李朝的钦圣公主嫁给何彝庆。两部史书都用“渭龙州牧”点明夫婿的身份。',
+    background: '在大越北部，渭龙州的何氏家族掌管地方事务。',
+    impact: '这门婚事把大越王室和渭龙州的何氏结为姻亲。',
+    narrative: {
+      sections: [
+        {
+          paragraphs: [
+            '宋神宗元丰五年（1082年），在南方的大越，李仁宗的年号是英武昭胜。《越史略》在这一年春二月记下一桩婚事，钦圣公主嫁给了渭龙州牧何彝庆。《大越史记全书》把这件事也记在壬戌年春，还在旁边标出了宋朝的年号。',
+            '渭龙州在今天越南北部的宣光省一带。李朝王室由此同掌管当地事务的何氏结了亲。今天在占化的保宁崇福寺，还能见到一通记述何氏往事的石碑。',
+          ],
+        },
+      ],
+    },
+    sources: [viLongAnnal, daiViet, chiemHoa],
+  },
+  {
+    id: 'gualba-count',
+    year: 1082,
+    dateLabel: '1082年12月5日',
+    title: '巴塞罗那伯爵拉蒙·贝伦格尔二世遇害',
+    aliases: ['Ramon Berenguer II', 'Gualba', '瓜尔瓦'],
+    region: 'europe',
+    category: '政治',
+    themes: ['社会'],
+    location: '瓜尔瓦 · 今西班牙加泰罗尼亚',
+    coordinates: [2.5, 41.73],
+    locationNote: '以瓜尔瓦（Gualba）一带为参照，文献所记地名为 la Perxa de l’Astor。',
+    importance: 3,
+    people: ['ramon-berenguer-ii', 'berenguer-ramon-ii'],
+    peopleNotes: {
+      'ramon-berenguer-ii': '拉蒙是遇害的伯爵，身后留下年幼的儿子。',
+      'berenguer-ramon-ii':
+        '贝伦格尔在兄弟遇害后独掌大权，受到谋害兄弟的指控，后来取得侄子的监护权。',
+    },
+    summary:
+      '共治巴塞罗那的两兄弟中，拉蒙遇害，贝伦格尔独揽大权。谁来监护拉蒙年幼的儿子，成了新的争端。',
+    background: '父亲立下遗嘱，要两兄弟平等共治，两人曾多次商议怎样分配权力和财物。',
+    impact: '贝伦格尔一度独自掌权。经过两次集会，地方权贵同意让他担任侄子的监护人。',
+    narrative: {
+      sections: [
+        {
+          paragraphs: [
+            '从1076年起，巴塞罗那有两位伯爵。兄弟俩的名字正好颠倒过来，一位叫拉蒙·贝伦格尔二世，另一位叫贝伦格尔·拉蒙二世。父亲的遗嘱要他们平等共治，怎么分却得一项项谈。单说船只，两人就约定，已有的船仍归双方共有，往后缴获的战利品各分一半。',
+            '1082年12月5日，拉蒙在瓜尔瓦一带被随行的人杀害。有人怀疑贝伦格尔在背后指使，当时却拿不出证据。贝伦格尔独自掌权，拉蒙留下的幼子由谁照看，关系到孩子将来能否继承父亲的权力。',
+            '1085年，地方权贵开会，决定把孩子托付给另一位伯爵。一年后，新的集会推翻了这个决定，选中的监护人恰是受到指控的叔父贝伦格尔。约定的监护期有十一年。没等期限届满，侄子就已和叔父一同处理政务。',
+          ],
+        },
+      ],
+    },
+    sources: [ramonBerenguer, berenguerRamon],
+  },
   {
     id: 'siam-bowring-treaty',
     year: 1855,

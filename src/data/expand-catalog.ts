@@ -11,7 +11,48 @@ type Columns = Record<
   unknown[] | { values: unknown[]; nulls?: number[]; dictionary?: string[] }
 >
 
-function expand<T>(columns: Columns, ids: string[]): T[] {
+function linkedId(ids: string[], index: unknown) {
+  if (typeof index !== 'number' || !Number.isInteger(index) || !ids[index])
+    throw new Error('Invalid catalog link')
+  return ids[index]
+}
+
+function restoreEventLinks(row: Record<string, unknown>) {
+  if (!Array.isArray(row.people)) throw new Error('Missing catalog participants')
+  const people = row.people.map((index) => linkedId(routes.personIds, index))
+  row.people = people
+  const notes = row.peopleNotes
+  if (notes !== undefined) {
+    if (!Array.isArray(notes) || notes.length !== people.length)
+      throw new Error('Incomplete catalog participation notes')
+    row.peopleNotes = Object.fromEntries(
+      notes.flatMap((note, i) => {
+        if (note === null) return []
+        if (typeof note !== 'string') throw new Error('Invalid catalog participation note')
+        return [[people[i], note]]
+      }),
+    )
+  }
+  if (row.relatedEvents !== undefined) {
+    if (!Array.isArray(row.relatedEvents)) throw new Error('Invalid catalog relations')
+    row.relatedEvents = row.relatedEvents.map((link) => {
+      if (
+        !Array.isArray(link) ||
+        link.length !== 3 ||
+        typeof link[1] !== 'string' ||
+        typeof link[2] !== 'string'
+      )
+        throw new Error('Invalid catalog relation')
+      return { id: linkedId(routes.eventIds, link[0]), label: link[1], note: link[2] }
+    })
+  }
+}
+
+function expand<T>(
+  columns: Columns,
+  ids: string[],
+  restore?: (row: Record<string, unknown>) => void,
+): T[] {
   const rows: Record<string, unknown>[] = ids.map((id) => ({ id }))
   for (const [field, column] of Object.entries(columns)) {
     if (field === 'id') throw new Error('Unexpected catalog IDs')
@@ -32,6 +73,7 @@ function expand<T>(columns: Columns, ids: string[]): T[] {
   }
   if (rows.some((row) => !row.id || typeof row.summary !== 'string'))
     throw new Error('Incomplete reading record')
+  if (restore) rows.forEach(restore)
   return rows as T[]
 }
 
@@ -47,7 +89,7 @@ function readingPath(kind: 'events' | 'people', id: string, index: number) {
 
 export function expandCatalog(catalog: { order: string; events: Columns; people: Columns }) {
   if (catalog.order !== routes.order) throw new Error('Mismatched catalog IDs')
-  const events = expand<CatalogEvent>(catalog.events, routes.eventIds)
+  const events = expand<CatalogEvent>(catalog.events, routes.eventIds, restoreEventLinks)
   events.forEach((event, index) => {
     event.readingPath = readingPath('events', event.id, index)
     event.sources = []

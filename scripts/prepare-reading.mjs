@@ -51,6 +51,35 @@ export function compactColumns(records) {
   )
 }
 
+// Share the ordered ID lists with the route table. Keep the notes column separate
+// so an intentionally empty map remains different from an omitted property.
+export function compactEventLinks(records, eventIds, personIds) {
+  const events = new Map(eventIds.map((id, index) => [id, index]))
+  const people = new Map(personIds.map((id, index) => [id, index]))
+  function indexOf(table, id) {
+    const index = table.get(id)
+    if (index === undefined) throw new Error('Unknown reading link: ' + id)
+    return index
+  }
+  return records.map((record, i) => {
+    const row = { ...record, people: record.people.map((id) => indexOf(people, id)) }
+    if (record.peopleNotes !== undefined) {
+      const notes = record.peopleNotes
+      if (Object.keys(notes).some((id) => !record.people.includes(id)))
+        throw new Error('Unlinked person note for event: ' + eventIds[i])
+      row.peopleNotes = record.people.map((id) => (Object.hasOwn(notes, id) ? notes[id] : null))
+    }
+    if (record.relatedEvents !== undefined) {
+      row.relatedEvents = record.relatedEvents.map(({ id, label, note }) => [
+        indexOf(events, id),
+        label,
+        note,
+      ])
+    }
+    return row
+  })
+}
+
 async function localDirectory(base, parts) {
   let directory = base
   for (const part of parts) {
@@ -151,7 +180,7 @@ async function prepareReading({ catalogOnly }) {
       resolve(root, 'src/data/generated/polity-reading.json'),
       JSON.stringify(Object.fromEntries(polityText)),
     )
-    const { places } = await server.ssrLoadModule('/src/lib/exploration.ts')
+    const { places, eventAtPlace } = await server.ssrLoadModule('/src/lib/exploration.ts')
     const routes = buildReadingRoutes(events, people, dynasties, worldPolities, places)
     await writeChanged(
       resolve(root, 'src/data/generated/reading-routes.json'),
@@ -216,6 +245,7 @@ async function prepareReading({ catalogOnly }) {
         const index = { ...record }
         delete index.id
         delete index.sources
+        delete index.roleSources
         if (kind === 'events') {
           delete index.background
           delete index.impact
@@ -228,9 +258,46 @@ async function prepareReading({ catalogOnly }) {
         catalog[kind].push(index)
       }
     }
+    // Each aggregate reader needs only its own events. Keep the event ID on
+    // every citation list so readers can reject a partial or unrelated response.
+    const { profiles, periodCourses } = await server.ssrLoadModule('/src/data/learning.ts')
+    const { periods } = await server.ssrLoadModule('/src/data/periods.ts')
+    const { eventsInPeriod, modernReadingPeriod } =
+      await server.ssrLoadModule('/src/lib/history.ts')
+    const citations = new Map(events.map((event) => [event.id, event.sources]))
+    const sourceFiles = {}
+    async function writeSources(key, ids) {
+      if (!ids.length) return
+      const text = JSON.stringify(
+        Object.fromEntries(
+          ids.map((id) => {
+            if (!citations.has(id)) throw new Error(`Unknown event in ${key}: ${id}`)
+            return [id, citations.get(id)]
+          }),
+        ),
+      )
+      const hash = sha256(text).slice(0, 16)
+      await writeChanged(
+        resolve(root, 'public/data/reading-sources', `reading-sources-${hash}.json`),
+        text,
+      )
+      sourceFiles[key] = hash
+    }
+    for (const place of places) {
+      const related = events.filter((event) => eventAtPlace(event, place))
+      await writeSources(
+        `place-${place.id}`,
+        related.map((event) => event.id),
+      )
+    }
+    for (const period of [...periods, modernReadingPeriod]) {
+      const steps =
+        profiles[period.id]?.steps ?? eventsInPeriod(events, period.from).map((event) => event.id)
+      await writeSources(`period-${period.id}`, steps)
+    }
     await writeChanged(
       resolve(root, 'src/data/generated/reading-sources.json'),
-      JSON.stringify(Object.fromEntries(events.map((event) => [event.id, event.sources]))),
+      JSON.stringify(sourceFiles),
     )
     await writeChanged(
       resolve(root, 'src/data/generated/reading-hashes.json'),
@@ -240,7 +307,7 @@ async function prepareReading({ catalogOnly }) {
       resolve(root, 'src/data/generated/reading-catalog.json'),
       JSON.stringify({
         order,
-        events: compactColumns(catalog.events),
+        events: compactColumns(compactEventLinks(catalog.events, eventIds, personIds)),
         people: compactColumns(catalog.people),
       }),
     )
@@ -304,7 +371,6 @@ async function prepareReading({ catalogOnly }) {
     }
     await writeChanged(resolve(root, 'src/data/generated/article-runtime.json'), articleJson)
     // Independent topic pages share the same guide memberships for migrating reading progress.
-    const { periodCourses } = await server.ssrLoadModule('/src/data/learning.ts')
     const topicGuides = [...articleTourCatalog, ...periodCourses].map(({ id, name, steps }) => ({
       id,
       name,

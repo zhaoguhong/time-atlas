@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useMemo, useRef, useState } from 'react'
 import { Expand, Minus, Plus } from 'lucide-react'
 import type { TopicRoute } from '../data/topic-routes'
 import { silkRoadViews } from '../lib/silk-road-views'
 import { routeColors } from '../lib/topic-routes'
 import CanvasBoundary from './CanvasBoundary'
+import { useFigureVisibility } from '../hooks/use-figure-visibility'
 
 const RouteOverviewMap = lazy(() => import('./RouteOverviewMap'))
 const TopicRouteReader = lazy(() => import('./TopicRouteReader'))
@@ -24,26 +25,11 @@ export default function ArticleRouteFigure({
   const stage = useRef<HTMLDivElement>(null)
   const enlarge = useRef<HTMLButtonElement>(null)
   const returnFocus = useRef<HTMLElement | null>(null)
-  const [near, setNear] = useState(false)
+  const [near, setNear] = useFigureVisibility(silkRoad ? stage : figure, silkRoad)
   const [collapsed, setCollapsed] = useState(!silkRoad)
   const [view, setView] = useState(silkRoad ? silkRoadViews[0] : undefined)
   const [opened, setOpened] = useState<{ routeId?: string; selected?: number } | null>(null)
   const routeIds = useMemo(() => routes.map((route) => route.id), [routes])
-  useEffect(() => {
-    const element = silkRoad ? stage.current : figure.current
-    if (!element) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setNear(
-          (mounted) =>
-            entry.isIntersecting && (!silkRoad || mounted || entry.intersectionRatio >= 0.2),
-        )
-      },
-      { rootMargin: silkRoad ? '0px' : '240px', threshold: silkRoad ? [0, 0.2] : 0 },
-    )
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [silkRoad])
   function open(routeId?: string, selected = -1, trigger?: HTMLElement) {
     const active = document.activeElement
     returnFocus.current =

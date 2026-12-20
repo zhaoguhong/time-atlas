@@ -25,7 +25,7 @@ Cliopatria 的 CC BY 4.0 署名、来源、许可链接及修改说明必须保�
 
 - 每条事件、人物、政权档案与年谱记录均需介绍和可定位出处。事件另有背景、影响、日期与地点；按需要说明不确定性。引用应核对实际卷次与内容，不能仅按标题或人物名称匹配。
 - 历史上没有公元 0 年。计算使用 `src/lib/history.ts` 的 `toOrdinal` / `fromOrdinal`；公元前后插值也遵守这一规则。
-- 考古区间、约略年代、`dateLabel` 与 `endYear` 不应改写成精确纪年。未知生卒年保留未知，不为增加条目而猜测出生、死亡或活动年份。
+- 考古区间、约略年代、`dateLabel` 与 `endYear` 不应改写成精确纪年。未知生卒年保留未知，不为增加条目而猜测出生、死亡或活动年份。人物生卒年有多种记载、时间轴采用其中一说时，用 `lifeDateNote` 写明所据和其他说法，逐项列出来源。
 - 导航分期是学习分段，不能代替政权真实存续日期或地图来源的适用区间。地图有全球轮廓，不代表事件与人物已完整覆盖世界史。
 - 人物与事件相关不等于本人在场。去世后的关联事件必须解释间接或身后关系；主题、年代相近的自动推荐不能宣称因果。
 - 事件坐标可能代表区域；城市位置不等于古城边界，现代海岸、河流和湖泊仅供参照。
@@ -142,7 +142,7 @@ npm run data:audit:ci
 
 `continuity-content.ts` 维护重点人物生涯与历史过程的补充节点、人物档案、角色说明及连续阅读专题；它的事件对读经 `content-connections.ts` 汇入，专题经 `topics.ts` 汇入，均复用稳定 ID。著述阶段与有争议的作品系年保留说明，事件关联不自动生成个人年谱。
 
-补充中国史与世界史事件的入口分别为 `historical-additions-china.ts` 和 `historical-additions-world.ts`。以城市为主线的史事在 `city-history.ts` 中用 `placeIds` 关联地点档案。航海见闻归入 `maritime-history.ts`，近现代地名表见 `modern-map-events.ts`。史料只记船行经过时，坐标仅指示沿途地标。新增事件须经 `content.ts` 汇总，检查已有记录、异名、当地纪年和日期区间。人物的决策、活动和身后影响各自注明。
+补充中国史与世界史事件的入口分别为 `historical-additions-china.ts` 和 `historical-additions-world.ts`。后一文件中的 `historicalWorldPeople` 收录与新增事件一同核对的人物小传，经 `content.ts` 汇入人物目录。以城市为主线的史事在 `city-history.ts` 中用 `placeIds` 关联地点档案。航海见闻归入 `maritime-history.ts`，近现代地名表见 `modern-map-events.ts`。史料只记船行经过时，坐标仅指示沿途地标。新增事件须经 `content.ts` 汇总，检查已有记录、异名、当地纪年和日期区间。人物的决策、活动和身后影响各自注明。
 
 针对领域缺口补充的事件与人物位于 `completeness-events.ts`；新增内容仍按各自事实和来源确定篇幅，不以地区或分类数量相等为目标。`content-connections.ts` 汇总依据既有正文及出处补入的人物关系、附有阅读理由的事件对读，以及稳定的地点关联。中国与世界人物关系分别维护在 `content-connections-china.ts`、`content-connections-world.ts`，对读及问题导向的专题路径维护在 `connected-reading-paths.ts`。关系说明区分作者、后方决策、参战等角色，不从名字匹配自动增加人物关联；新增关系与各专题复用原事件 ID。
 
@@ -160,7 +160,9 @@ npm run data:audit:ci
 
 增补事件和人物的对读资料可用 `src/data/supplemental-sources.ts`，古籍卷次或版本有误时在原资料模块更正。皇帝名单单列的引用由 `scripts/index-research.mjs` 归入相应朝代。更新来源后重建索引，保留过往请求的成功、失败记录和旧快照。逐条核读与缓存验证见下文。
 
-`scripts/prepare-reading.mjs` 从 `src/data/content.ts` 导出轻量目录 `src/data/generated/reading-catalog.json`、事件来源索引 `src/data/generated/reading-sources.json`、公开路径映射 `src/data/generated/reading-routes.json`（也读取朝代、世界政权和地点目录） 和 `public/data/reading/` 下的完整事件／人物正文。另由同一准备过程生成 `src/data/generated/article-runtime.json`，预先完成专题归并并保留进度迁移所需的事件成员关系。这些运行生成物由 Git 忽略，在数据准备时自动生成。来源索引供时期与地点等聚合页面按需加载，不进入首屏目录。
+`scripts/prepare-reading.mjs` 从 `src/data/content.ts` 导出轻量目录 `src/data/generated/reading-catalog.json`、聚合页面的来源文件清单 `src/data/generated/reading-sources.json`、公开路径映射 `src/data/generated/reading-routes.json`（也读取朝代、世界政权和地点目录） 和 `public/data/reading/` 下的完整事件／人物正文。另由同一准备过程生成 `src/data/generated/article-runtime.json`，预先完成专题归并并保留进度迁移所需的事件成员关系。这些运行生成物由 Git 忽略，在数据准备时自动生成。
+
+时期概览按 `profiles` 的步骤选择事件，缺少步骤表的分期按 `eventsInPeriod` 选择。地点档案按 `eventAtPlace` 选择事件。每页的事件来源写入 `public/data/reading-sources/`，清单记录页面标识和对应文件的 SHA-256 前 16 位。生产构建核对哈希，只分发清单中的文件。事件档案仍保留各自的完整来源。
 
 目录按列存储摘要、日期、检索和证据说明。高频重复文字在列内共用词表，缺失字段与明确未知的生卒年分开表示。`reading-links.json` 保存有序的记录 ID 和短路径，和目录共用 ID 顺序校验值。`reading-hashes.json` 仅用于开发和本地核验，按相同顺序记录正文哈希和必要的 ASCII 文件标识。生产浏览器直接按档案 URL 请求并缓存正文。`src/data/expand-catalog.ts` 负责还原记录，`src/lib/reading-catalog.test.ts` 和 `src/lib/record-url.test.ts` 将字段、来源、哈希和公开路径与权威输入逐项比对。
 
@@ -187,6 +189,8 @@ npm run data:audit:ci
 `content-audit.json` 中的 `sourceGaps` 按域名汇总当前引用中请求失败的地址数，另计只有一个登记出处且该请求失败的记录数。一个网址可被多条记录引用。自动抓取失败只说明本次未留存可用快照，浏览器访问结果和史实准确性需要分别核查。`coverage.json` 的 `events.withoutLinkedPeople` 只标出尚无具名人物关联的事件，群体活动或考古发现不要求强配个人。
 
 `content-audit.json` 的 `snapshotReviewQueue` 列出已留存响应中的内容异常，包括 PDF 地址返回其他格式、仅有 JavaScript 提示或验证码。另以 `pdf-text-unavailable` 标记保留了 PDF、但采集时缺少提取工具或未得到正文的记录。这类文本快照只含占位提示，即使哈希一致也不能当作原文。旧提示中提及的检索文件不一定包含相应文献，核读时应以原 PDF 的页码和内容为准。每条列出该 URL 是唯一登记出处的记录，便于先核查读者没有其他来源可读的条目。提示依赖本地已经验过哈希的字节，缓存缺失时沿用原有缺失统计。格式异常不会改变原请求状态，也不能单凭文件头判定文中事实。
+
+人物参与说明的出处在 [participation-sources.ts](../src/data/participation-sources.ts) 按事件和人物 ID 逐条指定。先核对原文能支持哪项行动，再从该事件已核读的来源中选择。章节锚点要与原页面的 ID 一致，PDF 用文件页序。没有适用锚点时，用链接文字标明卷次或纪年。生成时校验参与说明与来源，反向写入人物档案，不能据此新增行迹。数据审校按事件及来源地址匹配核读记录。快照可用时，按核读版本的哈希检查网页章节 ID 或 PDF 文件头。PDF 页码与正文仍需人工核对。
 
 逐句核读结果另存 `data/research/claim-reviews.json`。每项注明记录、具体说法、卷次或段落、核读日期及所读版本的 URL、路径和哈希。添加证据时先确认读到正文，再把能支持该说法的定位写入权威内容的来源备注。若原入口返回验证码，可以保留原始响应与记录，同时补入可读版本；元数据审校不会自动增加逐句核读记录。
 

@@ -21,7 +21,14 @@ export function personEra(person: Person, journey?: PersonJourney) {
   const span = clampSpan(2 * Math.max(center - start, end - center))
   const dates = from === to ? compactYear(from) : compactYear(from) + '—' + compactYear(to)
   const label = person.birth === from && person.death === to ? '生卒年' : '有记录的年代'
-  return { from, to, year: fromOrdinal(center), span, dates: dates + '年', label }
+  return {
+    from,
+    to,
+    year: fromOrdinal(center),
+    span,
+    dates: dates + (person.lifeDateNote ? '年（有异说）' : '年'),
+    label,
+  }
 }
 
 export type PersonEraView = 'era' | 'person' | 'chronology'
@@ -90,7 +97,8 @@ export function personEraStops(
     stops.push({
       key: kind === '出生' ? 'birth' : 'death',
       year,
-      title: kind,
+      title: person.lifeDateNote ? kind + '（纪年有异说）' : kind,
+      detail: person.lifeDateNote,
       group: '档案纪年',
       href: personUrl(person.id),
       linkText: '查看人物档案与出处',

@@ -23,7 +23,7 @@ export type EventRow = [
   location: string,
   coordinates: [number, number],
   summary: string,
-  text: string,
+  text: string | string[],
   impact: string,
   page: string,
   people?: string[],

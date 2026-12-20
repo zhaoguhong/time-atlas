@@ -6,6 +6,7 @@ import { parseViewParams } from './navigation'
 import {
   clampSpan,
   eventRegion,
+  eventsForPerson,
   historyRegions,
   layoutPillar,
   MAX_SPAN,
@@ -17,6 +18,36 @@ import {
 } from './time-pillar'
 
 describe('time pillar chronology and disclosure', () => {
+  it('preserves catalog order on ties and keeps each reading index independent', () => {
+    const base = {
+      ...events.find((e) => e.id === 'guandu')!,
+      relatedEvents: [],
+      year: -1,
+      people: ['b', 'a'],
+      themes: ['军粮'],
+    }
+    const first = { ...base, id: 'first', year: 1, people: ['a'] }
+    const second = { ...base, id: 'second', year: -2, people: ['b'] }
+    const third = { ...base, id: 'third', year: 2 }
+    const catalog = [base, first, second, third]
+    const reordered = [second, first]
+    expect(eventsForPerson(catalog, 'b')).toEqual([base, second, third])
+    expect(eventsForPerson(reordered, 'b')).toEqual([second])
+    expect(eventsForPerson(reordered, 'missing')).toEqual([])
+    expect(relatedReading(base, catalog).map((r) => r.event.id)).toEqual([
+      'first',
+      'second',
+      'third',
+    ])
+    expect(relatedReading(base, reordered).map((r) => r.event.id)).toEqual(['second', 'first'])
+    const explicit = { ...base, relatedEvents: [{ id: third.id, label: '先读', note: '编者选读' }] }
+    expect(relatedReading(explicit, catalog).map((r) => r.event.id)).toEqual([
+      'third',
+      'first',
+      'second',
+    ])
+  })
+
   it('explains shared people and does not turn broad political tags into a historical relationship', () => {
     const origin = {
       ...events[0],

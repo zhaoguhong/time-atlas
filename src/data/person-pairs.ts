@@ -18,6 +18,35 @@ export const personPairs: PersonPair[] = [
     event: 'early-plus-ban-gu-history',
   },
   {
+    ids: ['ma-zhong-wu', 'ma-zhong-shu'],
+    question: '同样叫马忠，哪一位在章乡擒获关羽，哪一位后来治理南中？',
+  },
+  {
+    ids: ['xu-you', 'chunyu-qiong'],
+    question: '许攸带去的消息，为什么让淳于琼押运的军粮成了曹操的目标？',
+    event: 'guandu',
+  },
+  {
+    ids: ['ling-tong', 'gan-ning'],
+    question: '两人有杀父之仇，逍遥津遇袭时又怎样一起保护孙权？',
+    event: 'hefei-xiaoyao',
+  },
+  {
+    ids: ['ramon-berenguer-ii', 'berenguer-ramon-ii'],
+    question: '名字次序相反的两位伯爵，谁在瓜尔瓦遇害，谁后来监护了侄子？',
+    event: 'gualba-count',
+  },
+  {
+    ids: ['william-conqueror', 'odo-bayeux'],
+    question: '从一同渡海到兄弟反目，威廉把哪些权力交给过奥多？',
+    event: 'odo-imprisoned',
+  },
+  {
+    ids: ['q1275315', 'q1325053'],
+    question: '官渡相持时，荀彧在后方怎样劝曹操，荀攸在军中又出了什么主意？',
+    event: 'guandu',
+  },
+  {
     ids: ['wangxizhi', 'q559425'],
     question: '读“二王”的书法，今天所见的摹本和刻帖从何而来？',
   },

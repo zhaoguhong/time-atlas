@@ -31,9 +31,15 @@ const server = await createServer({
   logLevel: 'error',
 })
 try {
+  const { visibleSourceNote } = await server.ssrLoadModule('/src/lib/editorial-notes.ts')
   const { readerShell } = await server.ssrLoadModule('/src/lib/static-reader-shell.ts')
   const { archiveIndex } = await server.ssrLoadModule('/src/lib/archive-index.ts')
-  const { events, people } = await server.ssrLoadModule('/src/data/content.ts')
+  const {
+    events,
+    people,
+    eventById: eventsById,
+    personById: peopleById,
+  } = await server.ssrLoadModule('/src/data/content.ts')
   const { formatEventDate, lifeDates, compactYear, MIN_YEAR } =
     await server.ssrLoadModule('/src/lib/history.ts')
   const { kangxiViews } = await server.ssrLoadModule('/src/data/qing-rulers.ts')
@@ -48,7 +54,8 @@ try {
   const { personEra, personEraUrl } = await server.ssrLoadModule('/src/lib/person-era.ts')
   const { placeReading } = await server.ssrLoadModule('/src/data/place-reading.ts')
   const { journeys, journeyByPerson } = await server.ssrLoadModule('/src/data/journeys.ts')
-  const { eventRegion, relatedReading } = await server.ssrLoadModule('/src/lib/time-pillar.ts')
+  const { eventRegion, relatedReading, eventsForPerson } =
+    await server.ssrLoadModule('/src/lib/time-pillar.ts')
   const { readingDirectories, breadcrumbData } = await server.ssrLoadModule('/src/lib/seo.ts')
   const routes = JSON.parse(
     await readFile(resolve(root, 'src/data/generated/reading-routes.json'), 'utf8'),
@@ -58,8 +65,12 @@ try {
   const placeHref = (id) => `${base}places/${routes.places[id]}/`
   const linkList = (records, href, title) =>
     `<ul>${records.map((r) => `<li><a href="${href(r.id)}">${escape(title(r))}</a></li>`).join('')}</ul>`
+  const roleSourcesHtml = (sources, label) =>
+    sources?.length
+      ? `<div class="role-sources" role="group" aria-label="${escape(label)}的出处">${sources.map((s) => `<a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer"><span>${escape(s.title)}</span><span aria-hidden="true">↗</span></a>`).join('')}</div>`
+      : ''
   const sourcesHtml = (sources) =>
-    `<h2>参考来源</h2><ul>${sources.map((s) => `<li><a href="${escape(s.url)}">${escape(s.title)}</a>${s.note ? `<p>${escape(s.note)}</p>` : ''}</li>`).join('')}</ul>`
+    `<h2>参考来源</h2><ul>${sources.map((s) => `<li><a href="${escape(s.url)}">${escape(s.title)}</a>${paragraphsHtml(visibleSourceNote(s.note))}</li>`).join('')}</ul>`
   const paragraphsHtml = (text) =>
     String(text ?? '')
       .split(/\n\s*\n/)
@@ -106,7 +117,6 @@ try {
   const { articleReadingLinks } = await server.ssrLoadModule(
     '/src/lib/topic-reading-presentation.ts',
   )
-  const eventsById = new Map(events.map((event) => [event.id, event]))
   const { articleSlugs, articleSlug } = await server.ssrLoadModule('/src/data/article-slugs.ts')
   const { articleActivities, activityByTopic, formerActivityHeading } = await server.ssrLoadModule(
     '/src/data/article-activities.ts',
@@ -220,13 +230,19 @@ try {
             ? {
                 id: record.id,
                 sources: record.sources,
+                roleSources: record.roleSources,
                 background: record.background,
                 impact: record.impact,
                 details: record.details,
                 narrative: record.narrative,
               }
             : kind === 'people'
-              ? { id: record.id, sources: record.sources, biography: record.biography }
+              ? {
+                  id: record.id,
+                  sources: record.sources,
+                  roleSources: record.roleSources,
+                  biography: record.biography,
+                }
               : null,
       })
   }
@@ -489,14 +505,14 @@ try {
       .filter((id) => routes.people[id])
       .map(
         (id) =>
-          `<a href="${personHref(id)}">${escape(people.find((person) => person.id === id)?.name)}</a>`,
+          `<li><a href="${personHref(id)}">${escape(peopleById.get(id)?.name)}</a>${paragraphsHtml(event.peopleNotes?.[id])}${roleSourcesHtml(event.roleSources?.[id], peopleById.get(id)?.name)}</li>`,
       )
-      .join(' · ')
+      .join('')
     await page(
       `events/${routes.events[event.id]}/`,
       `${event.title} · 山河纪`,
       event.summary,
-      `<article><h1>${escape(event.title)}</h1><p>${escape(formatEventDate(event))} · ${escape(event.location)}</p>${paragraphsHtml(event.dateNote)}${paragraphsHtml(event.locationNote)}${paragraphsHtml(event.summary)}${narrative}${nextReading}${trackLinksHtml('在地图上接着看', linksToTracks('event', event.id, base))}${related ? `<h2>相关人物</h2><p>${related}</p>` : ''}${
+      `<article><h1>${escape(event.title)}</h1><p>${escape(formatEventDate(event))} · ${escape(event.location)}</p>${paragraphsHtml(event.dateNote)}${paragraphsHtml(event.locationNote)}${paragraphsHtml(event.summary)}${narrative}${nextReading}${trackLinksHtml('在地图上接着看', linksToTracks('event', event.id, base))}${related ? `<h2>相关人物</h2><ul>${related}</ul>` : ''}${
         places.some((p) => eventAtPlace(event, p))
           ? `<h2>相关地点</h2>${linkList(
               places.filter((p) => eventAtPlace(event, p)),
@@ -560,7 +576,7 @@ try {
     const visits = journeys.flatMap((journey) =>
       journey.nodes
         .filter((node) => namesPlace(node.location, place))
-        .map((node) => ({ person: people.find((p) => p.id === journey.personId), node })),
+        .map((node) => ({ person: peopleById.get(journey.personId), node })),
     )
     const sources = [
       ...(intro?.sources ?? []),
@@ -584,7 +600,6 @@ try {
       true,
     )
   }
-  const peopleById = new Map(people.map((p) => [p.id, p]))
   function personPairHtml(id) {
     const pair = pairedReading(id)
     if (!pair) return ''
@@ -595,7 +610,7 @@ try {
     return `<section class="person-pair" aria-label="人物对读"><h2>人物对读</h2><p>${escape(pair.question)}</p><div>${otherLink}${eventLink}</div></section>`
   }
   for (const person of people) {
-    const related = events.filter((event) => event.people.includes(person.id))
+    const related = eventsForPerson(events, person.id)
     const journey = journeyByPerson.get(person.id)
     const era = personEra(person, journey)
     const eraLink = era
@@ -649,7 +664,7 @@ try {
       `people/${routes.people[person.id]}/`,
       `${person.name} · 山河纪`,
       person.summary,
-      `<article><h1>${escape(person.name)}</h1><p>人物档案 · ${escape(lifeDates(person))} · ${escape(person.role)}</p>${person.courtesy ? `<p>字 ${escape(person.courtesy)}</p>` : ''}${eraLink}${
+      `<article><h1>${escape(person.name)}</h1><p>人物档案 · ${escape(lifeDates(person))} · ${escape(person.role)}</p>${person.courtesy ? `<p>字 ${escape(person.courtesy)}</p>` : ''}${paragraphsHtml(person.lifeDateNote)}${eraLink}${
         person.id === 'kangxi'
           ? Object.values(kangxiViews)
               .map(
@@ -658,7 +673,7 @@ try {
               )
               .join('')
           : ''
-      }${paragraphsHtml(person.biography)}${personPairHtml(person.id)}${trackLinksHtml('相关航程', linksToTracks('person', person.id, base))}${itinerary}${related.length ? `<h2>相关事件</h2><ul>${related.map((event) => `<li><a href="${eventHref(event.id)}">${escape(event.title)}</a></li>`).join('')}</ul>` : ''}${sourcesHtml(person.sources)}</article>`,
+      }${paragraphsHtml(person.biography)}${personPairHtml(person.id)}${trackLinksHtml('相关航程', linksToTracks('person', person.id, base))}${itinerary || '<p>本版尚未整理此人的行迹。</p>'}${related.length ? `<h2>相关事件</h2><ul>${related.map((event) => `<li><a href="${eventHref(event.id)}">${escape(event.title)}</a> · ${escape(formatEventDate(event))}${paragraphsHtml(event.peopleNotes?.[person.id])}${roleSourcesHtml(person.roleSources?.[event.id], event.title)}</li>`).join('')}</ul>` : '<p>本版暂未收录与此人直接关联的事件。</p>'}${sourcesHtml(person.sources)}</article>`,
       true,
     )
   }

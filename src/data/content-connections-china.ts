@@ -20,6 +20,7 @@ export const chinesePersonEventConnections: Record<string, Record<string, string
     q450370: '何进遇害后，袁术等人攻打宫门。袁术又放火烧宫门，试图逼宦官出来。',
   },
   dongzhuo: {
+    'cao-hong': '曹操在荥阳兵败，曹洪把自己的马让给曹操，又找到船同渡汴水。',
     q450370: '《三国志·武帝纪》记袁术参与起兵讨董，屯兵南阳。',
     q334101: '孙坚另率一军北进，后来进入洛阳，祭祀汉室宗庙。进兵洛阳的日期与联军起兵有别。',
   },

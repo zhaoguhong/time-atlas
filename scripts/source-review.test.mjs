@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { failedSourceSummary, snapshotWarnings } from './source-review.mjs'
+import {
+  failedSourceSummary,
+  snapshotWarnings,
+  roleTargetsByHash,
+  checkRoleTargets,
+} from './source-review.mjs'
 
 const pdfPage = 'https://example.org/treaty.pdf?download=1'
 const article = 'https://example.org/biography'
@@ -81,4 +86,47 @@ test('separates failing source URLs from records without an alternative citation
       { host: 'two.test', failedRequests: 1, soleSourceRecords: 0 },
     ],
   })
+})
+
+test('section checks follow the reviewed event and version, including multiple roles in one volume', () => {
+  const section = article + '#荀攸'
+  const second = article + '#' + encodeURIComponent('賈詡')
+  const roles = [
+    {
+      id: 'battle',
+      roleSources: { a: [{ url: section }], b: [{ url: section }, { url: second }] },
+    },
+  ]
+  const review = { kind: 'event', id: 'battle', url: article, sha256: 'earlier' }
+  const byHash = roleTargetsByHash(roles, [review, { ...review, kind: 'person', sha256: 'newer' }])
+  assert.deepEqual(byHash.get('earlier'), new Set([section, second]))
+  assert.equal(byHash.has('newer'), false)
+  const targets = byHash.get('earlier')
+  checkRoleTargets(
+    Buffer.from(`<h2 id="荀攸"></h2><span class="mw-headline" id='賈詡'></span>`),
+    targets,
+  )
+  assert.throws(
+    () =>
+      checkRoleTargets(
+        Buffer.from('<h2 id="荀攸"></h2><a href="#賈詡" data-id="賈詡">賈詡</a>'),
+        targets,
+      ),
+    /Missing section/,
+  )
+  checkRoleTargets(null, targets)
+  assert.throws(() => roleTargetsByHash(roles, [{ ...review, id: 'other' }]), /Unreviewed source/)
+})
+
+test('PDF passage links use positive file pages and reject a cached HTML response', () => {
+  const index = (fragment) =>
+    roleTargetsByHash(
+      [{ id: 'treaty', roleSources: { author: [{ url: pdfPage + '#' + fragment }] } }],
+      [{ kind: 'event', id: 'treaty', url: pdfPage, sha256: 'reviewed' }],
+    )
+  for (const invalid of ['', 'page=0', 'page=-2', 'page=one'])
+    assert.throws(() => index(invalid), /Invalid passage/)
+  const links = index('page=13').get('reviewed')
+  checkRoleTargets(Buffer.from('%PDF-1.7'), links)
+  assert.throws(() => checkRoleTargets(Buffer.from('<html>'), links), /Expected PDF/)
 })

@@ -90,9 +90,10 @@ function initialNavigationStack(): NavigationView[] {
 
 /** Deliberate visits create history entries; camera and playback updates replace them. */
 export function useNavigationHistory(
-  view: NavigationView,
+  view: Omit<NavigationView, 'query'>,
   panel: RefObject<HTMLDivElement | null>,
   onRestore: (view: NavigationView) => void,
+  readQuery: () => string,
   enabled = true,
 ) {
   const viewRef = useRef(view)
@@ -107,8 +108,8 @@ export function useNavigationHistory(
   const localBack = useRef<NavigationView[]>([])
   const cached = useRef<{ url: string; stack: NavigationView[] } | null>(null)
   const snapshot = useCallback(
-    () => ({ ...viewRef.current, scrollTop: panel.current?.scrollTop ?? 0 }),
-    [panel],
+    () => ({ ...viewRef.current, query: readQuery(), scrollTop: panel.current?.scrollTop ?? 0 }),
+    [panel, readQuery],
   )
   const cache = useCallback((url: string) => {
     const address = readingAddress(url)

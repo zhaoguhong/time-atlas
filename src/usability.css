@@ -423,12 +423,10 @@
   }
   .person-detail:not(.journey-open) .person-hero p {
     grid-column: 2;
-    font-size: 10px;
   }
   .person-detail:not(.journey-open) .person-hero h2 small {
     display: inline;
     margin-left: 8px;
-    font-size: 11px;
   }
   .detail-navigation {
     margin-bottom: 10px;

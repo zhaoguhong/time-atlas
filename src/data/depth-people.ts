@@ -88,6 +88,7 @@ const profiles: Array<
   {
     id: 'depth-zengjize',
     name: '曾纪泽',
+    aliases: ['Zeng Jize'],
     era: 'qing',
     role: '晚清外交官',
     summary: '参与清与俄国的伊犁交涉，也从事驻外及中外外交事务。',
@@ -109,7 +110,7 @@ const profiles: Array<
   {
     id: 'depth-yixin',
     name: '奕䜣',
-    aliases: ['奕訢', '奕欣', '恭亲王', '恭亲王奕䜣'],
+    aliases: ['奕訢', '奕欣', '恭亲王', '恭亲王奕䜣', 'Yi Xin'],
     era: 'qing',
     role: '清代恭亲王、外交与中枢政治人物',
     summary: '参与第二次鸦片战争后的交涉、辛酉政变及总理衙门事务。',

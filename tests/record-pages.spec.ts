@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import { setSheet } from './mobile-sheet-helpers'
+import { recordFromHtml } from '../src/lib/record-html'
+import type { HistoryEvent, Person } from '../src/types'
 
 const escape = (text: string) =>
   text.replace(
@@ -37,6 +39,14 @@ test('all generated record pages contain source text, sources, canonical metadat
             : [...(record.details ?? []), record.background, record.impact]
       for (const paragraph of paragraphs.filter(Boolean)) contains(escape(paragraph))
       for (const source of record.sources) contains(`href="${escape(source.url)}"`)
+      const embedded = recordFromHtml<HistoryEvent | Person>(html)
+      assert.deepEqual(embedded.roleSources, record.roleSources, path)
+      for (const sources of Object.values(embedded.roleSources ?? {})) {
+        for (const source of sources) {
+          contains(`href="${escape(source.url)}"`)
+          contains(escape(source.title))
+        }
+      }
     }
   }
 })
@@ -152,3 +162,67 @@ for (const viewport of [
     await expect.poll(() => panel.evaluate((element) => element.scrollTop)).toBeCloseTo(position, 0)
   })
 }
+
+test('standalone records explain each role both ways without claiming a journey', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  })
+  try {
+    const page = await context.newPage()
+    for (const [event, person, name, role, source] of [
+      ['guandu', 'xun-you', '荀攸', '留守大营', '三國志/卷10'],
+      ['guandu', 'jia-xu', '贾诩', '支持许攸', '三國志/卷10'],
+      ['vi-long-marriage', 'qin-sheng-gong-zhu', '钦圣公主', '嫁给了何彝庆', '越史略/卷中'],
+      [
+        'gualba-count',
+        'bei-lun-ge-er-la-meng-er-shi',
+        '贝伦格尔·拉蒙二世',
+        '侄子的监护权',
+        '/berenguer-ramon-ii-de-barcelona',
+      ],
+      ['durham-walcher', 'wo-er-che', '沃尔彻', '集会时遇害', 'Gateshead%20reduced.pdf'],
+      ['odo-imprisoned', 'ba-yue-zhu-jiao-ao-duo', '巴约主教奥多', '鲁昂', 'ang11.asp'],
+    ]) {
+      await page.goto('/events/' + event + '/')
+      const article = page.locator('article')
+      const link = article.getByRole('link', { name, exact: true })
+      await expect(link).toHaveAttribute('href', '/people/' + person + '/')
+      await expect(link.locator('..')).toContainText(role)
+      await expect(article.locator('li > a[href$="' + source + '"]')).toHaveCount(1)
+      const roleLinks = link.locator('..').locator('.role-sources a')
+      await expect(roleLinks.first()).toHaveAttribute('target', '_blank')
+      const passages = await roleLinks.evaluateAll((links) =>
+        links.map((a) => a.getAttribute('href')),
+      )
+      if (name === '荀攸') {
+        expect(passages).toEqual(['https://zh.wikisource.org/wiki/三國志/卷10#荀攸'])
+        await expect(article).not.toContainText('本站介绍为现代中文编写')
+        await expect(article).toContainText('裴注引《曹瞒传》载乌巢地名')
+      }
+      if (name === '钦圣公主') expect(passages[1]).toContain('#page=266')
+      await link.click()
+      await expect(article.locator('h1')).toHaveText(name)
+      await expect(article).toContainText('尚未整理此人的行迹')
+      const reverse = article
+        .locator('li a[href="/events/' + event + '/"]')
+        .filter({ hasText: /官渡之战|遇害|拘禁|联姻/ })
+        .last()
+      await expect(reverse.locator('..')).toContainText(role)
+      const reverseLinks = reverse.locator('..').locator('.role-sources a')
+      expect(
+        await reverseLinks.evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+      ).toEqual(passages)
+      await reverse.click()
+      await expect(page).toHaveURL('/events/' + event + '/')
+    }
+    await page.goto('/events/gobekli-tepe/')
+    await expect(page.getByRole('heading', { name: '相关人物' })).toHaveCount(0)
+  } finally {
+    await context.close()
+  }
+})

@@ -1,4 +1,5 @@
 import { setSheet } from './mobile-sheet-helpers'
+import { expectExploration } from './reading-url-helpers'
 import { expect, test } from '@playwright/test'
 
 for (const [name, width, height] of [
@@ -42,3 +43,34 @@ for (const [name, width, height] of [
     expect(errors).toEqual([])
   })
 }
+
+test('an interval crossing the map limit retains its exact year and range in both event actions', async ({
+  page,
+  request,
+}) => {
+  const coverage = await (await request.get('/data/coverage.json')).json()
+  const limit = coverage.mapRange.to
+  expect([1912, 1950]).toContain(limit)
+  const [event, year, range] =
+    limit === 1912
+      ? ['modern-principia-mathematica', '1913', '1910,1913']
+      : ['modern-korean-war', '1952', '1950,1953']
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(`/#year=${year}&visual=pillar&event=${event}&range=${range}`)
+  const switcher = page.locator('.event-map-link')
+  await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', year)
+  for (const exit of ['header', 'footer']) {
+    await switcher.click()
+    const map = page.locator('.map-canvas')
+    await expect(map).toHaveAttribute('data-map-year', String(limit))
+    await expect(map).toHaveAttribute('data-rendered', 'true')
+    await expectExploration(page, { range: null })
+    await expect(page.locator('.modern-map-note')).toContainText(year + '年')
+    await expect(page.locator('.map-context-note')).toContainText(year + ' 年')
+    if (exit === 'header') await switcher.click()
+    else await page.getByRole('button', { name: '回到这一年的时空柱', exact: true }).click()
+    await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', year)
+    await expectExploration(page, { range })
+    await expect(switcher).toHaveCount(exit === 'header' ? 1 : 0)
+  }
+})

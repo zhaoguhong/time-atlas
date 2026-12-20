@@ -26,11 +26,13 @@ npm run check
 
 改动资料采集或文本提取时，另跑 `python3 -B scripts/test_collect_references.py`。CI 也单独执行这项检查，样本放在临时目录，不访问外站。
 
+两种构建都会检查页面视口和打包后的媒体查询。安装 Chromium 后运行 `npm run check:compat`，验证苏轼行迹的地图、时间轴和手机底部控件。测试会模拟部分旧版浏览器缺少的功能。单独复查已有产物的静态规则可用 `npm run check:compat:static`。
+
 两种生产构建写完静态页面后都运行 `node scripts/check-publication.mjs`。它以产物中的站点根路径为准，核对 sitemap、规范网址、静态正文、站内链接、锚点和资源文件。也可以在命令后加已有产物目录单独检查。外站响应与史实核读走[数据维护](docs/data.md)中的审校流程。
 
 ### 生产浏览器检查
 
-`tests/reading-performance.spec.ts` 从生产包验证加载边界。普通档案初始 JavaScript 解码后须小于 20,000 字节，丝路专题首屏脚本按文件 gzip 后合计不超过 200 KiB。主地图首次绘制完成前只请求一次目录，含地图 worker 在内的脚本按文件 gzip 后合计不超过 1 MiB。使用 `playwright.seo.config.ts` 验证时，确保 `dist` 与已准备的正文数据来自同一版内容。
+`tests/reading-performance.spec.ts` 检查生产包的资源加载情况。普通档案初始 JavaScript 解码后须小于 20,000 字节，主地图首次绘制完成前只请求一次目录。使用 `playwright.seo.config.ts` 验证时，确保 `dist` 与已准备的正文数据来自同一版内容。
 
 以下命令接在 `npm run check` 之后执行，使用 Playwright 自带的 Chromium。若新检出后只执行过 `npm run build`，单跑 SEO 套件前还需执行 `npm run data:prepare`，以便把独立档案页和本地正文逐条比对。Linux 首次安装可将安装命令改为 `npx playwright install --with-deps chromium`。
 
@@ -94,6 +96,7 @@ npm run prebuild
 npm exec -- vite build --mode public --base=/time-atlas/
 node scripts/build-pages.mjs
 node scripts/check-publication.mjs
+npm run check:compat -- --base /time-atlas/
 ```
 
 轨迹目录和全程地图分别使用 `/tracks/` 与 `/tracks/:id/`。专题目录使用 `/topics/`，每篇专题使用 `/topics/:slug/`，人物、事件、朝代、世界政权和地点分别使用 `/people/:slug/`、`/events/:slug/`、`/dynasties/:slug/`、`/polities/:slug/`、`/places/:slug/`。构建脚本为首页、各目录和每篇记录生成包含正文及来源的 HTML，并生成 `sitemap.xml` 和 `robots.txt`。托管服务应优先提供目录下的 `index.html`，不存在的路径返回 404；无需 SPA 回退。使用反向代理时，检查补齐末尾斜杠的跳转仍指向公开 HTTPS 地址，不应暴露后端端口。所有阅读档案的分享只使用干净路径；默认首页保持纯主域名地址，主动调整的地图地址使用 URL hash 保存视野和筛选。专题路径在 `src/data/article-slugs.ts` 定义；其他档案路径由数据准备脚本生成，见[阅读数据流程](docs/data.md#阅读目录与正文)。静态构建和客户端共用对应映射。旧阅读 hash 地址不再作为公开入口。使用自己的域名时，调整 `index.html` 中的站点 URL 元数据。更改资源路径后应重新检查生产预览。

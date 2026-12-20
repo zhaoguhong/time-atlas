@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { searchYears } from './year-search'
-import { personEra } from './person-era'
+import { searchYears, invalidReignHint } from './year-search'
+import { personEra, personEraStops } from './person-era'
 import { personById } from '../data/catalog'
 import { journeyByPerson } from '../data/journeys'
-import { PILLAR_MAX_YEAR } from './history'
+import { PILLAR_MAX_YEAR, lifeDates } from './history'
 import { pillarWindow } from './time-pillar'
 
 describe('year expressions', () => {
@@ -38,6 +38,15 @@ describe('year expressions', () => {
 })
 describe('person-era camera bounds', () => {
   const person = personById.get('sushi')!
+  it('discloses other chronologies without adding additional life events', () => {
+    const zeng = personById.get('early-plus-person-zengshen')!
+    expect(lifeDates(zeng)).toContain('纪年有异说')
+    const era = personEra(zeng)!
+    expect(era).toMatchObject({ from: -505, to: -435, dates: '前505—前435年（有异说）' })
+    const points = personEraStops(zeng, era, undefined, [])
+    expect(points.map((s) => s.year)).toEqual([-505, -435])
+    for (const point of points) expect(point.detail).toMatch(/前507年.*前436年/)
+  })
   it('keeps lifespan and verified activity separate, including single-year and partial records', () => {
     expect(personEra(person, journeyByPerson.get(person.id))).toMatchObject({
       from: 1037,
@@ -72,6 +81,22 @@ describe('person-era camera bounds', () => {
 })
 
 it('lists ambiguous eras and bounds each candidate independently', () => {
+  expect(searchYears('建興元年').map((c) => c.year)).toEqual([223, 252, 313])
+  expect(searchYears('建兴三年').map((c) => c.year)).toEqual([225, 315])
+  expect(searchYears('建兴六年')).toEqual([{ year: 228, reign: '蜀汉建兴六年' }])
+  expect(searchYears('孫吳建興二年')).toEqual([{ year: 253, reign: '孙吴建兴二年' }])
+  expect(searchYears('吴建兴三年')).toEqual([])
+  expect(searchYears('建兴十六年')).toEqual([])
+  expect(searchYears('蜀汉建兴十五年')[0]?.year).toBe(237)
+  expect(searchYears('蜀章武三年')[0]?.year).toBe(223)
+  expect(searchYears('魏黄初七年')[0]?.year).toBe(226)
+  expect(invalidReignHint('东吴建兴三年')).toEqual({
+    alternative: '建兴三年',
+    message: expect.stringContaining('孙吴建兴（252—253年）'),
+  })
+  expect(invalidReignHint('建兴十六年')?.alternative).toBe('建兴元年')
+  expect(invalidReignHint('建兴三年')).toBeUndefined()
+  expect(invalidReignHint('苏轼0年')).toBeUndefined()
   expect(searchYears('貞觀元年').map((match) => match.year)).toEqual([627, 1102])
   expect(searchYears('唐貞觀二十三年').map((match) => match.year)).toEqual([649])
   expect(searchYears('貞觀二十四年')).toEqual([])

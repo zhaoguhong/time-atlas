@@ -12,6 +12,21 @@ import { trackHref } from './track-links'
 const search = createGlobalSearch(catalog)
 
 describe('atlas search across catalogs', () => {
+  it('targets only a uniquely matched participation note, including dated searches', () => {
+    for (const query of ['公达 留守大營', '建安五年 荀攸 留守大营']) {
+      expect(search(query)[0]).toMatchObject({
+        type: 'event',
+        id: 'guandu',
+        participantId: 'q1325053',
+      })
+    }
+    for (const query of ['官渡之战', '荀攸', '官渡 留守大营']) {
+      const match = search(query).find((item) => item.type === 'event' && item.id === 'guandu')
+      expect(match).toBeDefined()
+      expect(match).not.toHaveProperty('participantId')
+    }
+  })
+
   it('resolves common terms across regional collections and newly documented cities', () => {
     for (const [query, id] of [
       ['一战', 'modern-first-world-war'],
@@ -76,6 +91,32 @@ describe('atlas search across catalogs', () => {
     expect(search('赤壁 周瑜')[0]).toMatchObject({ id: 'chibi', reason: '相关人物：周瑜' })
     expect(search('黄州 1082')[0]).toMatchObject({ type: 'event', id: 'sushi-red-cliff' })
     expect(search('汴京')[0]).toMatchObject({ type: 'place', id: 'kaifeng' })
+  })
+
+  it('uses complete Latin aliases for polyphonic names without changing existing public links', () => {
+    for (const [query, id] of [
+      ['zhāng hé', 'zhang-he'],
+      ['ZHANG-HE', 'zhang-he'],
+      ['zhāng héng', 'q197206'],
+      ['Qiú Yīng', 'q769372'],
+      ['Shěn Kuò', 'shenkuo'],
+      ['Yuè Yì', 'q912239'],
+      ['Zhǎngsūn Wújì', 'q1192341'],
+      ['Zēng Guó-fān', 'zengguofan'],
+      ['Zēng Shēn', 'early-plus-person-zengshen'],
+      ['Zēng Jìzé', 'depth-zengjize'],
+      ['Yì Xīn', 'depth-yixin'],
+    ])
+      expect(search(query)[0], query).toMatchObject({ type: 'person', id })
+    const both = search('Mǎ Zhōng')
+    expect(
+      both
+        .slice(0, 2)
+        .map((row) => row.id)
+        .sort(),
+    ).toEqual(['ma-zhong-shu', 'ma-zhong-wu'])
+    expect(search('Ma-Zhong')).toEqual(both)
+    expect(search('zhāng hé').some((row) => row.id === 'guandu')).toBe(true)
   })
 
   it('keeps source-backed succession lists distinct across dynasties and restorations', () => {
@@ -181,6 +222,71 @@ describe('atlas search across catalogs', () => {
     )
     expect(visits.length).toBeGreaterThan(2)
     expect(visits).toEqual([...visits].sort((a, b) => a - b))
+  })
+
+  it('keeps ambiguous Jianxing years separate and allows spaces around the dynasty', () => {
+    expect(
+      search('建兴元年')
+        .slice(0, 3)
+        .map((hit) => hit.id),
+    ).toEqual(['223', '252', '313'])
+    expect(search('蜀漢 建興 三年 諸葛亮在哪裡？')).toMatchObject([
+      { type: 'journey', point: 'zhugeliang-dianchi', year: 225 },
+    ])
+    expect(search('建兴六年街亭')).toMatchObject([{ type: 'event', id: 'northern-expedition' }])
+    expect(search('蜀汉 建兴三年 德信在哪里')).toMatchObject([
+      { type: 'person', id: 'ma-zhong-shu', focusYear: 225 },
+    ])
+    expect(search('建兴三年 马忠在哪里')[0]).toMatchObject({
+      type: 'person',
+      id: 'ma-zhong-shu',
+      focusYear: undefined,
+    })
+    expect(search('东吴建兴三年 马忠')).toEqual([])
+  })
+
+  it('offers only exact profiles when the requested person has no journey', () => {
+    for (const query of ['建安五年荀彧在哪里', '请问文若在200年去了哪里？', '荀彧 200 在哪']) {
+      expect(search(query), query).toMatchObject([
+        {
+          type: 'person',
+          id: 'q1275315',
+          focusYear: 200,
+          reason: expect.stringMatching(/尚未整理个人行迹.*官渡之战/),
+        },
+      ])
+    }
+    for (const query of ['荀攸在哪里', '公達的年譜', '我想看荀攸的足迹']) {
+      expect(search(query), query).toMatchObject([
+        { type: 'person', id: 'q1325053', focusYear: undefined },
+      ])
+    }
+    expect(
+      search('馬忠在哪裡')
+        .map((r) => r.id)
+        .sort(),
+    ).toEqual(['ma-zhong-shu', 'ma-zhong-wu'])
+    expect(search('马忠225年在哪里')).toMatchObject([
+      { type: 'person', id: 'ma-zhong-shu', focusYear: 225 },
+      { type: 'person', id: 'ma-zhong-wu', focusYear: undefined },
+    ])
+    expect(search('荀攸在199年在哪里')).toMatchObject([
+      {
+        type: 'person',
+        id: 'q1325053',
+        focusYear: undefined,
+        reason: expect.not.stringContaining('官渡'),
+      },
+    ])
+    for (const query of [
+      '荀在哪里',
+      '建安五年大营在哪里',
+      '荀攸0年在哪里',
+      '荀攸2001年在哪',
+      '苏轼1081年在哪里',
+    ]) {
+      expect(search(query), query).toEqual([])
+    }
   })
 
   it('keeps name, place and year together, including era names, aliases and joined dates', () => {

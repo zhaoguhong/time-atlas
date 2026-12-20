@@ -32,6 +32,17 @@ export function SourceCitation({
   )
 }
 
+export function RoleSources({ label, sources }: { label: string; sources?: Source[] }) {
+  if (!sources?.length) return null
+  return (
+    <div className="role-sources" role="group" aria-label={label + '的出处'}>
+      {sources.map((source) => (
+        <SourceCitation key={source.url} source={source} icons />
+      ))}
+    </div>
+  )
+}
+
 export default function Sources({
   sources,
   title = '继续阅读 · 参考资料',

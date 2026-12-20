@@ -39,6 +39,8 @@ export interface HistoryEvent {
   locationNote?: string
   dateNote?: string
   peopleNotes?: Record<string, string>
+  /** Checked references for a role note, keyed by person. Full record only. */
+  roleSources?: Record<string, Source[]>
   details?: string[]
   /** Event-specific prose; untitled sections keep a continuous narrative. */
   narrative?: {
@@ -67,11 +69,15 @@ export interface Person {
   courtesy?: string
   birth: number | null
   death: number | null
+  /** Competing chronologies. The primary pair remains the timeline reference. */
+  lifeDateNote?: string
   role: string
   color: string
   summary: string
   biography: string
   sources: Source[]
+  /** Same references as on the event, keyed by event. Full record only. */
+  roleSources?: Record<string, Source[]>
   aliases?: string[]
   era?: string
   recordKind?: 'catalog' | 'curated'

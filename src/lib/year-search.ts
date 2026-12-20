@@ -1,12 +1,25 @@
 // Year-level concordance from the Chinese Academy of Sciences' 中国历代年号索引表.
 // https://agri-history.ihns.ac.cn/history/historic%20table.htm
-import { fromOrdinal, MIN_YEAR, PILLAR_MAX_YEAR, toOrdinal } from './history'
+import { compactYear, fromOrdinal, MIN_YEAR, PILLAR_MAX_YEAR, toOrdinal } from './history'
 import { normalizeSearchText, type SearchQuery } from './search-text'
 
 const reigns = [
   ['西汉', '建元', -140, -135],
   ['西汉', '元狩', -122, -117],
   ['东汉', '建武', 25, 56],
+  ['东汉', '初平', 190, 193],
+  ['东汉', '兴平', 194, 195],
+  ['东汉', '建安', 196, 220],
+  ['东汉', '延康', 220, 220],
+  ['曹魏', '黄初', 220, 226],
+  ['蜀汉', '章武', 221, 223],
+  ['蜀汉', '建兴', 223, 237],
+  ['蜀汉', '延熙', 238, 257],
+  ['蜀汉', '景耀', 258, 263],
+  ['蜀汉', '炎兴', 263, 263],
+  ['孙吴', '黄武', 222, 229],
+  ['孙吴', '建兴', 252, 253],
+  ['西晋', '建兴', 313, 316],
   ['西晋', '建武', 304, 304],
   ['东晋', '建武', 317, 317],
   ['南齐', '建武', 494, 498],
@@ -49,7 +62,6 @@ const reigns = [
   ['清', '同治', 1862, 1874],
   ['清', '光绪', 1875, 1908],
   ['清', '宣统', 1909, 1911],
-  ['东汉', '建安', 196, 220],
   ['北宋', '嘉祐', 1056, 1063],
   ['北宋', '熙宁', 1068, 1077],
   ['北宋', '元丰', 1078, 1085],
@@ -57,6 +69,27 @@ const reigns = [
   ['清', '康熙', 1662, 1722],
   ['清', '乾隆', 1736, 1795],
 ] as const
+
+// Use one index for standalone and compound dates. A bare title can refer
+// to several reigns, including repeated uses within a single dynasty.
+type Reign = (typeof reigns)[number]
+const dynastyAliases: Record<string, string[]> = {
+  蜀汉: ['蜀'],
+  曹魏: ['魏'],
+  孙吴: ['吴', '东吴'],
+}
+const reignIndex = new Map<string, Reign[]>()
+const datePatterns = new Set<string>()
+for (const reign of reigns) {
+  const [dynasty, name] = reign
+  for (const prefix of ['', dynasty, dynasty + '朝', ...(dynastyAliases[dynasty] ?? [])]) {
+    const label = normalizeSearchText(prefix + name)
+    const entries = reignIndex.get(label) ?? []
+    entries.push(reign)
+    reignIndex.set(label, entries)
+    datePatterns.add(prefix ? prefix + '\\s*' + name : name)
+  }
+}
 
 const digits = '〇一二三四五六七八九'
 function reignNumber(text: string) {
@@ -77,38 +110,49 @@ export function civilYear(input: string) {
   return Number(date[2]) * (['公元前', '前', '-'].includes(date[1]) ? -1 : 1)
 }
 
+function reignQuery(input: string) {
+  const text = normalizeSearchText(input).replace('嘉佑', '嘉祐')
+  const match = /^(.+?)(元|[一二三四五六七八九十\d]+)年$/.exec(text)
+  if (!match) return
+  const entries = reignIndex.get(match[1])
+  if (!entries) return
+  return { entries, number: reignNumber(match[2]), label: match[2] }
+}
+
+export function invalidReignHint(input: string) {
+  const query = reignQuery(input)
+  if (!query || searchYears(input).length) return
+  const ranges = query.entries.map(
+    ([dynasty, name, from, to]) =>
+      dynasty +
+      name +
+      '（' +
+      compactYear(from) +
+      (from === to ? '' : '—' + compactYear(to)) +
+      '年）',
+  )
+  const bare = query.entries[0][1] + query.label + '年'
+  const alternative = searchYears(bare).length ? bare : query.entries[0][1] + '元年'
+  return { message: `年号和年份对不上。本站收录了${ranges.join('、')}。`, alternative }
+}
+
 export function searchYears(input: string): { year: number; reign?: string }[] {
   const year = civilYear(input)
   if (year !== undefined) {
     if (year && year >= MIN_YEAR && year <= PILLAR_MAX_YEAR) return [{ year }]
     return []
   }
-  const text = normalizeSearchText(input).replace('嘉佑', '嘉祐')
-  const match = /^(.+?)(元|[一二三四五六七八九十\d]+)年$/.exec(text)
-  if (!match) return []
-  const n = reignNumber(match[2])
-  if (n < 1) return []
-  return reigns.flatMap(([dynasty, name, from, to]) => {
-    if (
-      ![name, dynasty + name, dynasty + '朝' + name].some(
-        (label) => normalizeSearchText(label) === match[1],
-      )
-    )
-      return []
-    const year = fromOrdinal(toOrdinal(from) + n - 1)
-    return year <= to ? [{ year, reign: dynasty + name + match[2] + '年' }] : []
+  const query = reignQuery(input)
+  if (!query || query.number < 1) return []
+  return query.entries.flatMap(([dynasty, name, from, to]) => {
+    const year = fromOrdinal(toOrdinal(from) + query.number - 1)
+    return year <= to ? [{ year, reign: dynasty + name + query.label + '年' }] : []
   })
 }
 
 // Only a recognized reign or an explicit 年 can be joined to another word.
 // Keep bare numbers in event names (e.g. 南海Ⅰ号) out of the date parser.
-const reignLabels = [
-  ...new Set(
-    reigns.flatMap(([dynasty, name]) =>
-      [name, dynasty + name, dynasty + '朝' + name].map(normalizeSearchText),
-    ),
-  ),
-].sort((a, b) => b.length - a.length)
+const reignLabels = [...datePatterns].sort((a, b) => b.length - a.length)
 const dateInQuery = new RegExp(
   '(?:' +
     reignLabels.join('|') +

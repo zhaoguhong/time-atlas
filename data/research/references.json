@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:00:22.342Z",
+  "generatedAt": "2026-12-19T18:25:55.862Z",
   "sources": [
     {
       "title": "美国国务院历史存档 · Background Notes: Korea",
@@ -334,6 +334,33 @@
       ]
     },
     {
+      "title": "耶鲁大学阿瓦隆项目 · 《盎格鲁－撒克逊编年史》11世纪英译",
+      "url": "https://avalon.law.yale.edu/medieval/ang11.asp",
+      "note": "1080年五月条，英译将沃尔彻写作 Walker。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "durham-walcher"
+        },
+        {
+          "kind": "event",
+          "id": "odo-imprisoned"
+        },
+        {
+          "kind": "person",
+          "id": "odo-bayeux"
+        },
+        {
+          "kind": "person",
+          "id": "william-conqueror"
+        },
+        {
+          "kind": "person",
+          "id": "walcher-durham"
+        }
+      ]
+    },
+    {
       "title": "爱资哈尔官方门户 · الجامع الأزهر الشريف",
       "url": "https://azhar.eg/alazharmosque/about_alazhar.htm",
       "note": "首段记回历359—361年营建及公元972年首次主麻聚礼。",
@@ -587,6 +614,25 @@
         {
           "kind": "journey",
           "id": "dufu-record-yueyang"
+        }
+      ]
+    },
+    {
+      "title": "占化地方政府 · Đán Hán 山下的岱族村落",
+      "url": "https://chiemhoa.gov.vn/tin-tuc-su-kien/xa-hoi/lang-tay-duoi-chan-nui-dan-han-8709.html",
+      "note": "Giữ gìn bảo vật Quốc gia 一节以占化一带说明渭龙州方位。报道将婚事写作1083年，与两部史书有别。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "vi-long-marriage"
+        },
+        {
+          "kind": "person",
+          "id": "kham-thanh"
+        },
+        {
+          "kind": "person",
+          "id": "ha-di-khanh"
         }
       ]
     },
@@ -1548,6 +1594,17 @@
       ]
     },
     {
+      "title": "《重编国语辞典修订本》· 曾参",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=139076&la=0&powerMode=0",
+      "note": "词条标题标注「曾參」读音为ㄗㄥ ㄕㄣ。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "early-plus-person-zengshen"
+        }
+      ]
+    },
+    {
       "title": "教育部《重编国语辞典修订本》· 宋哲宗",
       "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=146341&q=1&word=%E5%AE%97",
       "note": "生卒年1077—1100；《宋史》所记熙宁九年十二月出生，折合公元1077年，不将原历年号直接作为公历出生年。",
@@ -1974,6 +2031,29 @@
         {
           "kind": "event",
           "id": "kedukan-bukit-inscription"
+        }
+      ]
+    },
+    {
+      "title": "英国《国家传记辞典》初版第41卷 · Odo (d.1097)",
+      "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Odo_%28d.1097%29",
+      "note": "C. L. Kingsford 撰，见黑斯廷斯、1080年北征、怀特岛被捕与鲁昂监禁各段。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-hastings"
+        },
+        {
+          "kind": "event",
+          "id": "durham-walcher"
+        },
+        {
+          "kind": "event",
+          "id": "odo-imprisoned"
+        },
+        {
+          "kind": "person",
+          "id": "odo-bayeux"
         }
       ]
     },
@@ -3649,6 +3729,25 @@
         {
           "kind": "topic",
           "id": "silk-road"
+        }
+      ]
+    },
+    {
+      "title": "《大越史记全书》越南文译本 · 李仁宗纪",
+      "url": "https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/1/1213/UserFiles/Dai-Viet-Su-Ky-Toan-Thu---nhieu-tac-gia-53877159-cc78-40e2-8157-c64e7f4e90a7.pdf",
+      "note": "PDF 第266页，Nhâm Tuất [1082] 条记春季联姻，旁注宋元丰五年。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "vi-long-marriage"
+        },
+        {
+          "kind": "person",
+          "id": "kham-thanh"
+        },
+        {
+          "kind": "person",
+          "id": "ha-di-khanh"
         }
       ]
     },
@@ -7117,6 +7216,39 @@
       ]
     },
     {
+      "title": "英国皇家学会 · History of the Royal Society",
+      "url": "https://royalsociety.org/about-us/who-we-are/history/",
+      "note": "首次集会、每周例会、1662年特许状、秘书及实验演示负责人。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-royal-society"
+        }
+      ]
+    },
+    {
+      "title": "英国皇家学会 · On this day",
+      "url": "https://royalsociety.org/blog/2021/11/on-this-day/",
+      "note": "1660年11月28日讲座后的十二人名单，列出雷恩和波义耳。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-royal-society"
+        }
+      ]
+    },
+    {
+      "title": "英国皇家学会 · 360 years of Royal Society Publishing",
+      "url": "https://royalsociety.org/journals/publishing-activities/publishing350/publishing360/",
+      "note": "History of the Philosophical Transactions 一节，区分创刊与1832年引入系统同行评审。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-royal-society"
+        }
+      ]
+    },
+    {
       "title": "University of Toronto Libraries · Nobel Prize for Literature",
       "url": "https://rpo.library.utoronto.ca/award/nobel-prize-literature",
       "note": "泰戈尔段列孟加拉文1910年及英文1912年，区别1913年获奖。",
@@ -7206,6 +7338,17 @@
         {
           "kind": "topic",
           "id": "constitutions-rights-and-participation"
+        }
+      ]
+    },
+    {
+      "title": "山东省情资料库 · 曾子墓",
+      "url": "https://shandong-chorography.org/database/a/section/70/article/185/",
+      "note": "墓址说明之后的人物小传，生年另作前507年。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "early-plus-person-zengshen"
         }
       ]
     },
@@ -7366,6 +7509,17 @@
       ]
     },
     {
+      "title": "山东省情资料库 · 《诸葛亮志》第四辑 平定南中",
+      "url": "https://shandong-chorography.org/database/zzmj/section/9/article/8/",
+      "note": "分路进兵一段注味县在今云南曲靖。只取古今地名对照。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-zhuge-south"
+        }
+      ]
+    },
+    {
       "title": "中国科学院上海有机化学研究所 · 从合成结晶牛胰岛素到合成我们的未来",
       "url": "https://sioc.cas.cn/news/zhxw/201509/t20150918_6769438.html",
       "note": "研究人员回顾合作分工、1965年获得结晶及鉴定时要求补充证据的过程。",
@@ -7463,6 +7617,17 @@
         {
           "kind": "person",
           "id": "q1397430"
+        }
+      ]
+    },
+    {
+      "title": "福特汉姆大学史料库 · Ashoka, The Rock Edicts",
+      "url": "https://sourcebooks.fordham.edu/india/ashoka-edicts.asp",
+      "note": "导言说明摩崖和石柱上的诏令，下附诏令英译选段。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "region-ashoka-inscriptions"
         }
       ]
     },
@@ -7627,6 +7792,17 @@
         {
           "kind": "person",
           "id": "meri-te-tai-mangakahia"
+        }
+      ]
+    },
+    {
+      "title": "Richard Allen · The Norman Episcopate, 989–1110",
+      "url": "https://theses.gla.ac.uk/1218/1/2009allenphd%5Bedited%5D.pdf",
+      "note": "格拉斯哥大学博士论文，第149页（PDF 第165页），注195—203。被捕时间系于1082年末或1083年初，另辨谋求教皇之位的后出记述。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "odo-imprisoned"
         }
       ]
     },
@@ -15859,6 +16035,17 @@
       ]
     },
     {
+      "title": "曾振宇 · “爱而敬”：曾子对孔子孝道的继承与发展",
+      "url": "https://www.chinakongzi.org/rw/xszj/zzy/201705/t20170504_129448.htm",
+      "note": "第一节开头转引钱穆《先秦诸子系年》第694页，又引《论语·子张》讨论孟庄子之孝。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "early-plus-person-zengshen"
+        }
+      ]
+    },
+    {
       "title": "吴中地方志研究者潘小平 · 谈允贤家世与《女医杂言》",
       "url": "https://www.chinanews.com/cul/2016/02-26/7773969.shtml",
       "note": "寻访谈氏家世及核对生卒年，文章转录称其据《女医杂言》。",
@@ -16218,6 +16405,21 @@
         {
           "kind": "event",
           "id": "completeness-dongfanghong"
+        }
+      ]
+    },
+    {
+      "title": "哥伦比亚大学教学资料 · The Edicts of Asoka",
+      "url": "https://www.columbia.edu/itc/religion/f2001/docs/edicts_asoka.pdf",
+      "note": "英译第3—4页第十三号摩崖诏令，征服、亲友离散、林地居民和对子孙的告诫。另见第2页第十一、十二号。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "world-ashoka"
+        },
+        {
+          "kind": "person",
+          "id": "region-person-ashoka"
         }
       ]
     },
@@ -17139,6 +17341,25 @@
       ]
     },
     {
+      "title": "达勒姆世界遗产地 · Early Bishops",
+      "url": "https://www.durhamworldheritagesite.com/learn/history/prince-bishops/early-bishops",
+      "note": "Bishop Walcher 和 Walcher as a Leader 两节，记取得伯爵权力、利古尔夫被杀和国王出兵。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "durham-walcher"
+        },
+        {
+          "kind": "person",
+          "id": "william-conqueror"
+        },
+        {
+          "kind": "person",
+          "id": "walcher-durham"
+        }
+      ]
+    },
+    {
       "title": "European Central Bank · Our money",
       "url": "https://www.ecb.europa.eu/euro/intro/html/index.en.html",
       "note": "ECB历史说明明确1999年1月1日启动、前三年记账用途与2002年现金发行；仅采用历史部分。",
@@ -17210,6 +17431,44 @@
       ]
     },
     {
+      "title": "《加泰罗尼亚大百科全书》 · Berenguer Ramon II de Barcelona",
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/berenguer-ramon-ii-de-barcelona",
+      "note": "1082年12月5日遇害、1085年与1086年两次集会、叔侄共同执政各段，末段讨论卒年异说。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "gualba-count"
+        },
+        {
+          "kind": "person",
+          "id": "ramon-berenguer-ii"
+        },
+        {
+          "kind": "person",
+          "id": "berenguer-ramon-ii"
+        }
+      ]
+    },
+    {
+      "title": "《加泰罗尼亚大百科全书》 · Ramon Berenguer II de Barcelona",
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/ramon-berenguer-ii-de-barcelona",
+      "note": "人物纪年及父亲遗嘱、共治与分权约定各段。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "gualba-count"
+        },
+        {
+          "kind": "person",
+          "id": "ramon-berenguer-ii"
+        },
+        {
+          "kind": "person",
+          "id": "berenguer-ramon-ii"
+        }
+      ]
+    },
+    {
       "title": "英国历史遗产委员会 · History of Battle Abbey and Battlefield",
       "url": "https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/",
       "note": "史实、年代与地理背景参考；中文叙述由本站独立编写。",
@@ -17217,6 +17476,10 @@
         {
           "kind": "event",
           "id": "world-hastings"
+        },
+        {
+          "kind": "person",
+          "id": "william-conqueror"
         }
       ]
     },
@@ -19701,6 +19964,21 @@
       ]
     },
     {
+      "title": "泰恩与威尔历史城镇调查 · Gateshead",
+      "url": "https://www.newcastle.gov.uk/sites/default/files/2018-12/Gateshead%20reduced.pdf",
+      "note": "PDF第13、21、35页。中世纪文献记盖茨黑德教堂外，今圣玛丽教堂是否位于同一旧址尚待考证。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "durham-walcher"
+        },
+        {
+          "kind": "person",
+          "id": "walcher-durham"
+        }
+      ]
+    },
+    {
       "title": "National Gallery of Art · Vincent van Gogh",
       "url": "https://www.nga.gov/artists/1349-vincent-van-gogh",
       "note": "1853—1890年、早期职业、1886年巴黎、1888年阿尔勒与色彩、笔触的变化。",
@@ -20371,6 +20649,17 @@
       ]
     },
     {
+      "title": "曲靖党务公开网 · 曲靖市概况",
+      "url": "https://www.qjdwgk.gov.cn/content/202302/13/c685091.html",
+      "note": "历史沿革中味县与南中各地治所。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-zhuge-south"
+        }
+      ]
+    },
+    {
       "title": "泉州市政府 · 市舶司遗址",
       "url": "https://www.quanzhou.gov.cn/gastronomy/en/about/unesco-heritage/202412/t20241228_3123995.htm",
       "references": [
@@ -20710,6 +20999,10 @@
         {
           "kind": "event",
           "id": "depth-boyle-chymist"
+        },
+        {
+          "kind": "person",
+          "id": "exp-em-boyle"
         }
       ]
     },
@@ -21959,6 +22252,17 @@
       ]
     },
     {
+      "title": "济宁党史史志网 · 曾参",
+      "url": "https://zgjnds.jining.gov.cn/art/2025/4/15/art_62661_2657032.html",
+      "note": "首段列生卒年、字及尊称。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "early-plus-person-zengshen"
+        }
+      ]
+    },
+    {
       "title": "《一切經音義》",
       "url": "https://zh.wikisource.org/wiki/一切經音義",
       "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -22079,6 +22383,42 @@
         },
         {
           "kind": "person",
+          "id": "q559700"
+        },
+        {
+          "kind": "person",
+          "id": "q1325053"
+        },
+        {
+          "kind": "person",
+          "id": "q1275315"
+        },
+        {
+          "kind": "person",
+          "id": "xu-you"
+        },
+        {
+          "kind": "person",
+          "id": "cao-hong"
+        },
+        {
+          "kind": "person",
+          "id": "chunyu-qiong"
+        },
+        {
+          "kind": "person",
+          "id": "xu-huang"
+        },
+        {
+          "kind": "person",
+          "id": "zhang-liao"
+        },
+        {
+          "kind": "person",
+          "id": "zhang-he"
+        },
+        {
+          "kind": "person",
           "id": "early-plus-person-ji-bao"
         }
       ]
@@ -22121,6 +22461,10 @@
         {
           "kind": "event",
           "id": "early-plus-han-migration-south"
+        },
+        {
+          "kind": "person",
+          "id": "xu-you"
         }
       ]
     },
@@ -22144,6 +22488,70 @@
       ]
     },
     {
+      "title": "《三国志》卷9 · 曹洪传（荥阳兵败、让马与汴水寻船）",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷09",
+      "references": [
+        {
+          "kind": "event",
+          "id": "dongzhuo"
+        },
+        {
+          "kind": "person",
+          "id": "cao-hong"
+        }
+      ]
+    },
+    {
+      "title": "《三国志》卷10 · 荀彧传",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷10",
+      "note": "建安元年议奉迎都许一段，记荀彧劝迎及任职。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "xuchang"
+        },
+        {
+          "kind": "event",
+          "id": "guandu"
+        },
+        {
+          "kind": "person",
+          "id": "q559700"
+        },
+        {
+          "kind": "person",
+          "id": "q1325053"
+        },
+        {
+          "kind": "person",
+          "id": "q1275315"
+        },
+        {
+          "kind": "person",
+          "id": "xu-you"
+        },
+        {
+          "kind": "person",
+          "id": "cao-hong"
+        },
+        {
+          "kind": "person",
+          "id": "xu-huang"
+        }
+      ]
+    },
+    {
+      "title": "《三國志》卷12",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷12",
+      "note": "崔琰传附孔融事后“南阳许攸”一段及裴注引《魏略》，记字子远、早年交游和出邺东门之事。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "xu-you"
+        }
+      ]
+    },
+    {
       "title": "《三國志》卷13",
       "url": "https://zh.wikisource.org/wiki/三國志/卷13",
       "note": "据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -22159,6 +22567,53 @@
         {
           "kind": "person",
           "id": "early-plus-person-wang-su"
+        }
+      ]
+    },
+    {
+      "title": "《三国志》卷17 · 张郃、徐晃传",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷17",
+      "note": "徐晃传记故市截粮。张郃传记劝救乌巢及郭图之议，裴松之按语指出张郃归降与袁军溃败先后的分歧。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "guandu"
+        },
+        {
+          "kind": "event",
+          "id": "hefei-xiaoyao"
+        },
+        {
+          "kind": "event",
+          "id": "hanzhong"
+        },
+        {
+          "kind": "event",
+          "id": "yanzhou-guan"
+        },
+        {
+          "kind": "event",
+          "id": "northern-expedition"
+        },
+        {
+          "kind": "person",
+          "id": "chunyu-qiong"
+        },
+        {
+          "kind": "person",
+          "id": "xu-huang"
+        },
+        {
+          "kind": "person",
+          "id": "zhang-liao"
+        },
+        {
+          "kind": "person",
+          "id": "zhang-he"
+        },
+        {
+          "kind": "person",
+          "id": "ma-su"
         }
       ]
     },
@@ -22345,6 +22800,14 @@
         },
         {
           "kind": "person",
+          "id": "zhang-he"
+        },
+        {
+          "kind": "person",
+          "id": "ma-su"
+        },
+        {
+          "kind": "person",
           "id": "early-plus-person-huang-yueying"
         },
         {
@@ -22394,10 +22857,14 @@
       ]
     },
     {
-      "title": "《三国志》卷36 · 关张马黄赵传（关羽攻樊、于禁降与荆州失守）",
+      "title": "《三国志》卷36 · 关羽传",
       "url": "https://zh.wikisource.org/wiki/三國志/卷36",
-      "note": "古籍参考；事件简介、背景和影响为现代中文整理。",
+      "note": "建安五年白马之围及关羽辞曹操归刘备。",
       "references": [
+        {
+          "kind": "event",
+          "id": "guandu"
+        },
         {
           "kind": "event",
           "id": "yanzhou-guan"
@@ -22412,6 +22879,25 @@
         {
           "kind": "person",
           "id": "early-plus-person-sun-lady"
+        }
+      ]
+    },
+    {
+      "title": "《三國志》卷39",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷39",
+      "note": "马良传附马谡，裴注引《襄阳记》送行进言。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-zhuge-south"
+        },
+        {
+          "kind": "event",
+          "id": "northern-expedition"
+        },
+        {
+          "kind": "person",
+          "id": "ma-su"
         }
       ]
     },
@@ -22442,6 +22928,29 @@
       ]
     },
     {
+      "title": "《三國志》卷43",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷43",
+      "note": "李恢传、马忠传，分兵进军、撤军后的战事和牂牁郡治理。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-zhuge-south"
+        },
+        {
+          "kind": "person",
+          "id": "ma-zhong-wu"
+        },
+        {
+          "kind": "person",
+          "id": "ma-zhong-shu"
+        },
+        {
+          "kind": "person",
+          "id": "li-hui-shu"
+        }
+      ]
+    },
+    {
       "title": "《三国志》卷46 · 孙破虏讨逆传（孙坚进兵洛阳）",
       "url": "https://zh.wikisource.org/wiki/三國志/卷46",
       "references": [
@@ -22460,10 +22969,18 @@
       ]
     },
     {
-      "title": "《三国志》卷47 · 吴主传（黄龙元年称帝、盟蜀及迁都）",
+      "title": "《三國志》卷47",
       "url": "https://zh.wikisource.org/wiki/三國志/卷47",
-      "note": "原典参考；本站介绍为现代中文编写，未复制原文。",
+      "note": "吴主传，建安二十年孙权自陆口还，攻合肥及乘马过桥。",
       "references": [
+        {
+          "kind": "event",
+          "id": "hefei-xiaoyao"
+        },
+        {
+          "kind": "event",
+          "id": "yanzhou-guan"
+        },
         {
           "kind": "event",
           "id": "wu-emperor"
@@ -22479,6 +22996,22 @@
         {
           "kind": "person",
           "id": "sunquan"
+        },
+        {
+          "kind": "person",
+          "id": "zhang-liao"
+        },
+        {
+          "kind": "person",
+          "id": "ling-tong"
+        },
+        {
+          "kind": "person",
+          "id": "gan-ning"
+        },
+        {
+          "kind": "person",
+          "id": "ma-zhong-wu"
         }
       ]
     },
@@ -22537,12 +23070,47 @@
           "id": "chibi"
         },
         {
+          "kind": "event",
+          "id": "yanzhou-guan"
+        },
+        {
           "kind": "person",
           "id": "zhouyu"
         },
         {
           "kind": "topic",
           "id": "chinese-literature-and-performance"
+        }
+      ]
+    },
+    {
+      "title": "《三國志》卷55",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷55",
+      "note": "甘宁传建安二十年条记疫病与逍遥津，凌统传记断桥、护卫和负伤。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "hefei-xiaoyao"
+        },
+        {
+          "kind": "event",
+          "id": "yanzhou-guan"
+        },
+        {
+          "kind": "person",
+          "id": "ling-tong"
+        },
+        {
+          "kind": "person",
+          "id": "gan-ning"
+        },
+        {
+          "kind": "person",
+          "id": "ma-zhong-wu"
+        },
+        {
+          "kind": "person",
+          "id": "ma-zhong-shu"
         }
       ]
     },
@@ -24429,7 +24997,7 @@
     {
       "title": "《史記》卷67",
       "url": "https://zh.wikisource.org/wiki/史記/卷067",
-      "note": "据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
+      "note": "仲尼弟子列传曾参段，记字子舆，比孔子小四十六岁。",
       "references": [
         {
           "kind": "person",
@@ -33722,6 +34290,17 @@
       ]
     },
     {
+      "title": "《华阳国志》卷四 · 南中志",
+      "url": "https://zh.wikisource.org/wiki/華陽國志/卷四",
+      "note": "建兴三年秋平四郡，改益州郡为建宁郡，移治味县。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "early-plus-zhuge-south"
+        }
+      ]
+    },
+    {
       "title": "《蘆川歸來集》",
       "url": "https://zh.wikisource.org/wiki/蘆川歸來集_(四庫全書本)/全覽",
       "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -33854,6 +34433,17 @@
       ]
     },
     {
+      "title": "《论语》学而第一",
+      "url": "https://zh.wikisource.org/wiki/論語/學而第一",
+      "note": "第一篇第四章，曾子论每日反省。",
+      "references": [
+        {
+          "kind": "person",
+          "id": "early-plus-person-zengshen"
+        }
+      ]
+    },
+    {
       "title": "《諸蕃志》",
       "url": "https://zh.wikisource.org/wiki/諸蕃志",
       "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -33901,6 +34491,25 @@
         {
           "kind": "topic",
           "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "title": "《越史略》卷中 · 仁宗",
+      "url": "https://zh.wikisource.org/wiki/越史略/卷中",
+      "note": "壬戌英武昭胜七年春二月条，见“降欽聖公主於渭龍州牧何彛慶”。",
+      "references": [
+        {
+          "kind": "event",
+          "id": "vi-long-marriage"
+        },
+        {
+          "kind": "person",
+          "id": "kham-thanh"
+        },
+        {
+          "kind": "person",
+          "id": "ha-di-khanh"
         }
       ]
     },

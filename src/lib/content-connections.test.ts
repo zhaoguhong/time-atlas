@@ -10,6 +10,70 @@ import { eventAtPlace, filterExploration, placeById } from './exploration'
 import { relatedReading } from './time-pillar'
 
 describe('curated reading connections', () => {
+  it('keeps advisers, the vanguard and the commander distinct at Guandu', () => {
+    const battle = eventById.get('guandu')!
+    expect(battle.year).toBe(200)
+    for (const [id, name, courtesy, role] of [
+      ['q1275315', '荀彧', '文若', '后方'],
+      ['q1325053', '荀攸', '公达', '留守大营'],
+      ['q559700', '贾诩', '文和', '支持许攸'],
+    ]) {
+      expect(personById.get(id)).toMatchObject({ name, courtesy })
+      expect(battle.people.filter((p) => p === id)).toHaveLength(1)
+      expect(battle.peopleNotes?.[id]).toContain(role)
+    }
+    expect(battle.peopleNotes?.q222797).toContain('白马')
+    expect(battle.peopleNotes?.caocao).toContain('亲自')
+    expect(battle.sources.map((s) => s.url.split('/').at(-1))).toEqual(
+      expect.arrayContaining(['卷01', '卷10', '卷17', '卷36']),
+    )
+    expect(eventById.get('xuchang')?.peopleNotes?.q1275315).toContain('迎奉')
+    expect(eventById.get('gobekli-tepe')).toMatchObject({ people: [], year: -9600, endYear: -8200 })
+  })
+
+  it('keeps namesakes, campaign references and disputed accounts separate', () => {
+    const south = eventById.get('early-plus-zhuge-south')!
+    const retreat = eventById.get('yanzhou-guan')!
+    expect(personById.get('ma-zhong-shu')).toMatchObject({ courtesy: '德信', death: 249 })
+    expect(personById.get('ma-zhong-wu')).toMatchObject({ birth: null, death: null })
+    expect(retreat.peopleNotes?.['ma-zhong-wu']).toContain('章乡')
+    expect(retreat.people).not.toContain('ma-zhong-shu')
+    expect(south.peopleNotes?.['ma-zhong-shu']).toContain('牂牁')
+    expect(south.people).not.toContain('ma-zhong-wu')
+    expect(south.location).toContain('曲靖')
+    expect(south.locationNote).toContain('郡治')
+    expect(south.peopleNotes?.['ma-su']).toContain('送行')
+    expect(eventById.get('guandu')?.narrative?.note).toContain('归降')
+    expect(eventById.get('northern-expedition')?.narrative?.note).toMatch(/戮谡.*下狱物故/)
+    const hefei = eventById.get('hefei-xiaoyao')!
+    expect(hefei.peopleNotes?.caocao).toContain('远在外地')
+    expect(hefei.peopleNotes?.['ling-tong']).toContain('护送')
+    expect(hefei.peopleNotes?.['gan-ning']).toContain('张弓')
+  })
+
+  it('links a founder and an author without assigning later staff to the first meeting', () => {
+    const meeting = eventById.get('exp-em-royal-society')!
+    expect(meeting.people).toContain('exp-em-boyle')
+    expect(meeting.people).not.toContain('exp-em-hooke')
+    expect(eventById.get('depth-boyle-chymist')?.peopleNotes?.['exp-em-boyle']).toContain('作者')
+    expect(eventById.get('world-ashoka')?.peopleNotes?.['region-person-ashoka']).toContain('诏文')
+    expect(eventById.get('odo-imprisoned')?.dateNote).toContain('1083')
+    expect(eventById.get('durham-walcher')?.peopleNotes?.['odo-bayeux']).toContain('镇压')
+    expect(personById.get('walcher-durham')?.birth).toBeNull()
+  })
+
+  it('distinguishes the two co-rulers and retains the conflicting dating in Đại Việt', () => {
+    const counts = eventById.get('gualba-count')!
+    expect(counts.peopleNotes?.['ramon-berenguer-ii']).toContain('遇害的伯爵')
+    expect(counts.peopleNotes?.['berenguer-ramon-ii']).toContain('指控')
+    expect(personById.get('ramon-berenguer-ii')?.death).toBe(1082)
+    expect(personById.get('berenguer-ramon-ii')?.death).toBeNull()
+    const marriage = eventById.get('vi-long-marriage')!
+    expect(marriage.dateNote).toContain('1083')
+    expect(marriage.locationNote).toContain('行程未定')
+    expect(personById.get('kham-thanh')).toMatchObject({ birth: null, death: null })
+  })
+
   it('retains the roles, dates and locations of the reviewed historical records', () => {
     expect(eventById.get('early-plus-wen-remove-punishment')?.people).toEqual(
       expect.arrayContaining(['early-plus-person-chunyu-yi', 'early-plus-person-tiying']),

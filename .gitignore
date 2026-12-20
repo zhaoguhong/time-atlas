@@ -14,6 +14,7 @@ coverage/
 /public/data/lakes.geojson
 /public/data/rivers_lake_centerlines.geojson
 /public/data/reading/
+/public/data/reading-sources/
 /public/data/track-previews/
 /src/data/generated/reading-catalog.json
 /src/data/generated/reading-sources.json

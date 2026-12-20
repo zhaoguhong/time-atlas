@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, MapPin, Play } from 'lucide-react'
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import type { JourneyView, PersonJourney } from '../types'
 import { visibleLocationNote } from '../lib/editorial-notes'
 import { journeyGap, type journeyEraEvents } from '../lib/journeys'
@@ -48,15 +48,10 @@ export default function JourneyPanel({
         (node) => node.id !== active.id && shortMapLabel(node.location) === placeName,
       )
     : []
-  const card = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const panel = card.current?.closest('.panel-scroll')
-    if (panel) panel.scrollTop = 0
-  }, [active?.id])
   return (
     <section className="person-journey" aria-label={`${view.name}的生平行迹`}>
       {active && (
-        <div ref={card} className="journey-active-card" aria-live="polite">
+        <div className="journey-active-card" aria-live="polite">
           <span className="eyebrow">
             {active.year === year ? '当年收录记录' : `截至${compactYear(year)}年的最近记录`} ·{' '}
             {index + 1}/{view.nodes.length}
@@ -205,24 +200,23 @@ export default function JourneyPanel({
       )}
       {context && (
         <section className="journey-era-events" aria-label="同时代史事">
-          <h4>
-            {context.exact ? `${formatYear(year)}的史事` : `${formatYear(year)}前后五年的史事`}
-          </h4>
-          {context.events.length ? (
-            context.events.map((event) => (
-              <button key={event.id} onClick={() => onEvent(event.id)}>
-                <span>
-                  <small>
-                    {formatEventDate(event)} · {event.location}
-                  </small>
-                  {event.title}
-                </span>
-                <ChevronRight size={14} />
-              </button>
-            ))
-          ) : (
-            <p>这段时间暂未收录可对照的史事。</p>
-          )}
+          {context.map((group) => (
+            <div key={group.title}>
+              <h4>{group.title}</h4>
+              {group.events.map((event) => (
+                <button key={event.id} onClick={() => onEvent(event.id)}>
+                  <span>
+                    <small>
+                      {formatEventDate(event)} · {event.location}
+                    </small>
+                    {event.title}
+                  </span>
+                  <ChevronRight size={14} />
+                </button>
+              ))}
+            </div>
+          ))}
+          {!context.length && <p>这段时间暂未收录可对照的史事。</p>}
         </section>
       )}
       <p className="journey-reading-note">

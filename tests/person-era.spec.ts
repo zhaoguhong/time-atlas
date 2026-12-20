@@ -118,6 +118,44 @@ test('place guide and person-era links are available in the atlas reading panel'
   await expect(page.locator('.reader-body h1,.person-hero h2')).toContainText('苏轼')
 })
 
+for (const width of [320, 390, 1440]) {
+  test(`keeps disputed dates visible from the original Zeng Shen URL at ${width}px`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width, height: width === 320 ? 640 : 844 })
+    await page.goto('/people/ceng-can/')
+    const article = page.locator('.reader-body')
+    await expect(article.locator('h1')).toHaveText('曾参')
+    await expect(article).toContainText('前505 — 前435（纪年有异说）')
+    await expect(article).toContainText('前507年')
+    await expect(article).toContainText('前436年')
+    await expect(article.locator('a[href*="2657032.html"]')).toBeVisible()
+    await article.getByRole('link', { name: /看人物生活的时代/ }).click()
+    const bar = page.locator('.person-era-bar')
+    const years = bar.locator('.person-era-identity span')
+    await expect(years).toContainText('有异说')
+    await expect(years).toBeInViewport({ ratio: 1 })
+    const button = bar.getByRole('button', { name: '换人' })
+    const dateBox = await years.boundingBox()
+    const buttonBox = await button.boundingBox()
+    await page.screenshot({ path: info.outputPath('alternative-years.png') })
+    expect(dateBox!.x + dateBox!.width).toBeLessThanOrEqual(buttonBox!.x + 1)
+    await bar.getByRole('button', { name: '查找人物记录' }).click()
+    const nodes = page.getByRole('dialog', { name: '查找人物记录' })
+    for (const [key, year] of [
+      ['birth', '-505'],
+      ['death', '-435'],
+    ]) {
+      await nodes.getByRole('combobox').selectOption(key)
+      await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', year)
+      await expect(nodes.locator('option:checked')).toContainText('有异说')
+      await expect(nodes.locator('.person-era-detail')).toContainText('前436年')
+    }
+    await nodes.getByRole('link', { name: '查看人物档案与出处' }).click()
+    await expect(page).toHaveURL('/people/ceng-can/')
+  })
+}
+
 test('a BCE life without an activity itinerary has documented lifespan endpoints', async ({
   page,
 }) => {

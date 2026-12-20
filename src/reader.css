@@ -256,6 +256,23 @@ body:has(.static-reader, .seo-content) {
 .reader-body li {
   margin: 0 0 0.8em;
 }
+.reader-body p:has(+ .role-sources) {
+  margin-bottom: 0;
+}
+.reader-body .role-sources a {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  word-break: keep-all;
+  text-decoration: none;
+  min-height: 44px;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.reader-body .role-sources a > span:first-child {
+  min-width: 0;
+  text-decoration: underline;
+}
 /* Directory lists can use estimated row heights. A record needs its real
    paragraph and citation heights to restore a link's reading position. */
 .static-reader:not([data-record-key]) .reader-body li {

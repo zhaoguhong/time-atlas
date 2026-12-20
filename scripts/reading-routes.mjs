@@ -10,6 +10,8 @@ export function buildReadingRoutes(events, people, dynasties = [], polities = []
           ? slugify(record.name)
           : record.id.replace(/^(?:early-plus-|region-|expanded-)/, '')
       slug = slug.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+      // transliteration defaults to ge for 郃 in this newly added name.
+      if (kind === 'people' && record.id === 'zhang-he') slug = 'zhang-he'
       if (kind === 'events' && record.id === 'chibi') slug = 'battle-of-chibi'
       if (kind === 'dynasties') slug = slug.replace(/-early$/, '')
       if (kind === 'dynasties' && record.id === 'xia') slug = 'western-xia'

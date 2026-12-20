@@ -88,12 +88,18 @@ describe('shared world history', () => {
         placeIds,
         people,
         peopleNotes,
+        roleSources,
         ...metadata
       } = record
       expect(metadata).toEqual(originalMetadata)
       const additions = personEventConnections[event.id] ?? {}
       expect(people).toEqual([...new Set([...originalPeople, ...Object.keys(additions)])])
       expect(peopleNotes ?? {}).toEqual({ ...originalPeopleNotes, ...additions })
+      for (const [id, citations] of Object.entries(roleSources ?? {})) {
+        expect(peopleNotes?.[id]).toBeTruthy()
+        for (const citation of citations)
+          expect(sources.some((source) => source.url === citation.url.split('#')[0])).toBe(true)
+      }
       for (const relation of originalRelations ?? []) expect(relatedEvents).toContainEqual(relation)
       for (const id of originalPlaces ?? []) expect(placeIds).toContain(id)
       expect(narrative?.sections.flatMap((section) => section.paragraphs).length).toBeGreaterThan(0)

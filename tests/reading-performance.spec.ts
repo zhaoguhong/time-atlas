@@ -2,6 +2,7 @@ import { readdir, readFile, stat } from 'node:fs/promises'
 import { posix } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { expect, test } from '@playwright/test'
+import { setSheet } from './mobile-sheet-helpers'
 
 const paths = [
   ['/people/li-bai/', '李白'],
@@ -30,6 +31,21 @@ test('publication keeps original map metadata and ships only unique runtime wind
     .map((entry) => posix.join(entry.parentPath.replaceAll('\\', '/'), entry.name))
   expect(shipped.sort()).toEqual([...files.values()].map((file) => 'dist/data/maps/' + file).sort())
   expect(await readdir('dist/assets')).not.toContainEqual(expect.stringMatching(/^qing-.*\.json$/))
+})
+
+test('production ships only the current hashed source files for places and periods', async () => {
+  const files = JSON.parse(await readFile('src/data/generated/reading-sources.json', 'utf8'))
+  const names = [...new Set(Object.values(files))].map((hash) => `reading-sources-${hash}.json`)
+  expect((await readdir('dist/data/reading-sources')).sort()).toEqual(names.sort())
+  expect(await readdir('dist/assets')).not.toContainEqual(
+    expect.stringMatching(/^reading-sources-/),
+  )
+  for (const name of names) {
+    const path = 'data/reading-sources/' + name
+    expect((await readFile('dist/' + path)).equals(await readFile('public/' + path)), name).toBe(
+      true,
+    )
+  }
 })
 
 test('publication reuses HTML records and no longer distributes duplicate reading JSON', async () => {
@@ -518,3 +534,86 @@ test('polity introductions load on demand and preserve facts and sources on a fa
   await expect(detail.locator('.dynasty-context')).not.toHaveText('')
   expect(requests).toBe(2)
 })
+
+test.describe('topic event view switch', () => {
+  test.use({ hasTouch: true })
+  for (const width of [1440, 390]) {
+    test(`opens the requested pillar without fetching a map at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 })
+      const maps: string[] = []
+      page.on('request', (request) => {
+        if (
+          /geojson|\/data\/maps\/|maplibre|HistoryMap|RouteMap|TopicInlineMap/.test(request.url())
+        )
+          maps.push(request.url())
+      })
+      await page.goto('/topics/silk-road/')
+      await page.locator('.topic-events-summary').click()
+      const chapter = page.locator('.topic-chapter-list li').first().getByRole('button')
+      maps.length = 0
+      await chapter.click()
+      const article = page.locator('.event-detail')
+      const title = await article.locator('h2').innerText()
+      const link = article.getByRole('button', { name: '在时空柱中对照', exact: true })
+      await expect(link).toBeVisible()
+      await expect(page.locator('.atlas-app')).toHaveAttribute('data-canvas-enabled', 'false')
+      if (width === 390) await link.tap()
+      else await link.press('Enter')
+      await expect(page.locator('.pillar-stage')).toBeInViewport()
+      await expect(article.locator('h2')).toHaveText(title)
+      await expect(page.locator('.map-canvas')).toHaveCount(0)
+      expect(maps).toEqual([])
+      await page.goBack()
+      await expect(page.locator('.atlas-app')).toHaveAttribute('data-canvas-enabled', 'false')
+      await expect(page.locator('.pillar-stage')).toHaveCount(0)
+      await expect(article.locator('h2')).toHaveText(title)
+      await page.goBack()
+      await expect(chapter).toBeInViewport()
+    })
+  }
+})
+
+for (const [path, group, width] of [
+  ['/events/guandu/', '荀攸的出处', 320],
+  ['/people/xun-you/', '官渡之战的出处', 1440],
+] as const) {
+  test(`reads the exact passage from embedded data without another request at ${width}px`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.emulateMedia({ colorScheme: 'dark' })
+    const requests: string[] = []
+    page.on('request', (request) => {
+      const url = new URL(request.url())
+      if (
+        url.hostname === 'zh.wikisource.org' ||
+        /^\/(?:events|people)\/|\/data\/reading[/-]/.test(url.pathname)
+      )
+        requests.push(url.pathname)
+    })
+    await page.goto(path)
+    await expect(page.locator('html')).toHaveAttribute('data-color-mode', 'dark')
+    const source = page
+      .getByRole('group', { name: group, exact: true })
+      .getByRole('link', { name: /荀攸传/ })
+    await expect(source).toHaveAttribute('href', 'https://zh.wikisource.org/wiki/三國志/卷10#荀攸')
+    await source.scrollIntoViewIfNeeded()
+    await expect(source).toBeInViewport({ ratio: 1 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await page.screenshot({ path: info.outputPath('passage-static.png') })
+    await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
+    await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
+    if (width === 320) await setSheet(page, 'reading')
+    await expect(source).toHaveAttribute(
+      'href',
+      new URL('https://zh.wikisource.org/zh-hans/三國志/卷10#荀攸').href,
+    )
+    await source.scrollIntoViewIfNeeded()
+    await expect(source).toBeInViewport({ ratio: 1 })
+    expect(
+      await source.evaluate((node) => node.getBoundingClientRect().height),
+    ).toBeGreaterThanOrEqual(44)
+    await page.screenshot({ path: info.outputPath('passage-map.png') })
+    expect(requests).toEqual([path])
+  })
+}

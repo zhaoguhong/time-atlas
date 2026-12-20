@@ -174,6 +174,7 @@ export default function PlacePanel({
         </div>
       )}
       <EventSources
+        group={`place-${place.id}`}
         eventIds={related.map((event) => event.id)}
         sources={sources}
         title="地点介绍与历史线索的来源"

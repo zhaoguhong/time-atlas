@@ -24,6 +24,11 @@ export function visibleLocationNote(note?: string): string | undefined {
 export function visibleSourceNote(note?: string): string | undefined {
   const trimmed = note?.trim()
   if (!trimmed) return undefined
-  if (REDUNDANT_SOURCE_NOTE_PATTERNS.some((pattern) => pattern.test(trimmed))) return undefined
-  return trimmed
+  // Merged citations separate complete notes with 。；. Internal semicolons
+  // can qualify a historical claim and must stay with the surrounding text.
+  const notes = trimmed
+    .split(/(?<=。)；|\r?\n/)
+    .map((part) => part.trim())
+    .filter((part) => part && !REDUNDANT_SOURCE_NOTE_PATTERNS.some((pattern) => pattern.test(part)))
+  return [...new Set(notes)].join('\n') || undefined
 }

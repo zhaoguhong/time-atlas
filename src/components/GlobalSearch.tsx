@@ -11,12 +11,20 @@ import {
   Users,
   X,
 } from 'lucide-react'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type RefObject,
+} from 'react'
 import { useReadingCatalog } from '../data/catalog-context'
 import { worldPolityById } from '../data/polity-catalog'
 import { createGlobalSearch, type GlobalSearchResult } from '../lib/global-search'
 import { MIN_YEAR, PILLAR_MAX_YEAR, formatYear } from '../lib/history'
-import { civilYear, dateQuestion, qualifiedYear } from '../lib/year-search'
+import { civilYear, dateQuestion, qualifiedYear, invalidReignHint } from '../lib/year-search'
 import { prepareQuery } from '../lib/search-text'
 import { whereaboutsSubject } from '../lib/search-actions'
 
@@ -41,18 +49,21 @@ type SearchType = GlobalSearchResult['type']
 function emptySearch(query: string, search: ReturnType<typeof createGlobalSearch>) {
   const prepared = prepareQuery(query)
   const filter = qualifiedYear(prepared)
-  const year = civilYear(filter?.date ?? dateQuestion(prepared.text))
+  const date = filter?.date ?? dateQuestion(prepared.text)
+  const year = civilYear(date)
+  const reignHint = invalidReignHint(date)
   const person = filter && whereaboutsSubject(prepareQuery(filter.context).text)
   let message = '没有找到匹配的记录。可以缩短名称，或用空格分开人名和地点。'
   if (year === 0) message = '没有公元 0 年。试试“公元前 1 年”或“公元 1 年”。'
   else if (year !== undefined && (year < MIN_YEAR || year > PILLAR_MAX_YEAR))
     message = `可查阅的年份从${formatYear(MIN_YEAR)}到${formatYear(PILLAR_MAX_YEAR)}。`
+  else if (reignHint) message = reignHint.message
   else if (filter?.candidates.length && person) message = '没有查到这位人物在这一年的行迹记录。'
 
   // Keep the explicit request for a timeline when broadening an unsuccessful year search.
   if (civilYear(dateQuestion(prepared.text)) !== undefined) return { message, alternatives: [] }
   const terms = filter ? [person ?? filter.context, filter.date] : prepared.terms.slice(0, 3)
-  const alternatives: string[] = []
+  const alternatives: string[] = reignHint ? [reignHint.alternative] : []
   for (const term of new Set(terms)) {
     if (term.length > 32 || term === prepared.text) continue
     if (
@@ -65,23 +76,38 @@ function emptySearch(query: string, search: ReturnType<typeof createGlobalSearch
   return { message, alternatives }
 }
 
+// Keep live typing local to the popup. Navigation reads the latest value synchronously
+// when taking a snapshot, even if a result is chosen on the very next keypress.
+export function createSearchQuery() {
+  let value = ''
+  const listeners = new Set<() => void>()
+  return {
+    get: () => value,
+    set(next: string) {
+      if (value === next) return
+      value = next
+      listeners.forEach((notify) => notify())
+    },
+    subscribe(notify: () => void) {
+      listeners.add(notify)
+      return () => {
+        listeners.delete(notify)
+      }
+    },
+  }
+}
+
 interface Props {
   containerRef: RefObject<HTMLDivElement | null>
-  query: string
+  searchQuery: ReturnType<typeof createSearchQuery>
   open: boolean
-  onQuery: (value: string) => void
   onOpen: (open: boolean) => void
   onChoose: (result: GlobalSearchResult) => void
 }
 
-export default function GlobalSearch({
-  containerRef,
-  query,
-  open,
-  onQuery,
-  onOpen,
-  onChoose,
-}: Props) {
+export default function GlobalSearch({ containerRef, searchQuery, open, onOpen, onChoose }: Props) {
+  const query = useSyncExternalStore(searchQuery.subscribe, searchQuery.get)
+  const onQuery = searchQuery.set
   const catalog = useReadingCatalog()
   const search = useMemo(() => createGlobalSearch(catalog), [catalog])
   const matches = useMemo(() => search(query), [search, query])
@@ -233,7 +259,7 @@ export default function GlobalSearch({
           <span className="eyebrow" role="status">
             {query.trim()
               ? `找到 ${results.length} 项${kind ? resultTypes[kind].label : '结果'}`
-              : '试着查一查'}
+              : '试试人名加行动，如“荀攸 留守大营”'}
           </span>
           {counts.size > 1 && (
             <div className="search-types" role="group" aria-label="按类型筛选搜索结果">
