@@ -539,6 +539,24 @@ test('polity introductions load on demand and preserve facts and sources on a fa
 
 test.describe('topic event view switch', () => {
   test.use({ hasTouch: true })
+  test('keeps the selected chapter when opened before the first restoration frame', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 844 })
+    const start = new Date('2026-01-01T00:00:00Z')
+    await page.clock.install({ time: start })
+    await page.clock.pauseAt(new Date(start.getTime() + 1000))
+    await page.goto('/topics/silk-road/')
+    await page.locator('.topic-events-summary').click()
+    const chapter = page.locator('.topic-chapter-list button[data-event-id="zhangqian"]')
+    await chapter.click()
+    await page.clock.resume()
+    await expect(page).toHaveURL('/events/zhangqian/')
+    await page.goBack()
+    await expect(page).toHaveURL('/topics/silk-road/')
+    await expect(chapter).toBeInViewport()
+  })
+
   for (const width of [1440, 390]) {
     test(`opens the requested pillar without fetching a map at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 })
@@ -572,7 +590,10 @@ test.describe('topic event view switch', () => {
       await expect(page.locator('.pillar-stage')).toHaveCount(0)
       await expect(article.locator('h2')).toHaveText(title)
       await page.goBack()
+      await expect(page).toHaveURL('/topics/silk-road/')
+      await expect(chapter).toHaveAttribute('data-event-id', 'zhangqian')
       await expect(chapter).toBeInViewport()
+      expect(maps).toEqual([])
     })
   }
 })

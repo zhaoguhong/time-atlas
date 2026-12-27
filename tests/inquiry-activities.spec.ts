@@ -103,7 +103,10 @@ for (const width of [1280, 375]) {
               ? '/topics/books-and-society/'
               : `/topics/${articleSlug(topicId)}/`,
         )
-        await expect(page.getByRole('img', { name: new RegExp(illustration) })).toBeAttached()
+        const figures = page.locator(
+          labKind === 'relay' ? '.reader-body figure' : '.topic-article-figure',
+        )
+        await expect(figures.getByRole('img', { name: new RegExp(illustration) })).toBeAttached()
         await expect(page.locator(anchor + '-toggle')).toHaveAttribute('aria-expanded', 'true')
         await expect(page.locator(`${anchor} .hlab[data-lab-kind="${labKind}"]`)).toBeVisible()
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(

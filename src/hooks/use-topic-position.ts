@@ -53,7 +53,9 @@ export function useTopicPosition(
     const save = (anchor?: HTMLElement) => {
       clearTimeout(timer)
       timer = undefined
-      if (!restored || !panel.clientHeight || !article.isConnected) return
+      // Ignore startup scrolls, but keep an explicit chapter click even when
+      // the first restoration frame has not run yet.
+      if ((!restored && !anchor) || !panel.clientHeight || !article.isConnected) return
       try {
         // The first visit adds a 'continue' row above the chapter index.
         // Preserve the clicked chapter's position even when that row appears.
