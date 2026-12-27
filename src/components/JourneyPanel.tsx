@@ -169,10 +169,10 @@ export default function JourneyPanel({
         <div className="journey-start">
           <button onClick={onPlay}>
             <Play size={15} fill="currentColor" />
-            开始旅程
+            自动播放
           </button>
           <button className="journey-overview-action" onClick={() => onNode(view.nodes[0].id)}>
-            从第一站开始 <ChevronRight size={14} />
+            逐站阅读 <ChevronRight size={14} />
           </button>
         </div>
       )}

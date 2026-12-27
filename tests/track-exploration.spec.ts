@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { JOURNEY_LEG_DURATION_MS } from '../src/lib/playback'
 import { TRACK_STEP_MS } from '../src/lib/track-playback'
 
 async function contrast(page: Page, selector: string) {
@@ -25,6 +26,57 @@ const station = (page: Page) => page.locator('.track-detail-stop h2')
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
 for (const width of [390, 1440]) {
+  test('Su Shi search offers autoplay and manual reading at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.clock.install()
+    await page.goto('/')
+    await page.getByRole('combobox', { name: '搜索历史事件、人物或地名' }).fill('苏轼')
+    await page.getByRole('option', { name: /在地图上看苏轼的行迹/ }).click()
+    await expect(map(page)).toHaveAttribute('data-trail-rendered', 'true')
+    const play = button(page, '自动播放')
+    const read = button(page, '逐站阅读')
+    for (const action of [play, read]) {
+      await expect(action).toBeVisible()
+      expect(await action.evaluate((el) => el.offsetHeight)).toBeGreaterThanOrEqual(44)
+    }
+    const traveler = page.locator('.journey-traveler')
+    const card = page.locator('.journey-active-card')
+    const heading = card.getByRole('heading')
+    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 1000)))
+    await play.click()
+    await expect(traveler).toHaveAttribute('data-playing', 'true')
+    await expect(heading).toHaveText('出生于眉山')
+    await page.clock.runFor(JOURNEY_LEG_DURATION_MS + 50)
+    await expect(heading).toHaveText('到成都拜见张方平')
+    await button(page, '暂停时间播放').click()
+    await button(page, '返回地点全览').click()
+    await read.click()
+    await expect(traveler).toHaveAttribute('data-playing', 'false')
+    await page.clock.runFor(JOURNEY_LEG_DURATION_MS + 50)
+    await expect(heading).toHaveText('出生于眉山')
+    await page.clock.resume()
+    await button(page, '下一站').click()
+    await expect(heading).toHaveText('到成都拜见张方平')
+
+    await page
+      .locator('.journey-node-list')
+      .getByRole('button', { name: /在黄州游赤壁/ })
+      .click()
+    const event = card.getByRole('link', { name: '读苏轼在黄州写前后赤壁赋' })
+    await event.click()
+    await expect(page.locator('.event-detail h2')).toHaveText('苏轼在黄州写前后赤壁赋')
+    await button(page, '返回苏轼行迹').click()
+    await expect(event).toBeInViewport()
+    await expect(heading).toHaveText('在黄州游赤壁、写赤壁赋')
+    await expect(card.locator('.eyebrow')).toContainText('18/')
+    await expect(page).toHaveURL(/point=sushi-red-cliff/)
+    await button(page, '下一站').click()
+    await expect(heading).toHaveText('离开黄州后游庐山')
+    await expect(card.locator('.eyebrow')).toContainText('19/')
+    await expect(page).toHaveURL(/point=sushi-lushan/)
+  })
+
   test('legend and comparison filters on ' + width + 'px', async ({ page }, info) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -316,7 +368,7 @@ test('narrow touch screens retain navigation, playback and filters in dark mode'
     await page.screenshot({ path: info.outputPath('night-ship.png') })
     await page.getByRole('link', { name: '返回轨迹目录' }).tap()
     await page.getByRole('link', { name: '苏轼行迹', exact: true }).tap()
-    await button(page, '开始旅程').tap()
+    await button(page, '自动播放').tap()
     await button(page, '暂停时间播放').tap()
     await expect(page.locator('.journey-active-card h4')).toBeInViewport({ ratio: 1 })
     await expect(button(page, '下一条人物行迹')).toBeInViewport({ ratio: 1 })

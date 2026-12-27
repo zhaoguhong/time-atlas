@@ -675,11 +675,13 @@
   gap: 8px 16px;
   margin: 10px 0;
 }
+.journey-start button {
+  min-height: 44px;
+}
 .journey-start button:first-child {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
   padding: 0 15px;
   color: var(--white);
   background: var(--green);
