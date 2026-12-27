@@ -316,7 +316,7 @@ test('mobile topics stay in the header and free exploration stays in More', asyn
   await page
     .getByRole('link', { name: '阅读专题：从五口通商到甲午海战：晚清如何学着建海军' })
     .click()
-  await expect(page.locator('.topic-introduction h2')).toHaveText(
+  await expect(page.locator('.topic-introduction h1')).toHaveText(
     '从五口通商到甲午海战：晚清如何学着建海军',
   )
   await page.getByRole('button', { name: '更多操作', exact: true }).click()
@@ -374,7 +374,7 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height })
     await page.goto('/#tour=zheng-he-voyages&step=-1')
     await setSheet(page, 'reading')
-    await expect(page.locator('.topic-introduction h2')).toContainText('丝绸之路')
+    await expect(page.locator('.topic-introduction h1')).toContainText('丝绸之路')
     await expect(page.locator('.timeline')).toBeHidden()
     await expectHeaderFit(page)
     const panel = (await page.locator('.story-panel').boundingBox())!
@@ -383,7 +383,7 @@ for (const [width, height] of [
     await page.getByRole('button', { name: '更多操作', exact: true }).click()
     await page.getByRole('button', { name: '切换到夜间模式', exact: true }).click()
     await expect(page.locator('html')).toHaveAttribute('data-color-mode', 'dark')
-    await expect(page.locator('.topic-introduction h2')).toContainText('丝绸之路')
+    await expect(page.locator('.topic-introduction h1')).toContainText('丝绸之路')
     await expect(page.locator('.timeline')).toBeHidden()
     await page.getByRole('button', { name: '查看专题地点', exact: true }).click()
     await page
@@ -478,7 +478,7 @@ for (const width of [320, 390, 430]) {
     const masthead = page.getByRole('navigation', { name: '主导航' })
     const buttons = masthead.getByRole('button')
     async function checkReadingHeader() {
-      await expect(page.locator('.topic-introduction h2')).toBeInViewport()
+      await expect(page.locator('.topic-introduction h1')).toBeInViewport()
       await expect(page.locator('.topic-reader-introduction p').first()).toBeInViewport()
       await expect(buttons).toHaveCount(3)
       for (const button of await buttons.all()) await expectTouchControl(button)
@@ -502,11 +502,17 @@ for (const width of [320, 390, 430]) {
     await expect(directory).toBeHidden()
     await page.screenshot({ path: info.outputPath(`direct-article-${width}.png`) })
     await page.getByRole('button', { name: '全部专题', exact: true }).click()
-    const selection = page.getByRole('region', { name: '选读专题' })
+    const selection = page.getByRole('region', { name: '精选专题' })
     await expect(selection.getByRole('link')).toHaveCount(3)
-    await expect(page.getByRole('searchbox', { name: '搜索历史专题' })).toBeInViewport()
+    await expect(selection.getByRole('link', { name: /十万大军/ })).toHaveAttribute(
+      'href',
+      '/topics/marching-army/explore/',
+    )
+    const search = page.getByRole('searchbox', { name: '搜索历史专题' })
+    await expect(search).toBeInViewport()
     await page.screenshot({ path: info.outputPath(`topic-library-${width}.png`) })
-    await selection.getByRole('link', { name: /侨批/ }).click()
+    await search.fill('侨批')
+    await page.getByRole('link', { name: /^阅读专题：.*侨批/ }).click()
     await expect(page).toHaveURL(/\/topics\/qiaopi-remittances\/$/)
     await checkReadingHeader()
     await page.reload()

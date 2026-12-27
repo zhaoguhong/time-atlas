@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { TOPIC_CHAPTER_DURATION_MS } from '../src/lib/playback'
 import { articleGroups } from '../src/data/article-groups'
+import { explorationParams } from './reading-url-helpers'
 
 const eventSlugs: Record<string, string> = JSON.parse(
   readFileSync('src/data/generated/reading-routes.json', 'utf8'),
@@ -83,9 +84,11 @@ for (const viewport of [
         await expect(index.locator('.topic-chapter-list p')).toHaveCount(0)
         await index.locator('summary').click()
       }
-      if (['opium-wars', 'silk-road', 'reformation', 'porcelain-world'].includes(id)) {
+      if (
+        ['opium-wars', 'silk-road', 'buddhist-texts-and-networks', 'porcelain-world'].includes(id)
+      ) {
         if (await links.count()) await links.first().scrollIntoViewIfNeeded()
-        else await page.locator('.topic-article h3').first().scrollIntoViewIfNeeded()
+        else await page.locator('.topic-article h2').first().scrollIntoViewIfNeeded()
         await page.screenshot({ path: info.outputPath(`${id}-${viewport.width}.png`) })
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -224,6 +227,227 @@ for (const viewport of [
   })
 }
 
+for (const [width, height] of [
+  [1440, 900],
+  [320, 568],
+]) {
+  test(`专题内读史事可直接翻章，按需打开本章地图 ${width}`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/topics/marching-army/')
+    const first = page.locator('.topic-event-link[data-event-id="northern-expedition"]')
+    await first.click()
+    const context = page.locator('.topic-chapter-context')
+    const prev = context.getByRole('button', { name: '专题上一章', exact: true })
+    const next = context.getByRole('button', { name: '专题下一章', exact: true })
+    await expect(context.locator('.topic-map-reading')).toContainText('祁山')
+    await expect(prev).toBeDisabled()
+    await expect(page.locator('.map-canvas, .pillar-stage')).toHaveCount(0)
+    await next.press('Enter')
+    await expect(page).toHaveURL(`/events/${eventSlugs.wuzhang}/`)
+    await expect(context).toContainText('第 2 / 2 章')
+    await expect(context.locator('.topic-map-reading')).toContainText('秦岭')
+    await expect(context.getByRole('button', { name: '完成旅程', exact: true })).toBeVisible()
+    await expect(page.locator('.map-canvas, .pillar-stage')).toHaveCount(0)
+    const read = context.locator('.chapter-read')
+    await read.click()
+    await prev.click()
+    await expect(page).toHaveURL(`/events/${eventSlugs['northern-expedition']}/`)
+    await expect(read).toHaveAttribute('aria-pressed', 'false')
+    await next.click()
+    await expect(read).toHaveAttribute('aria-pressed', 'true')
+    await expect(context.locator('.topic-map-reading')).toContainText('秦岭')
+    await context.locator('.topic-chapter-links').scrollIntoViewIfNeeded()
+    expect(await context.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
+    await page.screenshot({ path: info.outputPath(`read-chapter-${width}.png`) })
+    await context.getByRole('button', { name: '在地图中查看', exact: true }).click()
+    await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
+    await expect(page.locator('.topic-marker.selected[data-visible="true"]')).toBeVisible()
+    await expect(context).toContainText('第 2 / 2 章')
+    await expect(page).toHaveURL(`/events/${eventSlugs.wuzhang}/`)
+    await context.getByRole('button', { name: '专题导读与目录', exact: true }).click()
+    await expect(first).toBeInViewport()
+    await expect(page.locator('.map-canvas, .pillar-stage')).toHaveCount(0)
+  })
+}
+
+for (const [width, height] of [
+  [1280, 720],
+  [980, 650],
+  [390, 844],
+  [320, 568],
+  [568, 320],
+]) {
+  test(`从专题地点退出导览后，目录占满阅读区 ${width}`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/topics/late-qing-reforms/')
+    await page.getByRole('button', { name: '查看专题地点', exact: true }).click()
+    const banner = page.locator('.tour-banner')
+    await banner.getByRole('button', { name: '开始学习', exact: true }).click()
+    await expect(page.locator('.topic-chapter-context')).toContainText('第 1 / 31 章')
+    await banner.getByRole('button', { name: '退出导览' }).click()
+    await expect(page).toHaveURL('/topics/')
+    await expect(page.locator('[data-main-topics]')).toHaveAttribute('aria-current', 'true')
+    await expect(page.locator('.map-canvas')).toHaveCount(0)
+    await expect(page.locator('.timeline')).toBeHidden()
+    await expect(page.locator('.topic-feature strong').first()).toBeInViewport({ ratio: 1 })
+    const panel = page.locator('#history-reading-content')
+    expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+    await page.screenshot({ path: info.outputPath(`exit-to-topics-${width}.png`) })
+    await page.goBack()
+    await expect(page).toHaveURL(`/events/${eventSlugs.humen}/`)
+    await expect(page.locator('.topic-marker.selected[data-visible="true"]')).toBeVisible()
+    const zoom = async () => Number((await explorationParams(page)).zoom)
+    await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
+    await expect.poll(zoom).toBeGreaterThan(0)
+    const before = await zoom()
+    await page.getByRole('button', { name: '放大地图', exact: true }).click()
+    await expect.poll(zoom).toBeGreaterThan(before + 0.9)
+    await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
+    const adjusted = await explorationParams(page)
+    const marker = page.locator('.topic-marker.selected[data-visible="true"]')
+    const markerPosition = () =>
+      marker.evaluate((element) => element.getBoundingClientRect().toJSON())
+    const position = width < 600 ? await markerPosition() : null
+    await banner.getByRole('button', { name: '退出导览', exact: true }).click()
+    await expect(page).toHaveURL('/topics/')
+    await page.goBack()
+    await expect(page).toHaveURL(`/events/${eventSlugs.humen}/`)
+    await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
+    await expect
+      .poll(() => explorationParams(page))
+      .toMatchObject({
+        lng: adjusted.lng,
+        lat: adjusted.lat,
+        zoom: adjusted.zoom,
+      })
+    if (position) {
+      // A camera with the same coordinates but missing map padding shifts
+      // the label under the banner or the layer switch on small screens.
+      await expect(marker).toBeInViewport({ ratio: 1 })
+      const restored = await markerPosition()
+      expect(Math.abs(restored.x - position.x)).toBeLessThan(2)
+      expect(Math.abs(restored.y - position.y)).toBeLessThan(2)
+    }
+  })
+
+  test(`海上丝路导览可定位东南亚和东非各章 ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/topics/silk-road/')
+    await page.locator('.topic-events-summary').click()
+    for (const id of ['hexi', 'world-srivijaya', 'world-kilwa-trade', 'world-malacca']) {
+      const entry = page.locator(`.topic-chapter-list button[data-event-id="${id}"]`)
+      await entry.click()
+      await expect(page).toHaveURL(`/events/${eventSlugs[id]}/`)
+      await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
+      await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
+      const marker = page.locator(`.topic-marker.selected[data-event-ids~="${id}"]`)
+      await expect(marker).toHaveAttribute('data-visible', 'true')
+      await expect(marker).toBeInViewport({ ratio: 1 })
+      const key = page.locator('.route-note')
+      if (id === 'hexi') {
+        await expect(page.locator('.map-canvas')).toHaveAttribute('data-route-rendered', 'true')
+        await expect(key).toBeInViewport({ ratio: 1 })
+        const legend = (await key.boundingBox())!
+        const layers = (await page.locator('.layers-button').boundingBox())!
+        expect(legend.y + legend.height < layers.y || legend.x > layers.x + layers.width).toBe(true)
+      } else if (id === 'world-kilwa-trade' && width < 600) {
+        await expect(page.locator('.map-canvas')).toHaveAttribute('data-route-rendered', 'false')
+        await expect(key).toBeHidden()
+      }
+      await page.getByRole('button', { name: '专题导读与目录', exact: true }).click()
+      await expect(entry).toBeInViewport()
+    }
+  })
+}
+
+test('横屏转回小屏竖版后仍能看见北伐地点，手动缩放不变', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto('/topics/marching-army/')
+  await page.locator('.topic-events-summary').click()
+  await page.locator('.topic-chapter-list button').first().click()
+  await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
+  const map = page.locator('.map-canvas')
+  const point = page.locator('.topic-marker.selected[data-active-event="northern-expedition"]')
+  await expect(map).toHaveAttribute('data-rendered', 'true')
+  await expect(point).toBeInViewport({ ratio: 1 })
+  const zoom = async () => Number((await explorationParams(page)).zoom)
+  await expect.poll(zoom).toBeGreaterThan(0)
+  const initial = await zoom()
+  await page.getByRole('button', { name: '放大地图', exact: true }).click()
+  await expect.poll(zoom).toBeGreaterThan(initial + 0.9)
+  const adjusted = await zoom()
+  await page.setViewportSize({ width: 320, height: 568 })
+  await expect.poll(() => map.evaluate((element) => element.clientWidth)).toBe(320)
+  await expect(map).toHaveAttribute('data-rendered', 'true')
+  await expect(point).toHaveAttribute('data-visible', 'true')
+  await expect(point).toBeInViewport({ ratio: 1 })
+  await expect.poll(zoom).toBe(adjusted)
+})
+
+test('首次生成续读入口后，原先在下沿的史事仍在视野内', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto('/topics/rights-and-citizenship/')
+  await page.locator('.topic-events-summary').click()
+  const first = page.locator('.topic-chapter-list button').first()
+  await first.evaluate((element) => element.scrollIntoView({ block: 'end' }))
+  await expect(first).toBeInViewport({ ratio: 0.95 })
+  await expect(page.locator('.topic-event-actions')).toHaveCount(0)
+  await first.click()
+  await page.getByRole('button', { name: '专题下一章', exact: true }).click()
+  await page.getByRole('button', { name: '专题导读与目录', exact: true }).click()
+  await expect(page.locator('.topic-event-actions')).toHaveCount(1)
+  await expect(first).toBeInViewport({ ratio: 1 })
+})
+
+test('另开标签读同一专题，收起的史事索引停在标题', async ({ page, context }) => {
+  await page.goto('/topics/rights-and-citizenship/')
+  await page.locator('.topic-events-summary').click()
+  const target = page.locator('.topic-chapter-list button').nth(20)
+  await target.click()
+  await expect(page.locator('.topic-chapter-context')).toContainText('第 21 / 29 章')
+  const next = await context.newPage()
+  await next.goto('/topics/rights-and-citizenship/')
+  await expect(next.locator('.topic-related-events details')).not.toHaveAttribute('open', '')
+  await expect(next.locator('.topic-events-summary')).toBeInViewport()
+  await next.close()
+})
+
+test('现代史事可从章节直接打开对应年份的时空柱', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/topics/rights-and-citizenship/')
+  await page.locator('.topic-events-summary').click()
+  await page.locator('.topic-chapter-list [data-event-id="modern-cedaw"]').click()
+  await expect(page.locator('.topic-chapter-context')).toContainText('第 29 / 29 章')
+  await expect(page.locator('.map-canvas, .pillar-stage')).toHaveCount(0)
+  await page.getByRole('button', { name: '在时空柱中对照', exact: true }).click()
+  await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1979')
+  await expect(page.locator('.map-canvas')).toHaveCount(0)
+  await page.getByRole('button', { name: '专题上一章', exact: true }).click()
+  await expect(page).toHaveURL(`/events/${eventSlugs['modern-brown-education']}/`)
+  await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1954')
+  await page.getByRole('button', { name: '专题导读与目录', exact: true }).click()
+  await expect(page.locator('.topic-chapter-list button').last()).toBeInViewport()
+})
+
+test('没有另写导读的史事只显示一次摘要，仍可翻章和退出', async ({ page }) => {
+  await page.goto('/topics/xinhai-revolution/')
+  await page.locator('.topic-events-summary').click()
+  await page.locator('.topic-chapter-list button').first().click()
+  const context = page.locator('.topic-chapter-context')
+  await expect(context).toContainText('第 1 / 8 章')
+  await expect(context.locator('[data-reading-pending], [role=alert]')).toHaveCount(0)
+  await expect(context.locator('h3, .topic-map-reading, p')).toHaveCount(0)
+  await expect(page.locator('.event-detail > .detail-lead')).not.toBeEmpty()
+  await context.getByRole('button', { name: '专题下一章' }).click()
+  await expect(context).toContainText('第 2 / 8 章')
+  await context.getByRole('button', { name: '退出导览' }).click()
+  await expect(page).toHaveURL('/topics/')
+  await expect(page.locator('.tour-card').first()).toBeVisible()
+})
+
 test('夜间与存储不可用时仍可用键盘打开史事索引', async ({ page }, info) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, 'sessionStorage', {
@@ -313,7 +537,7 @@ test('refreshed event returns to its source article with matching content and bo
   await expect(page.locator('canvas')).toHaveCount(0)
   await page.goBack()
   await expect(page).toHaveURL('/topics/silk-road/')
-  await expect(page.locator('.topic-introduction h2')).toContainText('丝绸之路')
+  await expect(page.locator('.topic-introduction h1')).toContainText('丝绸之路')
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
     'href',
     /\/topics\/silk-road\/$/,

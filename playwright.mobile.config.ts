@@ -22,7 +22,18 @@ export default defineConfig({
       name: 'chrome',
       use: { browserName: 'chromium', channel: process.env.CI ? undefined : 'chrome' },
     },
-    { name: 'webkit', use: { browserName: 'webkit', channel: undefined } },
+    {
+      name: 'webkit',
+      use: {
+        browserName: 'webkit',
+        channel: undefined,
+        // WebKit trace frames can exhaust WindowServer surfaces while the display sleeps
+        // (microsoft/playwright#43066). Keep action snapshots and explicit screenshots.
+        ...(process.platform === 'darwin'
+          ? { trace: { mode: 'retain-on-failure', screenshots: false } }
+          : {}),
+      },
+    },
   ],
   webServer: externalURL
     ? undefined

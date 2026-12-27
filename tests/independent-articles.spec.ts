@@ -7,7 +7,7 @@ const viewports = [
   { width: 844, height: 390 },
 ]
 const independentArticles = [
-  { id: 'observing-sky-measuring-position', title: '船上正午，港口几点？从日影星盘到航海钟' },
+  { id: 'qiaopi-remittances', title: '侨批：跨越重洋的银信怎样送进家门' },
   { id: 'tax-money-markets', title: '青苗钱与王安石变法：北宋国家为什么给农户放贷' },
 ]
 const geography = /\/data\/(?:maps\/|land\.geojson|lakes\.geojson|rivers_lake_centerlines\.geojson)/
@@ -33,7 +33,7 @@ for (const viewport of viewports) {
       })
       page.on('pageerror', (error) => errors.push(error.message))
       await page.goto(`/topics/${articleSlugs[article.id]}/`)
-      await expect(page.locator('.topic-introduction h2')).toHaveText(article.title)
+      await expect(page.locator('.topic-introduction h1')).toHaveText(article.title)
       await expect(page.getByRole('region', { name: '专题讲解' })).toBeVisible()
       await expect(page.locator('.atlas-app')).toHaveAttribute('data-topic-reading', 'true')
       await expect(page.locator('.map-canvas, .pillar-stage')).toHaveCount(0)
@@ -48,7 +48,7 @@ for (const viewport of viewports) {
       await expect(page.locator('#topic-sources a').first()).toHaveAttribute('href', /^https:/)
       expect(mapRequests).toEqual([])
       await page.reload()
-      await expect(page.locator('.topic-introduction h2')).toHaveText(article.title)
+      await expect(page.locator('.topic-introduction h1')).toHaveText(article.title)
       await expect(page.locator('.map-canvas, .topic-inline-map')).toHaveCount(0)
       expect(mapRequests).toEqual([])
       expect(errors).toEqual([])
@@ -76,14 +76,21 @@ for (const viewport of viewports) {
     await page.locator('.main-nav').getByRole('button', { name: '历史专题', exact: true }).click()
     await expect(page.locator('.topic-directory')).toBeVisible()
     await expect(mainMap).toHaveCount(0)
-    await page.getByRole('link', { name: /怎样用船上的正午和出发港的时刻算出经度/ }).click()
-    await expect(page.locator('.topic-introduction h2')).toHaveText(
-      '船上正午，港口几点？从日影星盘到航海钟',
+    const directory = page.locator('.topic-directory')
+    await directory.getByRole('searchbox').fill('华侨寄回的家书和汇款，怎样一起送到家人手里')
+    const article = directory.getByRole('link', { name: /侨批：跨越重洋的银信怎样送进家门/ })
+    await expect(article.locator('.topic-directory-title')).toHaveText(
+      '侨批：跨越重洋的银信怎样送进家门',
     )
-    await expect(page).toHaveURL(/\/topics\/time-and-science\/$/)
+    await expect(article).toHaveAccessibleName(/从古巴寄回家的钱，收到了吗？/)
+    await article.click()
+    await expect(page.locator('.topic-introduction h1')).toHaveText(
+      '侨批：跨越重洋的银信怎样送进家门',
+    )
+    await expect(page).toHaveURL(/\/topics\/qiaopi-remittances\/$/)
     await page.reload()
-    await expect(page.locator('.topic-introduction h2')).toBeVisible()
-    await expect(page).toHaveURL(/\/topics\/time-and-science\/$/)
+    await expect(page.locator('.topic-introduction h1')).toBeVisible()
+    await expect(page).toHaveURL(/\/topics\/qiaopi-remittances\/$/)
     await page.locator('.main-nav').getByRole('button', { name: '地图', exact: true }).click()
     await expect(mainMap).toHaveAttribute('data-rendered', 'true')
     await expect(page.locator('.topic-reader-layout')).toHaveCount(0)
@@ -99,7 +106,7 @@ for (const viewport of viewports) {
       if (geography.test(request.url())) mapRequests.push(request.url())
     })
     await page.goto('/topics/silk-road/#year=741&scope=nearby&category=战争')
-    await expect(page.locator('.topic-introduction h2')).toHaveText(
+    await expect(page.locator('.topic-introduction h1')).toHaveText(
       '丝绸之路：陆海之间的商队、信札与文明网络',
     )
     const entry = page.locator('[data-article-block="map-hexi-corridor"]')
@@ -194,9 +201,9 @@ for (const viewport of viewports) {
 }
 
 test('文章内全局搜索事件会退出文章并能返回原文', async ({ page }) => {
-  await page.goto('/topics/time-and-science/#year=741')
-  await expect(page.locator('.topic-introduction h2')).toHaveText(
-    '船上正午，港口几点？从日影星盘到航海钟',
+  await page.goto('/topics/qiaopi-remittances/#year=741')
+  await expect(page.locator('.topic-introduction h1')).toHaveText(
+    '侨批：跨越重洋的银信怎样送进家门',
   )
   const search = page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })
   await search.fill('赤壁之战')
@@ -209,27 +216,40 @@ test('文章内全局搜索事件会退出文章并能返回原文', async ({ pa
   await expect(page.locator('.topic-reader-layout')).toHaveCount(0)
   await expect(page).toHaveURL(/\/events\/battle-of-chibi\/$/)
   await page.goBack()
-  await expect(page.locator('.topic-introduction h2')).toHaveText(
-    '船上正午，港口几点？从日影星盘到航海钟',
+  await expect(page.locator('.topic-introduction h1')).toHaveText(
+    '侨批：跨越重洋的银信怎样送进家门',
   )
 })
 
-test('旧专题链接在省略章节下标时仍优先打开明确事件', async ({ page }) => {
-  await page.goto(
-    '/#visual=pillar&tour=disease-medicine-public-health&event=modern-smallpox-eradication',
-  )
-  await expect(page.locator('.event-detail h2')).toHaveText('世界卫生组织宣布天花被根除')
-  await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1980')
-  await expect(page).toHaveURL(/\/events\/modern-smallpox-eradication\/$/)
-  await expect(page.locator('.topic-reader-layout')).toHaveCount(0)
-})
+for (const [tour, event, title, year] of [
+  [
+    'disease-medicine-public-health',
+    'modern-smallpox-eradication',
+    '世界卫生组织宣布天花被根除',
+    '1980',
+  ],
+  [
+    'constitutions-rights-and-participation',
+    'modern-cedaw',
+    '《消除对妇女一切形式歧视公约》通过',
+    '1979',
+  ],
+]) {
+  test(`旧专题链接在省略章节下标时仍优先打开明确事件 ${tour}`, async ({ page }) => {
+    await page.goto(`/#visual=pillar&tour=${tour}&event=${event}`)
+    await expect(page.locator('.event-detail h2')).toHaveText(title)
+    await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', year)
+    await expect(page).toHaveURL(`/events/${event}/`)
+    await expect(page.locator('.topic-reader-layout')).toHaveCount(0)
+  })
+}
 
 for (const viewport of viewports) {
   test(`原理图片放大与焦点返回 ${viewport.width}`, async ({ page }, info) => {
     await page.setViewportSize(viewport)
-    await page.goto('/topics/time-and-science/#year=741')
+    await page.goto('/topics/state-and-markets/#year=741')
     await expect(page.locator('#topic-activity .inquiry-activity')).toBeVisible()
-    const figure = page.locator('[data-article-block="media-marine-chronometer"]')
+    const figure = page.locator('[data-article-block="media-song-rice-harvest"]')
     const image = figure.locator('img').first()
     await image.scrollIntoViewIfNeeded()
     await expect

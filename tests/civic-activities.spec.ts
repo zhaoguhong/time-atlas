@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { articleSlug } from '../src/data/article-slugs'
+
 import { civicActivities } from '../src/data/civic-activities'
 
 const [reformation] = civicActivities
@@ -17,10 +17,10 @@ for (const viewport of [
     test('changing the prince alters only the territory, while changing confession affects both places', async ({
       page,
     }) => {
-      await page.goto(`/topics/${articleSlug(reformation.topicId)}/`)
+      await page.goto('/topics/religion-and-society/')
       const entry = page.getByRole('button', { name: reformation.title, exact: true })
       await expect(entry).toHaveAttribute('aria-expanded', 'true')
-      const activity = page.locator('#topic-activity .civic-activity')
+      const activity = page.locator('#reading-activity .civic-activity')
       const family = activity.getByRole('group', { name: '这家人的信仰' })
       const territory = activity.getByRole('region', { name: '世俗诸侯领地', exact: true })
       const city = activity.getByRole('region', { name: '两派礼拜并存的帝国自由城市' })

@@ -5,9 +5,17 @@ import { readingSourceUrl } from '../src/lib/source-links'
 import { canonicalArticleId } from '../src/data/article-groups'
 import { setSheet } from './mobile-sheet-helpers'
 import { articleGuides, recordPath, reloadExploration } from './reading-url-helpers'
-const mainTopics = connectedTopicTours.map(({ id }) =>
-  articleGuides.find((guide) => guide.id === canonicalArticleId.get(id))!,
-)
+import { relocatedBookmarks, scrollId } from '../src/data/relocated-readings'
+
+const mainTopics = connectedTopicTours.map(({ id }) => {
+  const destination = relocatedBookmarks.get(id)
+  const current = destination?.startsWith('topic:')
+    ? destination.slice(6)
+    : canonicalArticleId.get(id)
+  const guide = articleGuides.find((item) => item.id === current)
+  if (!guide) throw new Error('Missing current article guide for ' + id)
+  return guide
+})
 
 for (const [width, height] of [
   [1440, 900],
@@ -66,7 +74,7 @@ for (const [width, height] of [
     }, info) => {
       const chapter = 1
       const event = eventById.get(topic.steps[chapter])!
-      const visual = topic.id === 'writing-and-knowledge' ? 'map' : 'pillar'
+      const visual = topic.id === canonicalArticleId.get(scrollId) ? 'map' : 'pillar'
       await page.setViewportSize({ width, height })
       await page.goto(`/#visual=${visual}&year=${event.year}&event=${event.id}`)
       if (compact) await setSheet(page, 'reading')
@@ -89,15 +97,14 @@ for (const [width, height] of [
       const activeMap =
         (await page.locator('.atlas-app').getAttribute('data-visualization')) === 'map'
       if (compact && activeMap) await setSheet(page, 'split')
-      const next = activeMap ? '专题下一章' : '下一章'
-      await page.getByRole('button', { name: next, exact: true }).click()
+      await page.getByRole('button', { name: '专题下一章', exact: true }).click()
       await expect(page).toHaveURL(recordPath('events', topic.steps[chapter + 1]))
       await reloadExploration(page)
       if (compact) await setSheet(page, 'reading')
       await expect(page.locator('.topic-chapter-context')).toContainText(`第 ${chapter + 2} /`)
       await page.getByRole('button', { name: '专题导读与目录', exact: true }).click()
       if (compact) await setSheet(page, 'reading')
-      await expect(page.locator('.topic-introduction h2')).toHaveText(topic.name)
+      await expect(page.locator('.topic-introduction h1')).toHaveText(topic.name)
       await expect
         .poll(() =>
           page.evaluate(
@@ -109,13 +116,9 @@ for (const [width, height] of [
         )
         .toContain(event.id)
       const index = page.locator('.topic-related-events details')
-      if (['writing-and-knowledge', 'observing-sky-measuring-position'].includes(topic.id))
-        await expect(index).toHaveCount(0)
-      else {
-        await index.locator('summary').click()
-        await expect(index.locator(`[data-event-id="${event.id}"]`)).toContainText('已读')
-        await expect(index.locator('.topic-chapter-list li')).toHaveCount(topic.steps.length)
-      }
+      await index.locator('summary').click()
+      await expect(index.locator(`[data-event-id="${event.id}"]`)).toContainText('已读')
+      await expect(index.locator('.topic-chapter-list li')).toHaveCount(topic.steps.length)
       const source = page.locator('.topic-introduction .reference-list a').first()
       await source.scrollIntoViewIfNeeded()
       await expect(source).toBeInViewport({ ratio: 1 })

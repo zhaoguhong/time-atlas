@@ -60,21 +60,21 @@ for (const viewport of [
     await expect(link).toBeVisible()
     await link.click()
     await expect(page).toHaveURL(/\/topics\/silk-road\/$/)
-    await expect(page.locator('.topic-introduction h2')).toContainText('丝绸之路')
+    await expect(page.locator('.topic-introduction h1')).toContainText('丝绸之路')
     await expect(page).toHaveTitle(/丝绸之路/)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       'https://history.zhaoguhong.com/topics/silk-road/',
     )
     await page.reload()
-    await expect(page.locator('.topic-introduction h2')).toContainText('丝绸之路')
+    await expect(page.locator('.topic-introduction h1')).toContainText('丝绸之路')
     await expect(page.locator('.topic-introduction')).toBeVisible()
     await page.screenshot({ path: info.outputPath('article.png') })
     await page.getByRole('button', { name: '全部专题', exact: true }).click()
     await expect(page).toHaveURL(/\/topics\/$/)
     await expect(page.locator('a.tour-card')).toHaveCount(Object.keys(articleSlugs).length)
     await page.goForward()
-    await expect(page.locator('.topic-introduction h2')).toContainText('丝绸之路')
+    await expect(page.locator('.topic-introduction h1')).toContainText('丝绸之路')
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
     await page.getByRole('button', { name: '分享专题', exact: true }).click()
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
@@ -89,9 +89,9 @@ test('all public article paths open the matching interactive article without URL
 }) => {
   for (const slug of Object.values(articleSlugs)) {
     await page.goto(`/topics/${slug}/`)
-    await expect(page.locator('.topic-introduction h2')).toBeVisible()
+    await expect(page.locator('.topic-introduction h1')).toBeVisible()
     await expect(page).toHaveURL(`/topics/${slug}/`)
-    const title = await page.locator('.topic-introduction h2').innerText()
+    const title = await page.locator('.topic-introduction h1').innerText()
     await expect(page).toHaveTitle(`${title} · 山河纪`)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',

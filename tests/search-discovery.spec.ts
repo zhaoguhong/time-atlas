@@ -645,7 +645,7 @@ for (const [width, height] of [
   }) => {
     await page.setViewportSize({ width, height })
     for (const [question, label, text] of [
-      ['huangzhou', '苏轼与赤壁', '元丰五年七月夜'],
+      ['huangzhou', '苏轼与赤壁', '赤壁'],
       ['changan', '两种译法', '一部佛经的两种译法'],
       ['silver', '白银流向', '全球白银环流'],
       ['silver', '瓷器出海', '瓷器怎样翻山渡海'],
@@ -656,6 +656,12 @@ for (const [width, height] of [
         .locator('#question-' + question)
         .getByRole('link', { name: new RegExp(label) })
       await link.press('Enter')
+      if (question === 'huangzhou') {
+        await expect(page).toHaveURL(/\/events\/sushi-red-cliff\/$/)
+        await expect(page.locator('h1')).toContainText(text)
+        await expect(page.locator('#reading-activity')).toBeAttached()
+        continue
+      }
       await expect(page).toHaveURL(/\/topics\/[^/]+\/#topic-paragraph-\d+$/)
       const target = page.locator('.topic-introduction ' + new URL(page.url()).hash)
       await expect(target).toContainText(text)

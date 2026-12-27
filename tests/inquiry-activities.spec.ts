@@ -27,6 +27,26 @@ const tryActivity: Record<ActivityId, (activity: Locator) => Promise<void>> = {
     await expect(result).toContainText('在港口以西 30°')
     await activity.getByRole('checkbox').check()
     await expect(result).toContainText('据钟推算，船在港口以西 31°')
+    await expect(result).toContainText('赤道约差 111 公里')
+    const latitudes = activity.getByRole('group', { name: '选择船所在的纬线' })
+    for (const [lat, km] of [
+      [30, 96],
+      [50, 71],
+      [60, 56],
+    ]) {
+      const choice = latitudes.getByRole('button', { name: '北纬' + lat + '°' })
+      await choice.press('Enter')
+      await expect(choice).toHaveAttribute('aria-pressed', 'true')
+      await expect(result).toContainText('北纬' + lat + '°约差 ' + km + ' 公里')
+      await expect(activity.getByRole('img', { name: /港口经线/ })).toHaveAccessibleName(
+        new RegExp('北纬' + lat + '°.*以西 31°'),
+      )
+    }
+    await activity.getByRole('button', { name: '试试 11:56' }).click()
+    await expect(result).toContainText('据钟推算，船与港口在同一条子午线上')
+    await expect(result).toContainText('港口实际是 11:56，船在港口以东 1°')
+    await activity.getByRole('slider').press('ArrowRight')
+    await expect(result).toContainText('据钟推算，船在港口以西 1°')
     await activity.getByRole('slider').press('Home')
     await expect(result).toContainText('据钟推算，船在港口以东 59°')
     await activity.getByRole('checkbox').uncheck()
@@ -43,10 +63,21 @@ for (const width of [1280, 375]) {
     })
     for (const { topicId, title } of inquiryActivities) {
       test(title, async ({ page }) => {
-        await page.goto(`/topics/${articleSlug(topicId)}/`)
-        const figure = page.locator('#topic-activity')
-        const toggle = figure.locator('#topic-activity-toggle')
-        await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+        const clock = topicId === 'observing-sky-measuring-position'
+        const cliff = topicId === 'chinese-literature-and-performance'
+        await page.goto(
+          clock
+            ? '/topics/time-and-science/'
+            : cliff
+              ? '/events/sushi-red-cliff/'
+              : `/topics/${articleSlug(topicId)}/`,
+        )
+        const figure = page.locator(cliff ? '#reading-activity' : '#topic-activity')
+        if (!clock)
+          await expect(figure.locator('.topic-experiment-actions button')).toHaveAttribute(
+            'aria-expanded',
+            'true',
+          )
         await tryActivity[topicId](figure.locator('.inquiry-activity'))
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
           width,
@@ -59,17 +90,22 @@ for (const width of [1280, 375]) {
       ['disease-medicine-public-health', '逐户询问天花', 'relay'],
     ]) {
       test(`${topicId} 保留馆藏配图并内嵌默认展开互动`, async ({ page }) => {
-        await page.goto(`/topics/${articleSlug(topicId)}/`)
-        await expect(
-          page.locator('.topic-article').getByRole('img', { name: new RegExp(illustration) }),
-        ).toBeAttached()
-        await expect(page.locator('#topic-activity-toggle')).toHaveAttribute(
-          'aria-expanded',
-          'true',
+        const anchor =
+          labKind === 'scroll'
+            ? '#diamond-scroll'
+            : labKind === 'relay'
+              ? '#reading-activity'
+              : '#topic-activity'
+        await page.goto(
+          labKind === 'relay'
+            ? '/topics/medicine-and-public-health/'
+            : labKind === 'scroll'
+              ? '/topics/books-and-society/'
+              : `/topics/${articleSlug(topicId)}/`,
         )
-        await expect(
-          page.locator(`#topic-activity .hlab[data-lab-kind="${labKind}"]`),
-        ).toBeVisible()
+        await expect(page.getByRole('img', { name: new RegExp(illustration) })).toBeAttached()
+        await expect(page.locator(anchor + '-toggle')).toHaveAttribute('aria-expanded', 'true')
+        await expect(page.locator(`${anchor} .hlab[data-lab-kind="${labKind}"]`)).toBeVisible()
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
           width,
         )

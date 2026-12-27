@@ -1,17 +1,6 @@
 import { setSheet } from './mobile-sheet-helpers'
 import { test, expect, type Page } from '@playwright/test'
-
-async function openTopics(page: Page) {
-  const direct = page.locator('.main-nav').getByRole('button', { name: '历史专题', exact: true })
-  if (await direct.isVisible()) await direct.click()
-  else {
-    await page.getByRole('button', { name: '更多操作', exact: true }).click()
-    await page
-      .locator('.header-actions')
-      .getByRole('button', { name: '历史专题', exact: true })
-      .click()
-  }
-}
+import { openTopics, reloadExploration } from './reading-url-helpers'
 
 async function search(page: Page, text: string) {
   await page.getByRole('combobox', { name: '搜索历史事件、人物或地名' }).fill(text)
@@ -26,7 +15,7 @@ test('returns to a person with scroll position and supports browser forward', as
   const top = await page.locator('.panel-scroll').evaluate((element) => element.scrollTop)
   await event.click()
   await expect(page.locator('.event-detail h2')).toBeVisible()
-  await page.reload()
+  await reloadExploration(page)
   await page.getByRole('button', { name: '返回人物', exact: true }).click()
   await expect(page.locator('.person-hero h2')).toHaveText(/苏轼/)
   await expect
@@ -63,7 +52,11 @@ test('shares category, layers, fixed bounds and custom date range to a fresh con
   await recipient.locator('.exploration-filters summary').click()
   await expect(recipient.getByLabel('筛选起始年份')).toHaveValue('1600')
   await expect(recipient.getByLabel('筛选结束年份')).toHaveValue('1900')
-  await expect(recipient.locator('.exploration-filters')).toContainText('已固定选取的地理范围')
+  await expect(recipient.locator('.exploration-filters')).toContainText('已限定地图范围')
+  await expect(recipient.locator('.map-event-scope')).toContainText('已固定选取范围')
+  expect(new URLSearchParams(new URL(recipient.url()).hash.slice(1)).get('bounds')).toBe(
+    '90,20,130,50',
+  )
   await expect(recipient.locator('.category-filters button[aria-pressed="true"]')).toHaveText(
     '战争',
   )
@@ -78,14 +71,12 @@ test('shares category, layers, fixed bounds and custom date range to a fresh con
 test('finds topics and stores explicit reading progress across reloads', async ({ page }) => {
   await page.goto('/#year=750')
   await search(page, '安史之乱与唐代转折')
-  await expect(page.locator('.topic-introduction h2')).toHaveText(
-    '石壕村一夜与安史之乱：大唐帝国如何转折',
-  )
+  await expect(page.locator('.topic-introduction h1')).toHaveText('安史之乱如何改变了唐朝？')
   await page.locator('.topic-events-summary').click()
   await page.locator('.topic-chapter-list li').first().getByRole('button').click()
   await page.getByRole('button', { name: '专题下一章', exact: true }).click()
   await page.getByRole('button', { name: '标记本章已读', exact: true }).click()
-  await page.reload()
+  await reloadExploration(page)
   await expect(
     page.getByRole('button', { name: '本章已读 · 取消标记', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true')
@@ -145,6 +136,10 @@ test('locates a shared place and keeps its label visible after switching phone v
   page,
 }) => {
   await page.goto('/places/hangzhou/#year=1082&view=places')
+  if (await page.locator('[data-static-reader]').count()) {
+    await expect(page.locator('.reader-body h1')).toHaveText('杭州一带')
+    await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
+  }
   await expect(page.locator('.place-focus-label[data-visible="true"]')).toContainText('杭州一带')
   await expect
     .poll(() =>
@@ -191,8 +186,8 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height })
     await page.goto('/#year=750')
     await openTopics(page)
-    await expect(page.locator('.tour-card h3').first()).toBeInViewport({ ratio: 1 })
-    await expect(page.locator('.timeline')).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('.topic-feature strong').first()).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('.timeline')).toBeHidden()
     await page.getByRole('button', { name: '更多操作', exact: true }).click()
     await expect(page.getByRole('button', { name: '分享此刻', exact: true })).toBeInViewport({
       ratio: 1,
@@ -205,5 +200,11 @@ for (const [width, height] of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     )
+    const title = page.locator('.topic-directory-title').first()
+    await title.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    await expect(title).toBeInViewport({ ratio: 1 })
+    await page.locator('.main-nav').getByRole('button', { name: '地图', exact: true }).click()
+    await expect(page.locator('.timeline')).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('.year-title')).toContainText('750')
   })
 }

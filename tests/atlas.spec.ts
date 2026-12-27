@@ -1,46 +1,64 @@
 import { choosePeriod, expandTimeline } from './timeline-helpers'
 import { openHeaderMenu } from './refinement-helpers'
 import { setSheet } from './mobile-sheet-helpers'
-import { expect, test, type Page } from '@playwright/test'
-import { topicTours as tours } from '../src/data/topics'
+import { expect, test } from '@playwright/test'
+import {
+  articleGuides,
+  expectExploration,
+  readingArticles,
+  openTopics,
+  recordPath,
+  reloadExploration,
+} from './reading-url-helpers'
 import { eventById } from '../src/data/content'
 import { MAX_YEAR, formatEventDate, formatYear } from '../src/lib/history'
 import { readFileSync } from 'node:fs'
 const peopleCount = JSON.parse(readFileSync('public/data/coverage.json', 'utf8')).people.total
 
-async function openTopics(page: Page) {
-  const direct = page.locator('.main-nav').getByRole('button', { name: '历史专题', exact: true })
-  if (await direct.isVisible()) await direct.click()
-  else {
-    await page.getByRole('button', { name: '更多操作', exact: true }).click()
-    await page
-      .locator('.header-actions')
-      .getByRole('button', { name: '历史专题', exact: true })
-      .click()
-  }
-}
+const chapters: Record<string, { eventId: string; mapReading: string }[]> = JSON.parse(
+  readFileSync('src/data/generated/topic-chapters.json', 'utf8'),
+)
 
-for (const topic of tours) {
+for (const topic of articleGuides) {
   test(`reads every chapter of ${topic.name} within its map or modern reading range`, async ({
     page,
   }) => {
     test.setTimeout(90000)
-    await openTopics(page)
-    await expect(page.locator('.tour-card')).toHaveCount(tours.length)
-    await page.locator('.tour-card').filter({ hasText: topic.name }).click()
-    await expect(page.locator('.topic-introduction h2')).toHaveText(topic.name)
-    await expect(page.locator('.topic-introduction h2')).toBeInViewport()
-    await expect(page.locator('.topic-chapter-list li')).toHaveCount(topic.steps.length)
-    const titles = await page.locator('.topic-chapter-list strong').allTextContents()
-    const dates = (await page.locator('.topic-chapter-list small').allTextContents()).map((text) =>
-      text.split('·')[0].trim(),
-    )
-    await expect(page.locator('.tour-number')).toHaveText('导读')
-    await page.getByRole('button', { name: '开始地图学习', exact: false }).click()
+    await openTopics(page, topic.id)
+    await expect(page.locator('.topic-introduction h1')).toHaveText(topic.name)
+    await expect(page.locator('.topic-introduction h1')).toBeInViewport()
+    const article = readingArticles.find((item) => item.id === topic.id)!
+    const departure = article.mapOverview
+      ? page.getByRole('button', { name: '查看专题地点', exact: true })
+      : page.locator('.topic-chapter-list button').first()
+    if (article.relatedEventIds) {
+      await page.locator('.topic-events-summary').click()
+      const entries = page.locator('.topic-chapter-list')
+      await expect(entries.locator('li')).toHaveCount(topic.steps.length)
+      const records = topic.steps.map((id) => eventById.get(id)!)
+      await expect(entries.locator('strong')).toHaveText(records.map((event) => event.title))
+      await expect(entries.locator('button > div > small')).toHaveText(
+        records.map((event) => `${formatEventDate(event)} · ${event.location}`),
+      )
+      await departure.click()
+      if (article.mapOverview) {
+        await expect(page.locator('.topic-map-summary h2')).toHaveText(topic.name)
+        await expect(page.locator('.tour-number')).toHaveText('导读')
+        await page.getByRole('button', { name: '开始地图学习', exact: true }).click()
+      } else {
+        await expect(page.locator('.map-canvas')).toHaveCount(0)
+        await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
+      }
+    } else {
+      // Four explanatory essays intentionally omit the index, but bookmarks
+      // from their earlier map guides still need to traverse every event.
+      await expect(page.locator('.topic-related-events, .map-canvas')).toHaveCount(0)
+      await page.goto(`/#tour=${topic.id}&step=0&event=${topic.steps[0]}`)
+    }
     for (let index = 0; index < topic.steps.length; index++) {
-      await expect(page.locator('.event-detail h2')).toHaveText(titles[index])
-      await expect(page.locator('.event-detail h2')).toBeInViewport()
       const event = eventById.get(topic.steps[index])!
+      await expect(page.locator('.event-detail h2')).toHaveText(event.title)
+      await expect(page.locator('.event-detail h2')).toBeInViewport()
       if (event.year > MAX_YEAR) {
         await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', String(event.year))
         await expect(page.locator('.map-canvas')).toHaveCount(0)
@@ -48,14 +66,18 @@ for (const topic of tours) {
         await expect(page.locator('.year-title')).toHaveText(
           formatYear(event.year).replace(/^公元 /, ''),
         )
-      expect(dates[index]).toBe(formatEventDate(event))
-      await expect(page).toHaveURL(new RegExp(`event=${topic.steps[index]}(?:&|$)`))
+      await expect(page).toHaveURL(recordPath('events', event.id))
       await expect(page.locator('.topic-chapter-context')).toContainText(
         `第 ${index + 1} / ${topic.steps.length} 章`,
       )
-      await expect(page.locator('.topic-map-reading')).toContainText(
-        topic.chapters![index].mapReading,
-      )
+      const note = chapters[topic.id][index]
+      expect(note.eventId).toBe(event.id)
+      if (note.mapReading)
+        await expect(page.locator('.topic-map-reading p')).toHaveText(note.mapReading)
+      else {
+        await expect(page.locator('.topic-chapter-context [data-reading-pending]')).toHaveCount(0)
+        await expect(page.locator('.topic-map-reading')).toHaveCount(0)
+      }
       if (event.year <= MAX_YEAR) {
         await expect(page.locator('.map-canvas')).toHaveAttribute('data-rendered', 'true')
         await expect(page.locator('.topic-marker.selected[data-visible="true"]')).toBeVisible()
@@ -64,9 +86,12 @@ for (const topic of tours) {
       if (index < topic.steps.length - 1) await page.locator('.tour-next:visible').click()
     }
     await page.getByRole('button', { name: '完成旅程', exact: false }).click()
-    await expect(page.locator('.topic-introduction h2')).toBeInViewport()
-    await page.getByRole('button', { name: '退出导览' }).click()
-    await expect(page.locator('.tour-card')).toHaveCount(tours.length)
+    await expect(page.locator('.topic-introduction h1')).toHaveText(topic.name)
+    await expect(
+      article.relatedEventIds ? departure : page.locator('.topic-introduction h1'),
+    ).toBeInViewport()
+    await page.getByRole('button', { name: '全部专题', exact: true }).click()
+    await expect(page.locator('.tour-card')).toHaveCount(readingArticles.length)
   })
 }
 
@@ -78,14 +103,26 @@ test('opens detailed dynasty reading, filters its chronology and returns from an
   await expect(page.locator('.dynasty-reading-section')).toHaveCount(2)
   expect(await page.locator('.dynasty-chronology li').count()).toBeGreaterThan(80)
   await page.getByRole('textbox', { name: '筛选朝代大事' }).fill('鸦片')
-  await expect(page.locator('.dynasty-chronology li')).toHaveCount(3)
+  const titles = page.locator('.dynasty-chronology li strong')
+  await expect(titles).toHaveText([
+    '虎门销烟',
+    '第一次鸦片战争开始',
+    '《南京条约》签订',
+    '林则徐被遣戍新疆',
+    '第二次鸦片战争开始',
+    '第二次鸦片战争中签订天津条约',
+    '英法联军进入北京、焚毁圆明园',
+    '中英、中法、中俄北京条约签订',
+  ])
   const chapter = page.locator('.dynasty-chronology a').filter({ hasText: '第二次鸦片战争开始' })
   await chapter.scrollIntoViewIfNeeded()
   const previousScroll = await page
     .locator('.panel-scroll')
     .evaluate((element) => element.scrollTop)
   await chapter.click()
-  await expect(page.locator('.event-narrative p')).toHaveCount(2)
+  await expect(page.locator('.event-article-section p')).toHaveText(
+    eventById.get('second-opium')!.narrative!.sections.flatMap((section) => section.paragraphs),
+  )
   await expect(page.locator('.event-detail')).toContainText('1858年')
   await page.getByRole('button', { name: '返回朝代', exact: true }).click()
   await expect(page.getByRole('textbox', { name: '筛选朝代大事' })).toHaveValue('鸦片')
@@ -93,26 +130,25 @@ test('opens detailed dynasty reading, filters its chronology and returns from an
     .poll(() => page.locator('.panel-scroll').evaluate((element) => element.scrollTop))
     .toBeCloseTo(previousScroll, 0)
   await page.getByRole('textbox', { name: '筛选朝代大事' }).fill('洋务')
-  await page.locator('.dynasty-chronology li a').click()
-  await expect(page.locator('.event-narrative')).toContainText('1894')
-  await page.locator('.related-people a').filter({ hasText: '李鸿章' }).click()
+  await expect(titles).toHaveText(['洋务运动逐步展开', '总理各国事务衙门设立'])
+  await page.locator('.dynasty-chronology a').filter({ hasText: '洋务运动逐步展开' }).click()
+  await expect(page.locator('.event-article-section p')).toHaveText(
+    eventById
+      .get('self-strengthening')!
+      .narrative!.sections.flatMap((section) => section.paragraphs),
+  )
+  await page.locator('.related-people [data-participant="lihongzhang"]').click()
   await expect(page.locator('.person-biography p')).toHaveCount(2)
 })
 
 test('keeps topic context when selecting a map or timeline node', async ({ page }) => {
-  await openTopics(page)
-  await page
-    .locator('.tour-card')
-    .filter({ hasText: '石壕村一夜与安史之乱：大唐帝国如何转折' })
-    .click()
+  await openTopics(page, 'tang-turning-point')
   await page.getByRole('button', { name: '查看专题地点', exact: true }).click()
   const marker = page.locator('.topic-marker[data-visible="true"]').first()
   await marker.click()
   if (await page.locator('.map-event-popup').isVisible())
     await page.locator('.map-event-choice').last().click()
-  await expect(page.locator('.topic-chapter-context')).toContainText(
-    '石壕村一夜与安史之乱：大唐帝国如何转折',
-  )
+  await expect(page.locator('.topic-chapter-context')).toContainText('安史之乱如何改变了唐朝？')
   await expect(page.locator('.tour-banner')).toBeVisible()
   await page.getByRole('button', { name: '专题导读与目录', exact: true }).click()
   await page.locator('.topic-events-summary').click()
@@ -133,9 +169,8 @@ test('mobile reading, topic navigation and journey activity labels stay usable',
   await expect(page.locator('.dynasty-detail h2')).toHaveText('清朝')
   await page.getByRole('textbox', { name: '筛选朝代大事' }).fill('甲午')
   expect(await page.locator('.dynasty-chronology li').count()).toBeGreaterThanOrEqual(3)
-  await openTopics(page)
-  await page.getByRole('link', { name: /清朝怎样学着建海军/ }).click()
-  await expect(page.locator('.topic-introduction h2')).toBeInViewport()
+  await openTopics(page, 'opium-wars')
+  await expect(page.locator('.topic-introduction h1')).toBeInViewport()
   await page.getByRole('button', { name: '查看专题地点' }).click()
   await setSheet(page, 'reading')
   await page.getByRole('button', { name: '开始地图学习', exact: false }).click()
@@ -180,8 +215,8 @@ test('keeps the current topic location visible in a short window and returns fro
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 720 })
-  await openTopics(page)
-  await page.locator('.tour-card').filter({ hasText: '两次鸦片战争与条约体系' }).click()
+  await openTopics(page, 'opium-wars')
+  await page.getByRole('button', { name: '查看专题地点', exact: true }).click()
   await page.getByRole('button', { name: '开始地图学习', exact: true }).click()
   await expect(page.locator('.topic-marker.selected[data-visible="true"]')).toContainText(
     '虎门销烟',
@@ -190,7 +225,10 @@ test('keeps the current topic location visible in a short window and returns fro
   await expect(page.locator('.topic-marker.selected[data-visible="true"]')).toContainText(
     '第一次鸦片战争',
   )
-  await expect(page.getByRole('button', { name: '历史专题', exact: true })).toHaveClass('active')
+  await expect(
+    page.locator('.main-nav').getByRole('button', { name: '地图', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.tour-banner strong')).toContainText('晚清如何学着建海军')
   await expect(page.locator('.time-readout .eyebrow')).toContainText('专题时间轴')
   const personLink = page.locator('.related-people a').filter({ hasText: '林则徐' })
   await personLink.scrollIntoViewIfNeeded()
@@ -201,7 +239,7 @@ test('keeps the current topic location visible in a short window and returns fro
   await expect(page.locator('.person-hero h2')).toContainText('林则徐')
   await expect(page.locator('.year-title')).toContainText('1840')
   await page.getByRole('button', { name: '返回事件', exact: true }).click()
-  await expect(page.locator('.topic-chapter-context')).toContainText('第 2 / 8 章')
+  await expect(page.locator('.topic-chapter-context')).toContainText('第 2 / 31 章')
   await expect
     .poll(() => page.locator('.panel-scroll').evaluate((element) => element.scrollTop))
     .toBeCloseTo(previousScroll, 0)
@@ -239,7 +277,7 @@ test('searches an event, opens a person and returns to the event', async ({ page
   await page.locator('.search-results button').filter({ hasText: '赤壁之战' }).click()
   await expect(page.locator('.event-detail h2')).toHaveText('赤壁之战')
   await expect(page.locator('.year-title')).toHaveText(/208/)
-  await page.locator('.related-people a').filter({ hasText: '周瑜' }).click()
+  await page.locator('.related-people [data-participant="zhouyu"]').click()
   await expect(page.locator('.person-hero h2')).toContainText('周瑜')
   await page.getByRole('button', { name: '返回事件' }).click()
   await expect(page.locator('.event-detail h2')).toHaveText('赤壁之战')
@@ -250,13 +288,15 @@ test('persists bookmarks and shows a clear empty year', async ({ page }) => {
   await page.locator('.search-results button').filter({ hasText: '诸葛亮' }).first().click()
   await expect(page.locator('.person-hero h2')).toContainText('诸葛亮')
   await page.getByRole('button', { name: '收藏', exact: true }).click()
-  await page.reload()
+  await reloadExploration(page)
+  await expect(page.getByRole('combobox', { name: '搜索历史事件、人物或地名' })).toBeVisible()
   await openHeaderMenu(page)
   await page.getByRole('button', { name: '我的阅读' }).click()
   await expect(page.locator('.saved-panel')).toContainText('诸葛亮')
   await page.getByRole('link', { name: '山河纪 · Time Atlas，返回自由探索', exact: true }).click()
+  await page.goto('/#year=232')
+  await expect(page.locator('.year-title')).toContainText('232')
   await page.getByRole('button', { name: '仅当年' }).click()
-  // World-history processes span this year; the war filter still has no matching event.
   await page.locator('.category-filters').getByRole('button', { name: '战争', exact: true }).click()
   await expect(page.locator('.empty-state')).toContainText('这个范围暂无战争事件')
   await page.getByRole('button', { name: '查看这一时期', exact: true }).click()
@@ -264,9 +304,9 @@ test('persists bookmarks and shows a clear empty year', async ({ page }) => {
 })
 
 test('shows Silk Road nodes only while exploring its guided story', async ({ page }) => {
-  await openTopics(page)
-  await page.locator('.tour-card').filter({ hasText: '丝绸之路' }).click()
-  await expect(page.locator('.topic-introduction h2')).toContainText('丝绸之路')
+  await openTopics(page, 'silk-road')
+  await expect(page.locator('.topic-introduction h1')).toContainText('丝绸之路')
+  await page.getByRole('button', { name: '查看专题地点', exact: true }).click()
   await page.getByRole('button', { name: '开始地图学习', exact: false }).click()
   await expect(page.locator('.event-detail h2')).toHaveText('张骞第一次出使西域')
   await expect(page.locator('.route-note')).toContainText('丝路节点连接示意')
@@ -274,6 +314,9 @@ test('shows Silk Road nodes only while exploring its guided story', async ({ pag
   await expect(page.locator('.event-detail h2')).toHaveText('河西之战')
   await page.getByRole('button', { name: '退出导览' }).click()
   await expect(page.locator('.tour-banner')).toHaveCount(0)
+  await expect(page.locator('.tour-card').first()).toBeVisible()
+  await expect(page.locator('.map-canvas')).toHaveCount(0)
+  await page.locator('.main-nav').getByRole('button', { name: '地图', exact: true }).click()
   await page.getByRole('button', { name: '地图图层', exact: false }).click()
   await expect(page.getByRole('switch', { name: '丝路节点示意' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: '切换丝绸之路图层' })).toHaveCount(0)
@@ -302,9 +345,12 @@ test('restores event and camera from a shared link', async ({ page }) => {
   await page.goto('/#year=-138&event=zhangqian&lng=96&lat=37&zoom=3.6')
   await expect(page.locator('.event-detail h2')).toHaveText('张骞第一次出使西域')
   await expect(page.locator('.year-title')).toContainText('公元前 138 年')
-  await page.reload()
+  const camera = { lng: '96', lat: '37', zoom: '3.6' }
+  await expectExploration(page, camera)
+  await reloadExploration(page)
   await expect(page.locator('.event-detail h2')).toHaveText('张骞第一次出使西域')
-  await expect(page).toHaveURL(/lng=96/)
+  await expect(page).toHaveURL(recordPath('events', 'zhangqian'))
+  await expectExploration(page, camera)
 })
 
 test('mobile layout stays within the viewport and supports the same detail flow', async ({
@@ -389,7 +435,7 @@ test('explains dynasty entry years and starts the chronological learning route s
   await page.getByRole('button', { name: '查看时代背景', exact: true }).click()
   await expect(page.locator('.period-overview')).toContainText('安史之乱')
   await expect(page.locator('.period-overview')).toContainText('代表年份：公元 750 年')
-  await expect(page.locator('.overview-steps button').first()).toContainText('618')
+  await expect(page.locator('.overview-steps a').first()).toContainText('618')
   await page
     .locator('.period-overview')
     .getByRole('button', { name: '从开篇学习', exact: true })
@@ -563,7 +609,7 @@ test('keeps mobile dynasty navigation in the timeline and leaves the map unobstr
 test('fractional playback retains integer dates and skips year zero', async ({ page }) => {
   await page.goto('/#year=-1')
   await page.locator('.year-title').evaluate((element) => {
-    const playback = window as Window & { atlasPlaybackTitles: string[] }
+    const playback = window as typeof window & { atlasPlaybackTitles: string[] }
     playback.atlasPlaybackTitles = [element.textContent ?? '']
     new MutationObserver(() =>
       playback.atlasPlaybackTitles.push(element.textContent ?? ''),
@@ -579,13 +625,15 @@ test('fractional playback retains integer dates and skips year zero', async ({ p
   await expect
     .poll(() =>
       page.evaluate(() =>
-        (window as Window & { atlasPlaybackTitles: string[] }).atlasPlaybackTitles.includes('1 年'),
+        (window as typeof window & { atlasPlaybackTitles: string[] }).atlasPlaybackTitles.includes(
+          '1 年',
+        ),
       ),
     )
     .toBe(true)
   await page.getByRole('button', { name: '暂停时间播放' }).click()
   const labels = await page.evaluate(
-    () => (window as Window & { atlasPlaybackTitles: string[] }).atlasPlaybackTitles,
+    () => (window as typeof window & { atlasPlaybackTitles: string[] }).atlasPlaybackTitles,
   )
   expect(
     labels.every((label) => {
@@ -692,12 +740,15 @@ test('reads and saves dynasty introductions with actual dates and handles approx
       has: page.getByText('罗马帝国', { exact: true }),
     }),
   ).toHaveCount(1)
-  await page.locator('.dynasty-list-card').filter({ hasText: '皇太极改国号为清' }).click()
+  await page
+    .locator('.dynasty-list-card')
+    .filter({ has: page.getByText('清朝', { exact: true }) })
+    .click()
   await expect(page.locator('.dynasty-detail h2')).toHaveText('清朝')
   await expect(page.locator('.dynasty-facts')).toContainText('1636—1912')
   await expect(page.locator('.year-title')).toContainText('1750')
   await page.getByRole('button', { name: '收藏', exact: true }).click()
-  await page.reload()
+  await reloadExploration(page)
   await expect(page.locator('.dynasty-detail h2')).toHaveText('清朝')
   await openHeaderMenu(page)
   await page.getByRole('button', { name: '我的阅读', exact: true }).click()
@@ -758,7 +809,7 @@ test('keeps the current journey location and record title visible on mobile whil
 
 test('keeps mobile labels separate, expands nearby map events, and shows the first title', async ({
   page,
-}) => {
+}, info) => {
   await page.setViewportSize({ width: 469, height: 777 })
   await page.goto('/#year=230&scope=nearby&lng=109.5&lat=34.5&zoom=2.65')
   await setSheet(page, 'split')
@@ -794,15 +845,24 @@ test('keeps mobile labels separate, expands nearby map events, and shows the fir
   expect(geometry.titleBottom).toBeLessThan(geometry.panelBottom)
   // Caption collision layout follows MapLibre rendering on an animation frame.
   await expect.poll(async () => (await readGeometry()).overlaps).toEqual([])
-  await page.getByRole('button', { name: '展开 3 个地点事件', exact: true }).click()
-  await expect(page.getByRole('dialog', { name: '此处的历史事件' })).toBeVisible()
+  // At the wider zoom Chengdu is part of the Qinling cluster. Zoom in and
+  // locate the three events by ID, since Luoyang also has three events.
+  await page.goto('/#year=230&scope=nearby&lng=107.5&lat=34&zoom=3.5')
+  await setSheet(page, 'split')
+  const group = page.locator('.event-marker[data-event-ids~="wuzhang"]')
+  await expect(group).toHaveAttribute('data-visible', 'true')
+  await expect(group).toHaveAccessibleName('展开 3 个地点事件')
+  await group.click()
+  const popup = page.getByRole('dialog', { name: '此处的历史事件' })
+  await expect(popup).toBeVisible()
   await page.keyboard.press('Escape')
-  await expect(page.getByRole('dialog', { name: '此处的历史事件' })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: '展开 3 个地点事件', exact: true })).toBeFocused()
-  await page.getByRole('button', { name: '展开 3 个地点事件', exact: true }).press('Enter')
-  await expect(page.getByRole('dialog', { name: '此处的历史事件' })).toBeVisible()
+  await expect(popup).toHaveCount(0)
+  await expect(group).toBeFocused()
+  await group.press('Enter')
+  await expect(popup).toBeVisible()
+  await expect(popup.locator('.map-event-choice')).toHaveCount(3)
   await page.locator('.map-event-choice').filter({ hasText: '诸葛亮卒于五丈原' }).click()
   await expect(page.locator('.event-detail h2')).toHaveText('诸葛亮卒于五丈原')
   await expect(page.locator('.year-title')).toContainText('234')
-  await page.screenshot({ path: 'test-results/mobile-optimized.png', fullPage: true })
+  await page.screenshot({ path: info.outputPath('mobile-optimized.png'), fullPage: true })
 })

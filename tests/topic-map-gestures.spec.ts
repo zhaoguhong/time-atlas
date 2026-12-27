@@ -122,17 +122,8 @@ async function twoFingerZoom(page: Page, session: CDPSession, view: MapView) {
   await stableDistance(view.markers)
 }
 
-async function articleScrollRemainsAvailable(
-  page: Page,
-  session: CDPSession,
-  view: MapView,
-  touch: boolean,
-) {
-  await view.map.scrollIntoViewIfNeeded()
-  const scale = await stableDistance(view.markers)
-  const panel = page.locator('.panel-scroll')
-  const before = await panel.evaluate((element) => element.scrollTop)
-  const centre = await mapCentre(view.map)
+async function scrollFromMap(page: Page, session: CDPSession, map: Locator, touch: boolean) {
+  const centre = await mapCentre(map)
   if (touch) {
     const point = (offset: number) => [{ id: 0, x: centre.x, y: centre.y + 60 - offset }]
     await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point(0) })
@@ -154,6 +145,19 @@ async function articleScrollRemainsAvailable(
       modifiers: 0,
     })
   }
+}
+
+async function articleScrollRemainsAvailable(
+  page: Page,
+  session: CDPSession,
+  view: MapView,
+  touch: boolean,
+) {
+  await view.map.scrollIntoViewIfNeeded()
+  const scale = await stableDistance(view.markers)
+  const panel = page.locator('.panel-scroll')
+  const before = await panel.evaluate((element) => element.scrollTop)
+  await scrollFromMap(page, session, view.map, touch)
   await expect
     .poll(() => panel.evaluate((element) => element.scrollTop), {
       message: 'An unmodified scroll over the embedded map must continue reading the article',
@@ -229,7 +233,9 @@ for (const device of [
     const figure = page.locator('[data-article-block="map-porcelain-ports"]')
     await figure.scrollIntoViewIfNeeded()
     await expect(figure.locator('canvas')).toHaveCount(0)
-    await figure.getByRole('button', { name: '展开地图：产地与出海口，并不在同一处' }).click()
+    await figure
+      .getByRole('button', { name: /^产地与出海口，并不在同一处 · 公元.*年 · 展开地图$/ })
+      .click()
     await expect(figure.locator('.topic-inline-map')).toHaveAttribute('data-ready', 'true')
     const map = figure.locator('.topic-inline-map-canvas')
     const view = { map, markers: map.locator('.topic-inline-reference-marker') }
@@ -255,4 +261,101 @@ for (const device of [
     await expect(map).toBeVisible()
     await session.detach()
   })
+}
+const storyMaps = [
+  {
+    name: '运河',
+    url: '/topics/rivers-and-cities/explore/#scene=2',
+    map: '.story-map',
+    line: '.story-cartography g polyline[stroke="#fff9ea"]',
+  },
+  {
+    name: '秦岭',
+    url: '/topics/marching-army/explore/#scene=3',
+    map: '.march-map[data-render="relief"]',
+    line: '.march-trace polyline[stroke="#2e2923"]',
+  },
+]
+for (const story of storyMaps) {
+  test(
+    story.name + '专题地图获得焦点后方向键平移，加减键缩放，离开地图后恢复翻页',
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(story.url)
+      const map = page.locator(story.map)
+      const line = map.locator(story.line).first()
+      await expect(line).toBeAttached()
+      const extent = () =>
+        line.evaluate((el) => {
+          const { x, y } = (el as SVGPolylineElement).getBBox()
+          return { x, y }
+        })
+      const length = () => line.evaluate((el) => (el as SVGPolylineElement).getTotalLength())
+      const initial = await length()
+      await map.focus()
+      await page.keyboard.press('=')
+      await expect.poll(length).toBeGreaterThan(initial * 1.2)
+      const before = await extent()
+      await page.keyboard.press('ArrowRight')
+      await expect.poll(async () => (await extent()).x).toBeCloseTo(before.x - 40, 0)
+      await page.keyboard.press('ArrowUp')
+      await expect.poll(async () => (await extent()).y).toBeCloseTo(before.y + 40, 0)
+      await page.keyboard.press('-')
+      await expect.poll(length).toBeCloseTo(initial, 0)
+      const scene = Number(story.url.slice(-1))
+      await expect(page.locator('.story-page')).toHaveAttribute('data-scene', String(scene))
+      await page.locator('.story-scroll').press('ArrowRight')
+      await expect(page.locator('.story-page')).toHaveAttribute('data-scene', String(scene + 1))
+    },
+  )
+  for (const device of [
+    { width: 390, height: 844, touch: true },
+    { width: 1280, height: 820, touch: false },
+  ]) {
+    test(
+      story.name + '专题地图支持捏合、复位和继续阅读 ' + device.width,
+      async ({ page, browserName }) => {
+        test.skip(browserName !== 'chromium', 'CDP sends native Chromium wheel and touch input')
+        await page.setViewportSize({ width: device.width, height: device.height })
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        const session = await page.context().newCDPSession(page)
+        if (device.touch)
+          await session.send('Emulation.setTouchEmulationEnabled', {
+            enabled: true,
+            maxTouchPoints: 2,
+          })
+        await page.goto(story.url)
+        const map = page.locator(story.map)
+        const line = map.locator(story.line).first()
+        await expect(line).toBeAttached()
+        const length = () => line.evaluate((el) => (el as SVGPolylineElement).getTotalLength())
+        const scroll = () => page.locator('.story-scroll').evaluate((el) => el.scrollTop)
+        const initial = await length()
+        expect(initial).toBeGreaterThan(40)
+        const top = await scroll()
+        const pinch = async (outward: boolean) => {
+          if (device.touch) return touchPinch(page, session, map, outward)
+          await session.send('Input.dispatchMouseEvent', {
+            type: 'mouseWheel',
+            ...(await mapCentre(map)),
+            deltaX: 0,
+            deltaY: outward ? -240 : 240,
+            modifiers: 2,
+          })
+        }
+        await pinch(true)
+        await expect.poll(length).toBeGreaterThan(initial * 1.5)
+        await pinch(false)
+        await expect.poll(length).toBeLessThan(initial * 1.15)
+        expect(await page.evaluate(() => window.visualViewport?.scale)).toBe(1)
+        expect(await scroll()).toBe(top)
+        await map.getByRole('button', { name: '复位地图' }).click()
+        await expect.poll(length).toBeCloseTo(initial, 0)
+        await scrollFromMap(page, session, map, device.touch)
+        await expect.poll(scroll).toBeGreaterThan(top + 30)
+        expect(await length()).toBeCloseTo(initial, 0)
+        await session.detach()
+      },
+    )
+  }
 }

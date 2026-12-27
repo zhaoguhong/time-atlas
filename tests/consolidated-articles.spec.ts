@@ -1,4 +1,6 @@
 import { articleSlugs } from '../src/data/article-slugs'
+import { readingArticles } from './reading-url-helpers'
+import { highlights } from '../src/data/topic-highlights'
 import { expect, test } from '@playwright/test'
 
 test('专题目录搜索与独立网址', async ({ page }) => {
@@ -8,14 +10,14 @@ test('专题目录搜索与独立网址', async ({ page }) => {
   await search.fill('赤壁之后，孙刘为什么还会交战')
   await expect(page.locator('.tour-card')).toHaveCount(1)
   await page.locator('.tour-card').click()
-  await expect(page.locator('.topic-introduction h2')).toHaveText(
+  await expect(page.locator('.topic-introduction h1')).toHaveText(
     '从里耶秦简到大一统：秦汉如何运转辽阔帝国',
   )
   await expect(page).toHaveURL(/\/topics\/chinese-statecraft\//)
   for (const [oldId, id, title] of [
     ['hexi-and-oases', 'silk-road', '丝绸之路：陆海之间的商队、信札与文明网络'],
     ['paper-money-and-trust', 'tax-money-markets', '青苗钱与王安石变法：北宋国家为什么给农户放贷'],
-    ['ganjin-crossing', 'buddhist-texts-and-networks', '长安译场与东渡传戒：佛经怎样走进东亚'],
+    ['ganjin-crossing', 'buddhist-texts-and-networks', '从译场到刻版：一卷《金刚经》怎样传下来？'],
     [
       'american-urban-traditions',
       'west-asian-urban-worlds',
@@ -28,7 +30,7 @@ test('专题目录搜索与独立网址', async ({ page }) => {
     ],
   ]) {
     await page.goto(`/#article=${oldId}`)
-    await expect(page.locator('.topic-introduction h2')).toHaveText(title)
+    await expect(page.locator('.topic-introduction h1')).toHaveText(title)
     await expect(page).toHaveURL(new RegExp(`/topics/${articleSlugs[id]}/`))
   }
 })
@@ -39,7 +41,7 @@ test('旧专题导言和文章收藏打开主文，指定章次仍打开原事�
     'article=capital-moves-and-city-life',
   ]) {
     await page.goto('/#' + hash)
-    await expect(page.locator('.topic-introduction h2')).toHaveText(
+    await expect(page.locator('.topic-introduction h1')).toHaveText(
       '大运河与北京城：江南漕粮怎样走完进京路',
     )
     await expect(page).toHaveURL(/\/topics\/rivers-and-cities\/$/)
@@ -113,12 +115,12 @@ for (const width of [1440, 390]) {
     for (const [id, title] of [
       ['xinhai-revolution', '四川保路'],
       ['mongol-conquests', '蒙古'],
-      ['reformation', '欧洲宗教改革'],
+      ['constitutions-rights-and-participation', '海地独立'],
       ['world-wars', '山东权益'],
     ]) {
       await page.goto(`/topics/${articleSlugs[id]}/`)
-      await expect(page.locator('.topic-introduction h2')).toContainText(title)
-      await expect(page.locator('.topic-article h3').first()).toBeVisible()
+      await expect(page.locator('.topic-introduction h1')).toContainText(title)
+      await expect(page.locator('.topic-article h2').first()).toBeVisible()
       await expect(page.locator('.topic-related-events li').first()).toBeAttached()
       await expect(page.locator('#topic-sources a').first()).toHaveAttribute('href', /^https:/)
       await expect(page.locator('.map-canvas')).toHaveCount(0)
@@ -137,8 +139,8 @@ for (const width of [1440, 390]) {
       ['grand-canal', 'met-41493'],
       ['tax-money-markets', 'song-rice-harvest'],
       ['buddhist-texts-and-networks', 'wei-stele'],
-      ['writing-and-knowledge', 'diamond-scroll'],
-      ['observing-sky-measuring-position', 'met-444408'],
+      ['buddhist-texts-and-networks', 'diamond-scroll'],
+      ['age-of-exploration', 'met-338712'],
     ]) {
       await page.goto(`/topics/${articleSlugs[id]}/`)
       const figure = page.locator(`[data-article-block="media-${figureId}"]`)
@@ -172,7 +174,7 @@ test('重写正文不套用上一版段落下标', async ({ page }) => {
     )
   })
   await page.goto('/topics/state-and-markets/')
-  await expect(page.locator('.topic-introduction h2')).toBeInViewport()
+  await expect(page.locator('.topic-introduction h1')).toBeInViewport()
   await expect
     .poll(() => page.locator('#history-reading-content').evaluate((element) => element.scrollTop))
     .toBe(0)
@@ -181,16 +183,21 @@ test('重写正文不套用上一版段落下标', async ({ page }) => {
 for (const width of [1440, 390]) {
   test(`交流与器物专题保持完整阅读布局 ${width}`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 })
-    for (const id of ['silk-road', 'age-of-exploration', 'porcelain-world', 'reformation']) {
+    for (const id of [
+      'silk-road',
+      'age-of-exploration',
+      'porcelain-world',
+      'buddhist-texts-and-networks',
+    ]) {
       await page.goto(`/topics/${articleSlugs[id]}/`)
-      await expect(page.locator('.topic-article h3').first()).toBeVisible()
+      await expect(page.locator('.topic-article h2').first()).toBeVisible()
       await expect(page.locator('#topic-sources a').first()).toHaveAttribute('href', /^https:/)
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         width,
       )
       await page.screenshot({ path: info.outputPath(`${id}-${width}.png`) })
-      await page.locator('.topic-article h3').last().scrollIntoViewIfNeeded()
-      await expect(page.locator('.topic-article h3').last()).toBeVisible()
+      await page.locator('.topic-article h2').last().scrollIntoViewIfNeeded()
+      await expect(page.locator('.topic-article h2').last()).toBeVisible()
       if (id === 'porcelain-world')
         await expect(page.locator('.topic-related-events')).toHaveCount(0)
     }
@@ -199,9 +206,16 @@ for (const width of [1440, 390]) {
 
 test('专题卡片以问题导读，郑和的选读入口直达季风航行章节', async ({ page }) => {
   await page.goto('/topics/')
-  const titles = page.locator('.topic-directory-title')
-  await expect(titles.first()).toBeVisible()
-  expect((await titles.allTextContents()).every((title) => title.endsWith('？'))).toBe(true)
+  await expect(page.locator('.tour-card')).toHaveCount(readingArticles.length)
+  for (const topic of readingArticles) {
+    const link = page.locator(`.tour-card[href="/topics/${articleSlugs[topic.id]}/"]`)
+    const title = link.locator('.topic-directory-title')
+    await expect(title).toBeVisible()
+    if (highlights[topic.id].formats[0] === '人文故事') await expect(title).toHaveText(topic.name)
+    else await expect(title).toHaveText(/？$/)
+    expect(topic.question).toMatch(/？$/)
+    expect(await link.getAttribute('aria-label')).toContain(topic.question)
+  }
   await page.getByRole('searchbox', { name: '搜索历史专题' }).fill('郑和')
   const chapter = page.getByRole('link', { name: /郑和船队怎样借季风往返印度洋/ })
   const fragment = new URL((await chapter.getAttribute('href'))!, page.url()).hash

@@ -354,18 +354,34 @@ test('cold catalog loads no article and failed reading can retry without losing 
   await expect(page.locator('.reading-status')).toHaveCount(0)
 })
 
-for (const [visual, module, canvas] of [
-  ['pillar', 'TimePillar', '.pillar-stage'],
-  ['map', 'HistoryMap', '.map-canvas'],
-]) {
-  test(`a failed ${visual} chunk preserves the reader and offers reload`, async ({ page }) => {
+for (const [visual, module, canvas, basicSignal] of [
+  ['pillar', 'TimePillar', '.pillar-stage', false],
+  ['map', 'HistoryMap', '.map-canvas', false],
+  ['map', 'HistoryMap', '.map-canvas', true],
+] as const) {
+  const variant = basicSignal ? ' without AbortSignal.timeout' : ''
+  test(`a failed ${visual} chunk preserves the reader and offers reload${variant}`, async ({
+    page,
+  }) => {
+    if (basicSignal)
+      await page.addInitScript(() => {
+        Reflect.deleteProperty(AbortSignal, 'timeout')
+      })
     const chunk = `**/assets/${module}-*.js`
     await page.route(chunk, (route) => route.fulfill({ status: 503, body: 'Unavailable' }))
     await page.goto(`/#visual=${visual}&year=1687&event=world-newton`)
     await expect(page.locator('.canvas-error')).toBeVisible()
     await expect(page.locator('.event-article')).toContainText('哈雷协助处理伦敦的出版事务')
     await page.unroute(chunk)
+    const stylesheet = await page
+      .locator('link[rel="stylesheet"]')
+      .first()
+      .evaluate((link: HTMLLinkElement) => link.href)
+    const refresh = page.waitForRequest(
+      (request) => request.url() === stylesheet && request.resourceType() === 'fetch',
+    )
     await page.getByRole('button', { name: '重新加载画布', exact: true }).click()
+    await refresh
     await expect(page.locator(canvas)).toBeVisible()
     await expect(page.locator('.event-detail h2')).toContainText('牛顿')
   })
@@ -438,7 +454,7 @@ for (const [width, height] of [
         .click()
     }
     await page.locator('.tour-card[href="/topics/silk-road/"]').click()
-    await expect(page.locator('.topic-introduction h2')).toHaveText(
+    await expect(page.locator('.topic-introduction h1')).toHaveText(
       '丝绸之路：陆海之间的商队、信札与文明网络',
     )
     await page.getByRole('button', { name: '查看专题地点', exact: true }).click()
@@ -473,9 +489,13 @@ for (const [width, height] of [
 ]) {
   test(`resuming a modern topic chapter restores its reading year at ${width}x${height}`, async ({
     page,
+    request,
   }, info) => {
-    const topic = tours.find((item) => item.id === 'disease-medicine-public-health')!
-    const step = topic.steps.indexOf('modern-smallpox-eradication')
+    const coverage = await (await request.get('/data/coverage.json')).json()
+    const mapEnd: number = coverage.mapRange.to
+    expect([1912, 1950]).toContain(mapEnd)
+    const topic = tours.find((item) => item.id === 'constitutions-rights-and-participation')!
+    const step = topic.steps.indexOf('modern-cedaw')
     expect(step).toBeGreaterThanOrEqual(0)
     await page.setViewportSize({ width, height })
     await page.addInitScript(
@@ -502,31 +522,31 @@ for (const [width, height] of [
         .click()
     }
     const link = page.getByRole('link', { name: `阅读专题：${topic.name}` })
-    await expect(link).toHaveAttribute('href', '/topics/medicine-and-public-health/')
+    await expect(link).toHaveAttribute('href', '/topics/rights-and-citizenship/')
     await link.click()
-    await expect(page.locator('.topic-introduction h2')).toHaveText(topic.name)
+    await expect(page.locator('.topic-introduction h1')).toHaveText(topic.name)
     await page.locator('#topic-events summary').click()
     await expect(page.locator('#topic-events details .topic-reading-help')).toContainText(
-      '1950年后的史事可在时空柱中阅读',
+      `${mapEnd}年后的史事可在时空柱中阅读`,
     )
     await page.getByRole('button', { name: `继续第 ${step + 1} 则史事`, exact: true }).click()
-    await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1980')
-    await expect(page).toHaveURL(recordPath('events', 'modern-smallpox-eradication'))
+    await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1979')
+    await expect(page).toHaveURL(recordPath('events', 'modern-cedaw'))
     await expectExploration(page, { visual: 'pillar', tour: topic.id })
     if (width <= 700) await setSheet(page, 'reading')
-    await expect(page.locator('.event-detail h2')).toHaveText('世界卫生组织宣布天花被根除')
+    await expect(page.locator('.event-detail h2')).toHaveText('《消除对妇女一切形式歧视公约》通过')
     await expect(page.locator('.topic-chapter-context')).toContainText(
       `第 ${step + 1} / ${topic.steps.length} 章`,
     )
     await reloadExploration(page)
-    await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1980')
+    await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1979')
     if (width <= 700) await setSheet(page, 'reading')
-    await expect(page.locator('.event-detail h2')).toHaveText('世界卫生组织宣布天花被根除')
+    await expect(page.locator('.event-detail h2')).toHaveText('《消除对妇女一切形式歧视公约》通过')
     await page.getByRole('button', { name: '在地图中查看', exact: true }).click()
-    await expect(page.locator('.map-canvas')).toHaveAttribute('data-map-year', '1950')
+    await expect(page.locator('.map-canvas')).toHaveAttribute('data-map-year', String(mapEnd))
     if (width <= 700) await setSheet(page, 'reading')
-    await expect(page.locator('.modern-map-note')).toContainText('本事件发生于1980年')
-    await expect(page.locator('.modern-map-note')).toContainText('当前地图为1950年的地点参照')
+    await expect(page.locator('.modern-map-note')).toContainText('本事件发生于1979年')
+    await expect(page.locator('.modern-map-note')).toContainText(`当前地图为${mapEnd}年的地点参照`)
     await page.screenshot({ path: info.outputPath(`modern-topic-resume-${width}.png`) })
   })
 }

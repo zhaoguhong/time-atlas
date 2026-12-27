@@ -2,6 +2,8 @@ import { choosePeriod } from './timeline-helpers'
 import { setSheet } from './mobile-sheet-helpers'
 import { expect, test } from '@playwright/test'
 import { civilizationEvents } from '../src/data/civilizations'
+import { eventNarratives } from '../src/data/event-narratives'
+import { reloadExploration } from './reading-url-helpers'
 
 test('opens each added archaeological record from a shared URL with dates, evidence and sources', async ({
   page,
@@ -17,7 +19,10 @@ test('opens each added archaeological record from a shared URL with dates, evide
       await expect(detail.locator('.detail-kicker')).toContainText(event.dateLabel!)
       await expect(detail.locator('.evidence-note')).toContainText(event.dateNote!)
       await expect(detail.locator('.evidence-note')).toContainText(event.locationNote!)
-      await expect(detail.locator('.event-narrative')).toContainText(event.details![0])
+      const { sections } = eventNarratives[event.id].narrative
+      await expect(detail.locator('.event-article-section p')).toHaveText(
+        sections.flatMap((section) => section.paragraphs),
+      )
       await expect(detail.locator('.reference-list a').first()).toHaveAttribute(
         'href',
         event.sources[0].url,
@@ -62,7 +67,7 @@ for (const [width, height] of [
         true,
       )
     }
-    await page.reload()
+    await reloadExploration(page)
     await expect(page.locator('.event-detail h2')).toContainText('屈家岭')
     await expect(page.locator('.event-detail .evidence-note')).toContainText('早期坝及后续扩建')
   })

@@ -4,13 +4,6 @@ const externalURL = process.env.PLAYWRIGHT_BASE_URL
 const port = Number(process.env.PLAYWRIGHT_PORT || 4184)
 export default defineConfig({
   ...base,
-  projects: [
-    {
-      name: 'chrome',
-      use: { browserName: 'chromium', channel: process.env.CI ? undefined : 'chrome' },
-    },
-    { name: 'webkit', use: { browserName: 'webkit', channel: undefined } },
-  ],
   testMatch: [
     'time-pillar.spec.ts',
     'modern-reading.spec.ts',

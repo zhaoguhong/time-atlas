@@ -1,5 +1,6 @@
 import { expandTimeline } from './timeline-helpers'
 import { expect, test } from '@playwright/test'
+import { expectExploration, recordPath } from './reading-url-helpers'
 
 test('ignores legacy route toggles outside the Silk Road topic', async ({ page }) => {
   await page.addInitScript(() => {
@@ -65,7 +66,8 @@ test('keeps reader reopening outside the map during a Silk Road chapter', async 
   await expect(page.locator('.event-detail h2')).toHaveText('张骞第一次出使西域')
   await page.getByRole('button', { name: '收起历史资料', exact: true }).click()
   await page.getByRole('button', { name: '下一站', exact: false }).click()
-  await expect(page).toHaveURL(/step=1(?:&|$)/)
+  await expect(page).toHaveURL(recordPath('events', 'hexi'))
+  await expectExploration(page, { tour: 'silk-road', step: '1', event: 'hexi' })
   // Selecting another chapter intentionally opens its reading panel.
   await expect(page.locator('.story-panel')).toBeVisible()
   await expect(page.locator('.event-detail h2')).toHaveText('河西之战')
@@ -78,6 +80,7 @@ for (const [width, height] of [
   [768, 1024],
   [390, 844],
   [360, 640],
+  [320, 568],
   [844, 390],
 ]) {
   test(`keeps map and relocated controls clear at ${width} by ${height}`, async ({ page }) => {

@@ -44,8 +44,8 @@ for (const width of [1440, 390]) {
   test(`recent topic reading resumes its saved event rather than a stale chapter number at ${width}`, async ({
     page,
   }) => {
-    const topic = tours.find((item) => item.id === 'disease-medicine-public-health')!
-    const eventId = 'modern-smallpox-eradication'
+    const topic = tours.find((item) => item.id === 'constitutions-rights-and-participation')!
+    const eventId = 'modern-cedaw'
     const chapter = topic.steps.indexOf(eventId)
     expect(chapter).toBeGreaterThan(0)
     await page.setViewportSize({ width, height: 900 })
@@ -64,27 +64,27 @@ for (const width of [1440, 390]) {
     await page.goto('/#visual=pillar&year=750&view=tours')
     if (width < 700) await setSheet(page, 'reading')
     await page.locator('.topic-directory-resume button').click()
-    await expect(page.locator('.topic-introduction h2')).toHaveText(topic.name)
+    await expect(page.locator('.topic-introduction h1')).toHaveText(topic.name)
     await page.getByRole('button', { name: `继续第 ${chapter + 1} 则史事`, exact: true }).click()
     await expect(page).toHaveURL(recordPath('events', eventId))
     await expect(page.locator('.topic-chapter-context')).toContainText(`第 ${chapter + 1} /`)
     await expect(
       page.getByRole('button', { name: '本章已读 · 取消标记', exact: true }),
     ).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1980')
+    await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1979')
   })
 
   test(`topic links prefer the event ID over a stale chapter number after reload at ${width}`, async ({
     page,
   }) => {
-    const topic = tours.find((item) => item.id === 'disease-medicine-public-health')!
-    const eventId = 'modern-smallpox-eradication'
+    const topic = tours.find((item) => item.id === 'constitutions-rights-and-participation')!
+    const eventId = 'modern-cedaw'
     const chapter = topic.steps.indexOf(eventId)
     await page.setViewportSize({ width, height: 900 })
     await page.goto(`/#visual=pillar&tour=${topic.id}&step=0&event=${eventId}`)
     if (width < 700) await setSheet(page, 'reading')
     await expect(page.locator('.topic-chapter-context')).toContainText(`第 ${chapter + 1} /`)
-    await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1980')
+    await expect(page.locator('.pillar-stage')).toHaveAttribute('data-year', '1979')
     await page.getByRole('button', { name: '标记本章已读', exact: true }).click()
     await reloadExploration(page)
     if (width < 700) await setSheet(page, 'reading')
@@ -200,6 +200,7 @@ test('losing the active WebGL context releases the canvas and resumes at the sam
   const url = page.url()
   const camera = await explorationParams(page)
   await map.locator('canvas').evaluate((canvas) => {
+    if (!(canvas instanceof HTMLCanvasElement)) throw new Error('Missing map canvas')
     const extension = canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')
     if (!extension) throw new Error('Browser does not offer WEBGL_lose_context')
     extension.loseContext()
@@ -274,6 +275,7 @@ test('retrying WebGL preserves a manually adjusted event camera', async ({ page 
   const url = page.url()
   const camera = await explorationParams(page)
   await map.locator('canvas').evaluate((canvas) => {
+    if (!(canvas instanceof HTMLCanvasElement)) throw new Error('Missing map canvas')
     const extension = canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')
     if (!extension) throw new Error('Browser does not offer WEBGL_lose_context')
     extension.loseContext()

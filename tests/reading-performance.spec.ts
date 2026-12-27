@@ -90,7 +90,9 @@ for (const viewport of [
       await page.waitForLoadState('networkidle')
       expect(
         requests.filter((url) =>
-          /geojson|\/data\/maps\/|app-entry|maplibre|reading-catalog|reading\/.*json/.test(url),
+          /geojson|\/data\/maps\/|interactive-entry|app-entry|maplibre|reading-catalog|reading\/.*json/.test(
+            url,
+          ),
         ),
       ).toEqual([])
       await expect(page.locator('canvas,.atlas-app')).toHaveCount(0)
@@ -255,11 +257,11 @@ test('Silk Road maps render on entering the viewport and release their canvases'
   const requests: string[] = []
   page.on('request', (r) => requests.push(r.url()))
   await page.goto('/topics/silk-road/')
-  await expect(page.locator('.topic-introduction h2')).toBeVisible()
+  await expect(page.locator('.topic-introduction h1')).toBeVisible()
   await page.waitForLoadState('networkidle')
   expect(
     requests.filter((url) =>
-      /geojson|\/data\/maps\/|\/images\/terrain\/|maplibre|app-entry|HistoryMap|RouteMap|TopicInlineMap/.test(
+      /geojson|\/data\/maps\/|\/images\/terrain\/|maplibre|app-entry|HistoryMap|RouteMap|TopicInlineMap|HistoryLab-/.test(
         url,
       ),
     ),
@@ -319,7 +321,7 @@ test('related topic events keep the canvas off until the reader requests it', as
   await page.waitForLoadState('networkidle')
   expect(
     requests.filter((url) =>
-      /geojson|\/data\/maps\/|maplibre|HistoryMap|RouteMap|TopicInlineMap/.test(url),
+      /geojson|\/data\/maps\/|maplibre|HistoryMap|RouteMap|TopicInlineMap|HistoryLab-/.test(url),
     ),
   ).toEqual([])
   await expect(page.locator('canvas')).toHaveCount(0)
@@ -453,7 +455,7 @@ test('a failed topic module keeps the static article usable and offers a working
   await expect(retry).toBeInViewport()
   await page.unroute(module)
   await retry.click()
-  await expect(page.locator('.topic-introduction h2')).toBeVisible()
+  await expect(page.locator('.topic-introduction h1')).toBeVisible()
   await expect(retry).toHaveCount(0)
 })
 
@@ -543,7 +545,9 @@ test.describe('topic event view switch', () => {
       const maps: string[] = []
       page.on('request', (request) => {
         if (
-          /geojson|\/data\/maps\/|maplibre|HistoryMap|RouteMap|TopicInlineMap/.test(request.url())
+          /geojson|\/data\/maps\/|maplibre|HistoryMap|RouteMap|TopicInlineMap|HistoryLab-/.test(
+            request.url(),
+          )
         )
           maps.push(request.url())
       })

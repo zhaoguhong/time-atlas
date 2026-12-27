@@ -1,6 +1,16 @@
 import { articleSlugs } from '../src/data/article-slugs'
-import { expect, test, type Locator } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { articleGroups } from '../src/data/article-groups'
+import { portraitCovers } from '../src/data/topic-highlights'
+
+async function waitForArticleLayout(page: Page) {
+  await expect(page.locator('.topic-introduction h1')).toBeVisible()
+  // Replacing a short activity placeholder can move the next illustration
+  // completely out of the panel between scrolling and checking visibility.
+  const activities = page.locator('.topic-experiment')
+  await expect(activities.getByText('正在载入互动…', { exact: true })).toHaveCount(0)
+  await expect(activities.getByRole('alert')).toHaveCount(0)
+}
 
 async function checkArticleImage(figure: Locator) {
   // The caption can be on screen while the lazy image is still outside the panel.
@@ -13,9 +23,17 @@ async function checkArticleImage(figure: Locator) {
 }
 
 async function openChapterMap(map: Locator, defaultOpen = false) {
+  const optional = map.locator('xpath=ancestor::details[contains(@class,"topic-supplement")]')
+  if (
+    (await optional.count()) &&
+    !(await optional.evaluate((el) => (el as HTMLDetailsElement).open))
+  ) {
+    await optional.locator('summary').click()
+    await expect(optional).toHaveAttribute('open', '')
+  }
   await map.scrollIntoViewIfNeeded()
   if (!defaultOpen) {
-    const open = map.getByRole('button', { name: /^展开地图：/ })
+    const open = map.getByRole('button', { name: /公元.*年 · 展开地图$/ })
     await open.scrollIntoViewIfNeeded()
     await expect(open).toBeVisible()
     await expect(open).toHaveAttribute('aria-expanded', 'false')
@@ -40,7 +58,7 @@ for (const width of [1440, 390]) {
       const errors: string[] = []
       page.on('pageerror', (error) => errors.push(error.message))
       await page.goto(`/topics/${articleSlugs[id]}/#year=741&scope=nearby&category=战争`)
-      await expect(page.locator('.topic-introduction h2')).toBeVisible()
+      await waitForArticleLayout(page)
       const address = page.url()
       const figures = page.locator('.topic-article-figure')
       expect(await figures.count()).toBeGreaterThan(0)
@@ -84,6 +102,11 @@ for (const width of [1440, 320]) {
         .poll(() => cover.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
         .toBe(true)
     }
+    for (const [id, source] of Object.entries(portraitCovers)) {
+      const art = page.locator(`.topic-directory-cover[data-topic="${id}"] img`)
+      const selected = await art.evaluate((img: HTMLImageElement) => img.currentSrc)
+      expect(selected.endsWith('/' + source)).toBe(width === 320)
+    }
     await page.locator('.tour-card').first().scrollIntoViewIfNeeded()
     await page.screenshot({ path: info.outputPath(`directory-${width}.png`) })
     expect(errors).toEqual([])
@@ -94,7 +117,7 @@ for (const width of [1440, 320]) {
       const errors: string[] = []
       page.on('pageerror', (error) => errors.push(error.message))
       await page.goto(`/topics/${articleSlugs[id]}/`)
-      await expect(page.locator('.topic-introduction h2')).toBeVisible()
+      await waitForArticleLayout(page)
       const figures = page.locator('.topic-article-figure')
       expect(await figures.count(), id).toBeGreaterThan(0)
       for (const figure of await figures.all()) await checkArticleImage(figure)
@@ -126,6 +149,27 @@ for (const width of [1440, 320]) {
     })
   }
 }
+
+test('窄屏单独构图的地图缺失时回退到横图', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  let failed = false
+  await page.route('**/plains-portrait.webp', (route) => {
+    failed = true
+    return route.abort()
+  })
+  await page.goto('/topics/')
+  const art = page.locator('.topic-directory-cover[data-topic="southward"] img')
+  await art.scrollIntoViewIfNeeded()
+  await expect.poll(() => failed).toBe(true)
+  await expect
+    .poll(() =>
+      art.evaluate(
+        (img: HTMLImageElement) =>
+          img.complete && img.naturalWidth > 0 && img.currentSrc === img.src,
+      ),
+    )
+    .toBe(true)
+})
 
 test('夜间图文、地图与断图后的重试', async ({ page }, info) => {
   await page.setViewportSize({ width: 390, height: 844 })

@@ -85,7 +85,7 @@ for (const [width, height] of [
     if (compact) await setSheet(page, 'reading')
     await page.getByRole('button', { name: '返回专题文章', exact: true }).click()
     await expect(page).toHaveURL(/\/topics\/age-of-exploration\/$/)
-    await expect(page.locator('.topic-introduction h2')).toHaveText(
+    await expect(page.locator('.topic-introduction h1')).toHaveText(
       '大航海时代：风带、白银与跨洋剧变',
     )
     await expect(page.getByRole('region', { name: '专题讲解' })).toContainText(
@@ -146,9 +146,35 @@ for (const [width, height] of [
   })
 }
 
+test('小屏路线图的图例与展开的底图署名互不遮挡', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/topics/silk-road/')
+  const overview = page.locator('.topic-route-overview')
+  await overview.scrollIntoViewIfNeeded()
+  const legendAndCredit = async (scope: Locator) => {
+    await expect(scope.locator('.topic-route-map')).toHaveAttribute('data-ready', 'true')
+    const credit = scope.locator('.maplibregl-ctrl-attrib')
+    const source = credit.getByRole('link', { name: 'Natural Earth' })
+    if (!(await source.isVisible())) await credit.locator('.maplibregl-ctrl-attrib-button').click()
+    await expect(source).toBeVisible()
+    const legend = (await scope.locator('.route-map-key').boundingBox())!
+    expect(legend.x + legend.width).toBeLessThan((await credit.boundingBox())!.x)
+  }
+  await legendAndCredit(overview)
+  await overview.locator('.topic-route-open').click()
+  const dialog = page.getByRole('dialog')
+  await legendAndCredit(dialog)
+  const picker = dialog.getByLabel('选择路线')
+  expect((await picker.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+  await picker.selectOption('zheng-seventh')
+  await expect(dialog.locator('.route-reader-header h2')).toContainText('第七次')
+  await legendAndCredit(dialog)
+})
+
 test('郑和航次切换与地图失败后继续阅读、恢复', async ({ page }, info) => {
   await page.goto('/#tour=zheng-he-voyages&step=-1')
-  await expect(page.locator('.topic-introduction h2')).toHaveText(
+  await expect(page.locator('.topic-introduction h1')).toHaveText(
     '丝绸之路：陆海之间的商队、信札与文明网络',
   )
   await expect(page.getByRole('region', { name: '专题讲解' })).toContainText('1433年船队归港')
@@ -175,7 +201,7 @@ test('郑和航次切换与地图失败后继续阅读、恢复', async ({ page 
   ).toHaveAttribute('aria-pressed', 'true')
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
-  await expect(page.locator('.topic-introduction h2')).toHaveText(
+  await expect(page.locator('.topic-introduction h1')).toHaveText(
     '丝绸之路：陆海之间的商队、信札与文明网络',
   )
 })
