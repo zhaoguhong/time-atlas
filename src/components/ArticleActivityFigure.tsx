@@ -1,19 +1,38 @@
 import { lazy, Suspense } from 'react'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
-import { articleSlug } from '../data/article-slugs'
-import { activityByTopic, type ArticleActivity } from '../data/article-activities'
-import TopicExperimentBody from './TopicExperimentBody'
+import { articleSlugs } from '../data/article-slugs'
+import {
+  supplementaryActivities,
+  activityByTopic,
+  type ArticleActivity,
+} from '../data/article-activities'
+import TopicExperimentBody, { ActivityLoading } from './TopicExperimentBody'
 
 function MissingActivity({ topicId }: { topicId: string }) {
   return (
     <div role="alert">
-      <p>{activityByTopic.get(topicId)?.fallback}</p>
-      <a href={import.meta.env.BASE_URL + 'topics/' + articleSlug(topicId) + '/'}>重新载入专题</a>
+      <p>{(activityByTopic.get(topicId) ?? supplementaryActivities.get(topicId))?.fallback}</p>
+      <a
+        href={
+          articleSlugs[topicId]
+            ? import.meta.env.BASE_URL + 'topics/' + articleSlugs[topicId] + '/'
+            : location.href
+        }
+      >
+        重新载入
+      </a>
     </div>
   )
 }
 
 const groups = {
+  guanzhong: lazy(() => import('./GuanzhongActivity').catch(() => ({ default: MissingActivity }))),
+  southward: lazy(() => import('./SouthwardActivity').catch(() => ({ default: MissingActivity }))),
+  sichuan: lazy(() => import('./SichuanActivity').catch(() => ({ default: MissingActivity }))),
+  xiangyang: lazy(() => import('./XiangyangActivity').catch(() => ({ default: MissingActivity }))),
+  expedition: lazy(() =>
+    import('./ExpeditionActivity').catch(() => ({ default: MissingActivity })),
+  ),
   letter: lazy(() => import('./SogdianLetter').catch(() => ({ default: MissingActivity }))),
   civic: lazy(() => import('./CivicActivity').catch(() => ({ default: MissingActivity }))),
   inquiry: lazy(() => import('./InquiryActivity').catch(() => ({ default: MissingActivity }))),
@@ -35,8 +54,8 @@ export default function ArticleActivityFigure({
 }) {
   const { experiment } = activity
   const Activity = activity.group !== 'experiment' && groups[activity.group]
-  const toggleId = sectionId === 'topic-activity' ? 'topic-activity-toggle' : `${sectionId}-toggle`
-  const bodyId = sectionId === 'topic-activity' ? 'topic-activity-body' : `${sectionId}-body`
+  const toggleId = sectionId + '-toggle'
+  const bodyId = sectionId + '-body'
   return (
     <section
       id={sectionId}
@@ -73,7 +92,7 @@ export default function ArticleActivityFigure({
             <p className="topic-activity-prompt">{activity.prompt}</p>
             {experiment && <TopicExperimentBody kind={experiment.kind} />}
             {Activity && (
-              <Suspense fallback={<p role="status">正在载入互动…</p>}>
+              <Suspense fallback={<ActivityLoading />}>
                 <Activity topicId={activity.topicId} />
               </Suspense>
             )}

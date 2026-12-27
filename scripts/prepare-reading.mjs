@@ -158,6 +158,21 @@ async function prepareReading({ catalogOnly }) {
     logLevel: 'error',
   })
   try {
+    // Keep full dossiers and datasets in the lazy HistoryLab module.
+    const { historyLabs, porcelainLab } = await server.ssrLoadModule('/src/data/history-labs.ts')
+    const summaries = [...historyLabs, porcelainLab].map(
+      ({ topicId, heading, title, prompt, fallback }) => ({
+        topicId,
+        heading,
+        title,
+        prompt,
+        fallback,
+      }),
+    )
+    await writeChanged(
+      resolve(root, 'src/data/generated/lab-summaries.json'),
+      JSON.stringify(summaries),
+    )
     const { events, people } = await server.ssrLoadModule('/src/data/content.ts')
     const { dynasties } = await server.ssrLoadModule('/src/data/dynasties.ts')
     const { worldPolities } = await server.ssrLoadModule('/src/data/world-polities.ts')
@@ -316,6 +331,11 @@ async function prepareReading({ catalogOnly }) {
     const { readingArticles, articleGuides, articleTourCatalog } =
       await server.ssrLoadModule('/src/data/articles.ts')
     const { topicTours } = await server.ssrLoadModule('/src/data/topics.ts')
+    const { compileStoryReadings } = await server.ssrLoadModule('/src/data/story-readings.ts')
+    await writeChanged(
+      resolve(root, 'src/data/generated/story-readings.json'),
+      JSON.stringify(compileStoryReadings(readingArticles)),
+    )
     // Keep navigation and reading progress synchronous. Only an active map
     // chapter needs its commentary, keyed by guide and checked against steps.
     const guides = articleGuides.map(
@@ -349,7 +369,10 @@ async function prepareReading({ catalogOnly }) {
       relatedEventIds: topic.relatedEventIds,
       mapOverview: topic.mapOverview,
       hasActivity: activityByTopic.has(topic.id),
-      searchTerms: [...(topic.searchTerms ?? []), ...Object.values(topic.article.headings ?? {})],
+      searchTerms: topic.searchTerms,
+      storyTerms: topic.storyTerms,
+      storyScenes: topic.storyScenes,
+      searchSections: topic.searchSections,
       readingStats: topicReadingStats(topic),
     }))
     let articleJson = JSON.stringify({
@@ -370,6 +393,17 @@ async function prepareReading({ catalogOnly }) {
       )
     }
     await writeChanged(resolve(root, 'src/data/generated/article-runtime.json'), articleJson)
+    // The static reader and the atlas use identical, pre-resolved destinations.
+    const { questionRoutes } = await server.ssrLoadModule('/src/lib/archive-index.ts')
+    const { readingQuestions } = await server.ssrLoadModule('/src/data/reading-questions.ts')
+    const paths = Object.entries(questionRoutes('')).map(([id, { steps }]) => [
+      id,
+      { title: readingQuestions[id].title, steps: steps.map(([label, href]) => ({ label, href })) },
+    ])
+    await writeChanged(
+      resolve(root, 'src/data/generated/question-routes.json'),
+      JSON.stringify(Object.fromEntries(paths)),
+    )
     // Independent topic pages share the same guide memberships for migrating reading progress.
     const topicGuides = [...articleTourCatalog, ...periodCourses].map(({ id, name, steps }) => ({
       id,

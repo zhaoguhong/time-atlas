@@ -442,7 +442,7 @@ export default function RouteMap({
         </div>
       )}
       <div className="route-map-key" aria-hidden="true">
-        <span /> 主要地点与示意连接
+        <span /> 路线示意
       </div>
     </div>
   )

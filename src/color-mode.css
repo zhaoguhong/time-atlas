@@ -101,7 +101,7 @@
 }
 :root[data-color-mode='dark']
   .atlas-app
-  :is(.event-card-meta, .event-card-bottom, .event-detail-meta, .polity-facts, .tour-card-action) {
+  :is(.event-card-meta, .event-card-bottom, .event-detail-meta, .polity-facts) {
   color: #bbcec1;
 }
 :root[data-color-mode='dark'] .atlas-app .category-badge > span {

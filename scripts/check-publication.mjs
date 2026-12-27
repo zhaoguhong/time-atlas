@@ -79,6 +79,15 @@ function checkPage(file, url, html, scripts) {
   if (!/<h1\b[^>]*>\s*[^<\s]/.test(main)) fail(file, 'missing static heading')
   const parts = file.split('/')
   if (parts.length < 3) return
+  if (parts.length === 4 && parts[0] === 'topics' && parts[1] === 'series') {
+    const ordered = main.match(/<ol aria-label="系列阅读顺序">([\s\S]*?)<\/ol>/)?.[1] ?? ''
+    const topics = [...ordered.matchAll(/<li><a href="[^"]*?\/topics\/([\w-]+)\/"/g)].map(
+      (item) => item[1],
+    )
+    if (topics.length < 2 || new Set(topics).size !== topics.length)
+      fail(file, 'missing or duplicate series articles')
+    return
+  }
   ++articles
   const article = main.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? ''
   const [body, ...sources] = article.split('<h2>参考来源</h2>')

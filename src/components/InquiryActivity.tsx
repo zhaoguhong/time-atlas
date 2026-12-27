@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { inquiryActivities } from '../data/inquiry-activities'
+import { latitudeChoices, radians, seaPosition, shipNoon } from '../lib/sea-clock'
 import '../inquiry-activity.css'
 
 function RangeField({
@@ -210,18 +211,74 @@ function ClockFace({ minutes, label }: { minutes: number; label: string }) {
 function clockText(mins: number) {
   return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`
 }
-function longitudeReading(minutes: number) {
-  if (minutes === 720) return '与港口在同一条子午线上'
-  return `在港口以${minutes > 720 ? '西' : '东'} ${Math.abs(minutes - 720) / 4}°`
+function longitudeReading(degrees: number) {
+  if (degrees === 0) return '与港口在同一条子午线上'
+  return `在港口以${degrees < 0 ? '西' : '东'} ${Math.abs(degrees)}°`
 }
+
+const latitudeLabel = (lat: number) => (lat === 0 ? '赤道' : `北纬${lat}°`)
+
+// Orthographic view looking toward the port meridian from the equator.
+// The one-degree offset is too small to label here. The scale next to it
+// compares distances on the same parallel, independently of the projection.
+function LongitudeGrid({ latitude, estimate }: { latitude: number; estimate: number }) {
+  const x = 98 * Math.cos(radians(latitude))
+  const y = 110 - 98 * Math.sin(radians(latitude))
+  return (
+    <svg
+      viewBox="0 0 248 140"
+      role="img"
+      aria-label={`正面朝向港口经线。按钟面推算，船在${latitudeLabel(latitude)}上，${longitudeReading(estimate)}。`}
+    >
+      <g fill="none" stroke="var(--iq-line)">
+        <path d="M26 110a98 98 0 0 1 196 0Z" fill="var(--iq-paper)" />
+        {[30, 60].map((angle) => (
+          <path
+            key={angle}
+            d={`M${124 - 98 * Math.sin(radians(angle))} 110 A ${98 * Math.sin(radians(angle))} 98 0 0 1 ${124 + 98 * Math.sin(radians(angle))} 110`}
+          />
+        ))}
+        {latitudeChoices.slice(1).map((lat) => (
+          <path
+            key={lat}
+            d={`M${124 - 98 * Math.cos(radians(lat))} ${110 - 98 * Math.sin(radians(lat))}h${196 * Math.cos(radians(lat))}`}
+          />
+        ))}
+        <path d="M124 12V118" stroke="var(--iq-green)" strokeWidth="1.5" strokeDasharray="4 3" />
+        <path d={`M${124 - x} ${y}h${x * 2}`} stroke="var(--iq-green)" strokeWidth="2" />
+        <circle
+          cx={124 + x * Math.sin(radians(estimate))}
+          cy={y}
+          r={5.5}
+          fill="var(--iq-marker)"
+          stroke="var(--iq-paper)"
+          strokeWidth="2"
+        />
+      </g>
+      <g fontSize="14" fill="currentColor" textAnchor="middle">
+        <text x="12" y="113">
+          西
+        </text>
+        <text x="236" y="113">
+          东
+        </text>
+        <text x="124" y="134">
+          港口经线
+        </text>
+      </g>
+    </svg>
+  )
+}
+
 function SeaClock() {
   const [minutes, setMinutes] = useState(840)
   const [fast, setFast] = useState(false)
-  const watch = minutes + (fast ? 4 : 0)
+  const [latitude, setLatitude] = useState(0)
+  const { watch, longitude, estimate, degreeKm, errorKm } = seaPosition(minutes, fast, latitude)
   return (
     <>
       <div className="inquiry-clocks">
-        <ClockFace minutes={720} label="船上当地正午" />
+        <ClockFace minutes={shipNoon} label="船上当地正午" />
         <ClockFace minutes={watch} label="船上携带的港口钟" />
       </div>
       <RangeField
@@ -233,19 +290,53 @@ function SeaClock() {
         reading={clockText(minutes)}
         change={setMinutes}
       />
-      <label className="inquiry-check">
-        <input type="checkbox" checked={fast} onChange={(e) => setFast(e.target.checked)} />
-        让航海钟走快四分钟
-      </label>
+      <div className="inquiry-clock-options">
+        <label className="inquiry-check">
+          <input type="checkbox" checked={fast} onChange={(e) => setFast(e.target.checked)} />
+          让航海钟走快四分钟
+        </label>
+        <button type="button" onClick={() => setMinutes(shipNoon - 4)}>
+          试试 11:56
+        </button>
+      </div>
+      <div role="group" aria-label="选择船所在的纬线" className="inquiry-buttons inquiry-latitudes">
+        {latitudeChoices.map((lat) => (
+          <button
+            key={lat}
+            type="button"
+            aria-pressed={latitude === lat}
+            onClick={() => setLatitude(lat)}
+          >
+            {latitudeLabel(lat)}
+          </button>
+        ))}
+      </div>
+      <div className="inquiry-earth">
+        <LongitudeGrid latitude={latitude} estimate={estimate} />
+        <div>
+          <small>
+            <i />
+            据钟推算的船位
+          </small>
+          <strong>{latitudeLabel(latitude)}上相隔 1°</strong>
+          <div className="inquiry-distance" aria-hidden="true">
+            <i style={{ width: `${100 * Math.cos(radians(latitude))}%` }} />
+          </div>
+          <span>约 {Math.round(degreeKm)} 公里</span>
+        </div>
+      </div>
       <div className="inquiry-result" role="status">
-        <strong>据钟推算，船{longitudeReading(watch)}。</strong>
+        <strong>据钟推算，船{longitudeReading(estimate)}。</strong>
         <span>
           {fast
-            ? `港口实际是 ${clockText(minutes)}，船${longitudeReading(minutes)}。钟快四分钟，把位置多算向西一度。`
-            : `船与港口的时刻相差 ${Math.abs(minutes - 720)} 分钟，每四分钟相当于一度经度。`}
+            ? `港口实际是 ${clockText(minutes)}，船${longitudeReading(longitude)}。钟快四分钟，推算位置向西偏了 1°，在${latitudeLabel(latitude)}约差 ${Math.round(errorKm)} 公里。`
+            : `两地相差 ${Math.abs(minutes - shipNoon)} 分钟。若钟快四分钟，在${latitudeLabel(latitude)}会向西偏约 ${Math.round(degreeKm)} 公里。`}
         </span>
       </div>
-      <small>假设已把两地时刻换到同一时间尺度。这里比较的是相对港口的经度。</small>
+      <small>
+        两地时刻已换到同一时间尺度。每四分钟相差一度经度。图上以港口经线为准，里程按半径 6371
+        公里的球体沿纬线估算。
+      </small>
     </>
   )
 }

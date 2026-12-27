@@ -60,6 +60,43 @@ Cliopatria 的 CC BY 4.0 署名、来源、许可链接及修改说明必须保�
 
 `voyage-topics.ts` 保留远航与求法专题原有的事件关联和来源，`topic-routes.ts` 维护独立的路线记录。路线通过 `routeIds` 与归并后的文章关联，港口或区域坐标、年代说明、站点文字和来源必须显式提供。海上折点只是帮助阅读的绘图参照，不能当作新增停靠地；陆路网络不能冒充个人年谱。玄奘与鉴真的路线复用已核对的年谱节点，保留原来的日期争议和定位说明。路线来源合并到专题来源，纳入公开来源索引与缓存审校。
 
+### 互动专题、地形与推演
+
+在 `src/data/topic-highlights.ts` 登记目录动作、形式与系列，主分类和问题随正文维护。新作品的独立地址和标题写在 `src/data/topic-stories.ts`，分幕文字和来源由 `src/stories/chapters.ts` 汇合各篇的 `*-chapters.ts`。章节标题与 `keywords` 进入检索目录。旧标题用 `article-essays/index.ts` 的历史名称表保留，旧专题使用 `article-groups.ts` 登记归属。来源通过 `articles.ts` 进入文章和研究索引。辛亥年表的日期、地点和消息在 `src/stories/revolution.ts`，南海Ⅰ号的舱位与材料范围见 `src/stories/cargo.ts`。按舱查货时，`hold=1` 至 `hold=15` 对应发掘照片上的横隔舱 C1 至 C15，舱中留白表示没有据此复原货物。船尾局部图依据文史广东对两个艉尖舱的描述绘制，`stern=port` 和 `stern=starboard` 分别表示左舷和右舷，不与横隔舱编号配对。返回查货时保留原舱号。漕粮到京实数和调配实验的假定运力分开保存在 `src/stories/grain.ts`，运河河段与海运方向复用原有专题资料。
+
+`src/data/story-readings.ts` 按幕编排延伸阅读。用章节标题和资料名的唯一片段定位，重名来源改用注释中的独特表述。涉及年份与战事的分支按控件选项排列。运行 `npm run data:prepare` 时检查幕数、标题和资料，生成 `story-readings.json`。改动控件时也要核对对应顺序。地点导读的直达入口登记在 `src/data/place-topics.ts`，正文段落、分幕和控件值须与目标页逐一核对。
+
+河西商队的 `caravan-model.ts` 在相邻绿洲的现代参考点之间计算大圆距离，舍入到五公里，每段用时向上取整。跳过补给点会合并连续几段的用量。额外等待只加在用时最长的一程，并列时取先到的一程。驮载、饮水、饲料、脚程和货捆重量是推演假定。北宋借贷的 `farm-ledger.ts` 先保留口粮，再用余钱和整斗售粮偿还本息。利息按一次二分演算，收成、价格和家庭开销由情景给定。经度互动将两地时间放在同一尺度上，`lib/sea-clock.ts` 以东为正，用半径 6371 公里的球体估算一度经度沿纬线的距离。
+
+运河篇的盐城选读用地方志与河口研究说明个别岸段的变化。文中现代海岸仅供辨认方位。历代岸线的对照地图还需要分期几何与各期依据。
+
+运河的 `grain.ts` 区分南方未发、通州待转和京仓结余。`span` 只切换单月和半年，`months` 记停航时长，`month` 记查账月份。旧链接只有停航时长时仍打开半年账。半年推演把上月库存转入下月，复航增船和加快转运分别受上限约束。后来补到的粮不抵销此前断供。青苗钱的三年对照只允许第一年展期，每年春耕仍按同额借钱，旧欠不另计息。两篇的情景参数和史书记载分别注明。
+
+关中篇按洛阳交粮、旧路西运和分仓转运三种走法绘制示意图。`scripts/regional-chart.tsx` 与正文共用转运节点和次序。黄河涨水、三门缺车等情景只用于检验各段的依赖关系。维护时区分史料中的里数、现代示意点和教学假设，不把换装次数换算为未经查证的运价。
+
+区域地形在 `data/regions/areas.json` 登记中心、边长、瓦片层级、采样数和显示倍率。`data/regions/*.lock.json` 固定每组瓦片和校验值。原始瓦片和请求日志留在 `data/raw/regions/`。河西与四川用第 7 级，襄阳与中原局部用第 8 级，南北全景用第 6 级。内陆图中零星负样本用邻域非负值的中位数替换。含海区域以 Natural Earth 1:5000 万现代陆地范围区分海陆，海面与负高程均记为零。显示倍率只改变画面。图中水系、现代地形与史书记载的进军方向分别标明依据，见[区域图源说明](../public/images/topic-films/regions/sources.html)。
+
+褒斜道地形采用 Mapzen / Tilezen 的第 10 级 Terrarium 高程。原始瓦片与本机请求日志在 `data/raw/expedition/`，公开校验值在 `data/expedition/terrain.lock.json`。现有锁与瓦片不符时重建会停止。`data/expedition/places.json` 记录今地坐标、Wikidata 实体、修订和响应哈希。两处谷口取今地参照，五里坡采用现代勘察点。地名、路程依据和地形授权见[图源说明](../public/images/topic-films/expedition/sources.html)。
+
+重建需要 Python 3.11+、NumPy、Pillow、Shapely 2、curl 和可运行 WebGL 2 的 Playwright Chromium。用同一 Python 环境运行以下命令。
+
+```sh
+python3 scripts/build-story-rivers.py
+python3 scripts/build-expedition.py
+python3 scripts/build-regional-terrain.py
+node scripts/build-expedition-figures.mjs
+node scripts/build-regional-figures.mjs
+PYTHON=python3 node scripts/build-film-previews.mjs marching-army southward sichuan xiangyang guanzhong
+```
+
+第一步按 `data/sources.lock.json` 核验 Natural Earth 河流并生成 `src/data/generated/story-rivers.json`。第二步核验 100 块高程，在秦岭附近采样 277 公里见方的区域。汉中盆地内有 4 个低于 240 米的孤立异常采样，用周围均值替换。输出包括分层设色的 `qinling.webp`、321 × 321 的小端无符号 16 位米制高程 `public/data/expedition-terrain.bin`，以及 `src/data/generated/expedition.json` 中每半公里一个的示意线采样点。区域脚本生成 `public/data/*-terrain.bin` 与 `public/images/topic-films/regions/*.webp`，可用 `--area hexi` 等参数只处理一块区域。`render-topic-figures.mjs` 用同一套交互地图组件渲染专题静帧。窄屏封面另以 360 × 432 像素取景，文件名以 `-portrait.webp` 结尾。最后一步生成横版缩略图。字体与图形驱动会影响插图像素。
+
+相邻今地之间按高程和坡度选择示意线，褒谷口至斜峪关总里程采用汉中市汉台区《褒斜道》的约 235 公里，按线长比例分配。起讫地到谷口的里程、仓位、季节系数、日行速度、口粮、驮畜精料、载重和停运天数是教学设定。地形放大五倍，仅用于观察地势。程序没有据此复原古栈道的具体走向或蜀军的实际行程。
+
+`src/lib/expedition.ts` 以公斤记账。每天先发粮，再按各段脚程推进，到仓才补给。受阻的日子仍要发粮。余粮不够下一天时，按剩余路程和途中还需等待的天数算至下一个有粮的仓。前方没有补给时算至五丈原。对照上一次装粮后剩下的运力，判别多备的粮能否带走。驻营后按完整往返和装卸周期接运，运夫和牲畜已计入每日消耗。驻营曲线从入营当天起按日末余粮绘制。运队走完单程用时向上取整，图上按天平分里程。粮在交到营地时才从北口扣除。回程按选定日的日末余粮单独计算。全员归队后，次日原速沿原路返回，假设不再受阻。营粮受队伍负重限制，沿途仓只补当时库存。分段行走时间连续累加，到仓当天的口粮必须事先备足。最晚可折返日从最后一天向前逐日检查，运队在途时不能出发。设仓前的运输成本、战损、霉耗与屯田产量不在计算内。单元测试核对起始总粮等于全部消耗和各处余粮之和。231 年的祁山运粮、233 年冬的备粮和 234 年的五丈原驻军分条引证，见 `src/data/expedition-sources.ts`。
+
+`src/lib/expedition-challenge.ts` 复用行军、接运与回程计算，以驻营第一百天日末为固定收队时点。到营前缺粮、驻营不足百日、运队未归、返途缺粮分别判定。最晚可离营日较晚，也须检查约定的当晚能否集齐运队。仓粮只在实际领到后计入随军粮。
+
 ### 事件主题筛选
 
 `src/data/event-topics.ts` 按稳定事件 ID 维护既有记录的阅读主题，新增记录直接在 `themes` 中声明与筛选选项相同的精确标签；匹配不扫描正文关键词。分类以已引用来源的事件正文为依据；主题可以交叉归属，不改写事件原有的 `category`。哲学、宗教、文学艺术等可直接筛选；原归为政治、文化或交流、但直接描述战争的记录也明确补入战争筛选。不要靠正文提到某个关键词或人物就自动归类。新增事件或修订主题时同步检查这个映射；未细分的记录仍通过原类别与“全部”可达。
@@ -168,6 +205,8 @@ npm run data:audit:ci
 
 专题页先输出可阅读的 HTML，再附上该篇交互所需的数据。旧进度迁移需要的全站导览索引由同一准备脚本生成到 `topic-guides.json`，随专题入口脚本加载，各篇共用。
 
+准备脚本从 `history-labs.ts` 提取专题编号、章节标题、互动标题、提示和备用说明，生成 `lab-summaries.json`。阅读器只需这份摘要就能定位互动。完整材料随 `HistoryLab` 组件加载。
+
 地图模式的专题讲解由准备脚本导出到 `topic-chapters.json`。调整章节顺序后，目录、逐章讲解和旧进度映射应一起重新生成。人物百科链接读取按实体和修订号匹配的 `person-reading-links.json`，不根据姓名猜测同名词条。
 
 准备脚本还将朝代和世界政权档案分为 `polity-catalog.json` 和 `polity-reading.json`。修改 `dynasties.ts`、`dynasty-reading.ts` 或 `world-polities.ts` 后，重新生成这两份数据。`polity-index.test.ts` 核对合并后的每条记录及其地图名称、适用年份。
@@ -198,7 +237,7 @@ npm run data:audit:ci
 
 内容汇总时，`canonicalSources` 先规范原典卷次链接，再合并相同 URL 的引用，保留不同的出处说明。不同卷次、页面锚点或查询参数不自动合并；该处理不修改来源快照及抓取记录。
 
-覆盖清单同时统计地点档案及标签、包含世界事件的专题数、专题引用的去重事件数，以及具备人工阅读关系和明确地点关联的事件数。专题章数与去重事件数不同；这些连接计数仅表示已有内容的组织程度。完整审校会检查地点介绍、来源和 `placeIds` 的有效性，并在审校清单保留各地点实际关联的事件 ID。
+覆盖清单同时统计地点档案及标签、包含世界事件的专题数、专题引用的去重事件数，以及具备人工阅读关系和明确地点关联的事件数。`topics.chapters` 累计各篇的导读关联次数，`uniqueRelatedEvents` 按事件 ID 去重，`uniqueEvents` 还包括文中地图与站点链接的事件。系列数、独立互动数和总幕数分别见 `series`、`stories`、`storyScenes`。元数据审校会将专题统计与覆盖清单比对。这些计数只说明已有内容的组织程度。完整审校会检查地点介绍、来源和 `placeIds` 的有效性，并在审校清单保留各地点实际关联的事件 ID。
 
 `npm run data:references` 会请求参考网站并更新索引，可能耗时或遭拒绝访问，不是普通构建检查。原始参考资料通过 `scripts/collect-references.py` 留存。新抓取字节可能不同，不能替代旧快照后继续声称原哈希已验证。
 

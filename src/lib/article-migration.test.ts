@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest'
 import { articleTourCatalog } from '../data/articles'
 import { readProgress } from './reading-progress'
-import { articleGroups, canonicalArticleId } from '../data/article-groups'
+import { relocatedGroups, articleGroups, canonicalArticleId } from '../data/article-groups'
 import {
   consolidateArticleProgress,
   consolidateBookmarks,
@@ -9,10 +9,11 @@ import {
 } from './article-migration'
 
 test('each legacy article has one destination in the current directory', () => {
-  const legacy = articleGroups.flatMap((group) => [...group])
+  const legacy = [...articleGroups, ...relocatedGroups].flatMap((group) => [...group])
   expect(articleGroups).toHaveLength(22)
-  expect(legacy).toHaveLength(70)
-  expect(new Set(legacy).size).toBe(70)
+  expect(legacy).toHaveLength(76)
+  expect(new Set(legacy).size).toBe(76)
+  expect(canonicalArticleId.get('guanzhong')).toBe('guanzhong')
   expect(canonicalArticleId.get('paper-money-and-trust')).toBe('tax-money-markets')
   expect(canonicalArticleId.get('ganjin-crossing')).toBe('buddhist-texts-and-networks')
   expect(canonicalArticleId.get('three-kingdoms')).toBe('qin-unification')
@@ -23,7 +24,9 @@ test('consolidates bookmarks without duplicating a merged article or changing ot
   expect(
     consolidateBookmarks(
       [
+        'topic:shihao',
         'topic:paper-money-and-trust',
+        'topic:tang-turning-point',
         'event:official-jiaozi',
         'topic:tax-money-markets',
         'topic:unknown',
@@ -31,11 +34,18 @@ test('consolidates bookmarks without duplicating a merged article or changing ot
       ],
       canonicalArticleId,
     ),
-  ).toEqual(['topic:tax-money-markets', 'event:official-jiaozi', 'topic:unknown', 'person:sushi'])
+  ).toEqual([
+    'topic:tang-turning-point',
+    'topic:tax-money-markets',
+    'event:official-jiaozi',
+    'topic:unknown',
+    'person:sushi',
+  ])
 })
 
 test('retains event marks introduced by the preceding merged edition', () => {
   const entries = [
+    ['shihao', 'early-plus-dufu-three-officers', 'tang-turning-point'],
     ['song-learning', 'shaosheng-policy-reversal', 'tax-money-markets'],
     ['silk-road', 'jianzhen', 'buddhist-texts-and-networks'],
     ['reformation', 'xuanzang-return', 'buddhist-texts-and-networks'],
@@ -124,4 +134,43 @@ test('unmarking a merged event stays unmarked after another migration and suppor
   const marked = toggleArticleEventRead(unmarked, catalog, aliases, 'child', 0)
   expect(marked.topics.main.read).toEqual([1])
   expect(marked.topics.child.read).toEqual([0])
+})
+
+test('relocated bookmarks open a surviving article or an event and do not duplicate it', () => {
+  expect(
+    consolidateBookmarks(
+      [
+        'topic:writing-and-knowledge',
+        'topic:reformation',
+        'topic:observing-sky-measuring-position',
+        'topic:chinese-literature-and-performance',
+        'topic:vaccine-to-eradication',
+        'event:sushi-red-cliff',
+        'topic:buddhist-texts-and-networks',
+      ],
+      canonicalArticleId,
+    ),
+  ).toEqual([
+    'topic:buddhist-texts-and-networks',
+    'event:depth-augsburg-peace',
+    'topic:age-of-exploration',
+    'event:sushi-red-cliff',
+    'event:modern-smallpox-eradication',
+  ])
+})
+
+test('the scroll joins the translation guide without losing unrelated previous reading marks', () => {
+  const previous = articleTourCatalog.find((g) => g.id === 'writing-and-knowledge')!
+  const next = articleTourCatalog.find((g) => g.id === 'buddhist-texts-and-networks')!
+  const marks = ['diamond-sutra', 'exams-end'].map((id) => previous.steps.indexOf(id))
+  expect(marks.every((step) => step >= 0)).toBe(true)
+  const result = consolidateArticleProgress(
+    { topics: { [previous.id]: { lastStep: marks[0], read: marks } }, recent: [] },
+    articleTourCatalog,
+    canonicalArticleId,
+  )
+  expect(next.steps).not.toContain('exams-end')
+  expect(next.steps[result.topics[next.id].lastStep]).toBe('diamond-sutra')
+  expect(result.topics[next.id].read.map((i) => next.steps[i])).toEqual(['diamond-sutra'])
+  expect(result.topics[previous.id].read).toEqual(marks)
 })

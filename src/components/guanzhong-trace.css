@@ -1,0 +1,65 @@
+.guanzhong-choice > button > span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+.grain-trace,
+.cart-price {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.grain-trace > div {
+  display: flex;
+  flex-direction: row-reverse;
+  padding: 4px;
+  gap: 2px;
+}
+.grain-trace > div button {
+  flex: 1;
+  padding: 0;
+  font-size: 14px;
+  min-height: 44px;
+  color: var(--green);
+  border-radius: 4px;
+}
+.grain-trace > div button[aria-pressed='true'],
+:root[data-color-mode='dark'] .guanzhong-activity .grain-trace > div button[aria-pressed='true'] {
+  color: #493214;
+  background: #ffdc8c;
+  font-weight: 650;
+}
+.grain-trace button:disabled {
+  opacity: 0.6;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.grain-trace p,
+.cart-price p {
+  font-size: 14px;
+  padding: 0 12px 10px;
+  margin: 0;
+}
+.grain-trace b,
+.cart-price b {
+  color: var(--green);
+}
+.cart-price summary {
+  font-size: 14px;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--green);
+}
+.cart-price label {
+  display: flex;
+  align-items: center;
+  padding: 0 12px 6px;
+  gap: 10px;
+}
+.cart-price input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  accent-color: var(--green);
+}

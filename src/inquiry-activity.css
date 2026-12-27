@@ -1,5 +1,6 @@
 .inquiry-activity {
   --iq-paper: #fbfaf3;
+  --iq-marker: #ac4622;
   --iq-surface: #edf1e6;
   --iq-ink: #263e36;
   --iq-line: #b9c6b7;
@@ -15,6 +16,7 @@
 }
 :root[data-color-mode='dark'] .inquiry-activity {
   --iq-paper: #1e3033;
+  --iq-marker: #ffba82;
   --iq-surface: #293f3c;
   --iq-ink: #e1e9de;
   --iq-line: #587368;
@@ -177,6 +179,102 @@
   font:
     600 20px/1.4 ui-monospace,
     monospace;
+}
+.inquiry-clock-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 8px;
+}
+.inquiry-clock-options button {
+  min-height: 44px;
+  padding: 0;
+  font-size: 14px;
+  background: none;
+  border: 0;
+  color: var(--iq-green);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.inquiry-activity .inquiry-latitudes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.inquiry-activity .inquiry-latitudes button {
+  padding-inline: 1px;
+  font-size: 14px;
+}
+.inquiry-earth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding-block: 8px;
+  border-block: 1px solid var(--iq-line);
+  font-size: 14px;
+}
+.inquiry-earth svg {
+  width: 100%;
+  max-width: 272px;
+  justify-self: center;
+}
+.inquiry-earth > div {
+  display: grid;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.inquiry-earth small i {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--iq-marker);
+}
+.inquiry-distance {
+  height: 8px;
+  background: var(--iq-line);
+  border-radius: 4px;
+}
+.inquiry-distance i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--iq-green);
+}
+@container (max-width:425px) {
+  .inquiry-earth {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .inquiry-earth svg {
+    max-width: 218px;
+  }
+  .inquiry-earth > div {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+  .inquiry-earth small {
+    grid-column: 1/-1;
+    text-align: center;
+  }
+  .inquiry-earth .inquiry-distance {
+    min-width: 0;
+  }
+}
+@container (max-width:306px) {
+  .inquiry-activity .inquiry-latitudes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .inquiry-earth > div {
+    grid-template-columns: 1fr auto;
+  }
+  .inquiry-earth .inquiry-distance {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
 }
 .inquiry-sources {
   display: flex;

@@ -1,3 +1,4 @@
+import type { TopicDirectoryPreferences } from './topic-directory'
 import { parseEventCategory, type EventCategoryFilter } from './event-categories'
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import type { Camera } from '../components/HistoryMap'
@@ -54,6 +55,8 @@ export interface NavigationView {
   playbackMode: 'years' | 'events'
   archiveFilters: ArchiveFilters
   scrollTop?: number
+  topicLink?: string
+  directory?: TopicDirectoryPreferences
 }
 
 const navigationCacheKey = 'time-atlas:session-navigation'
@@ -124,13 +127,17 @@ export function useNavigationHistory(
       // Native history remains usable when storage is unavailable.
     }
   }, [])
-  const save = useCallback(() => {
-    writer.replace({
-      ...history.state,
-      timeAtlas: { version: 1, view: snapshot(), stack: stack.current },
-    })
-    cache(writer.url())
-  }, [snapshot, writer, cache])
+  const saveView = useCallback(
+    (current: NavigationView) => {
+      writer.replace({
+        ...history.state,
+        timeAtlas: { version: 1, view: current, stack: stack.current },
+      })
+      cache(writer.url())
+    },
+    [writer, cache],
+  )
+  const save = useCallback(() => saveView(snapshot()), [saveView, snapshot])
   const setUrl = useCallback(
     (url: string, immediate = false) => {
       writer.setUrl(url, immediate)
@@ -138,21 +145,24 @@ export function useNavigationHistory(
     },
     [writer, cache],
   )
-  const remember = useCallback(() => {
-    // Track filters and stations write their own query parameters. Flush the current
-    // address, never a queued camera address from the previous map view.
-    if (viewRef.current.trackPage != null) writer.discard()
-    save()
-    const current = snapshot()
-    const nextStack = [...stack.current, current].slice(-32)
-    if (
-      !localBack.current.length &&
-      writer.push({ timeAtlas: { version: 1, view: current, stack: nextStack } })
-    )
-      stack.current = nextStack
-    else localBack.current = [...localBack.current, current].slice(-32)
-    setPrevious(current)
-  }, [save, snapshot, writer])
+  const remember = useCallback(
+    (topicLink?: string) => {
+      // Track filters and stations write their own query parameters. Flush the current
+      // address, never a queued camera address from the previous map view.
+      if (viewRef.current.trackPage != null) writer.discard()
+      const current = { ...snapshot(), topicLink }
+      saveView(current)
+      const nextStack = [...stack.current, current].slice(-32)
+      if (
+        !localBack.current.length &&
+        writer.push({ timeAtlas: { version: 1, view: current, stack: nextStack } })
+      )
+        stack.current = nextStack
+      else localBack.current = [...localBack.current, current].slice(-32)
+      setPrevious(current)
+    },
+    [saveView, snapshot, writer],
+  )
   const clear = useCallback(() => {
     writer.discard()
     localBack.current = []

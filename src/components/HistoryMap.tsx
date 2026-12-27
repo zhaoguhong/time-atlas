@@ -69,7 +69,7 @@ export interface Camera {
 export const chinaCamera: Camera = { lng: 109.5, lat: 34.5, zoom: 3.45 }
 type Focus =
   | { coordinates: [number, number]; zoom?: number; token: number }
-  | { region: 'china' | 'silk'; token: number }
+  | { region: 'china'; token: number }
   | { bounds: [[number, number], [number, number]]; token: number }
   | { camera: Camera; token: number }
 function defaultCamera(container: HTMLElement): Camera {
@@ -77,6 +77,16 @@ function defaultCamera(container: HTMLElement): Camera {
 }
 // Preserve space for labels without exhausting a short phone/landscape map.
 function readingPadding(container: HTMLElement, topic = false) {
+  if (topic && container.clientWidth < 600 && container.clientHeight < 235) {
+    // The chapter label sits above its point. Keep it below the banner,
+    // between the layer switch at left and the zoom buttons at right.
+    return {
+      top: container.clientHeight * 0.5,
+      bottom: container.clientHeight * 0.12,
+      left: 100,
+      right: 54,
+    }
+  }
   return {
     top: Math.min(topic ? 130 : 115, container.clientHeight * 0.36),
     bottom: topic
@@ -104,6 +114,7 @@ interface Props {
   onReferenceCoverage: (year: number, coverage: ReferenceCoverage) => void
   onPolities: (polities: PolityProperties[]) => void
   onCamera: (camera: Camera) => void
+  onTopicFocusSettled?: (focus: Focus) => void
   onBounds: (bounds: MapBounds) => void
   compareYear: number | null
   trail: JourneyView | null
@@ -603,6 +614,9 @@ function MapSurface(
       })
       instance.on('idle', () => {
         if (container.current) {
+          const { focus, topicSteps, onTopicFocusSettled } = current.current
+          if (topicSteps && focus && input.appliedFocus.current === focus)
+            onTopicFocusSettled?.(focus)
           container.current.dataset.colorMode = paletteMode.current ?? current.current.colorMode
           container.current.dataset.rendered = String(
             instance.isSourceLoaded('land') &&
@@ -700,7 +714,7 @@ function MapSurface(
         ...(
           container.current.closest('.atlas-app') ?? container.current.parentElement!
         ).querySelectorAll<HTMLElement>(
-          '.journey-traveler[data-phase=rest],.map-error,.layers-button,.map-legend,.layers-popover,.map-controls,.tour-banner,.comparison-controls,.trail-note,.map-event-popup,.city-popup,.focus-explanation[open] > div,.early-map-note,.home-hint,.home-resume,.map-annotation,.maplibregl-ctrl-attrib,.focus-mode-exit,.visualization-switch,.history-track-label:not([hidden]),.history-track-point:not([hidden]),.history-track-hub',
+          '.journey-traveler[data-phase=rest],.map-error,.layers-button,.map-legend,.layers-popover,.map-controls,.tour-banner,.comparison-controls,.trail-note,.route-note,.map-event-popup,.city-popup,.focus-explanation[open] > div,.early-map-note,.home-hint,.home-resume,.map-annotation,.maplibregl-ctrl-attrib,.focus-mode-exit,.visualization-switch,.history-track-label:not([hidden]),.history-track-point:not([hidden]),.history-track-hub',
         ),
       ]
         .filter((el) => el.offsetWidth > 0)
@@ -945,8 +959,11 @@ function MapSurface(
               : undefined) ??
             event?.coordinates)
       if (changed && location && element.clientWidth > 100 && element.clientHeight > 100) {
-        const point = projectNearest(instance, location, state.wrapLongitude)
         const padding = readingPadding(element, !!state.topicSteps)
+        // A chapter can remain in bounds after rotation while its label
+        // slips under a control. Refresh the inset without discarding zoom.
+        if (state.topicSteps && !instance.isMoving()) instance.setPadding(padding)
+        const point = projectNearest(instance, location, state.wrapLongitude)
         if (
           point.x < padding.left ||
           point.x > element.clientWidth - padding.right ||
@@ -1374,14 +1391,14 @@ function MapSurface(
     props.wrapLongitude,
   ])
 
-  const routesVisible = props.showRoutes && props.year >= -138 && props.year <= 1600
   useEffect(() => {
     const instance = map.current
     if (!ready || !instance) return
-    instance.setLayoutProperty('route', 'visibility', routesVisible ? 'visible' : 'none')
-    instance.setLayoutProperty('route-halo', 'visibility', routesVisible ? 'visible' : 'none')
+    const visibility = props.showRoutes ? 'visible' : 'none'
+    instance.setLayoutProperty('route', 'visibility', visibility)
+    instance.setLayoutProperty('route-halo', 'visibility', visibility)
     arrange.current()
-  }, [ready, routesVisible, props.showRoutes])
+  }, [ready, props.showRoutes])
 
   useEffect(() => {
     const instance = map.current
@@ -1776,8 +1793,11 @@ function MapSurface(
       !focusRevision &&
       input.appliedFocus.current === props.focus &&
       current.current.initialCamera
-    )
+    ) {
+      if (current.current.topicSteps && container.current?.clientWidth)
+        instance.setPadding(readingPadding(container.current, true))
       return
+    }
     setCity(null)
     // A hidden map still needs the selected camera for sharing. Apply it without
     // animation, then reframe against the visible viewport when it returns.
@@ -1804,10 +1824,37 @@ function MapSurface(
       instance.jumpTo({
         center: [props.focus.camera.lng, props.focus.camera.lat],
         zoom: props.focus.camera.zoom,
-        padding: { top: 0, bottom: 0, left: 0, right: 0 },
+        // The saved center is relative to the usable area, which excludes
+        // the chapter banner and map controls, including on history Back.
+        padding:
+          !hidden && current.current.topicSteps
+            ? readingPadding(container.current!, true)
+            : { top: 0, bottom: 0, left: 0, right: 0 },
       })
     } else if ('bounds' in props.focus) {
       const compact = container.current!.clientWidth < 600
+      const { selection, topicSteps, events } = current.current
+      const chapter =
+        !hidden && compact && topicSteps && selection?.type === 'event'
+          ? events.find((event) => event.id === selection.id)
+          : undefined
+      if (chapter) {
+        // Adjacent chapters may be an ocean apart. Use them for scale, but
+        // keep the current stop clear of the controls on a small canvas.
+        const padding = readingPadding(container.current!, true)
+        const frame = instance.cameraForBounds(props.focus.bounds, {
+          absolutePadding: true,
+          padding,
+          maxZoom: 4.1,
+        })
+        instance.easeTo({
+          center: chapter.coordinates,
+          zoom: Math.max(2.5, frame?.zoom ?? 4.1),
+          padding,
+          duration: 1000,
+        })
+        return
+      }
       // Opening the overview can change the canvas size before ResizeObserver runs.
       if (!hidden && props.trail?.overview) instance.resize()
       instance.fitBounds(props.focus.bounds, {
@@ -1823,25 +1870,12 @@ function MapSurface(
         duration: hidden ? 0 : 1000,
       })
     } else if ('region' in props.focus) {
-      if (props.focus.region === 'silk')
-        instance.fitBounds(
-          [
-            [59, 24],
-            [123, 47],
-          ],
-          {
-            absolutePadding: true,
-            padding: readingPadding(container.current!, true),
-            duration: hidden ? 0 : 1200,
-          },
-        )
-      else
-        instance.flyTo({
-          center: [chinaCamera.lng, chinaCamera.lat],
-          zoom: defaultCamera(container.current!).zoom,
-          padding: { top: 0, bottom: 0, left: 0, right: 0 },
-          duration: hidden ? 0 : 1000,
-        })
+      instance.flyTo({
+        center: [chinaCamera.lng, chinaCamera.lat],
+        zoom: defaultCamera(container.current!).zoom,
+        padding: { top: 0, bottom: 0, left: 0, right: 0 },
+        duration: hidden ? 0 : 1000,
+      })
     } else
       instance.flyTo({
         center: props.focus.coordinates,
@@ -2066,12 +2100,6 @@ function MapSurface(
             阅读此地历代记录
           </button>
           <small>坐标为城市区域参照，非古城边界。</small>
-        </div>
-      )}
-      {props.showRoutes && (
-        <div className="route-note">
-          <span />
-          丝路节点连接示意{props.year < -138 || props.year > 1600 ? ' · 当前年份未显示' : ''}
         </div>
       )}
     </div>

@@ -1,3 +1,4 @@
+import { questionFor } from '../data/topic-questions'
 import {
   BookOpen,
   CalendarDays,
@@ -48,6 +49,12 @@ type SearchType = GlobalSearchResult['type']
 
 function emptySearch(query: string, search: ReturnType<typeof createGlobalSearch>) {
   const prepared = prepareQuery(query)
+  const question = questionFor(prepared.text)
+  if (question?.scope === '待补')
+    return {
+      message: question.note,
+      alternatives: (question.suggestions ?? []).filter((t) => search(t).length),
+    }
   const filter = qualifiedYear(prepared)
   const date = filter?.date ?? dateQuestion(prepared.text)
   const year = civilYear(date)

@@ -206,7 +206,9 @@ export default function TopicFilmPlayer({ topicId }: { topicId: string }) {
     const from = cursor.current
     const start = performance.now()
     const tick = (now: number) => {
-      const next = Math.min(total, from + (now - start) / 1000)
+      // The first frame may have been timestamped before play or seek began.
+      const elapsed = Math.max(0, now - start)
+      const next = Math.min(total, from + elapsed / 1000)
       update(next)
       if (next >= total) setPlaying(false)
       else frame = requestAnimationFrame(tick)
@@ -256,7 +258,7 @@ export default function TopicFilmPlayer({ topicId }: { topicId: string }) {
     >
       {topicId === 'porcelain-world' && <span id="topic-activity" className="film-old-anchor" />}
       <div className="film-heading">
-        <h3>{film.title}</h3>
+        <h2>{film.title}</h2>
       </div>
       <div className="film-screen">
         {dissolve && previous && (

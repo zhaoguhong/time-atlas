@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-19T18:25:55.862Z",
-  "totalSourceLinks": 4093,
-  "referenceDocuments": 2441,
-  "successfulSnapshots": 1737,
+  "generatedAt": "2026-12-26T02:19:59.350Z",
+  "totalSourceLinks": 4169,
+  "referenceDocuments": 2517,
+  "successfulSnapshots": 1808,
   "unavailable": [
     {
       "url": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553500140?login=false",
@@ -145,6 +145,11 @@
       "error": "HTTP Error 403: Forbidden"
     },
     {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1419276",
+      "attemptedAt": "2026-12-25T14:41:54.507132+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
       "url": "https://history.rcp.ac.uk/timeline",
       "attemptedAt": "2026-10-25T16:50:33.105941+00:00",
       "error": "HTTP Error 403: Forbidden"
@@ -213,6 +218,11 @@
       "url": "https://m.ccdi.gov.cn/content/bf/ed/5404.html",
       "attemptedAt": "2026-11-20T05:48:48.818869+00:00",
       "error": "Remote end closed connection without response"
+    },
+    {
+      "url": "https://m.fx361.com/news/2018/0914/15444542.html",
+      "attemptedAt": "2026-12-23T18:10:23.435742+00:00",
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "url": "https://moet.gov.vn/content/vanban/Lists/VBDH/Attachments/3713/3mon-lich-su-lop-11-ban-chinh-thuc-chot-ngay-30-8-2024signed.pdf",
@@ -373,6 +383,11 @@
       "url": "https://whc.unesco.org/document/226090",
       "attemptedAt": "2026-12-12T03:31:04.219712+00:00",
       "error": "Reference response exceeded the request timeout"
+    },
+    {
+      "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220814_4262576.shtml",
+      "attemptedAt": "2026-12-25T13:15:48.007988+00:00",
+      "error": "HTTP Error 412: Precondition Failed"
     },
     {
       "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220824_4277457.shtml",
@@ -3085,6 +3100,11 @@
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
+      "url": "https://www.metmuseum.org/art/collection/search/206723",
+      "attemptedAt": "2026-12-26T01:17:53.592850+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
       "url": "https://www.metmuseum.org/art/collection/search/327384",
       "attemptedAt": "2026-11-18T16:19:42.419053+00:00",
       "error": "HTTP Error 429: Too Many Requests"
@@ -3132,6 +3152,11 @@
     {
       "url": "https://www.metmuseum.org/art/collection/search/455304",
       "attemptedAt": "2026-10-23T06:50:41.179301+00:00",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/49294",
+      "attemptedAt": "2026-12-26T01:17:53.602454+00:00",
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
@@ -3527,10 +3552,24 @@
   ],
   "sources": [
     {
+      "url": "https://1911museum.cn/list_30.html",
+      "title": "辛亥革命博物院《辛亥革命年表》",
+      "retrievedAt": "2026-12-23T18:10:23.253304+00:00",
+      "sha256": "fa9de0e67b9edc8cf63628a262930f3f9bf0174219aee5b344ad71561c0d8cdd",
+      "revisionId": null
+    },
+    {
       "url": "https://1997-2001.state.gov/background_notes/southkorea_0006_bgn.html",
       "title": "美国国务院历史存档 · Background Notes: Korea",
       "retrievedAt": "2026-11-20T04:53:35.857699+00:00",
       "sha256": "359e3b8b6b844d69fa29bd39c40f970af1586af0500dcda1f98a302721eafe1d",
+      "revisionId": null
+    },
+    {
+      "url": "https://aa.usno.navy.mil/faq/eqtime",
+      "title": "美国海军天文台，视太阳时与平太阳时",
+      "retrievedAt": "2026-12-25T14:41:56.462088+00:00",
+      "sha256": "ae81510e2c00f993413f0593c4706836c6635b57a4b2eac7e11b7de85deee768",
       "revisionId": null
     },
     {
@@ -3652,6 +3691,13 @@
       "title": "墨西哥国立自治大学法学研究所文库 · Plan de Ayala（原文）",
       "retrievedAt": "2026-12-12T03:34:13.856231+00:00",
       "sha256": "b9138bab3971899e9c53a26e93c1f71df778009f199e5a6d4bcb3c19f74704ad",
+      "revisionId": null
+    },
+    {
+      "url": "https://armada.defensa.gob.es/archivo/mardigitalrevistas/cuadernosihcn/86cuaderno/Cuaderno86Completo.pdf",
+      "title": "西班牙海军历史与文化研究所《专题丛刊》第86辑，第28—29页",
+      "retrievedAt": "2026-12-26T01:18:16.814954+00:00",
+      "sha256": "6f8cad433446b20310c1a144a38a10c27d63752338d8426f769c3637c7f54011",
       "revisionId": null
     },
     {
@@ -3903,6 +3949,13 @@
       "revisionId": null
     },
     {
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/206723",
+      "title": "大都会艺术博物馆 · 馆藏元数据 206723",
+      "retrievedAt": "2026-12-26T02:16:41.729974+00:00",
+      "sha256": "0c88062d240ac094a1598e2963b3a3f845ad655f9992a4730109472ac68610ee",
+      "revisionId": null
+    },
+    {
       "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/327384",
       "title": "馆藏元数据 · Cuneiform tablet: administrative account concerning the distribution of barley and emmer",
       "retrievedAt": "2026-11-18T17:36:44.030005+00:00",
@@ -3942,6 +3995,13 @@
       "title": "馆藏元数据 · Textile Fragment",
       "retrievedAt": "2026-11-14T03:23:22.745655+00:00",
       "sha256": "4d561e5db474b4564b48cca483fed79bb6dd8797175a538c64a8f2d9457b0bc1",
+      "revisionId": null
+    },
+    {
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/49294",
+      "title": "大都会艺术博物馆 · 馆藏元数据 49294",
+      "retrievedAt": "2026-12-26T02:15:30.485524+00:00",
+      "sha256": "75723ab6042a6ca8fb29cb301472abff0774d11dfcf672a791d7059e440a0498",
       "revisionId": null
     },
     {
@@ -4510,6 +4570,13 @@
       "revisionId": null
     },
     {
+      "url": "https://ejournal.newera.edu.my/mjhss/article/download/398/366/789",
+      "title": "聂清风《建构武曌神都的权力空间》第33页图3，含嘉仓窖19铭砖拓片与释文",
+      "retrievedAt": "2026-12-26T01:18:07.644623+00:00",
+      "sha256": "5093e167d22f642e6ea1712bab5e383aeb74cee32ef9aed3402689c7bedc7faa",
+      "revisionId": null
+    },
+    {
       "url": "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/traces_of_buddhism_in_sumatra_an_archaeological_perspective.pdf",
       "title": "联合国教科文组织丝路项目 · 苏门答腊佛教的考古证据",
       "retrievedAt": "2026-11-19T17:25:30.365593+00:00",
@@ -4697,6 +4764,12 @@
       "title": "UK Parliament · The Transatlantic Slave Trade",
       "error": "HTTP Error 403: Forbidden",
       "attemptedAt": "2026-11-18T17:36:46.903752+00:00"
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1419276",
+      "title": "英格兰历史遗产委员会，“联合号”沉船记录，船队损失与1967年发现的器物",
+      "error": "HTTP Error 403: Forbidden",
+      "attemptedAt": "2026-12-25T14:41:54.507132+00:00"
     },
     {
       "url": "https://history.rcp.ac.uk/timeline",
@@ -5040,6 +5113,34 @@
       "revisionId": null
     },
     {
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692359.html",
+      "title": "中国科学院地理科学与资源研究所《长江中下游平原》",
+      "retrievedAt": "2026-12-25T14:04:11.659309+00:00",
+      "sha256": "e401c0658de647ef4cb29c81abb36e792617e68c8d0e8a3ccb0e6e429517d3ed",
+      "revisionId": null
+    },
+    {
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692362.html",
+      "title": "中国科学院地理科学与资源研究所《中国的平原》",
+      "retrievedAt": "2026-12-25T14:04:11.697448+00:00",
+      "sha256": "f2c2e80ff795506eb83687d06d18a39d0dadd667dfeecb2f490e3f9010979810",
+      "revisionId": null
+    },
+    {
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692363.html",
+      "title": "中国科学院地理科学与资源研究所《四川盆地》",
+      "retrievedAt": "2026-12-25T13:33:41.228615+00:00",
+      "sha256": "e09e989daff506d5ee43446f3f47755d1fd100dcc15cf4c9e8517ad885069bac",
+      "revisionId": null
+    },
+    {
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html",
+      "title": "中国科学院地理科学与资源研究所《中国地貌》",
+      "retrievedAt": "2026-12-25T14:04:11.735139+00:00",
+      "sha256": "ac0d12803429a00643c0d806a26ac069b9156b442d7dc8e139cd1da6924e26e4",
+      "revisionId": null
+    },
+    {
       "url": "https://ihl-databases.icrc.org/assets/treaties/120-IHL-GC1864-EN.pdf",
       "title": "International Committee of the Red Cross · Geneva Convention, 22 August 1864",
       "retrievedAt": "2026-10-25T16:46:46.256607+00:00",
@@ -5079,6 +5180,13 @@
       "title": "湖北考古年度报告 · 屈家岭遗址中心坐标",
       "retrievedAt": "2026-10-07T06:45:28.531022+00:00",
       "sha256": "052e0d66f149dd5cb7f73c57465d3a3dd664f708d69259e9a1f1834e4162158c",
+      "revisionId": null
+    },
+    {
+      "url": "https://img.dpm.org.cn/Uploads/File/2022/06/23/u62b3e8d92348b.pdf#page=5",
+      "title": "刘未《中亚及东欧地区出土宋元陶瓷研究》",
+      "retrievedAt": "2026-12-23T18:10:41.281403+00:00",
+      "sha256": "e8bbab354d4f0011a065ee0cfb184298e815c7de47a572dca6542466cbcde691",
       "revisionId": null
     },
     {
@@ -5128,6 +5236,20 @@
       "retrievedAt": "2026-10-25T17:42:56.453197+00:00",
       "lastCacheCheckAt": "2026-11-18T17:36:46.667860+00:00",
       "sha256": "fcf2877a451c19d176725e9b4d872bdf3c885692a00d336cc513ba6c29e8e2b9",
+      "revisionId": null
+    },
+    {
+      "url": "https://jns.nju.edu.cn/CN/Y2014/V50/I5",
+      "title": "《南京大学学报（自然科学版）》2014年第5期 · 废黄河三角洲与近岸泥沙研究摘要",
+      "retrievedAt": "2026-12-26T02:10:18.001077+00:00",
+      "sha256": "b7beddd7a5283c34de9c32ef697129e3f876c2f8c4e80e102ac7edae00d094c0",
+      "revisionId": null
+    },
+    {
+      "url": "https://jns.nju.edu.cn/CN/Y2014/V50/I5/576",
+      "title": "徐伟等《苏北废黄河三角洲海岸线历史时空演化研究》",
+      "retrievedAt": "2026-12-26T02:09:48.437838+00:00",
+      "sha256": "4dc9aea0ce07bfea3a510bc6fd63b62c7e3d248dd93dfbee9988e7946dd81a11",
       "revisionId": null
     },
     {
@@ -5204,6 +5326,13 @@
       "revisionId": null
     },
     {
+      "url": "https://link.springer.com/content/pdf/10.1007/s11457-024-09400-y.pdf#page=5",
+      "title": "Yekun Zhang、Meizi Xie、Yuanlin Wang《Metal Trade and Contraband》",
+      "retrievedAt": "2026-12-24T01:58:18.735271+00:00",
+      "sha256": "e3488baa413beb40b63e4a05469e768db44ade9e6bb708a7e0a428804a8bc1eb",
+      "revisionId": null
+    },
+    {
       "url": "https://lishiwenhua.snnu.edu.cn/info/1901/19231.htm",
       "title": "陕西师范大学 · 张骞生平",
       "retrievedAt": "2026-11-20T03:34:02.285813+00:00",
@@ -5259,6 +5388,12 @@
       "title": "中央纪委监察部网站 · 百团大战",
       "error": "Remote end closed connection without response",
       "attemptedAt": "2026-11-20T05:48:48.818869+00:00"
+    },
+    {
+      "url": "https://m.fx361.com/news/2018/0914/15444542.html",
+      "title": "林唐欧《“南海Ⅰ号”船载铁器初探》",
+      "error": "HTTP Error 403: Forbidden",
+      "attemptedAt": "2026-12-23T18:10:23.435742+00:00"
     },
     {
       "url": "https://maa.cam.ac.uk/schools/resources/african-collections-schools-resources/kingdom-benin",
@@ -5590,6 +5725,13 @@
       "title": "新西兰文化与遗产部 · Women win the right to vote",
       "error": "HTTP Error 403: Forbidden",
       "attemptedAt": "2026-11-18T17:36:49.526091+00:00"
+    },
+    {
+      "url": "https://oceanservice.noaa.gov/facts/longitude.html",
+      "title": "美国国家海洋和大气管理局，经线在不同纬度的间距",
+      "retrievedAt": "2026-12-25T14:41:51.621519+00:00",
+      "sha256": "cf9f9da2e8f296b1993bdf51cf0c5caa839fe9291ae17255d306fa7a98ef645e",
+      "revisionId": null
     },
     {
       "url": "https://oikoumene.org/about-the-wcc/organizational-structure/assembly",
@@ -6824,6 +6966,13 @@
       "revisionId": null
     },
     {
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "title": "图片来源 · 从褒谷口向北，沿今地形示意线取样。上图把地势放大五倍，下图按谷口间约235公里分配横轴，各段距离是估计值。",
+      "retrievedAt": "2026-12-23T18:10:25.299254+00:00",
+      "sha256": "3705b787fbfac867f0b2462bb4249c19c7eff32a4cf86482473e5fce3c457a3e",
+      "revisionId": null
+    },
+    {
       "url": "https://repositori.kemendikdasmen.go.id/7287/1/Peeradaban%20Masa%20Lalu%20Sumatera%20Selatan.pdf",
       "title": "Wahyu R. Andhifani ·《Peradaban Masa Lalu Sumatra Selatan》",
       "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
@@ -6937,6 +7086,13 @@
       "title": "NASA Earth Observatory · Angkor Wat：遗址及营建时期",
       "retrievedAt": "2026-10-23T06:59:35.270424+00:00",
       "sha256": "354ca5fac3821c28bc0143afb378a8e3418b207964c8021754b1881d7c52c1ce",
+      "revisionId": null
+    },
+    {
+      "url": "https://science.nasa.gov/earth/earth-observatory/planetary-motion/",
+      "title": "美国国家航空航天局，从哥白尼到开普勒与牛顿的行星运动研究",
+      "retrievedAt": "2026-12-25T14:41:53.365916+00:00",
+      "sha256": "140f39fa933348b3bb4f2d4d09b585e3cb1c1cc3e4068a02471aa21804671aac",
       "revisionId": null
     },
     {
@@ -7147,6 +7303,13 @@
       "revisionId": null
     },
     {
+      "url": "https://szw.yancheng.gov.cn/art/2021/8/18/art_539_325048.html",
+      "title": "盐城市地方志办公室《盐城地情》",
+      "retrievedAt": "2026-12-26T02:09:48.079382+00:00",
+      "sha256": "bf011ce12acfebdc79eedba858d5cffd8f196f0ab6b5eeecb391f9317cc15ed0",
+      "revisionId": null
+    },
+    {
       "url": "https://taiwanebook.ncl.edu.tw/zh-tw/book/NCL-9910006682",
       "title": "国家图书馆 · 台湾华文电子书库《论道》初版题录",
       "retrievedAt": "2026-10-25T17:33:12.987677+00:00",
@@ -7215,6 +7378,13 @@
       "retrievedAt": "2026-10-23T06:46:50.946708+00:00",
       "lastCacheCheckAt": "2026-11-18T17:36:55.859993+00:00",
       "sha256": "ec98d079ec1ef4f72fea0c06c51673c932ee829ccdd11ce2fa02a2fe159ebbff",
+      "revisionId": null
+    },
+    {
+      "url": "https://travel.cnr.cn/2011lvpd/gny/201208/t20120811_510556438.shtml",
+      "title": "中国广播网《阴平古道》",
+      "retrievedAt": "2026-12-25T13:33:40.862947+00:00",
+      "sha256": "a3cca7adb0604a6f7355dcf20ec5f505c1e6cf912313d8798c691ce3984c646e",
       "revisionId": null
     },
     {
@@ -7989,6 +8159,19 @@
       "revisionId": null
     },
     {
+      "url": "https://wlj.nanjing.gov.cn/ztzl/mcq/syjj/201710/t20171026_794974.html",
+      "title": "南京市文化和旅游局《襄阳城墙》",
+      "retrievedAt": "2026-12-25T13:15:46.022984+00:00",
+      "sha256": "aa3fd72f9e06189aecb083728052f5f000ed3e78dbb2375cf4281ef8d102e140",
+      "revisionId": null
+    },
+    {
+      "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220814_4262576.shtml",
+      "title": "湖北省文化和旅游厅 · 沿着长江读懂中国",
+      "error": "HTTP Error 412: Precondition Failed",
+      "attemptedAt": "2026-12-25T13:15:48.007988+00:00"
+    },
+    {
       "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220824_4277457.shtml",
       "title": "湖北省文旅厅 · 李时珍纪念馆所述本草纲目编撰与出版",
       "error": "HTTP Error 412: Precondition Failed",
@@ -8250,6 +8433,13 @@
       "title": "瑞士联邦档案馆 · Geneva Conventions",
       "retrievedAt": "2026-11-25T04:30:06.294878+00:00",
       "sha256": "5718e0a6c7255dffe6759cd6831ee3235c3ebd2c851a9b99eacbab91273a32ff",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.beijing.gov.cn/renwen/zt/2021sdwhd/bjdyh/jcdy/zlzs/202110/t20211009_2508714.html",
+      "title": "北京市文物局《近年来北京大运河文化带的重要考古发现》",
+      "retrievedAt": "2026-12-23T18:10:24.612364+00:00",
+      "sha256": "55f9503674fc073ee7fcab24202ebfcae5a821579b374a31d6e1ba4d081196e2",
       "revisionId": null
     },
     {
@@ -11438,6 +11628,13 @@
       "revisionId": null
     },
     {
+      "url": "https://www.ch.ntnu.edu.tw/BOC/downloadfile.php?issue_id=18&paper_id=138&periodicalsPage=2#page=24",
+      "title": "简锦松《唐孙樵〈兴元新路记〉青松驿以北驿路之现地研究》",
+      "retrievedAt": "2026-12-23T18:11:50.404999+00:00",
+      "sha256": "8d6050556d9f5337faa8ac94421eb206d82410e4be216bf71003d2e08cfd3def",
+      "revisionId": null
+    },
+    {
       "url": "https://www.chaoyang.gov.cn/html/CYSZF/202105/0162104991559936.html",
       "title": "朝阳市人民政府 · 牛河梁遗址概述",
       "retrievedAt": "2026-10-07T06:33:37.992381+00:00",
@@ -11723,6 +11920,13 @@
       "attemptedAt": "2026-10-25T17:33:19.065007+00:00"
     },
     {
+      "url": "https://www.cq.gov.cn/zjcq/202409/t20240912_13620984.html",
+      "title": "重庆市人民政府《壮美三峡》",
+      "retrievedAt": "2026-12-25T13:33:41.105042+00:00",
+      "sha256": "2c46f5b92e549ee35aec5564f5e7c71550a578c0a6df203c9d841ca30c0f53e3",
+      "revisionId": null
+    },
+    {
       "url": "https://www.cssn.cn/kgxc/kgxc_kgsb/202207/t20220728_5431321.shtml",
       "title": "磁山 · 考古与机构资料",
       "retrievedAt": "2026-11-02T17:52:27.146331+00:00",
@@ -11734,6 +11938,13 @@
       "title": "三星堆埋藏坑中的青铜与仪式 · 考古与机构资料",
       "retrievedAt": "2026-11-02T17:52:27.924149+00:00",
       "sha256": "82f70d2f382774037ba854fd429b44df7d7b63c01de80f4a682f36faa649d072",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.cssn.cn/kgxc/kgxc_xccz/202207/t20220728_5430240.shtml",
+      "title": "《襄阳日报》探访凤凰咀遗址",
+      "retrievedAt": "2026-12-25T13:17:37.742907+00:00",
+      "sha256": "5837232472db60188bc937866f390fd4ae97fc94c2b1fba92d14d31a66465a37",
       "revisionId": null
     },
     {
@@ -11967,6 +12178,13 @@
       "retrievedAt": "2026-10-06T12:27:06.161650+00:00",
       "lastCacheCheckAt": "2026-10-06T16:20:23.000240+00:00",
       "sha256": "47b06290f687c359d7f9c679144f61c663c78b5902ba1b1c7a41c724e31b8d06",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.dpm.org.cn/journal/370562.html?_list=1",
+      "title": "陈靖云、肖达顺《“南海Ⅰ号”沉船遗址形成过程的考古学观察》",
+      "retrievedAt": "2026-12-23T18:10:26.537428+00:00",
+      "sha256": "8cf1d5d4af8518ad72f614dc760f475f87449531e8f72f863aafaa0041382b69",
       "revisionId": null
     },
     {
@@ -12218,6 +12436,13 @@
       "revisionId": null
     },
     {
+      "url": "https://www.forestry.gov.cn/c/www/szxx/515054.jhtml",
+      "title": "国家林业和草原局《蜀道明珠翠云廊 跨越千年仍青苍》",
+      "retrievedAt": "2026-12-25T13:35:39.221541+00:00",
+      "sha256": "29bd121cd88dc49828dc75198865baa53229aaa3c8b732e1ed0ba9a054e99548",
+      "revisionId": null
+    },
+    {
       "url": "https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/lswh/201809/t20180928_2624963.htm",
       "title": "福州市人民政府 · 船政创办的历史背景和发展过程",
       "retrievedAt": "2026-11-18T17:37:24.917999+00:00",
@@ -12246,6 +12471,13 @@
       "attemptedAt": "2026-10-25T17:24:06.994189+00:00"
     },
     {
+      "url": "https://www.gdep.edu.cn/mksxy/info/1081/2669.htm",
+      "title": "广东工程职业技术学院《石壕吏》杜甫唐诗鉴赏，杜甫从洛阳返华州的行程",
+      "retrievedAt": "2026-12-25T13:48:43.327930+00:00",
+      "sha256": "493951cad6a6cbe89050a39ac9b3affb564eeb067d35f593f65f213efda3bbde",
+      "revisionId": null
+    },
+    {
       "url": "https://www.gdwsw.gov.cn/rwcq/content/post_25879.html",
       "title": "广东省人民政府文史研究馆 · 林则徐在虎门",
       "retrievedAt": "2026-11-04T16:12:46.283649+00:00",
@@ -12257,6 +12489,13 @@
       "title": "广东省政协文史资料 · 广济桥，鉎牛",
       "retrievedAt": "2026-12-12T16:57:50.037962+00:00",
       "sha256": "899cd17195f1e7bab52ab4a3498d4ca44abff3ca25aa9092392a6885fabb66f1",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.gdwsw.gov.cn/wsgdxxyt/content/post_28342.html",
+      "title": "文史广东《文物考古百年，映耀岭南文脉》",
+      "retrievedAt": "2026-12-24T01:36:19.092574+00:00",
+      "sha256": "ea43599891322f846371934ca6687326e196ac717e6d6ad569f4e35ce34d5a81",
       "revisionId": null
     },
     {
@@ -12490,6 +12729,20 @@
       "title": "哈尔滨医科大学 · 首任校长伍连德",
       "retrievedAt": "2026-11-25T04:30:06.032707+00:00",
       "sha256": "94d727b484a557e070a1e79d3a3e533e88cf2c83139e43164b319d4e2a8b7b14",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.htq.gov.cn/hzshtqzf/zjht/lswh/202011/5a7e37f37abb4a5995c844409ea8d6b9.shtml",
+      "title": "汉中市汉台区人民政府《褒斜道》",
+      "retrievedAt": "2026-12-23T18:10:28.561190+00:00",
+      "sha256": "495749dbc40fee4831c91c475b5ec7f9ef3978121f28c12e98e0019abef5dc97",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.htq.gov.cn/hzshtqzf/zjht/lswh/202104/ad1c853e723f40e68b72aa961214665e.shtml",
+      "title": "汉中市汉台区人民政府《褒斜栈道》",
+      "retrievedAt": "2026-12-23T18:10:30.120948+00:00",
+      "sha256": "1f52764bec624380228244e9d2d582a238c4acebba2b0cbb211bcad05f70501f",
       "revisionId": null
     },
     {
@@ -12831,6 +13084,12 @@
       "attemptedAt": "2026-11-14T03:21:50.719480+00:00"
     },
     {
+      "url": "https://www.metmuseum.org/art/collection/search/206723",
+      "title": "大都会艺术博物馆 · 英国市场的纹章彩绘盘（藏品1978.196）",
+      "error": "HTTP Error 429: Too Many Requests",
+      "attemptedAt": "2026-12-26T01:17:53.592850+00:00"
+    },
+    {
       "url": "https://www.metmuseum.org/art/collection/search/327384",
       "title": "大都会艺术博物馆 · 约公元前3100—前2900年的谷物账板，1988.433.2（可能出自乌鲁克）",
       "error": "HTTP Error 429: Too Many Requests",
@@ -12889,6 +13148,12 @@
       "title": "大都会艺术博物馆 · Pen Box Depicting Shah Isma’il in Battle",
       "error": "HTTP Error 429: Too Many Requests",
       "attemptedAt": "2026-10-23T06:50:41.179301+00:00"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/49294",
+      "title": "大都会艺术博物馆 · 有田青花盘（藏品2002.447.40）",
+      "error": "HTTP Error 429: Too Many Requests",
+      "attemptedAt": "2026-12-26T01:17:53.602454+00:00"
     },
     {
       "url": "https://www.metmuseum.org/art/collection/search/49368",
@@ -13127,6 +13392,13 @@
       "title": "新西兰外交贸易部 · 新西兰与库克群岛百年联合声明",
       "retrievedAt": "2026-11-20T03:34:27.425814+00:00",
       "sha256": "ea27f68757c15bbc76a526d871ff044ef355bfb93ec1d1cec645350ace765d34",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.mnd.gov.tw/NewUpload/201512/4-%E5%BE%9E1884%E5%B9%B4%E4%B8%AD%E6%B3%95%E6%88%B0%E7%88%AD%E7%9C%8B%E5%B0%8D%E8%87%BA.pdf",
+      "title": "《从1884年中法战争看对台封锁作战》表二、表三",
+      "retrievedAt": "2026-12-26T01:17:57.642225+00:00",
+      "sha256": "10c5bc63f8a954a99f22266402f6e8b2ce7930b96ca9cee55ded96e450117643",
       "revisionId": null
     },
     {
@@ -13837,6 +14109,13 @@
       "revisionId": null
     },
     {
+      "url": "https://www.quanzhou.gov.cn/lyb/lytj/rmjdtj/202202/t20220224_2699968.htm",
+      "title": "泉州市人民政府 · 德化窑址",
+      "retrievedAt": "2026-12-23T18:10:31.634399+00:00",
+      "sha256": "e2ba2de51ed63d089154c147f81125fe32041dcf7257f1d4b6590c588787c0f0",
+      "revisionId": null
+    },
+    {
       "url": "https://www.quanzhou.gov.cn/lyb/lytj/rmjdtj/202202/t20220224_2699971.htm",
       "title": "泉州市人民政府 · 伊斯兰教圣墓（郑和行香碑）",
       "retrievedAt": "2026-11-04T16:12:46.570181+00:00",
@@ -13872,10 +14151,24 @@
       "revisionId": null
     },
     {
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-379043",
+      "title": "格林尼治皇家博物馆，马斯基林与月球表的海上试验",
+      "retrievedAt": "2026-12-25T14:41:54.904761+00:00",
+      "sha256": "e364e641542590c75ca1f1cbe8a4cc5fe7c4460523608a82b68a530907aec5f2",
+      "revisionId": null
+    },
+    {
       "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-478820",
       "title": "格林尼治皇家博物馆 · 经度委员会讨论支付奖励与公开制造原理的文书 BGN/9",
       "retrievedAt": "2026-11-18T17:30:17.594349+00:00",
       "sha256": "883ea28a13d2dca9959efd5d487d82a8e39729234ab5956533508ebcad9729cc",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-79142",
+      "title": "格林尼治皇家博物馆，H4 实物与尺寸，ZAA0037",
+      "retrievedAt": "2026-12-25T14:41:55.691806+00:00",
+      "sha256": "df5e2b4334997ae2cc8ed46d681b48159464e0d876ba2191b2eb708e20697a12",
       "revisionId": null
     },
     {
@@ -13890,6 +14183,34 @@
       "title": "格林尼治皇家博物馆 · 哈里森的航海计时器（H4试航与复试争议）",
       "retrievedAt": "2026-11-18T16:19:44.578425+00:00",
       "sha256": "79b9de5add5ef0246eb72ccf840671ca70bca91ce5a6c94aa4e41f30b34ea231",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.rmg.co.uk/stories/time/what-longitude",
+      "title": "格林尼治皇家博物馆，时差与经度",
+      "retrievedAt": "2026-12-25T14:41:56.252471+00:00",
+      "sha256": "c0ea1c83ed985591ae31468b3b82556c4a8f6ae0f30be86af7d6c0eeb4d24eca",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.royalobservatorygreenwich.org/articles.php?article=1240",
+      "title": "1884年国际子午线会议，通过的第一至第四项决议",
+      "retrievedAt": "2026-12-25T14:41:59.150763+00:00",
+      "sha256": "8bf8fdc23dfbc5ccd81a39548359d282b57f3db6ca326986bd737d62d45ad49e",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.royalobservatorygreenwich.org/articles.php?article=1290",
+      "title": "格林尼治天文台史料，海上经度的几种解法与《航海历》",
+      "retrievedAt": "2026-12-25T14:41:57.882720+00:00",
+      "sha256": "c2d42ffffd90901584aa4b797e4a28e107eed39d13620c6293d16977738dc0fa",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.royalobservatorygreenwich.org/articles.php?article=1311",
+      "title": "英国经度法案原文辑录，1765年法案追述1714年三档奖金和海试要求",
+      "retrievedAt": "2026-12-25T14:41:59.522216+00:00",
+      "sha256": "1f149e4a4c52625378308c874f214b901da88bcae6efcd4ef9c6487bda21aad1",
       "revisionId": null
     },
     {
@@ -14003,6 +14324,13 @@
       "title": "Science History Institute · Robert Boyle",
       "retrievedAt": "2026-10-25T17:16:03.551065+00:00",
       "sha256": "2d6417c00323ba4f5d8a629205a0d028cddecd20eb2534c69b69a67a1a7ae2b5",
+      "revisionId": null
+    },
+    {
+      "url": "https://www.sctyzx.gov.cn/gy/202409/54309026.html",
+      "title": "四川统一战线《走进广元昭化古城》",
+      "retrievedAt": "2026-12-25T13:33:41.632936+00:00",
+      "sha256": "a8eeb76fff1e8b559f49b1fc8e712195e7ca0cbd3019e5ec858220c8869fa4ff",
       "revisionId": null
     },
     {
@@ -14914,6 +15242,13 @@
       "revisionId": 14160237
     },
     {
+      "url": "https://zh.wikisource.org/wiki/三國志/卷40",
+      "title": "陈寿《三国志》卷四十《李严传》",
+      "retrievedAt": "2026-12-23T18:10:42.932525+00:00",
+      "sha256": "ffdfe5c808eb3896b0d1205286dc2bcf19c17dcfa35e309812f36af85ee33753",
+      "revisionId": 14160240
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/三國志/卷41",
       "title": "《三國志》卷41",
       "retrievedAt": "2026-11-02T17:21:11.804605+00:00",
@@ -14933,6 +15268,13 @@
       "retrievedAt": "2026-12-19T17:59:24.648521+00:00",
       "sha256": "5ec26156cd75dd7907f31ee89c7c789d8404b7fbaba41c9eb844e445621579c7",
       "revisionId": 14160248
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/三國志/卷44",
+      "title": "陈寿《三国志》卷四十四《蒋琬传》",
+      "retrievedAt": "2026-12-23T18:10:44.792832+00:00",
+      "sha256": "c714ea9e1a388264fb147c503bffb9bd7cc46bde0c8c77129581c5e8f81661a4",
+      "revisionId": 14160250
     },
     {
       "url": "https://zh.wikisource.org/wiki/三國志/卷46",
@@ -15227,6 +15569,13 @@
       "revisionId": 1959787
     },
     {
+      "url": "https://zh.wikisource.org/wiki/元史/卷064#壩河",
+      "title": "《元史》卷六十四《河渠一·坝河》",
+      "retrievedAt": "2026-12-23T18:10:46.677650+00:00",
+      "sha256": "4f67675432c7289e9ff13db09958eb909c318930ed556ddfa92ad1dd021d66bc",
+      "revisionId": 14171683
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/元史/卷064#通惠河",
       "title": "《元史》卷六十四《河渠一·通惠河》",
       "retrievedAt": "2026-12-09T16:57:04.754287+00:00",
@@ -15250,11 +15599,25 @@
       "revisionId": 2258492
     },
     {
+      "url": "https://zh.wikisource.org/wiki/元史/卷093#海運",
+      "title": "《元史》卷九十三《食货一·海运》",
+      "retrievedAt": "2026-12-23T18:10:48.375406+00:00",
+      "sha256": "2755394c915fddf52a83beca35d8ea3a451aaa0c3ac2d91c25ac464aac4a44d8",
+      "revisionId": 14171745
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/元史/卷101",
       "title": "《元史》卷一百零一《兵志四·站赤》",
       "retrievedAt": "2026-11-18T17:37:44.764509+00:00",
       "sha256": "cb39dbba745c2a6a7d7610c5d32defa1ce59f8bc8987ab20e36c48a80022161b",
       "revisionId": 2258488
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/元史/卷128",
+      "title": "《元史》卷一百二十八《阿术传》《阿里海牙传》",
+      "retrievedAt": "2026-12-25T13:15:47.588120+00:00",
+      "sha256": "56968a8aab0848ba54e567e9f05828b33040c0574c5421172e5f9854007e7ab5",
+      "revisionId": 14171816
     },
     {
       "url": "https://zh.wikisource.org/wiki/元史/卷157",
@@ -16604,6 +16967,20 @@
       "revisionId": 1476815
     },
     {
+      "url": "https://zh.wikisource.org/wiki/宋史/卷255",
+      "title": "《宋史》卷二百五十五《王全斌传》《康延泽传》",
+      "retrievedAt": "2026-12-25T13:33:42.590020+00:00",
+      "sha256": "adc60796c68c9bc53a102210c08a5f730df5a30f7b5f581113804374efb12c91",
+      "revisionId": 14170294
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/宋史/卷258",
+      "title": "《宋史》卷二百五十八《曹彬传》",
+      "retrievedAt": "2026-12-25T13:33:42.936454+00:00",
+      "sha256": "edc8d45753cd89e6d3882654097730fe6fb4c050039afe390a0d0a51926cb151",
+      "revisionId": 14170302
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/宋史/卷314",
       "title": "《宋史》卷314",
       "retrievedAt": "2026-10-06T12:09:55.825896+00:00",
@@ -16708,6 +17085,13 @@
       "revisionId": 1525603
     },
     {
+      "url": "https://zh.wikisource.org/wiki/宋史/卷450",
+      "title": "《宋史》卷四百五十《忠义传》",
+      "retrievedAt": "2026-12-25T13:15:47.701764+00:00",
+      "sha256": "7470c1233ddc1360e0c88e8f33ef5af42de314f2eaf3c6193b35a1aff5dee87b",
+      "revisionId": 14170843
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/宋史/卷472",
       "title": "《宋史》卷472",
       "retrievedAt": "2026-11-04T16:52:42.485928+00:00",
@@ -16729,6 +17113,13 @@
       "retrievedAt": "2026-11-02T17:53:36.275555+00:00",
       "sha256": "f7e0ce31594f069c7236ac19445068fd87c94a83143834ae1579624b4c12ee0b",
       "revisionId": 1744332
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/宋史/卷479",
+      "title": "《宋史》卷四百七十九《孟昶传》",
+      "retrievedAt": "2026-12-25T13:33:43.891264+00:00",
+      "sha256": "1a474fd299dfbada7af4da43374bd232b2f686a3089b450f99c80f1a0ed41ede",
+      "revisionId": 14170904
     },
     {
       "url": "https://zh.wikisource.org/wiki/宋史/卷485",
@@ -17383,12 +17774,26 @@
       "revisionId": 2693686
     },
     {
+      "url": "https://zh.wikisource.org/wiki/新唐書/卷050",
+      "title": "《新唐书》卷五十《兵志》，府兵番上和招募宿卫",
+      "retrievedAt": "2026-12-25T13:48:44.218112+00:00",
+      "sha256": "0d977363a23ad57b10f2701e9a34391d8bc631730c84c95cbc1a918e7550aaa6",
+      "revisionId": 14169094
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/新唐書/卷052",
       "title": "《新唐书》卷52 · 食货志（两税法及陆贽论其弊）",
       "retrievedAt": "2026-11-01T14:23:02.555585+00:00",
       "lastCacheCheckAt": "2026-11-18T17:37:49.919918+00:00",
       "sha256": "a7c9985cf31eab7732c82f34965de851c65a61abb972c0b2a4e376d8c147eed2",
       "revisionId": 2017601
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/新唐書/卷053",
+      "title": "《新唐书》卷五十三《食货志》，裴耀卿置仓和刘晏分段转运",
+      "retrievedAt": "2026-12-25T13:48:44.266029+00:00",
+      "sha256": "94c906a3eb214a14239382d51560c7e240ed58834987d0f6235f97bfcda40d19",
+      "revisionId": 14169100
     },
     {
       "url": "https://zh.wikisource.org/wiki/新唐書/卷054",
@@ -17744,6 +18149,20 @@
       "retrievedAt": "2026-11-02T17:20:47.637933+00:00",
       "sha256": "a8873dfd1105bad0b55076fb8e86df8a16468adf8a6d9d1a10dc73e7895e016d",
       "revisionId": 2674431
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/晉書/卷014",
+      "title": "《晋书》卷十四《地理志》",
+      "retrievedAt": "2026-12-25T14:04:13.113396+00:00",
+      "sha256": "4cf75373ed55abbc5de0b7d64249f4b5640aaa47ac1f1e8953d27467380f759e",
+      "revisionId": 14222320
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/晉書/卷015",
+      "title": "《晋书》卷十五《地理志》",
+      "retrievedAt": "2026-12-25T14:04:12.926606+00:00",
+      "sha256": "a6f010c9f3f7c064a8a5c2d3ed429695c55fdb0468342131c02bb902d0d867c9",
+      "revisionId": 14197631
     },
     {
       "url": "https://zh.wikisource.org/wiki/晉書/卷026",
@@ -18332,12 +18751,33 @@
       "revisionId": 2616671
     },
     {
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷117",
+      "title": "《清史稿》卷一百十七《职官志》，回部各官分职",
+      "retrievedAt": "2026-12-25T14:31:50.756627+00:00",
+      "sha256": "723c95ba931f64e0f71304f36fc3c07cb6f0f39e53213d86a9b08e6c874ace8e",
+      "revisionId": 2444901
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/清史稿/卷121",
       "title": "《清史稿》卷121",
       "retrievedAt": "2026-10-06T12:20:17.515887+00:00",
       "lastCacheCheckAt": "2026-10-06T16:20:45.753833+00:00",
       "sha256": "4b98f83563fb316a900f1293e26129932e13993e682f9c142fd74bf29089dcd3",
       "revisionId": 1542519
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷122",
+      "title": "《清史稿》卷一百二十二《食货三》",
+      "retrievedAt": "2026-12-26T02:09:49.288013+00:00",
+      "sha256": "283ce2e4a9e86874e812edfd918ca4379477e0419ef6f2d817aa6b0a4efe97f9",
+      "revisionId": 2612323
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷128",
+      "title": "《清史稿》卷一百二十八《河渠》",
+      "retrievedAt": "2026-12-26T02:09:49.226770+00:00",
+      "sha256": "3df23ef6e9662ebaf617a169e9b14ccf32fa77d2a0f4f84b4040d187ac932437",
+      "revisionId": 2603236
     },
     {
       "url": "https://zh.wikisource.org/wiki/清史稿/卷136",
@@ -18571,6 +19011,13 @@
       "lastCacheCheckAt": "2026-10-08T18:12:49.896377+00:00",
       "sha256": "e357d081a6afbcdf5f1519a838ea12b5788bdf1ce3edbdce9532d385fd8da8e8",
       "revisionId": 2630072
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷519",
+      "title": "《清史稿》卷五百十九，敖汉等部与昭乌达盟",
+      "retrievedAt": "2026-12-25T14:31:50.521018+00:00",
+      "sha256": "cf96bdcfc98f51872f5b3aa1a0534114e41930dba4ac1054ba3bdd872d154372",
+      "revisionId": 2433500
     },
     {
       "url": "https://zh.wikisource.org/wiki/清史稿/卷7",
@@ -19876,6 +20323,27 @@
       "revisionId": 2186314
     },
     {
+      "url": "https://zh.wikisource.org/wiki/讀史方輿紀要/卷二十九",
+      "title": "顾祖禹《读史方舆纪要》卷二十九",
+      "retrievedAt": "2026-12-25T14:07:58.476715+00:00",
+      "sha256": "b1f6b82fecc0269d743d81cdc1d831ae73848f4b9556e238a186215cc23e1b93",
+      "revisionId": 2630463
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/讀史方輿紀要/卷五十三",
+      "title": "顾祖禹《读史方舆纪要》卷五十三",
+      "retrievedAt": "2026-12-25T14:07:58.531483+00:00",
+      "sha256": "8a3076c57d459d9dc55810ea87b1277d80e5ac56e40b94a92a16480a47e260c7",
+      "revisionId": 12973862
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/讀史方輿紀要/卷四十九",
+      "title": "顾祖禹《读史方舆纪要》卷四十九",
+      "retrievedAt": "2026-12-25T14:07:58.581235+00:00",
+      "sha256": "f421a3ce894638af728532ed71df79d670462ff9e726f95af57892c2afb42b5f",
+      "revisionId": 8737079
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/貞觀政要",
       "title": "《貞觀政要》",
       "retrievedAt": "2026-11-02T17:53:15.158600+00:00",
@@ -19883,11 +20351,81 @@
       "revisionId": 2413007
     },
     {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷118",
+      "title": "《资治通鉴》卷一百一十八",
+      "retrievedAt": "2026-12-25T14:04:13.029306+00:00",
+      "sha256": "ec3c8bc495ddd3df21283ba29e46b3fe315b5520e959596ac59d7d05d75708a7",
+      "revisionId": 14175009
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷177",
+      "title": "《资治通鉴》卷一百七十七",
+      "retrievedAt": "2026-12-25T14:04:14.209517+00:00",
+      "sha256": "62b64890e647d5b206f6b5a6e75b130c37df842c31c3f29dcf00d933d303a1da",
+      "revisionId": 14175135
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷216",
+      "title": "《资治通鉴》卷二百一十六，安禄山兼河东节度使",
+      "retrievedAt": "2026-12-25T13:48:44.451535+00:00",
+      "sha256": "26e24e824eb749522d494b240133c47f3087f353432fc13f06dac54e9de37cb7",
+      "revisionId": 14175216
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷217",
+      "title": "《资治通鉴》卷二百一十七，天宝十四载范阳起兵",
+      "retrievedAt": "2026-12-25T13:48:45.304562+00:00",
+      "sha256": "dc05c9e56991d4adeebe57555cff754be7d8ea93d5d423981b7121a20ade838d",
+      "revisionId": 14175218
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷218",
+      "title": "《资治通鉴》卷二百一十八，灵宝、潼关、马嵬与灵武",
+      "retrievedAt": "2026-12-25T13:48:45.403931+00:00",
+      "sha256": "e9a6f7a563b67d7ce30d71943ea26c1b6f20286855c218d31c2ad6072f48b694",
+      "revisionId": 14175220
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷220",
+      "title": "《资治通鉴》卷二百二十，收复两京、相州战前的部署",
+      "retrievedAt": "2026-12-25T13:48:45.683210+00:00",
+      "sha256": "84d87c7e3c05fcc361d38317c16abbd831aa4758dcc463b4a1bf595d886265ea",
+      "revisionId": 14175224
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/資治通鑑/卷221",
       "title": "《资治通鉴》卷二百二十一，唐肃宗乾元二年三月相州战事",
       "retrievedAt": "2026-11-18T17:30:21.681196+00:00",
       "sha256": "1bf9f939f7adf5b38154b01912763a9315ea8c8e1628dde8960bbbc70916fe7a",
       "revisionId": 982302
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷223",
+      "title": "《资治通鉴》卷二百二十三，河北各镇的军政与贡赋",
+      "retrievedAt": "2026-12-25T13:48:46.464827+00:00",
+      "sha256": "c6ec5ae7ce237c455411779fb58e4e6f06a8afaf14c93b88c4d288d77c0d1ea5",
+      "revisionId": 14175232
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷240",
+      "title": "《资治通鉴》卷二百四十，元和十二年李愬入蔡州",
+      "retrievedAt": "2026-12-25T13:48:46.650070+00:00",
+      "sha256": "2df8ec4377f1d55de53dca2fa47d3c7e0b6fdf818a322d0ca038d1087ec104e8",
+      "revisionId": 14175268
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷254",
+      "title": "《资治通鉴》卷二百五十四，广明元年潼关守军断粮与黄巢入长安",
+      "retrievedAt": "2026-12-25T14:31:50.464835+00:00",
+      "sha256": "17ddf042f8665f6d8ecd203597b2c40234ec1a2095f46da281ec0b4b4835b4ee",
+      "revisionId": 14175302
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷277",
+      "title": "《资治通鉴》卷二百七十七",
+      "retrievedAt": "2026-12-25T13:33:44.293809+00:00",
+      "sha256": "35531e2cc6b64e7b0b3670d5ffa4ebb451b2d60597d38b2c23ae6411998311b1",
+      "revisionId": 14175352
     },
     {
       "url": "https://zh.wikisource.org/wiki/越史略/卷中",
@@ -20170,6 +20708,13 @@
       "revisionId": 2180367
     },
     {
+      "url": "https://zh.wikisource.org/wiki/隋書/卷52",
+      "title": "《隋书》卷五十二《韩擒虎传》《贺若弼传》",
+      "retrievedAt": "2026-12-25T14:04:14.263548+00:00",
+      "sha256": "f0325d7516afdcaad1a06e211c83fbc9e8bac5ed8ea5e365f80dd14d4cef0f7a",
+      "revisionId": 14167991
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/隋書/卷67",
       "title": "《隋書》卷67",
       "retrievedAt": "2026-11-02T17:53:06.826262+00:00",
@@ -20394,6 +20939,13 @@
       "retrievedAt": "2026-12-12T16:51:40.776722+00:00",
       "sha256": "5dfbcb2bc9b6085769f4f51cb8209bdbf82082eb217d0024854f86bda7118618",
       "revisionId": 1954945
+    },
+    {
+      "url": "https://zhongguodiqing.cn/dqwh/dqwh_zszg/202106/t20210628_5342948.shtml",
+      "title": "中国地情网《江油：因水而名，从大山走入平原》",
+      "retrievedAt": "2026-12-25T13:33:43.516741+00:00",
+      "sha256": "265c73e2ea61560963ed24480a21a9a4a39d6e69aea3a9832f53e49e31abc223",
+      "revisionId": null
     },
     {
       "url": "https://zjdy.zjdafw.gov.cn/art/2017/12/27/art_15_45723.html",

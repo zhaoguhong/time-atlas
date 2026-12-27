@@ -44,12 +44,18 @@ export default function TopicChapterText({ guideId, step }: { guideId: string; s
     )
   return (
     <>
-      <h3>这一章为什么重要？</h3>
-      <p>{chapter.explanation}</p>
-      <div className="topic-map-reading">
-        <strong>地图上看什么</strong>
-        <p>{chapter.mapReading}</p>
-      </div>
+      {chapter.explanation && (
+        <>
+          <h3>这一章为什么重要？</h3>
+          <p>{chapter.explanation}</p>
+        </>
+      )}
+      {chapter.mapReading && (
+        <div className="topic-map-reading">
+          <strong>地图上看什么</strong>
+          <p>{chapter.mapReading}</p>
+        </div>
+      )}
     </>
   )
 }

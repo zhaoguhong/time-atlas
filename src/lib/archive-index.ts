@@ -6,6 +6,7 @@ import { cityGuides } from '../data/city-guides'
 import { readingQuestions, type ReadingQuestion } from '../data/reading-questions'
 import { articleSlug } from '../data/article-slugs'
 import { articleById } from '../data/articles'
+import { questionLink } from './question-link'
 import { trackHref, trackHrefForPerson } from './track-links'
 import { places } from './exploration'
 import { formatEventDate, compactYear, lifeDates } from './history'
@@ -39,7 +40,7 @@ function cityGuideLinks(base: string, compact = false) {
   return `<section id="city-guides"><h2>从一座城读历史</h2><nav aria-label="城市导读" class="${compact ? 'reader-cities' : 'archive-grid'}">${links.join('')}</nav></section>`
 }
 
-function questionPaths(base: string) {
+export function questionRoutes(base: string) {
   const event = (id: keyof typeof routes.events) => base + 'events/' + routes.events[id] + '/'
   const city = (id: keyof typeof routes.places) =>
     base + 'places/' + routes.places[id] + '/#city-guide'
@@ -59,7 +60,7 @@ function questionPaths(base: string) {
       steps: [
         ['乌台诗案', event('wutai-poetry')],
         ['苏轼到黄州', trackHrefForPerson('sushi', base, 'sushi-huangzhou')],
-        ['苏轼与赤壁', topic('chinese-literature-and-performance', '元丰五年七月夜')],
+        ['苏轼与赤壁', event('sushi-red-cliff')],
       ],
     },
     qin: {
@@ -103,11 +104,19 @@ function questionPaths(base: string) {
       ],
     },
   }
+  return paths
+}
+
+function questionPaths(base: string) {
+  const paths = questionRoutes(base)
   const questions = (Object.keys(paths) as ReadingQuestion[]).map((id) => {
     const { title } = readingQuestions[id]
     const { steps, hint } = paths[id]
     const links = steps
-      .map(([label, href]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`)
+      .map(
+        ([label, href], index) =>
+          `<li><a href="${escapeHtml(questionLink(href, id, index))}">${escapeHtml(label)}</a></li>`,
+      )
       .join('')
     return `<section class="reading-question" id="question-${id}" aria-labelledby="title-${id}"><h3 id="title-${id}">${escapeHtml(title)}</h3><p>${escapeHtml(hint)}</p><ol>${links}</ol></section>`
   })

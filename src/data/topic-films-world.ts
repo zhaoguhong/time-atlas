@@ -118,8 +118,7 @@ export const worldFilms: Record<string, TopicFilm> = {
       },
       {
         label: '泥层也跟船一起上了岸',
-        caption:
-          '船沉以后，这片海仍有人捕鱼。后来落下的网坠埋在更上层的淤泥里，发掘时必须分层记录。',
+        caption: '图中演示网坠后来落入海泥的一种可能。也有些网坠或许随船而来，发掘时要分层记录。',
         image: 'images/topic-films/world/seabed.webp',
         alt: '考古原理剖面中，船舱内有叠碗，沉积逐渐增厚，网坠在船外较晚时落下。',
         seconds: 8,

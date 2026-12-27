@@ -90,6 +90,60 @@
   background: var(--hl-alert-bg);
 }
 
+.hlab-dispatch {
+  display: grid;
+  gap: 7px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed var(--hl-line);
+  font-variant-numeric: tabular-nums;
+}
+
+.hlab .hlab-dispatch-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.7fr 1fr;
+  text-align: center;
+  align-items: center;
+  padding: 0 6px;
+  color: var(--hl-quiet);
+  font-size: 14px;
+}
+
+.hlab button.hlab-dispatch-row {
+  padding-block: 8px 11px;
+  min-height: 46px;
+  border-radius: 5px;
+  border: 1px solid var(--hl-line);
+  overflow: hidden;
+  background: var(--hl-paper);
+  color: var(--hl-ink);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.hlab .hlab-dispatch-row[aria-pressed='true'] {
+  background: var(--hl-surface);
+  box-shadow: inset 0 0 0 1px var(--hl-green);
+  border-color: var(--hl-green);
+  font-weight: 650;
+}
+
+.hlab-dispatch-row i {
+  position: absolute;
+  inset: auto auto 0 0;
+  height: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--hl-green);
+}
+
+@container (max-width: 274px) {
+  .hlab .hlab-dispatch-row,
+  .hlab button.hlab-dispatch-row {
+    padding-inline: 1px;
+    font-size: 13px;
+  }
+}
+
 .hlab-track {
   list-style: none;
   margin: 0;
@@ -187,19 +241,16 @@
   border-top: 1px dashed var(--hl-line);
 }
 
-.hlab-metrics,
 .hlab-stats {
   display: grid;
   gap: 10px;
 }
 
-.hlab-metric-row,
 .hlab-stat-item {
   display: grid;
   gap: 5px;
 }
 
-.hlab-metric-label,
 .hlab-stat-top {
   display: flex;
   flex-wrap: wrap;
@@ -209,7 +260,7 @@
   font-size: 13px;
 }
 
-.hlab-metric-label small {
+.hlab-key {
   color: var(--hl-quiet);
 }
 
@@ -222,24 +273,112 @@
   font-weight: 600;
 }
 
-.hlab-bar-track {
-  height: 8px;
-  border-radius: 999px;
-  background: var(--hl-surface);
+.hlab-vessels {
+  display: flex;
+  gap: 3px;
+  color: var(--hl-green);
+}
+.hlab-vessels svg {
+  width: min(26px, calc((100% - 30px) / 11));
+  height: auto;
+  flex-shrink: 0;
+}
+.hlab-object {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.hlab-object-photo {
   overflow: hidden;
-  border: 1px solid var(--hl-line);
+  aspect-ratio: 16/9;
+  border-radius: 4px;
+  background: #555;
 }
-
-.hlab-bar-track i {
+.hlab-object-photo img {
   display: block;
+  width: 100%;
   height: 100%;
-  background: var(--hl-green);
-  border-radius: 999px;
-  transition: width 0.25s ease;
+  object-fit: contain;
+  transform: rotate(var(--angle, 0deg)) scale(var(--scale, 1)) translateY(var(--shift, 0));
 }
-
-.hlab-bar-track i[data-tone='alert'] {
-  background: var(--hl-alert);
+.hlab-object-photo[data-ewer='true'] {
+  aspect-ratio: 1.3;
+}
+.hlab-object-photo[data-zoomed='true'] {
+  --scale: 2.1;
+}
+.hlab-object-photo[data-zoomed='true'][data-ewer='true'] {
+  --scale: 2.65;
+  --shift: -17%;
+}
+.hlab-object-photo[data-turned='true'] {
+  --angle: 180deg;
+}
+.hlab-object figcaption {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--hl-ink);
+}
+.hlab-object small {
+  color: var(--hl-quiet);
+}
+@container (max-width:510px) {
+  .hlab-object {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.hlab-cotton {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.hlab-cotton caption {
+  padding-bottom: 8px;
+  text-align: left;
+  font-weight: 600;
+}
+.hlab-cotton th,
+.hlab-cotton td {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--hl-line);
+  line-height: 1.65;
+  padding: 8px;
+}
+.hlab-cotton th:first-child {
+  white-space: nowrap;
+  width: 3em;
+  padding-left: 0;
+}
+.hlab-cotton[data-interrupted='false'] tr > :nth-child(2) {
+  background: var(--hl-surface);
+}
+.hlab-cotton[data-interrupted='true'] tr > :last-child {
+  background: var(--hl-alert-bg);
+}
+.hlab-cities summary {
+  cursor: pointer;
+  padding-block: 10px;
+  min-height: 44px;
+  color: var(--hl-green);
+}
+.hlab-cities dl {
+  margin: 10px 0 0;
+}
+.hlab-cities dl div {
+  padding: 8px 0;
+  border-top: 1px solid var(--hl-line);
+}
+.hlab-cities dt {
+  font-weight: 600;
+}
+.hlab-cities dd {
+  margin: 0;
+  color: var(--hl-quiet);
 }
 
 .hlab-dossier-body {

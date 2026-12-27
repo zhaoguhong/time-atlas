@@ -1,3 +1,4 @@
+import QuestionTrail from './QuestionTrail'
 import { matchesEvent } from '../lib/search'
 import { eventCategories as categories, type EventCategoryFilter } from '../lib/event-categories'
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -579,6 +580,7 @@ export default function TimePillar(p: Props) {
         } as CSSProperties
       }
     >
+      <QuestionTrail />
       {era && p.lifePerson && (
         <PersonEraBar
           person={p.lifePerson}

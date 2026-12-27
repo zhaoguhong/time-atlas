@@ -1,7 +1,11 @@
-import type { ArticleMap, ArticleMedia, Source } from '../../types'
+import type { ArticleMap, ArticleMedia, Source, Tour } from '../../types'
 
 export interface EssaySection {
   directoryQuestion?: string
+  /** Names or concepts worth finding here even when the heading omits them. */
+  keywords?: string[]
+  /** Optional context remains addressable at its existing chapter anchor. */
+  supplement?: boolean
   title: string
   paragraphs: string[]
   eventLinks?: { eventId: string; label: string }[]
@@ -19,6 +23,10 @@ export interface ArticleEssay {
   icon?: 'route' | 'swords'
   /** Explicit links for new essays, independent of any legacy tour. */
   eventIds?: string[]
+  /** Restrict the visible guide to this essay’s selection while retaining old memberships. */
+  focusedGuide?: boolean
+  /** Optional context and map notes for events read from this article. */
+  chapters?: Tour['chapters']
   introduction: string[]
   sections: EssaySection[]
   conclusion?: string

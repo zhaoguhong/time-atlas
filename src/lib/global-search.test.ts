@@ -5,6 +5,7 @@ import directory from '../data/generated/track-search.json'
 import { journeyByPerson } from '../data/journeys'
 import { rulerRosters } from '../data/ruler-rosters'
 import { eventAtPlace, placeById } from './exploration'
+import { featuredTopics, topicSeries } from '../data/topic-highlights'
 import { createGlobalSearch } from './global-search'
 import { trackCollections, trackSearchDirectory } from './track-atlas'
 import { trackHref } from './track-links'
@@ -12,6 +13,68 @@ import { trackHref } from './track-links'
 const search = createGlobalSearch(catalog)
 
 describe('atlas search across catalogs', () => {
+  it('finds every featured headline and label and keeps the series reading order', () => {
+    for (const { title, label, id } of featuredTopics) {
+      for (const text of [title.join(''), label]) {
+        expect(search(text), text).toContainEqual(expect.objectContaining({ type: 'topic', id }))
+      }
+    }
+    for (const { name, topics } of topicSeries)
+      expect(
+        search('《' + name + '》')
+          .filter((r) => r.type === 'topic')
+          .map((r) => r.id),
+        name,
+      ).toEqual(topics)
+  })
+  it('keeps chapter matches available and opens a uniquely described scene directly', () => {
+    expect(search('航海鐘')).toContainEqual(
+      expect.objectContaining({
+        type: 'topic',
+        id: 'age-of-exploration',
+        paragraph: 9,
+      }),
+    )
+    expect(search('多等两天')).toContainEqual(
+      expect.objectContaining({ type: 'topic', id: 'silk-road', scene: 4 }),
+    )
+    expect(search('谁来送别')).toContainEqual(
+      expect.objectContaining({ type: 'topic', id: 'tang-turning-point', scene: 6 }),
+    )
+    expect(search('龙尾洲')).toContainEqual(
+      expect.objectContaining({
+        type: 'topic',
+        id: 'xiangyang',
+        paragraph: 17,
+        scene: undefined,
+        sub: '章节 · 同样是顺流，张贵走了两次',
+      }),
+    )
+  })
+  it('keeps dated titles searchable without treating a partial or signed year as the same date', () => {
+    for (const [query, id] of [
+      ['《从868年金刚经到雕版时代书籍怎样改变知识传播》', 'buddhist-texts-and-networks'],
+      ['868年的《金刚经》是怎样印成的', 'buddhist-texts-and-networks'],
+      ['金剛經 868年', 'buddhist-texts-and-networks'],
+      ['868年 王玠', 'buddhist-texts-and-networks'],
+      ['234年 汉中', 'marching-army'],
+    ]) {
+      expect(search(query), query).toContainEqual(expect.objectContaining({ type: 'topic', id }))
+    }
+    for (const query of [
+      '868年',
+      '0年金刚经',
+      '68年金刚经',
+      '-868年金刚经',
+      '前868年金刚经',
+      '34年 汉中',
+    ])
+      expect(
+        search(query).some((result) => result.type === 'topic'),
+        query,
+      ).toBe(false)
+  })
+
   it('targets only a uniquely matched participation note, including dated searches', () => {
     for (const query of ['公达 留守大營', '建安五年 荀攸 留守大营']) {
       expect(search(query)[0]).toMatchObject({

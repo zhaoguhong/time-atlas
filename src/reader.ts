@@ -5,6 +5,7 @@ import {
   saveBookmarks,
 } from './lib/reading-storage'
 import { AtlasModuleError, offerReload } from './start-atlas'
+import { relocatedBookmarks } from './data/relocated-readings'
 import { articleSlugs } from './data/article-slugs'
 import { followDocumentHistory } from './lib/document-navigation'
 import type { TopicAction } from './lib/topic-action'
@@ -196,8 +197,15 @@ export function setupReader(
     }
     window.addEventListener('pageshow', restoreTrackPosition, { signal: lifecycle.signal })
     const bookmark = root.querySelector<HTMLButtonElement>('[data-reader-bookmark]')!
+    const currentBookmarks = () => [
+      ...new Set(
+        readStoredPreferences().bookmarks.map((old) =>
+          old.startsWith('topic:') ? (relocatedBookmarks.get(old.slice(6)) ?? old) : old,
+        ),
+      ),
+    ]
     const updateBookmark = () => {
-      const selected = readStoredPreferences().bookmarks.includes(key)
+      const selected = currentBookmarks().includes(key)
       bookmark.setAttribute('aria-pressed', String(selected))
       bookmark.textContent = selected ? '已收藏' : '收藏'
     }
@@ -211,7 +219,7 @@ export function setupReader(
       { signal: lifecycle.signal },
     )
     bookmark.addEventListener('click', () => {
-      const { bookmarks } = readStoredPreferences()
+      const bookmarks = currentBookmarks()
       const next = bookmarks.includes(key)
         ? bookmarks.filter((value) => value !== key)
         : [...bookmarks, key]

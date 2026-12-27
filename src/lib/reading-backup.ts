@@ -1,3 +1,4 @@
+import { decodeStories, type StoryPosition } from './story-position'
 import { isRecentReading } from './reading-storage'
 import {
   decodeProgress,
@@ -11,9 +12,16 @@ export function exportReading(
   bookmarks: string[],
   progress: ReadingProgress,
   catalog: TopicCatalog,
+  stories: StoryPosition[] = [],
 ) {
   return JSON.stringify(
-    { format, version: 1, bookmarks, progress: encodeProgress(progress, catalog) },
+    {
+      format,
+      version: 1,
+      bookmarks,
+      progress: encodeProgress(progress, catalog),
+      stories: stories.map(({ id, hash, freeHash }) => ({ id, hash, freeHash })),
+    },
     null,
     2,
   )
@@ -29,6 +37,7 @@ export function importReading(text: string, catalog: TopicCatalog) {
     data.format !== format ||
     data.version !== 1 ||
     !strings(data.bookmarks) ||
+    (data.stories !== undefined && !Array.isArray(data.stories)) ||
     !object(data.progress) ||
     !object(data.progress.topics) ||
     !Array.isArray(data.progress.recent) ||
@@ -39,7 +48,11 @@ export function importReading(text: string, catalog: TopicCatalog) {
     !data.progress.recent.every(isRecentReading)
   )
     throw new Error('Invalid reading backup')
-  return { bookmarks: data.bookmarks, progress: decodeProgress(data.progress, catalog) }
+  return {
+    bookmarks: data.bookmarks,
+    progress: decodeProgress(data.progress, catalog),
+    stories: decodeStories(Array.isArray(data.stories) ? data.stories : []),
+  }
 }
 
 export function mergeReading(current: ReadingProgress, imported: ReadingProgress): ReadingProgress {

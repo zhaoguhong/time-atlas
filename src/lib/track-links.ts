@@ -149,14 +149,6 @@ export const trackConnections: TrackConnection[] = [
   {
     trackId: 'person-sushi',
     stopId: 'sushi-arrest',
-    kind: 'article',
-    id: 'chinese-literature-and-performance',
-    trackLabel: suShiHuangzhou.title,
-    readingLabel: '读中国文学专题里的苏轼与赤壁赋',
-  },
-  {
-    trackId: 'person-sushi',
-    stopId: 'sushi-arrest',
     kind: 'event',
     id: 'wutai-poetry',
     trackLabel: '看苏轼在湖州被捕的记录',
@@ -177,14 +169,6 @@ export const trackConnections: TrackConnection[] = [
     id: 'wutai-poetry',
     trackLabel: '到黄州看苏轼贬居的记录',
     readingLabel: '读乌台诗案与贬居黄州的经过',
-  },
-  {
-    trackId: 'person-sushi',
-    stopId: 'sushi-huangzhou',
-    kind: 'article',
-    id: 'chinese-literature-and-performance',
-    trackLabel: '沿苏轼行迹看到黄州',
-    readingLabel: '读中国文学专题里的苏轼与赤壁赋',
   },
   {
     trackId: 'person-sushi',

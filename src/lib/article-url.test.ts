@@ -14,7 +14,7 @@ test('every article has one unique descriptive public path independent of its in
     expect(articleIdFromPath(articleUrl(article.id))).toBe(article.id)
   }
   expect(articleIdFromPath('/topics/reformation/')).toBeNull()
-  expect(articleIdFromPath('/topics/religion-and-society/')).toBe('reformation')
+  expect(articleIdFromPath('/topics/religion-and-society/')).toBeNull()
   expect(articleIdFromPath('/topics/unknown/')).toBeNull()
 })
 test('hidden context restores only for a matching reload and tolerates unavailable storage', () => {

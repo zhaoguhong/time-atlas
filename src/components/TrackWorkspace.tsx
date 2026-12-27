@@ -1,3 +1,4 @@
+import QuestionTrail from './QuestionTrail'
 import { useEffect, useMemo, useLayoutEffect, useCallback, useState, type ReactNode } from 'react'
 import { useTrackPlayback } from '../hooks/use-track-playback'
 import { canReadInOrder, compareView, type CompareView } from '../lib/track-playback'
@@ -677,6 +678,7 @@ function Workspace({
             data-stop-selected={!!stop}
             aria-label={heading}
           >
+            <QuestionTrail />
             {stationDetail}
             {playable && route && (
               <div className="track-playback">

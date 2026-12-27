@@ -1,6 +1,8 @@
 import { access, mkdir, readFile, writeFile, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { createServer, minifySync } from 'vite'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 
 const root = resolve(import.meta.dirname, '..')
 const dist = resolve(root, 'dist')
@@ -33,6 +35,7 @@ const server = await createServer({
 try {
   const { visibleSourceNote } = await server.ssrLoadModule('/src/lib/editorial-notes.ts')
   const { readerShell } = await server.ssrLoadModule('/src/lib/static-reader-shell.ts')
+  const { default: PlaceTopics } = await server.ssrLoadModule('/src/components/PlaceTopics.tsx')
   const { archiveIndex } = await server.ssrLoadModule('/src/lib/archive-index.ts')
   const {
     events,
@@ -118,14 +121,34 @@ try {
     '/src/lib/topic-reading-presentation.ts',
   )
   const { articleSlugs, articleSlug } = await server.ssrLoadModule('/src/data/article-slugs.ts')
-  const { articleActivities, activityByTopic, formerActivityHeading } = await server.ssrLoadModule(
-    '/src/data/article-activities.ts',
+  const { activityAnchor } = await server.ssrLoadModule('/src/lib/article-url.ts')
+  const { articleVisuals } = await server.ssrLoadModule('/src/data/article-media.ts')
+  const supplementalMedia = (id) =>
+    (articleVisuals[id] ?? [])
+      .map(
+        ({ media: m }) =>
+          `<figure style="margin:1em 0"><img style="max-width:100%;height:auto" width="${m.width}" height="${m.height}" loading="lazy" src="${escape(base + m.src)}" alt="${escape(m.alt)}"><figcaption>${escape(m.caption)} <a href="${escape(m.sourceUrl)}">${escape(m.credit)}</a></figcaption></figure>`,
+      )
+      .join('')
+  const { clockId, scrollId, recordActivities } = await server.ssrLoadModule(
+    '/src/data/relocated-readings.ts',
   )
-  const { topicFilms, filmPreview } = await server.ssrLoadModule('/src/data/topic-films.ts')
-  if (Object.keys(topicFilms).length !== readingArticles.length)
-    throw new Error('Topic film catalog and reading catalog differ')
+  const { topicExperiments } = await server.ssrLoadModule('/src/data/topic-experiments.ts')
+  const { articleActivities, activityByTopic, supplementaryActivities, formerActivityHeading } =
+    await server.ssrLoadModule('/src/data/article-activities.ts')
+  const { topicFilms, filmPreview, articleCovers, hasPlayableMedia } = await server.ssrLoadModule(
+    '/src/data/topic-films.ts',
+  )
+  for (const id of new Set([...Object.keys(topicFilms), ...Object.keys(articleCovers)])) {
+    if (!readingArticles.some((a) => a.id === id) && !supplementaryActivities.has(id))
+      throw new Error('Orphan topic illustration: ' + id)
+  }
   for (const article of readingArticles) {
     const film = topicFilms[article.id]
+    if (articleCovers[article.id]) {
+      await access(resolve(dist, article.cover.src))
+      if (!film) continue
+    }
     if (!film || !film.shots.length || !film.title || !film.credit)
       throw new Error('Missing film or credits for ' + article.id)
     const resources = new Set()
@@ -143,15 +166,15 @@ try {
   }
   function filmHtml(topicId) {
     const film = topicFilms[topicId]
-    const image = escape(base + filmPreview(topicId, 0))
+    if (!film) return ''
+    const playable = hasPlayableMedia(film)
     const size = 'width="1280" height="720" style="width:100%;height:auto;display:block"'
-    const visual = film.video
-      ? `<video controls playsinline preload="none" aria-label="${escape(film.title)}" poster="${image}" src="${escape(base + film.video)}" ${size}></video>`
-      : `<img loading="lazy" src="${image}" alt="${escape(film.shots[0].alt)}" ${size}>`
+    const preview = (index) =>
+      `<img loading="lazy" src="${escape(base + filmPreview(topicId, index))}" alt="${escape(film.shots[index].alt)}" ${size}>`
     const shots = film.shots
-      .map((shot) => {
+      .map((shot, index) => {
         const href = escape(base + (shot.clip ?? shot.image))
-        return `<li><a href="${href}">${escape(shot.label)}</a><p>${escape(shot.caption)}</p>${shot.material ? '<small>' + escape(shot.material) + '</small>' : ''}</li>`
+        return `<li><a href="${href}">${playable ? '' : preview(index)}${escape(shot.label)}</a><p>${escape(shot.caption)}</p>${shot.material ? '<small>' + escape(shot.material) + '</small>' : ''}</li>`
       })
       .join('')
     const source = film.sourceUrl
@@ -159,10 +182,18 @@ try {
       : null
     const credit = source ? `<a href="${source}">${escape(film.credit)}</a>` : escape(film.credit)
     const alias = topicId === 'porcelain-world' ? '<span id="topic-activity"></span>' : ''
-    return `<figure id="topic-film" tabindex="-1" data-article-block="film" style="max-width:48rem;margin:1rem 0">${alias}${visual}<figcaption><strong>${escape(film.title)}</strong><details><summary>分镜与出处</summary><ol>${shots}</ol><p>${credit}</p></details></figcaption></figure>`
+    const start = `<figure id="topic-film" tabindex="-1" data-article-block="film" style="max-width:48rem;margin:1rem 0">${alias}`
+    if (!playable)
+      return `${start}<figcaption>专题图集 · <strong>${escape(film.title)}</strong></figcaption><ol style="padding-inline-start:1.5em">${shots}</ol><p>图像来源 · ${credit}</p></figure>`
+    const visual = film.video
+      ? `<video controls playsinline preload="none" aria-label="${escape(film.title)}" poster="${escape(base + filmPreview(topicId, 0))}" src="${escape(base + film.video)}" ${size}></video>`
+      : preview(0)
+    return `${start}${visual}<figcaption><strong>${escape(film.title)}</strong><details><summary>分镜与出处</summary><ol>${shots}</ol><p>${credit}</p></details></figcaption></figure>`
   }
   for (const [topicId, heading] of [
     ...articleActivities.map((a) => [a.topicId, a.heading]),
+    ['buddhist-texts-and-networks', supplementaryActivities.get(scrollId).heading],
+    [topicExperiments.clock.topicId, topicExperiments.clock.heading],
     ...Object.entries(formerActivityHeading),
   ]) {
     const article = readingArticles.find((a) => a.id === topicId)
@@ -192,9 +223,7 @@ try {
       )
       .join('') +
     `<p><a href="${escape(letterCollection)}">馆藏原件</a> · <a href="${escape(letterTranslation)}">第 2 号信英译</a></p>`
-  const experiments = articleActivities.flatMap(({ experiment }) =>
-    experiment ? [experiment] : [],
-  )
+  const experiments = Object.values(topicExperiments)
   const experimentParents = new Map(
     experiments.map(({ topicId, path, topicPath }) => [
       path,
@@ -206,6 +235,50 @@ try {
   )
   const { shipwreckDatingClues, shipwreckDatingFinding, shipwreckDatingSources } =
     await server.ssrLoadModule('/src/data/shipwreck-dating.ts')
+  const { seriesEpisode, storyLinks, storyPath, storyPageTitle } = await server.ssrLoadModule(
+    '/src/data/topic-stories.ts',
+  )
+  const { stories } = await server.ssrLoadModule('/src/stories/chapters.ts')
+  const { placeTopics, placeTopicHref } = await server.ssrLoadModule('/src/data/place-topics.ts')
+  const { topicQuestions } = await server.ssrLoadModule('/src/data/topic-questions.ts')
+  const storyReadings = JSON.parse(
+    await readFile(resolve(root, 'src/data/generated/story-readings.json'), 'utf8'),
+  )
+  // Give preset links a real fragment target in the text-only edition too.
+  const presets = [
+    ...[...placeTopics.values()].flat().filter((link) => link.scene),
+    ...topicQuestions
+      .filter((question) => question.scene)
+      .map(({ topic, scene, preset }) => ({ id: topic, scene, preset })),
+  ]
+  const storyPaths = new Map()
+  for (const [id, meta] of Object.entries(storyLinks)) {
+    const parent = readingArticles.find((topic) => topic.id === id)
+    const path = storyPath(id)
+    if (!parent || stories[id]?.scenes.length !== meta.sceneCount || !stories[id].sources.length)
+      throw new Error('Incomplete story: ' + id)
+    await access(resolve(dist, 'images/topic-films', meta.image))
+    storyPaths.set(id, path)
+    experimentParents.set(path, {
+      name: parent.name,
+      path: 'topics/' + articleSlug(id) + '/',
+      image: 'images/topic-films/' + meta.image,
+    })
+  }
+  function storyLink(id) {
+    const path = storyPaths.get(id)
+    if (!path) return ''
+    return (
+      '<p><a href="' +
+      base +
+      path +
+      '">' +
+      escape(storyLinks[id].format) +
+      ' · ' +
+      escape(storyLinks[id].action) +
+      '</a></p>'
+    )
+  }
   const slugs = readingArticles.map((a) => articleSlug(a.id))
   if (
     new Set(slugs).size !== slugs.length ||
@@ -213,7 +286,46 @@ try {
     slugs.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
   )
     throw new Error('Article slugs must be complete, unique and URL-safe')
-  const directory = `<h1>历史专题</h1><ul>${readingArticles.map((a) => `<li><a href="${base}topics/${articleSlug(a.id)}/">${escape(a.question ?? a.name)}</a><p>${escape(a.description)}</p>${a.directorySection ? `<a href="${base}topics/${articleSlug(a.id)}/#topic-paragraph-${a.directorySection.paragraph}">${escape(a.directorySection.question)}</a>` : ''}</li>`).join('')}</ul>`
+  const { highlights, topicSubjects, portraitCovers, featuredTopics, topicSeries, seriesPath } =
+    await server.ssrLoadModule('/src/data/topic-highlights.ts')
+  for (const image of [...Object.values(portraitCovers), ...featuredTopics.map((f) => f.art)])
+    if (image) await access(resolve(dist, 'images/topic-films', image))
+  for (const feature of featuredTopics) {
+    await access(resolve(dist, 'images/topic-films', feature.image))
+    if (feature.pairedCover) await access(resolve(dist, feature.pairedCover))
+  }
+  const seriesPages = new Map(topicSeries.map((series) => [seriesPath(series), series]))
+  if (seriesPages.size !== topicSeries.length) throw new Error('Duplicate series path')
+  const directory =
+    '<h1>历史专题</h1>' +
+    '<nav aria-label="专题系列">' +
+    topicSeries
+      .map((series) => `<a href="${base}${seriesPath(series)}">${escape(series.name)}</a>`)
+      .join(' · ') +
+    '</nav>' +
+    topicSubjects
+      .map((subject) => {
+        const items = readingArticles
+          .filter((a) => a.subject === subject)
+          .map((a) => {
+            const path = base + 'topics/' + articleSlug(a.id) + '/'
+            const standalone = storyLink(a.id)
+            const { inlineAction, action: primary } = highlights[a.id]
+            const exercise = inlineAction || (!standalone && primary)
+            const action =
+              (standalone || '') +
+              (exercise && activityByTopic.has(a.id)
+                ? `<p><a href="${path}#${activityAnchor(a.id)}">${escape(exercise)}</a></p>`
+                : '')
+            const section = a.directorySection
+              ? `<a href="${path}#topic-paragraph-${a.directorySection.paragraph}">${escape(a.directorySection.question)}</a>`
+              : ''
+            return `<li><a href="${path}">${escape(a.question ?? a.name)}</a><p>${escape(a.description)}</p>${action}${section}</li>`
+          })
+          .join('')
+        return `<section><h2>${escape(subject)}</h2><ul>${items}</ul></section>`
+      })
+      .join('')
   const recordEntries = new Map()
   for (const [kind, records] of Object.entries({
     events,
@@ -257,7 +369,16 @@ try {
       ? `<script id="reading-topic" type="application/json">${JSON.stringify(topic).replace(/</g, '\\u003c')}</script>`
       : ''
     let html = template.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
-    const shot = topic && topicFilms[topic.article.id]?.shots[0]
+    const parent = experimentParents.get(path)
+    const series = seriesPages.get(path)
+    const poster = topic && articleCovers[topic.article.id]
+    const shot = series
+      ? { image: filmPreview(series.topics[0], 0), alt: series.name }
+      : topic
+        ? poster
+          ? { image: poster.src, alt: poster.alt }
+          : topicFilms[topic.article.id]?.shots[0]
+        : parent?.image && { image: parent.image, alt: parent.name }
     const shareImage = shot
       ? /\.(jpe?g|png|webp)$/i.test(shot.image)
         ? shot.image
@@ -337,6 +458,25 @@ try {
     '阅读山河纪历史专题，沿正文、地图与史料来源理解历史。',
     directory,
   )
+  for (const [path, series] of seriesPages) {
+    const list = series.topics
+      .map((id) => {
+        const article = readingArticles.find((item) => item.id === id)
+        if (!article) throw new Error('Unknown article in ' + series.name + ': ' + id)
+        const href = base + 'topics/' + articleSlug(id) + '/'
+        const activity =
+          storyLink(id) ||
+          `<a href="${href}#${activityAnchor(id)}">${escape(highlights[id].action)}</a>`
+        return `<li><a href="${href}">${escape(article.name)}</a><p>${escape(article.description)}</p>${activity}</li>`
+      })
+      .join('')
+    await page(
+      path,
+      series.name + ' · 山河纪',
+      series.guide,
+      `<h1>${escape(series.name)}</h1><p>${escape(series.guide)}</p><ol aria-label="系列阅读顺序">${list}</ol><a href="${base}topics/">浏览全部专题</a>`,
+    )
+  }
   const trackPaths = new Set(['tracks/'])
   const trackSections = Object.entries(trackCategoryLabels).map(([key, label]) => {
     const entries = trackCollections.filter((track) => track.category === key)
@@ -371,7 +511,13 @@ try {
       `<article><h1>${escape(track.title)}</h1>${track.overview ? `<p>${escape(track.overview)}</p>` : ''}${trackLinksHtml('相关专题与档案', linksFromTrack(track.id, base, trackRecordHref))}${routeSections.join('')}</article>`,
     )
   }
+  const clock = supplementaryActivities.get(clockId)
   const experimentReadings = {
+    clock: {
+      summary: '阅读测量方法与出处',
+      body: `<p>${escape(clock.fallback)}</p>${supplementalMedia(clockId)}<p>十八世纪的航海钟把港口的时间带到了海上，早期绕洋的船队还没有这样的钟。</p>`,
+      sources: clock.sources,
+    },
     grain: {
       summary: '阅读运粮办法与出处',
       body: grainTransferRoutes
@@ -402,37 +548,183 @@ try {
       `<article><h1>${escape(title)}</h1><p>${escape(description)}</p><details><summary>${escape(reading.summary)}</summary>${reading.body}${sourcesHtml(sources)}</details><p><a href="${base}${topicPath}">回到专题《${escape(experimentParents.get(path).name)}》</a></p></article>`,
     )
   }
+  for (const [id, path] of storyPaths) {
+    const parent = experimentParents.get(path)
+    const { title } = storyLinks[id]
+    const { scenes, summary, sources } = stories[id]
+    const episode = seriesEpisode(id)
+    const next = episode?.next
+    const series = episode
+      ? `<details><summary>${escape(episode.name)} · ${escape(episode.position)}</summary><nav aria-label="${escape(episode.name)}"><ol>${episode.topics
+          .map((topic) => {
+            const label = escape(storyLinks[topic].title)
+            return topic === id
+              ? `<li><span aria-current="page">${label}</span></li>`
+              : `<li><a href="${base}${storyPath(topic)}">${label}</a></li>`
+          })
+          .join('')}</ol></nav></details>`
+      : ''
+    const forward = next
+      ? '<p>' +
+        escape(episode.name) +
+        ' · <a href="' +
+        base +
+        storyPath(next) +
+        '">接着看 · ' +
+        escape(storyLinks[next].title) +
+        '</a></p>'
+      : ''
+    const text = scenes
+      .map(({ title, stamp, paragraphs }, index) => {
+        const scene = index + 1
+        const anchors = new Set(
+          presets
+            .filter((link) => link.id === id && link.scene === scene && link.preset)
+            .map((link) => decodeURIComponent(placeTopicHref(link, base).split('#')[1])),
+        )
+        const markers = [...anchors]
+          .map((anchor) => `<span id="${escape(anchor)}"></span>`)
+          .join('')
+        const chapters = new Map(
+          storyReadings[id][index].options.map(({ paragraph, title }) => [paragraph, title]),
+        )
+        const links = [...chapters]
+          .map(
+            ([paragraph, name]) =>
+              `<a href="${base}${parent.path}#topic-paragraph-${paragraph}">${escape(name)}</a>`,
+          )
+          .join(' · ')
+        return (
+          `<section id="scene=${scene}">${markers}<h2>${escape(title)}</h2><small>${escape(stamp)}</small>` +
+          paragraphs.map((p) => '<p>' + escape(p) + '</p>').join('') +
+          '<p>读这一段 · ' +
+          links +
+          '</p></section>'
+        )
+      })
+      .join('')
+    await page(
+      path,
+      storyPageTitle(id),
+      summary,
+      '<article><h1>' +
+        escape(title) +
+        '</h1><p>' +
+        escape(summary) +
+        '</p><a href="' +
+        base +
+        parent.path +
+        '">阅读原文 · ' +
+        escape(parent.name) +
+        '</a>' +
+        series +
+        text +
+        forward +
+        sourcesHtml(
+          sources.map(({ label, href, detail }) => ({ title: label, url: href, note: detail })),
+        ) +
+        '</article>',
+    )
+  }
+  async function redirect(path, href, title) {
+    const dest = resolve(dist, path)
+    await mkdir(dest, { recursive: true })
+    const target = escape(href)
+    const journey = path === 'topics/chinese-literature'
+    const plain = journey ? eventHref('sushi-red-cliff') : href
+    const refresh = `<meta http-equiv="refresh" content="0;url=${escape(plain)}">`
+    // The interactive journey lives in the atlas. A text-only browser needs
+    // the event reader instead. Never schedule both refreshes in one document.
+    const navigation = journey ? `<noscript>${refresh}</noscript>` : refresh
+    const jump = journey
+      ? '<script>location.replace(document.getElementById("destination").href)</script>'
+      : ''
+    await writeFile(
+      resolve(dest, 'index.html'),
+      `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="canonical" href="${escape(new URL(plain, url('')).href.split('#')[0])}">${navigation}<title>${escape(title)}</title></head><body><a id="destination" href="${target}">${escape(title)}</a>${jump}</body></html>`,
+    )
+  }
+  for (const [path, href, title] of [
+    ['religion-and-society', eventHref('depth-augsburg-peace'), '奥格斯堡宗教和约'],
+    [
+      'medicine-and-public-health',
+      eventHref('modern-smallpox-eradication'),
+      '世界卫生组织宣布天花被根除',
+    ],
+    [
+      'chinese-literature',
+      base + '#person=sushi&journey=sushi&point=sushi-red-cliff',
+      '苏轼在黄州游赤壁',
+    ],
+    [
+      'books-and-society',
+      base + 'topics/' + articleSlug('buddhist-texts-and-networks') + '/#diamond-scroll',
+      '展开《金刚经》',
+    ],
+    [
+      'series/translation',
+      base + 'topics/' + articleSlug('buddhist-texts-and-networks') + '/',
+      '从译场到刻版',
+    ],
+    ['series/navigation', base + topicExperiments.clock.topicPath + '#sea-clock', '大洋上的方向'],
+    ['time-and-science', base + topicExperiments.clock.path, topicExperiments.clock.title],
+  ])
+    await redirect('topics/' + path, href, title)
   for (const a of readingArticles) {
     if (!/^[a-z0-9-]+$/.test(a.id)) throw new Error(`Invalid article ID: ${a.id}`)
     const links = articleReadingLinks(a, eventsById)
     const activity = activityByTopic.get(a.id)
+    const activityId = activityAnchor(a.id)
+    // Resolve retired chapter links against the current paragraph numbers.
+    if (a.legacyIds?.includes('shihao')) {
+      const heading = Object.entries(a.article.headings).find(
+        ([, title]) => title === activity?.heading,
+      )
+      if (!heading) throw new Error('Missing Heyang chapter for the former Shihao page')
+      const path = 'topics/' + articleSlug(a.id) + '/'
+      await redirect('topics/shihao', base + path + '#topic-paragraph-' + heading[0], heading[1])
+    }
     const experiment = activity?.experiment
+    const film = topicFilms[a.id]
+    const filmLink = film
+      ? `<li><a href="#topic-film">${hasPlayableMedia(film) ? '专题短片' : '专题图集'}</a></li>`
+      : ''
+    const filmAfter = a.article.maps?.find((map) => map.id === 'shihao-heyang')?.afterParagraph
     const contents = Object.entries(a.article.headings ?? {})
       .map(([index, title]) => `<li><a href="#topic-paragraph-${index}">${escape(title)}</a></li>`)
       .join('')
     const paragraphs = a.article.paragraphs
       .map((text, index) => {
         const heading = a.article.headings?.[index]
+        const optional = a.article.supplements?.includes(index)
         const headingText =
           heading && heading === formerActivityHeading[a.id]
             ? `<span id="topic-activity" tabindex="-1">${escape(heading)}</span>`
             : escape(heading ?? '')
         const headingHtml = heading
-          ? `<h2 id="topic-paragraph-${index}" data-article-block="heading-${index}">${headingText}</h2>`
+          ? `<h2 id="topic-paragraph-${index}" data-article-block="heading-${index}">${optional ? '选读 · ' : ''}${headingText}</h2>`
           : ''
         const activityLink = experiment
           ? `<p><a href="${base}${experiment.path}">${escape(experiment.entryLabel)}</a></p>`
           : ''
         const activityHtml =
           activity && heading === activity.heading
-            ? `<section id="topic-activity" tabindex="-1" data-article-block="${experiment ? 'experiment-' + experiment.kind : 'activity-' + a.id}"><details><summary>${escape(activity.title)}</summary><p>${escape(activity.prompt)}</p><p>${escape(activity.fallback)}</p>${activity.group === 'letter' ? staticLetter : ''}</details>${activityLink}</section>`
+            ? `<section id="${activityId}" tabindex="-1" data-article-block="${experiment ? 'experiment-' + experiment.kind : 'activity-' + a.id}"><details><summary>${escape(activity.title)}</summary><p>${escape(activity.prompt)}</p><p>${escape(activity.fallback)}</p>${activity.group === 'letter' ? staticLetter : ''}</details>${activityLink}</section>`
             : ''
         const paragraph = `<p data-article-block="paragraph-${index}">${escape(text)}</p>`
         const related = links
           .get(index)
           ?.map(({ eventId, label }) => `<a href="${eventHref(eventId)}">${escape(label)}</a>`)
         const furtherReading = related?.length ? `<p>延伸阅读 · ${related.join(' · ')}</p>` : ''
-        return headingHtml + activityHtml + paragraph + furtherReading
+        const scroll = supplementaryActivities.get(scrollId)
+        const extra =
+          a.id === 'buddhist-texts-and-networks' && heading === scroll.heading
+            ? `<section id="diamond-scroll"><strong>${escape(scroll.title)}</strong><p>${escape(scroll.fallback)}</p></section>`
+            : a.id === topicExperiments.clock.topicId && heading === topicExperiments.clock.heading
+              ? `<p id="sea-clock"><a href="${base}${topicExperiments.clock.path}">十八世纪 · ${escape(topicExperiments.clock.title)}</a></p>`
+              : ''
+        const gallery = filmAfter === index ? filmHtml(a.id) : ''
+        return headingHtml + activityHtml + extra + paragraph + gallery + furtherReading
       })
       .join('')
     const sources = (a.sources ?? [])
@@ -444,6 +736,10 @@ try {
     const introduction = (a.introduction ?? [a.description])
       .map((p, i) => `<p data-article-block="introduction-${i}">${escape(p)}</p>`)
       .join('')
+    const pair = a.pairedReading
+    const paired = pair
+      ? `<nav aria-label="两篇连读"><h2>${escape(pair.name)}</h2><p>${escape(pair.guide)}</p><a href="${base}topics/${articleSlug(pair.id)}/#${activityAnchor(pair.id)}">${pair.next ? '接着读' : '回看上篇'} · ${escape(pair.prompt)}</a></nav>`
+      : ''
     const companions = a.relatedArticles?.length
       ? `<nav aria-label="相关专题"><h2>相关专题</h2>${linkList(
           a.relatedArticles,
@@ -452,10 +748,14 @@ try {
         )}</nav>`
       : ''
     const trackHref = trackHrefForTopic(a.id, base)
-    const body = `<article data-static-topic><h1 data-article-block="start">${escape(a.name)}</h1>${activity ? `<p><a href="#topic-activity">本文互动 · ${escape(activity.title)}</a></p>` : ''}${contents ? `<nav aria-label="文章目录"><ol><li><a href="#topic-film">专题短片</a></li>${contents}</ol></nav>` : ''}${introduction}${trackHref ? `<p><a href="${escape(trackHref)}">进入轨迹看全程</a></p>` : ''}${trackLinksHtml(
+    const lead = a.article.media?.find((item) => item.lead)
+    const leadHtml = lead
+      ? `<figure data-article-block="media-${lead.id}"><img src="${escape(base + lead.src)}" alt="${escape(lead.alt)}" width="${lead.width}" height="${lead.height}" style="max-width:100%;height:auto"><figcaption>${escape(lead.caption)} · ${escape(lead.credit)}${lead.aiGenerated ? ' · AI生成示意图' : ''}</figcaption></figure>`
+      : ''
+    const body = `<article data-static-topic><h1 data-article-block="start">${escape(a.name)}</h1>${storyLink(a.id)}${activity ? `<p><a href="#${activityId}">本文互动 · ${escape(activity.title)}</a></p>` : ''}${contents ? `<nav aria-label="文章目录"><ol>${filmLink}${contents}</ol></nav>` : ''}${leadHtml}${introduction}${trackHref ? `<p><a href="${escape(trackHref)}">进入轨迹看全程</a></p>` : ''}${trackLinksHtml(
       '在地图上接着看',
       linksToTracks('article', a.id, base).filter((link) => link.href !== trackHref),
-    )}${filmHtml(a.id)}${paragraphs}${a.conclusion ? `<p data-article-block="conclusion">${escape(a.conclusion)}</p>` : ''}${companions}${sources ? `<section data-article-block="sources"><h2>参考来源</h2><ul>${sources}</ul></section>` : ''}</article><p><a href="${base}topics/">浏览全部专题</a></p>`
+    )}${filmAfter == null ? filmHtml(a.id) : ''}${paragraphs}${a.conclusion ? `<p data-article-block="conclusion">${escape(a.conclusion)}</p>` : ''}${paired}${companions}${sources ? `<section data-article-block="sources"><h2>参考来源</h2><ul>${sources}</ul></section>` : ''}</article><p><a href="${base}topics/">浏览全部专题</a></p>`
     const eventIds = new Set([
       ...(a.relatedEventIds ?? []),
       ...(a.article.mapStops ?? []).map(({ eventId }) => eventId),
@@ -508,11 +808,16 @@ try {
           `<li><a href="${personHref(id)}">${escape(peopleById.get(id)?.name)}</a>${paragraphsHtml(event.peopleNotes?.[id])}${roleSourcesHtml(event.roleSources?.[id], peopleById.get(id)?.name)}</li>`,
       )
       .join('')
+    const supplementId = recordActivities[event.id]
+    const exercise = supplementaryActivities.get(supplementId)
+    const supplement = exercise
+      ? `<div data-reading-supplement="${escape(supplementId)}"><strong>${escape(exercise.title)}</strong><p>${escape(exercise.fallback)}</p></div>${supplementalMedia(supplementId)}`
+      : ''
     await page(
       `events/${routes.events[event.id]}/`,
       `${event.title} · 山河纪`,
       event.summary,
-      `<article><h1>${escape(event.title)}</h1><p>${escape(formatEventDate(event))} · ${escape(event.location)}</p>${paragraphsHtml(event.dateNote)}${paragraphsHtml(event.locationNote)}${paragraphsHtml(event.summary)}${narrative}${nextReading}${trackLinksHtml('在地图上接着看', linksToTracks('event', event.id, base))}${related ? `<h2>相关人物</h2><ul>${related}</ul>` : ''}${
+      `<article><h1>${escape(event.title)}</h1><p>${escape(formatEventDate(event))} · ${escape(event.location)}</p>${paragraphsHtml(event.dateNote)}${paragraphsHtml(event.locationNote)}${paragraphsHtml(event.summary)}${narrative}${supplement}${nextReading}${trackLinksHtml('在地图上接着看', linksToTracks('event', event.id, base))}${related ? `<h2>相关人物</h2><ul>${related}</ul>` : ''}${
         places.some((p) => eventAtPlace(event, p))
           ? `<h2>相关地点</h2>${linkList(
               places.filter((p) => eventAtPlace(event, p)),
@@ -563,6 +868,7 @@ try {
     const intro = placeReading[place.id]
     const related = events.filter((e) => eventAtPlace(e, place))
     const guide = cityGuides[place.id]
+    const topicLinks = renderToStaticMarkup(createElement(PlaceTopics, { placeId: place.id, base }))
     const guideHtml = guide
       ? `<section class="city-guide" id="city-guide"><h2>${escape(guide.title)}</h2><ol>${guide.stops
           .map((stop) => {
@@ -588,7 +894,7 @@ try {
       `places/${routes.places[place.id]}/`,
       `${place.name} · 山河纪`,
       intro?.text ?? `${place.name}的历史事件、地名与已核对行迹。`,
-      `<article><h1>${escape(place.name)}</h1><p>${escape(place.modern)}</p>${paragraphsHtml(intro?.text)}<p>不同年代的城址与行政范围有所变化，地图坐标为区域参照。以下汇集本版收录的事件与独立核对的行迹。</p>${guideHtml}${trackLinksHtml('从这里看轨迹', linksToTracks('place', place.id, base))}<h2>本版地图中的地名标签</h2><p>以下是标签在本版地图中的显示区间，不代表建城、改名或城市存续的准确年代。</p><ul>${place.labels.map((label) => `<li>${escape(label.name)} · ${escape(compactYear(label.from))}—${escape(compactYear(label.to))}年</li>`).join('')}</ul><h2>相关事件</h2>${related.length ? linkList(related, eventHref, (e) => `${formatEventDate(e)} · ${e.title}`) : '<p>此地暂未收录可关联的事件。地名标签本身不代表完整的地方史。</p>'}${
+      `<article><h1>${escape(place.name)}</h1><p>${escape(place.modern)}</p>${paragraphsHtml(intro?.text)}<p>不同年代的城址与行政范围有所变化，地图坐标为区域参照。以下汇集本版收录的事件与独立核对的行迹。</p>${topicLinks}${guideHtml}${trackLinksHtml('从这里看轨迹', linksToTracks('place', place.id, base))}<h2>本版地图中的地名标签</h2><p>以下是标签在本版地图中的显示区间，不代表建城、改名或城市存续的准确年代。</p><ul>${place.labels.map((label) => `<li>${escape(label.name)} · ${escape(compactYear(label.from))}—${escape(compactYear(label.to))}年</li>`).join('')}</ul><h2>相关事件</h2>${related.length ? linkList(related, eventHref, (e) => `${formatEventDate(e)} · ${e.title}`) : '<p>此地暂未收录可关联的事件。地名标签本身不代表完整的地方史。</p>'}${
         peopleIds.size
           ? `<h2>事件中的关联人物</h2><p>事件参与、决策等关系不证明本人曾到此地。</p>${linkList(
               people.filter((p) => peopleIds.has(p.id)),
@@ -695,6 +1001,8 @@ try {
     '',
     'topics/',
     ...experiments.map(({ path }) => path),
+    ...storyPaths.values(),
+    ...seriesPages.keys(),
     'people/',
     'events/',
     ...readingArticles.map((a) => `topics/${articleSlug(a.id)}/`),

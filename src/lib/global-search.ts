@@ -1,15 +1,16 @@
+import { questionFor } from '../data/topic-questions'
 import type { ReadingCatalog } from '../data/expand-catalog'
 import { dynasties, worldPolities } from '../data/polity-catalog'
 import { readingArticles } from '../data/article-runtime'
 import { eventRegion } from './time-pillar'
 import { placeBySearchName, placeNames } from './search-places'
 import { formatYear, formatEventDate, compactYear } from './history'
-import { matchesFields, normalizeSearchText, prepareQuery } from './search-text'
+import { matchesFields, normalizeSearchText, prepareQuery, type SearchQuery } from './search-text'
 import { eventSearchMatch, personSearchRank, type EventSearchMatch } from './search'
 import { civilYear, dateQuestion, qualifiedYear, searchYears } from './year-search'
 import { personSlug } from './record-url'
 import { createSearchActions, trackSearchResults, whereaboutsSubject } from './search-actions'
-import { topicMatchesQuery } from './topic-directory'
+import { findTopicMatch, seriesForQuery } from './topic-directory'
 
 const governments = [...dynasties, ...worldPolities].map((record) => ({
   record,
@@ -24,6 +25,46 @@ function eventResult(event: ReadingCatalog['events'][number], match: EventSearch
     sub: `${formatEventDate(event)} · ${event.location}`,
     ...match,
   }
+}
+
+function topicResults(lookup: SearchQuery, literalDate?: string) {
+  const results = readingArticles.flatMap((topic) => {
+    const hit = findTopicMatch(topic, lookup, literalDate)
+    if (!hit) return []
+    const scene = hit.section ? undefined : hit.scene
+    const sub = scene
+      ? '互动 · 第' + scene.number + '幕 · ' + scene.title
+      : hit.event
+        ? '史事 · ' + hit.event
+        : hit.section
+          ? '章节 · ' + hit.section.title
+          : hit.formerTitle
+            ? '旧题 · ' + hit.formerTitle
+            : (topic.subject ?? '历史专题') + ' · 文章'
+    return [
+      {
+        type: 'topic' as const,
+        id: topic.id,
+        title: topic.name,
+        sub,
+        paragraph: hit.section?.paragraph,
+        scene: scene?.number,
+        preset: scene?.preset,
+        reason: hit.reason,
+        // A combination of words in a question should not displace a matching
+        // event and participant, e.g. “赤壁 周瑜”.
+        rank:
+          hit.rank === 0
+            ? 0
+            : normalizeSearchText(topic.name).includes(lookup.text)
+              ? 1
+              : Math.max(5, hit.rank + 3),
+      },
+    ]
+  })
+  const series = seriesForQuery(lookup)
+  if (series) results.sort((a, b) => series.topics.indexOf(a.id) - series.topics.indexOf(b.id))
+  return results
 }
 
 function foldSpelling(text: string) {
@@ -106,7 +147,11 @@ export function createGlobalSearch({ events, people, personById }: ReadingCatalo
           return match ? [eventResult(event, { ...match, reason: match.reason ?? date.reign })] : []
         })
         .sort((a, b) => a.rank - b.rank)
-      return [...matches, ...searchStops(context.text, candidates)]
+      return [
+        ...matches,
+        ...searchStops(context.text, candidates),
+        ...topicResults(prepared, filter.date),
+      ]
     }
 
     // Fold tone marks, spaces and syllable separators only for an exact spelling.
@@ -128,6 +173,7 @@ export function createGlobalSearch({ events, people, personById }: ReadingCatalo
         lookup.terms.filter((term) => term !== normalizeSearchText(dynasty.name)).join(' '),
       )
 
+    const question = questionFor(lookup.text)
     const results = [...years, ...searchActions(lookup.text), ...trackSearchResults(lookup)]
     const eventResults = []
     for (const event of events) {
@@ -169,31 +215,28 @@ export function createGlobalSearch({ events, people, personById }: ReadingCatalo
           rank: names.includes(lookup.text) ? 0 : 1,
         })),
       ...placeNames
-        .filter(({ names }) => matchesFields(names, lookup))
+        .filter(
+          ({ names, record }) =>
+            question?.places?.includes(record.id) || matchesFields(names, lookup),
+        )
         .map(({ record, names }) => ({
           type: 'place' as const,
           id: record.id,
           title: record.name,
-          sub: record.modern,
-          rank:
-            placeBySearchName.get(lookup.text) === record
+          sub: question?.places?.includes(record.id)
+            ? '城市导读 · ' + record.modern
+            : record.modern,
+          rank: question?.places?.includes(record.id)
+            ? question.places[0] === 'hangzhou'
+              ? -1
+              : 1
+            : placeBySearchName.get(lookup.text) === record
               ? -0.5
               : names.includes(lookup.text)
                 ? 0
                 : 2,
         })),
-      ...readingArticles
-        .filter((topic) => topicMatchesQuery(topic, lookup))
-        .map((topic) => {
-          const title = normalizeSearchText(topic.name)
-          return {
-            type: 'topic' as const,
-            id: topic.id,
-            title: topic.name,
-            sub: `${topic.subject ?? '历史专题'} · 文章`,
-            rank: title === lookup.text ? 0 : title.includes(lookup.text) ? 1 : 5,
-          }
-        }),
+      ...topicResults(lookup),
       ...results,
     ].sort((a, b) => a.rank - b.rank)
   }

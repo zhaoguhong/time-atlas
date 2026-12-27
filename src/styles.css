@@ -151,7 +151,7 @@ svg {
   font-size: 8px;
   font-weight: 400;
   letter-spacing: 3px;
-  color: #949b90;
+  color: var(--muted);
   margin-top: 1px;
 }
 .top-search {
@@ -756,18 +756,34 @@ svg {
 }
 .route-note {
   position: absolute;
-  left: 25px;
-  bottom: 12px;
-  font-size: 8px;
-  color: #8b815f;
-  letter-spacing: 0.5px;
+  left: 0;
+  bottom: calc(100% + 5px);
+  padding: 3px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 16px;
+  background: var(--map-attribution-bg, #fffef9e6);
+  color: var(--map-attribution-ink, #455946);
+  pointer-events: none;
 }
-.route-note > span {
+.map-stage:has(.map-canvas[data-route-rendered='false']) .route-note:not([data-inactive]) {
+  display: none;
+}
+.route-note:not([data-inactive])::before {
+  content: '';
   display: inline-block;
   width: 14px;
-  border-top: 1px dashed #a58250;
+  border-top: 2px dashed #a58250;
   margin-right: 5px;
   vertical-align: middle;
+}
+@media (min-width: 1001px), (min-width: 701px) and (min-height: 541px) {
+  .route-note {
+    left: calc(100% + 8px);
+    bottom: 50%;
+    transform: translateY(50%);
+  }
 }
 .story-panel {
   background: var(--white);
@@ -1114,14 +1130,6 @@ svg {
   font-size: 10px;
   line-height: 1.9;
   color: #98a08b;
-}
-.tour-card-action {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 15px;
-  font-size: 10px;
-  color: var(--tour-color);
 }
 .tour-banner {
   position: absolute;
@@ -2400,9 +2408,15 @@ svg {
     width: 210px;
   }
   .route-note {
-    bottom: 6px;
-    left: 14px;
-    font-size: 6px;
+    font-size: 10px;
+    padding-inline: 3px;
+  }
+  .route-note > span {
+    display: none;
+  }
+  .route-note:not([data-inactive])::before {
+    width: 11px;
+    margin-right: 3px;
   }
   .polity-label {
     font-size: 10px;

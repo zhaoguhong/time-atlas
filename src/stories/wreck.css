@@ -1,0 +1,325 @@
+.vessel-scene,
+.wreck-dating-scene,
+.wreck-section {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 35% 35%, #235958, #0e282d 85%);
+  overflow: hidden;
+  color: #f8eed9;
+  isolation: isolate;
+}
+.vessel-views {
+  display: flex;
+  position: absolute;
+  inset: 12px auto auto 12px;
+  z-index: 1;
+  padding: 3px;
+  background: #102b2af0;
+  border: 1px solid #ffffff47;
+  border-radius: 9px;
+}
+.vessel-views button {
+  border-radius: 5px;
+  min-height: 34px;
+  padding: 2px 12px;
+  font-size: 14px;
+}
+.vessel-views button[aria-pressed='true'] {
+  background: #efcf95;
+  color: #283632;
+  font-weight: 600;
+}
+.vessel {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform-origin: center;
+  filter: drop-shadow(12px 15px 13px #0c232770);
+}
+.vessel svg {
+  overflow: visible;
+}
+.vessel .vessel-hold {
+  align-items: flex-start;
+  overflow: visible;
+  border-radius: 5px;
+}
+.vessel-bays {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+.vessel-bay {
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.vessel-bay .vessel-hold {
+  width: 100%;
+  flex: none;
+  pointer-events: auto;
+}
+/* The number is a large tap target. The hull beneath stays divided at each bulkhead. */
+.vessel-bay .vessel-hold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  z-index: -1;
+}
+.vessel .vessel-hold[data-stern] {
+  position: absolute;
+  align-items: center;
+  left: 30%;
+  width: 58%;
+  height: 38%;
+}
+.vessel .vessel-hold[data-stern] span {
+  min-width: 0;
+  white-space: nowrap;
+  font-family: inherit;
+  padding: 5px 9px;
+}
+.vessel[data-vertical='true'] .vessel-hold[data-stern] span {
+  padding-inline: 4px;
+}
+.vessel[data-narrow='true'] .vessel-bay:nth-child(odd) {
+  align-items: flex-end;
+}
+.vessel[data-narrow='true'] .vessel-hold[data-known] {
+  height: min(30px, 40%);
+  width: clamp(24px, 186%, 36px);
+  align-items: center;
+}
+.vessel[data-narrow='true'] .vessel-hold[data-known] span {
+  min-width: 21px;
+  padding: 3px 0;
+}
+@media (max-width: 720px), (max-height: 500px) {
+  .vessel-views {
+    top: 7px;
+    left: 7px;
+  }
+  .vessel-views button {
+    min-height: 29px;
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+}
+.vessel-hold span {
+  font:
+    500 clamp(12px, 1.12vw, 18px)/1.1 Georgia,
+    serif;
+  background: #192b28;
+  border: 1px solid #cfb88e;
+  box-shadow: 0 1px 3px #18282891;
+  min-width: min(84%, 1.85em);
+  padding: 4px 2px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+}
+.vessel-hold[data-known='false'] span {
+  opacity: 0.64;
+}
+.vessel-hold:is([aria-pressed='true'], :hover) span {
+  background: #ffe0a5;
+  color: #492c1a;
+  opacity: 1;
+}
+.vessel-hold[data-stern]:is([aria-pressed='true'], :hover),
+.vessel-bay .vessel-hold:is([aria-pressed='true'], :hover)::before {
+  outline: 2px solid #ffe1a7;
+  background: #f5d38c25;
+}
+.vessel-end {
+  position: absolute;
+  bottom: 6%;
+  right: 0;
+  color: #e3d2b2;
+  font-size: 12px;
+  pointer-events: none;
+}
+.vessel-bow {
+  left: 0;
+  right: auto;
+}
+.vessel[data-narrow='true'][data-vertical='false'] .vessel-end {
+  width: 1em;
+  line-height: 1.3;
+  right: -17px;
+  bottom: 50%;
+  transform: translateY(50%);
+}
+.vessel[data-narrow='true'][data-vertical='false'] .vessel-bow {
+  left: -17px;
+  right: auto;
+}
+.vessel[data-vertical='true'] .vessel-end {
+  transform: rotate(-90deg);
+  bottom: -10px;
+}
+.vessel[data-vertical='true'][data-narrow='true'] .vessel-end {
+  bottom: -20px;
+}
+.wreck-dating-scene,
+.wreck-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 60px 20px 20px;
+}
+.wreck-chart {
+  width: min(88%, 660px);
+  position: relative;
+}
+.wreck-chart-steps {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 6px;
+}
+.wreck-chart-steps button {
+  border: 1px solid #f7ddaf7a;
+  min-height: 38px;
+  border-radius: 24px;
+  color: #f8eace;
+  font-size: 14px;
+  padding: 6px 16px;
+}
+.wreck-chart-steps button[aria-pressed='true'] {
+  background: #efcf95;
+  color: #283632;
+}
+.wreck-chart-track {
+  display: flex;
+  justify-content: space-between;
+  margin: 100px 0 92px;
+  position: relative;
+  border-top: 2px solid #f6e5c8;
+}
+.wreck-chart-track div {
+  position: relative;
+  flex: 0 0 1px;
+  text-align: center;
+  margin-top: 22px;
+  line-height: 1.8;
+}
+.wreck-chart-track div:first-of-type {
+  transform: translateX(-50%);
+}
+.wreck-chart-track div:last-of-type {
+  transform: translateX(50%);
+}
+.wreck-chart-track div::before {
+  content: '';
+  position: absolute;
+  top: -29px;
+  left: 50%;
+  margin-left: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #efddbd;
+}
+.wreck-chart-track b {
+  display: block;
+  font:
+    500 clamp(20px, 3vw, 36px)/1.2 Georgia,
+    serif;
+}
+.wreck-chart-track div[data-highlight='true'] {
+  color: #ffdb8e;
+}
+.wreck-chart-track div[data-highlight='true']::before {
+  background: #ffce75;
+  box-shadow: 0 0 0 6px #fad7905e;
+}
+.wreck-chart-track .coin-start {
+  position: absolute;
+  left: 42.5%;
+  top: -52px;
+  border-left: 2px solid #8ddbc7;
+  border-bottom: 2px solid #8ddbc7;
+  padding-left: 9px;
+  font-size: 14px;
+  height: 40px;
+  width: 57.5%;
+  color: #b2eadf;
+}
+.wreck-chart-track .bowl-range {
+  position: absolute;
+  left: 46%;
+  top: -12px;
+  height: 91px;
+  width: 23%;
+  background: #f1cf8d25;
+  border-radius: 6px;
+}
+.wreck-chart p {
+  text-align: center;
+  font: 18px/1.85 var(--title);
+}
+.wreck-section > svg {
+  min-height: 0;
+  max-height: 76%;
+  margin-bottom: 14px;
+}
+@media (max-height: 640px), (max-width: 720px) {
+  .wreck-section,
+  .wreck-dating-scene {
+    padding: 44px 8px 10px;
+  }
+  .wreck-chart-track {
+    margin: 54px 10px 12px;
+  }
+  .wreck-chart-track div {
+    font-size: 12px;
+    margin-top: 14px;
+  }
+  .wreck-chart-track div::before {
+    top: -21px;
+  }
+  .wreck-chart-track .coin-start {
+    height: 30px;
+    top: -40px;
+    font-size: 12px;
+  }
+  .wreck-chart-track .bowl-range {
+    height: 64px;
+  }
+  .wreck-chart p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .wreck-chart-steps button {
+    font-size: 12px;
+    padding: 4px 10px;
+    min-height: 34px;
+  }
+  .wreck-section > svg {
+    margin-bottom: 6px;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait), (max-height: 315px) {
+  .wreck-chart p {
+    display: none;
+  }
+  .wreck-chart-steps button {
+    min-height: 28px;
+  }
+  .wreck-chart-track {
+    margin-top: 41px;
+    margin-bottom: 0;
+  }
+  .wreck-chart-track div {
+    margin-top: 9px;
+  }
+  .wreck-chart-track div::before {
+    top: -16px;
+  }
+}

@@ -1,0 +1,36 @@
+[data-reading-supplement] {
+  margin: 1.25rem 0;
+  min-width: 0;
+  font:
+    16px/1.6 system-ui,
+    sans-serif;
+  color: #253b3b;
+}
+[data-reading-supplement] .topic-experiment-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  border: 1px solid #bdcabc;
+  background: #eff4ed;
+  color: #284e42;
+  font:
+    600 16px/1.55 system-ui,
+    sans-serif;
+  cursor: pointer;
+  text-align: left;
+}
+[data-reading-supplement] .topic-experiment-actions button svg {
+  flex: none;
+}
+[data-reading-supplement] .topic-experiment-actions button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+[data-reading-supplement] button {
+  cursor: pointer;
+}
+[data-reading-supplement] * {
+  box-sizing: border-box;
+}

@@ -162,6 +162,7 @@ export interface Tour {
   sources?: Source[]
 }
 export interface ArticleMedia {
+  lead?: boolean
   id: string
   afterParagraph: number
   src: string
@@ -193,13 +194,24 @@ export interface ReadingArticle extends Omit<Tour, 'steps' | 'chapters' | 'artic
   directorySection?: { question: string; paragraph: number }
   legacyIds?: string[]
   searchTerms?: string[]
+  storyTerms?: string[]
+  storyScenes?: { title: string; stamp: string; keywords?: string[] }[]
+  searchSections?: {
+    paragraph: number
+    title: string
+    keywords?: string[]
+    events?: string[]
+    supplement?: boolean
+  }[]
   guideId?: string
   relatedEventIds?: string[]
+  pairedReading?: { name: string; guide: string; id: string; prompt: string; next: boolean }
   relatedArticles?: { id: string; name: string }[]
   mapOverview?: boolean
   article: {
     paragraphs: string[]
     headings?: Record<number, string>
+    supplements?: number[]
     mapStops?: { afterParagraph: number; eventId: string; label: string }[]
     media?: ArticleMedia[]
     maps?: ArticleMap[]

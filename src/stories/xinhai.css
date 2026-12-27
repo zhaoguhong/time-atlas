@@ -1,0 +1,100 @@
+.revolution-dial {
+  position: absolute;
+  inset: auto 12px 10px;
+  z-index: 4;
+  max-width: 680px;
+  margin: auto;
+  padding: 7px 12px 8px;
+  background: #112c2cf2;
+  color: #fff8ee;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px #1a363c30;
+}
+.revolution-dial > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.revolution-dial .revolution-news {
+  font-size: 13px;
+  margin: 0 6px;
+}
+.revolution-news b {
+  color: #f5da9b;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.revolution-news span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.revolution-dial input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #ffdaa2;
+  height: 28px;
+  margin: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.revolution-dial button {
+  width: 38px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.revolution-dial .revolution-scale {
+  justify-content: space-between;
+  font-size: 11px;
+  color: #d7e5de;
+  line-height: 1;
+  margin: 0 39px;
+}
+.revolution-list {
+  padding: 0;
+  list-style: none;
+  margin: 8px 0;
+}
+.revolution-list li {
+  border-left: 2px solid var(--border);
+  padding: 4px 12px;
+}
+.revolution-list button {
+  color: var(--accent);
+  min-height: 32px;
+}
+.revolution-list p {
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+.revolution-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 1px #ffffff85;
+}
+@media (max-width: 640px), (max-height: 520px) {
+  .revolution-dial {
+    inset: auto 6px 6px;
+    padding: 7px 4px;
+  }
+  .revolution-dial .revolution-news {
+    font-size: 11px;
+    margin: 0 9px;
+  }
+  .revolution-dial .revolution-scale {
+    margin: 0 34px;
+  }
+  .revolution-dial button {
+    width: 32px;
+  }
+}
+.story-map[data-inline-tools='true'] .revolution-dial {
+  inset: auto 6px 6px;
+  font-size: 11px;
+  padding: 3px 4px;
+}
+.story-map[data-inline-tools='true'] .revolution-dial .revolution-news {
+  font-size: inherit;
+}

@@ -1,0 +1,36 @@
+.place-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  margin-block: 16px;
+  padding: 8px 0 8px 14px;
+  border-inline-start: 2px solid var(--reader-line, var(--line));
+  font:
+    14px/1.6 system-ui,
+    sans-serif;
+}
+.place-topics > strong {
+  color: var(--reader-muted, var(--muted));
+  font-weight: 600;
+}
+.place-topics > div {
+  display: flex;
+  flex: 1 1 260px;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  min-width: 0;
+}
+.place-topics a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--reader-accent, var(--green));
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.place-topics a:hover,
+.place-topics a:focus-visible {
+  text-decoration-thickness: 2px;
+}

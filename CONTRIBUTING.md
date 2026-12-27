@@ -26,7 +26,7 @@ npm run check
 
 改动资料采集或文本提取时，另跑 `python3 -B scripts/test_collect_references.py`。CI 也单独执行这项检查，样本放在临时目录，不访问外站。
 
-两种构建都会检查页面视口和打包后的媒体查询。安装 Chromium 后运行 `npm run check:compat`，验证苏轼行迹的地图、时间轴和手机底部控件。测试会模拟部分旧版浏览器缺少的功能。单独复查已有产物的静态规则可用 `npm run check:compat:static`。
+两种构建都会检查页面视口和打包后的媒体查询。安装 Chromium 后运行 `npm run check:compat`，检查苏轼行迹与时间轴、公元 230 年的疆域加载、北伐推演的地形显示与逐日回看、系列分享入口，以及关中粮路链接的选择恢复与切换。检查会截取秦岭地图中部的像素，识别路线下方缺失底图的情况。默认运行还会模拟部分浏览器缺少的功能。要用本机已有的旧版浏览器检查同一份产物，可运行 `npm run check:compat -- --chromium <浏览器可执行文件>`。综合回归中的 `topic-compatibility.spec.mjs` 还会滚动到河西走廊插图，放大地图并切换丝路站点。单独复查已有产物的静态规则可用 `npm run check:compat:static`。
 
 两种生产构建写完静态页面后都运行 `node scripts/check-publication.mjs`。它以产物中的站点根路径为准，核对 sitemap、规范网址、静态正文、站内链接、锚点和资源文件。也可以在命令后加已有产物目录单独检查。外站响应与史实核读走[数据维护](docs/data.md)中的审校流程。
 
@@ -99,7 +99,7 @@ node scripts/check-publication.mjs
 npm run check:compat -- --base /time-atlas/
 ```
 
-轨迹目录和全程地图分别使用 `/tracks/` 与 `/tracks/:id/`。专题目录使用 `/topics/`，每篇专题使用 `/topics/:slug/`，人物、事件、朝代、世界政权和地点分别使用 `/people/:slug/`、`/events/:slug/`、`/dynasties/:slug/`、`/polities/:slug/`、`/places/:slug/`。构建脚本为首页、各目录和每篇记录生成包含正文及来源的 HTML，并生成 `sitemap.xml` 和 `robots.txt`。托管服务应优先提供目录下的 `index.html`，不存在的路径返回 404；无需 SPA 回退。使用反向代理时，检查补齐末尾斜杠的跳转仍指向公开 HTTPS 地址，不应暴露后端端口。所有阅读档案的分享只使用干净路径；默认首页保持纯主域名地址，主动调整的地图地址使用 URL hash 保存视野和筛选。专题路径在 `src/data/article-slugs.ts` 定义；其他档案路径由数据准备脚本生成，见[阅读数据流程](docs/data.md#阅读目录与正文)。静态构建和客户端共用对应映射。旧阅读 hash 地址不再作为公开入口。使用自己的域名时，调整 `index.html` 中的站点 URL 元数据。更改资源路径后应重新检查生产预览。
+轨迹目录和全程地图分别使用 `/tracks/` 与 `/tracks/:id/`。专题目录使用 `/topics/`，系列目录使用 `/topics/series/:slug/`，专题正文使用 `/topics/:slug/`，有独立互动页面的专题另有 `/topics/:slug/explore/`。人物、事件、朝代、世界政权和地点分别使用 `/people/:slug/`、`/events/:slug/`、`/dynasties/:slug/`、`/polities/:slug/`、`/places/:slug/`。构建脚本为首页、各目录和每篇记录生成包含正文及来源的 HTML，并生成 `sitemap.xml` 和 `robots.txt`。托管服务应优先提供目录下的 `index.html`，不存在的路径返回 404；无需 SPA 回退。使用反向代理时，检查补齐末尾斜杠的跳转仍指向公开 HTTPS 地址，不应暴露后端端口。档案分享使用干净路径。连读入口的 `guide`、分幕返回的 `via` 和关中粮路的 `grain` 都应由原页面处理，静态托管需要保留查询参数。互动专题分享用 URL 片段保留幕次与选择，默认首页保持纯主域名地址，主动调整的地图地址使用 URL 片段保存视野和筛选。专题正文路径在 `src/data/article-slugs.ts` 定义，独立互动入口见 `src/data/topic-stories.ts`。其他档案路径由数据准备脚本生成，见[阅读数据流程](docs/data.md#阅读目录与正文)。静态构建和客户端共用对应映射。旧阅读 hash 地址不再作为公开入口。使用自己的域名时，调整 `index.html` 中的站点 URL 元数据。更改资源路径后应重新检查生产预览。
 
 仓库中的 CI 只检查代码、数据与本地生产预览，不发布网站。维护者个人服务器的部署脚本、账号、配置及运维记录不属于公开项目文档。
 

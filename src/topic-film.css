@@ -50,7 +50,7 @@
   padding: clamp(12px, 2.7cqw, 23px) clamp(14px, 3.6cqw, 30px);
   background: #1a1d1a;
 }
-#topic-film .film-heading h3 {
+#topic-film .film-heading h2 {
   margin: 0;
   padding: 0;
   border: 0;

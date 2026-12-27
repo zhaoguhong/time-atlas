@@ -14,13 +14,13 @@ import {
   polityOrder,
   setModernIslandLand,
 } from '../lib/maps'
-import { clampYear, formatEventDate, formatYear, formatSourceRange, MAX_YEAR } from '../lib/history'
+import { clampYear, formatEventDate, formatSourceRange } from '../lib/history'
 import {
   addSilkRoadTerrain,
   silkRoadLabelLayout,
   styleSilkRoadTerrain,
 } from '../lib/silk-road-terrain'
-import ModernMapNote from './ModernMapNote'
+import { inlineMapEvents, InlineMapHeading, InlineMapNotes } from './InlineMapText'
 import Sources from './Sources'
 import { topicRouteById } from '../data/topic-routes'
 import { routeMapSegments } from '../lib/topic-routes'
@@ -82,11 +82,7 @@ export default function TopicInlineMap({
   const mapYear = clampYear(figure.year)
   const territorySlice = mapTerritoryWindow(mapYear).url
   const events = useMemo(
-    () =>
-      (figure.eventIds ?? []).flatMap((id) => {
-        const event = eventById.get(id)
-        return event ? [event] : []
-      }),
+    () => inlineMapEvents(figure.eventIds, eventById),
     [figure.eventIds, eventById],
   )
   const routes = useMemo(
@@ -449,10 +445,7 @@ export default function TopicInlineMap({
       data-territory-coverage={territorySlice ? 'historical' : 'locations'}
       data-ready={ready && !failed}
     >
-      <header className="topic-inline-map-heading">
-        <strong>{figure.title}</strong>
-        <span>{formatYear(mapYear)} · 章节地理背景</span>
-      </header>
+      <InlineMapHeading figure={figure} />
       <div className="topic-inline-map-stage">
         <div
           ref={container}
@@ -534,37 +527,13 @@ export default function TopicInlineMap({
           ))}
         </div>
       )}
-      {figure.caption && <p className="topic-inline-map-caption">{figure.caption}</p>}
-      {figure.year > MAX_YEAR && (
-        <p className="topic-inline-map-note">
-          本段涉及{formatYear(figure.year)}
-          ，地图年份为{MAX_YEAR}年，地点标记供阅读参照。
-        </p>
-      )}
-      {!territorySlice && <ModernMapNote year={mapYear} inline />}
-      {territorySlice && emptyYear && !failed && (
-        <p className="topic-inline-map-note">
-          这一年暂无可用疆域轮廓，保留已有地点与自然地理参照。
-        </p>
-      )}
-      <p className="topic-inline-map-note">
-        空白处表示暂缺合适的疆域资料。河流、湖泊与海岸采用现代地理参照；地点标记不表示精确范围或行程路线。
-      </p>
-      {!!events.length && (
-        <div className="topic-inline-map-places" aria-label="文中地图地点">
-          {events.map((item, index) => (
-            <button
-              key={item.id}
-              onClick={() => locate(item)}
-              aria-pressed={selectedEvent === item.id}
-            >
-              <span>{index + 1}</span>
-              {item.location}
-              <small>{formatEventDate(item)}</small>
-            </button>
-          ))}
-        </div>
-      )}
+      <InlineMapNotes
+        figure={figure}
+        events={events}
+        locate={locate}
+        selectedEvent={selectedEvent}
+        emptyYear={!!territorySlice && emptyYear && !failed}
+      />
       {event && (
         <div className="topic-inline-map-selection">
           <strong>{event.title}</strong>

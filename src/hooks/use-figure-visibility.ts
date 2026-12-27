@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from 'react'
+import { startTransition, useEffect, useState, type RefObject } from 'react'
 
 // Silk Road figures start expanded. A jump through the article can enqueue
 // both an arrival and a departure before the browser delivers the callback.
@@ -24,7 +24,13 @@ export function useFigureVisibility(
         frame = requestAnimationFrame(() => {
           const rect = element.getBoundingClientRect()
           const visible = rect.bottom > 0 && rect.top < window.innerHeight
-          setNear((mounted) => visible && (mounted || entry.intersectionRatio >= 0.2))
+          if (!visible) setNear(false)
+          else if (entry.intersectionRatio >= 0.2) {
+            // Keep the existing placeholder until the lazy map and its styles
+            // are ready. WebKit can miss a click below a replaced placeholder
+            // while the stylesheet is pending. Departures still release at once.
+            startTransition(() => setNear(true))
+          }
         })
       },
       expandedByDefault ? { threshold: [0, 0.2] } : { rootMargin: '240px' },

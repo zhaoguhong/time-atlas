@@ -1,0 +1,46 @@
+.transfer-handoff {
+  margin-bottom: 18px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--transfer-panel);
+  font-size: 15px;
+}
+.transfer-handoff p {
+  margin: 6px 0;
+}
+.transfer-handoff > label {
+  display: block;
+  margin-top: 12px;
+}
+.transfer-handoff input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  min-height: 44px;
+  accent-color: var(--transfer-accent);
+}
+.transfer-bar {
+  display: flex;
+  background: var(--transfer-rule);
+  border-radius: 3px;
+  overflow: hidden;
+  height: 10px;
+}
+.transfer-bar span:first-child {
+  background: var(--transfer-accent);
+}
+.transfer-bar span:last-child {
+  background: repeating-linear-gradient(120deg, #b67134 0 4px, #efcc95 4px 7px);
+}
+.transfer-handoff a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  color: var(--transfer-accent);
+  text-underline-offset: 4px;
+}
+.transfer-handoff small {
+  display: block;
+  color: var(--transfer-soft);
+}

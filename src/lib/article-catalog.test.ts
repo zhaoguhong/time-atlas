@@ -1,3 +1,4 @@
+import { relocatedBookmarks } from '../data/relocated-readings'
 import { expect, test } from 'vitest'
 import { readingArticles, articleById, articleGuides } from '../data/articles'
 import { canonicalArticleId, articleGroups } from '../data/article-groups'
@@ -6,6 +7,8 @@ import { standaloneArticles } from '../data/standalone-articles'
 import { eventById } from '../data/catalog'
 import { canonicalSource } from '../data/sources'
 import { topicMatchesQuery } from './topic-directory'
+import { topicSeries } from '../data/topic-highlights'
+import { prepareQuery } from './search-text'
 import {
   articleEssays,
   previousArticleTitles,
@@ -17,7 +20,16 @@ const oldArticles = [...topicTours, ...standaloneArticles]
 
 test('the public directory exposes only current article IDs', () => {
   expect(readingArticles).toHaveLength(22)
-  const newIds = ['xinhai-revolution', 'mongol-conquests', 'reformation', 'world-wars']
+  const newIds = [
+    'guanzhong',
+    'southward',
+    'sichuan',
+    'xiangyang',
+    'xinhai-revolution',
+    'mongol-conquests',
+    'buddhist-texts-and-networks',
+    'world-wars',
+  ]
   expect(articleById.size).toBe(readingArticles.length)
   for (const id of newIds) {
     const article = articleById.get(id)!
@@ -35,9 +47,15 @@ test('the public directory exposes only current article IDs', () => {
       .map((article) => article.id),
   ).toEqual(['tax-money-markets'])
   for (const [id, title] of Object.entries(previousArticleTitles))
-    expect(topicMatchesQuery(articleById.get(canonicalArticleId.get(id) ?? id)!, title)).toBe(true)
+    if (!relocatedBookmarks.has(id))
+      expect(topicMatchesQuery(articleById.get(canonicalArticleId.get(id) ?? id)!, title)).toBe(
+        true,
+      )
   for (const [id, title] of Object.entries(recentArticleTitles))
-    expect(topicMatchesQuery(articleById.get(id)!, title)).toBe(true)
+    if (!relocatedBookmarks.has(id))
+      expect(topicMatchesQuery(articleById.get(canonicalArticleId.get(id) ?? id)!, title)).toBe(
+        true,
+      )
   expect(articleById.get('silk-road')).not.toBe(articleById.get('age-of-exploration'))
   expect(
     new Set(
@@ -52,8 +70,48 @@ test('the public directory exposes only current article IDs', () => {
   ).toBe(1)
 })
 
+test('directory search understands alternate spellings and places on the maps', () => {
+  for (const [id, query] of [
+    ['marching-army', '１０萬大軍'],
+    ['marching-army', '10万大军能走多远'],
+    ['marching-army', '《十萬大軍，能走多遠？》'],
+    ['marching-army', '城固 驮畜'],
+    ['marching-army', '五里坡'],
+    ['nanhai-shipwreck', '南海一号'],
+    ['nanhai-shipwreck', '南海1号'],
+    ['nanhai-shipwreck', '打开南海一号的船舱'],
+    ['nanhai-shipwreck', '南海1号的船舱'],
+    ['nanhai-shipwreck', '船尾结构'],
+    ['grand-canal', '京杭大運河'],
+    ['grand-canal', '一船粮几程水'],
+    ['xinhai-revolution', '一百二十五天'],
+  ]) {
+    expect(topicMatchesQuery(articleById.get(id)!, query), query).toBe(true)
+  }
+  for (const article of readingArticles)
+    for (const map of article.article.maps ?? [])
+      for (const place of map.places ?? [])
+        expect(topicMatchesQuery(article, place.name), place.name).toBe(true)
+})
+
+test('a typed title or series works without punctuation in both search boxes', () => {
+  for (const article of readingArticles) {
+    for (const title of [article.name, article.question ?? article.name]) {
+      const compact = title.replace(/\p{P}/gu, '')
+      expect(topicMatchesQuery(article, compact), title).toBe(true)
+      expect(topicMatchesQuery(article, prepareQuery('《' + compact + '》')), title).toBe(true)
+    }
+    expect(topicMatchesQuery(article, '《？》')).toBe(false)
+  }
+  for (const { name, topics } of topicSeries) {
+    const found = readingArticles.filter((a) => topicMatchesQuery(a, name)).map((a) => a.id)
+    expect(found.sort(), name).toEqual([...topics].sort())
+  }
+})
+
 test('consolidation retains inherited sources and route maps', () => {
   for (const original of oldArticles) {
+    if (relocatedBookmarks.has(original.id)) continue
     const article = articleById.get(canonicalArticleId.get(original.id) ?? original.id)!
     const urls = new Set(article.sources?.map((source) => source.url))
     for (const source of original.sources ?? [])
@@ -67,15 +125,24 @@ test('combined event guides retain explicit membership, unique IDs and chronolog
   for (const guide of articleGuides) {
     const group = articleGroups.find(([id]) => id === guide.id)!
     const ids = new Set([
-      ...topicTours
-        .filter((topic) => (group as readonly string[]).includes(topic.id))
-        .flatMap((topic) => topic.steps),
+      ...(articleEssays[guide.id].focusedGuide
+        ? []
+        : topicTours
+            .filter((topic) => (group as readonly string[]).includes(topic.id))
+            .flatMap((topic) => topic.steps)),
       ...(retainedGuideEvents[guide.id] ?? []),
       ...(articleEssays[guide.id].eventIds ?? []),
+      ...(articleEssays[guide.id].chapters ?? []).map((chapter) => chapter.eventId),
     ])
     expect(new Set(guide.steps)).toEqual(ids)
     expect(guide.steps).toHaveLength(ids.size)
     expect(guide.chapters?.map((chapter) => chapter.eventId)).toEqual(guide.steps)
+    for (const note of articleEssays[guide.id].chapters ?? []) {
+      expect(guide.chapters?.[guide.steps.indexOf(note.eventId)]).toEqual(note)
+      expect(note.mapReading.trim()).not.toBe('')
+      expect(note.explanation.trim()).not.toBe('')
+      expect(note.explanation).not.toBe(eventById.get(note.eventId)!.summary)
+    }
     const years = guide.steps.map((id) => eventById.get(id)!.year)
     expect(years).toEqual([...years].sort((a, b) => a - b))
   }
@@ -131,4 +198,60 @@ test('every topic has a cover and all editorial illustrations stay beside their 
       }
     }
   }
+})
+
+test('each highlighted question has a subject, an action and valid links into the catalog', async () => {
+  const { highlights, topicSeries, topicSubjects, featuredTopics } =
+    await import('../data/topic-highlights')
+  const { previousDirectoryQuestions } = await import('../data/article-essays')
+  const { activityByTopic } = await import('../data/article-activities')
+  const { isStory } = await import('../data/topic-stories')
+  expect(Object.keys(highlights).sort()).toEqual([...articleById.keys()].sort())
+  for (const article of readingArticles) {
+    expect(topicSubjects, article.name).toContain(article.subject)
+    expect(highlights[article.id].formats.length).toBeGreaterThan(0)
+    expect(highlights[article.id].action.trim()).toBeTruthy()
+    expect(isStory(article.id) || activityByTopic.has(article.id), article.id).toBe(true)
+    const previous = previousDirectoryQuestions[article.id]
+    if (previous) expect(topicMatchesQuery(article, previous)).toBe(true)
+  }
+  for (const { topics } of topicSeries) {
+    expect(new Set(topics).size).toBe(topics.length)
+    for (const id of topics) expect(articleById.has(id), id).toBe(true)
+  }
+  const { topicFilms, filmPreview, articleCovers } = await import('../data/topic-films')
+  for (const { id, image, pairedCover } of featuredTopics) {
+    expect(articleById.has(id), id).toBe(true)
+    if (articleCovers[id]) {
+      const imagePath = 'images/topic-films/' + image
+      const article = articleById.get(id)!
+      expect([article.cover!.src, ...article.article.media!.map((item) => item.src)]).toContain(
+        imagePath,
+      )
+      expect(pairedCover).toBeTruthy()
+      expect(pairedCover).not.toBe(article.cover?.src)
+      expect(pairedCover).not.toBe(imagePath)
+      continue
+    }
+    const shots = topicFilms[id].shots
+    const hero = shots.findIndex((shot) => shot.image === 'images/topic-films/' + image)
+    expect(hero, id).toBeGreaterThanOrEqual(0)
+    const cover = pairedCover ?? articleById.get(id)!.cover!.src
+    expect(shots.map((_, i) => filmPreview(id, i))).toContain(cover)
+    expect(cover).not.toBe(filmPreview(id, hero))
+  }
+})
+
+test('the reading bundle contains only the public summary of each history lab', async () => {
+  const { historyLabs, porcelainLab } = await import('../data/history-labs')
+  const { default: summaries } = await import('../data/generated/lab-summaries.json')
+  expect(summaries).toEqual(
+    [...historyLabs, porcelainLab].map(({ topicId, heading, title, prompt, fallback }) => ({
+      topicId,
+      heading,
+      title,
+      prompt,
+      fallback,
+    })),
+  )
 })

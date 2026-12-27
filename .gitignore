@@ -20,6 +20,9 @@ coverage/
 /src/data/generated/reading-sources.json
 /src/data/generated/reading-routes.json
 /src/data/generated/article-runtime.json
+/src/data/generated/story-readings.json
+/src/data/generated/lab-summaries.json
+/src/data/generated/question-routes.json
 /src/data/generated/topic-chapters.json
 /src/data/generated/polity-catalog.json
 /src/data/generated/polity-reading.json

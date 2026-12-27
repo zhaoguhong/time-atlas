@@ -1,0 +1,52 @@
+.story-screen .terrain-section {
+  position: absolute;
+  inset: auto 0 0;
+  color: #fff4dc;
+  background: linear-gradient(transparent, #0d2c2ee8 24%, #102823);
+  padding: 28px 6% 16px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.terrain-section > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.terrain-section b {
+  font-weight: 600;
+  color: #fdd98b;
+}
+.terrain-ridge {
+  position: relative;
+  height: 82px;
+}
+.terrain-ridge svg {
+  position: absolute;
+  left: 9px;
+  top: 0;
+  width: calc(100% - 18px);
+  height: calc(100% - 15px);
+}
+.story-screen .terrain-ridge input[type='range'] {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 29px;
+  margin: 0;
+  cursor: ew-resize;
+}
+.story-map[data-shallow='true'] .terrain-section {
+  font-size: 12px;
+  padding: 15px 12px 5px;
+}
+.story-map[data-shallow='true'] .terrain-ridge {
+  height: 59px;
+}
+.story-map[data-compact='true'] .terrain-section {
+  font-size: 11px;
+}
+.story-map[data-compact='true'] .terrain-ridge {
+  height: 48px;
+}

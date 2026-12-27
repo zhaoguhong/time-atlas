@@ -12,7 +12,7 @@
 .topic-route-entry .outline-action {
   margin: 0;
 }
-.topic-article h3 {
+.topic-article h2 {
   margin-top: 30px;
   font-size: 19px;
   line-height: 1.5;
@@ -24,7 +24,7 @@
   border-radius: 8px;
   width: min(1200px, calc(100vw - 48px));
   max-width: none;
-  max-height: calc(100dvh - 48px);
+  max-height: calc(var(--atlas-height) - 48px);
   padding: 0;
   box-shadow: 0 25px 90px #132c4c55;
 }
@@ -82,7 +82,7 @@
   border: 1px solid #a9bcb7;
   border-radius: 7px;
   background: var(--white);
-  min-height: 44px;
+  height: max(44px, 2.75em);
   padding: 8px;
 }
 .route-reader-body {
@@ -99,7 +99,7 @@
   min-width: 0;
 }
 .topic-route-map {
-  height: clamp(280px, 49dvh, 530px);
+  height: clamp(280px, var(--atlas-height) * 0.49, 530px);
   width: 100%;
 }
 .route-map-status {
@@ -123,21 +123,21 @@
 }
 .route-map-key {
   position: absolute;
-  left: 12px;
+  left: 8px;
   bottom: 10px;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   background: var(--white);
   color: var(--muted);
   border-radius: 5px;
-  padding: 5px 8px;
+  padding: 4px 6px;
   font-size: 11px;
   pointer-events: none;
 }
 .route-map-key span {
   border-top: 2px dashed currentColor;
-  width: 22px;
+  width: 16px;
 }
 .route-marker {
   position: absolute;
@@ -219,7 +219,7 @@
 }
 .route-reader-stages {
   padding: 18px 22px;
-  max-height: min(650px, 70dvh);
+  max-height: min(650px, var(--atlas-height) * 0.7);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -304,8 +304,8 @@
 @media (max-width: 700px), (max-height: 540px) {
   .topic-route-dialog {
     width: 100vw;
-    max-height: 100dvh;
-    height: 100dvh;
+    max-height: var(--atlas-height);
+    height: var(--atlas-height);
     margin: 0;
     border: 0;
     border-radius: 0;
@@ -329,7 +329,7 @@
     grid-template-columns: 1fr;
   }
   .topic-route-map {
-    height: 34dvh;
+    height: calc(var(--atlas-height) * 0.34);
     min-height: 230px;
   }
   .route-reader-stages {
@@ -346,7 +346,7 @@
     grid-template-columns: minmax(0, 1.2fr) minmax(290px, 1fr);
   }
   .topic-route-map {
-    height: 62dvh;
+    height: calc(var(--atlas-height) * 0.62);
   }
 }
 
@@ -382,7 +382,7 @@
   }
   .topic-route-map {
     min-height: 190px;
-    height: 55dvh;
+    height: calc(var(--atlas-height) * 0.55);
   }
 }
 
@@ -565,4 +565,19 @@
     1px 0 2px #fff5dc,
     -1px 0 2px #fff5dc,
     0 -1px 2px #fff5dc;
+}
+
+.topic-article .topic-story-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--green);
+  text-underline-offset: 4px;
+}
+.topic-story-return svg {
+  flex-shrink: 0;
 }

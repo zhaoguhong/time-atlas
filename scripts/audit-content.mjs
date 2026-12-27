@@ -1,5 +1,5 @@
 import { createServer } from 'vite'
-import { writeFile, readFile, mkdir } from 'node:fs/promises'
+import { access, writeFile, readFile, mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import {
@@ -61,9 +61,18 @@ try {
   const { periods } = await server.ssrLoadModule('/src/data/periods.ts')
   const { topicTours: tours } = await server.ssrLoadModule('/src/data/topics.ts')
   const { readingArticles, articleGuides } = await server.ssrLoadModule('/src/data/articles.ts')
+  const { topicSeries } = await server.ssrLoadModule('/src/data/topic-highlights.ts')
   const { places, placeById, eventAtPlace } = await server.ssrLoadModule('/src/lib/exploration.ts')
   const { placeReading } = await server.ssrLoadModule('/src/data/place-reading.ts')
-  const { topicFilms, filmPreview } = await server.ssrLoadModule('/src/data/topic-films.ts')
+  const { topicFilms, filmPreview, articleCovers } = await server.ssrLoadModule(
+    '/src/data/topic-films.ts',
+  )
+  const { supplementaryActivities } = await server.ssrLoadModule('/src/data/article-activities.ts')
+  const { articleVisuals } = await server.ssrLoadModule('/src/data/article-media.ts')
+  const supplementMedia = [...supplementaryActivities.keys()].flatMap((id) =>
+    (articleVisuals[id] ?? []).map((v) => v.media),
+  )
+  for (const media of supplementMedia) await access('public/' + media.src)
   const imageManifest = JSON.parse(await readFile('data/article-images.json', 'utf8'))
   for (const image of imageManifest.images) {
     assert(
@@ -73,11 +82,14 @@ try {
     assert.match(image.file, /^public\/images\/articles\/met-\d+\.jpg$/)
     await verifySnapshot(image.file, image.sha256)
     assert(
-      readingArticles.some((article) =>
-        article.article.media?.some(
-          (media) => media.src === image.file.slice(7) && media.sourceUrl === image.sourceUrl,
+      supplementMedia.some(
+        (media) => media.src === image.file.slice(7) && media.sourceUrl === image.sourceUrl,
+      ) ||
+        readingArticles.some((article) =>
+          article.article.media?.some(
+            (media) => media.src === image.file.slice(7) && media.sourceUrl === image.sourceUrl,
+          ),
         ),
-      ),
       `Unused museum license record: ${image.file}`,
     )
   }
@@ -362,15 +374,28 @@ try {
       `Duplicate article media: ${article.id}`,
     )
     const film = topicFilms[article.id]
-    assert(film?.shots[0], `Missing opening shot: ${article.id}`)
-    assert.equal(article.cover?.src, filmPreview(article.id, 0), `Incorrect cover: ${article.id}`)
-    assert.equal(article.cover.alt, film.shots[0].alt)
-    assert.equal(article.cover.caption, film.title)
-    assert.equal(article.cover.credit, film.credit)
-    assert(
-      film.shots[0].caption.trim() && film.credit.trim(),
-      `Uncredited opening shot: ${article.id}`,
-    )
+    const illustration = articleCovers[article.id]
+    if (illustration) {
+      assert.deepEqual(article.cover, illustration)
+      assert(
+        illustration.alt.trim() &&
+          illustration.caption.trim() &&
+          illustration.credit?.trim() &&
+          illustration.width > 0 &&
+          illustration.height > 0,
+        'Invalid article cover: ' + article.id,
+      )
+    } else {
+      assert(film?.shots[0], `Missing opening shot: ${article.id}`)
+      assert.equal(article.cover?.src, filmPreview(article.id, 0), `Incorrect cover: ${article.id}`)
+      assert.equal(article.cover.alt, film.shots[0].alt)
+      assert.equal(article.cover.caption, film.title)
+      assert.equal(article.cover.credit, film.credit)
+      assert(
+        film.shots[0].caption.trim() && film.credit.trim(),
+        `Uncredited opening shot: ${article.id}`,
+      )
+    }
     await readFile('public/' + article.cover.src)
     for (const media of article.article.media ?? []) {
       assert(
@@ -767,6 +792,8 @@ try {
             id: topic.id,
             name: topic.name,
             guideId: topic.guideId,
+            series: topicSeries.filter((s) => s.topics.includes(topic.id)).map((s) => s.slug),
+            storyScenes: topic.storyScenes?.length ?? 0,
             relatedEventIds: topic.relatedEventIds ?? [],
             chapters: (topic.relatedEventIds ?? []).length,
             paragraphCount: topic.article.paragraphs.length,
@@ -878,6 +905,12 @@ try {
     worldPolities: { total: worldPolities.length },
     topics: {
       total: readingArticles.length,
+      series: topicSeries.length,
+      stories: readingArticles.filter((topic) => topic.storyScenes?.length).length,
+      storyScenes: readingArticles.reduce(
+        (sum, topic) => sum + (topic.storyScenes?.length ?? 0),
+        0,
+      ),
       withRelatedEvents: readingArticles.filter((topic) => topic.relatedEventIds?.length).length,
       withRouteMaps: readingArticles.filter((topic) => topic.routeIds?.length).length,
       routeMaps: articleRoutes.length,
@@ -900,6 +933,8 @@ try {
         (count, topic) => count + (topic.relatedEventIds ?? []).length,
         0,
       ),
+      uniqueRelatedEvents: new Set(readingArticles.flatMap((topic) => topic.relatedEventIds ?? []))
+        .size,
       withWorldEvents: readingArticles.filter((topic) =>
         articleEventIds(topic).some((id) => eventRegion(eventById.get(id)) !== 'china'),
       ).length,
@@ -983,8 +1018,10 @@ try {
       '事件与朝代介绍为有出处的整理稿，仍需持续核对文献与争议。',
     ],
   }
-  if (!checkOnly)
-    await writeFile('public/data/coverage.json', JSON.stringify(report, null, 2) + '\n')
+  if (checkOnly) {
+    const saved = JSON.parse(await readFile('public/data/coverage.json', 'utf8'))
+    assert.deepEqual(saved.topics, report.topics, 'Topic coverage changed. Run npm run data:audit.')
+  } else await writeFile('public/data/coverage.json', JSON.stringify(report, null, 2) + '\n')
   console.log(
     `Audited ${people.length} people, ${events.length} events, ${dynasties.length} Chinese dynasty records, ${worldPolities.length} world-polity profiles, and ${report.journeys.nodes} journey nodes for ${journeys.length} people.`,
   )

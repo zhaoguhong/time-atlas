@@ -1,3 +1,4 @@
+import { seriesFromPath } from './topic-directory'
 import { articleIdFromPath, topicDirectoryUrl } from './article-url'
 import { recordFromPath } from './record-url'
 
@@ -7,6 +8,7 @@ export function readingContextHash() {
   if (window.location.hash) return window.location.hash
   if (
     window.location.pathname !== topicDirectoryUrl &&
+    !seriesFromPath(window.location.pathname) &&
     !articleIdFromPath(window.location.pathname) &&
     !recordFromPath(window.location.pathname)
   )

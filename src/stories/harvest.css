@@ -1,0 +1,138 @@
+.harvest-plate {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  color: #f7f3d9;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  isolation: isolate;
+}
+.harvest-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(165deg, #101d17b0, #0a241edf 60%, #14251ed6);
+}
+.harvest-measure {
+  width: min(78%, 570px);
+  display: grid;
+  gap: 18px;
+  font-size: 15px;
+  text-shadow: 0 1px 5px #07241d;
+  font-variant-numeric: tabular-nums;
+}
+.harvest-measure > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.harvest-measure b {
+  font: 600 28px/1.5 var(--title);
+}
+.harvest-measure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 43vh;
+}
+.harvest-measure [data-tone] {
+  background: currentColor;
+  fill: currentColor;
+}
+.harvest-measure [data-tone='0'] {
+  color: #efd18c;
+}
+.harvest-measure [data-tone='1'] {
+  color: #84d7bf;
+}
+.harvest-measure [data-tone='2'] {
+  color: #f4986d;
+}
+.harvest-measure [data-tone='3'] {
+  color: #f1f3da33;
+}
+.harvest-key i {
+  display: inline-block;
+  height: 0.78em;
+  width: 0.78em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+}
+.harvest-outcome {
+  border-top: 1px solid #fff6d34a;
+  padding-top: 12px;
+}
+.harvest-outcome span {
+  color: #eee6ca;
+}
+/* Without container queries, let the counting grid shrink before the caption is clipped. */
+@supports not (container-type: size) {
+  @media (max-width: 950px), (max-height: 610px) {
+    .harvest-plate {
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    }
+    .harvest-measure {
+      width: min(86%, 430px);
+      max-height: calc(100% - 14px);
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      font-size: 13px;
+      gap: 6px;
+    }
+    .harvest-measure svg {
+      min-height: 0;
+      height: 100%;
+    }
+    .harvest-measure > div:first-child {
+      margin-right: 38px;
+    }
+    .harvest-measure b {
+      font-size: 18px;
+    }
+    .harvest-outcome {
+      padding-top: 6px;
+    }
+  }
+}
+@container (max-width:560px) or (max-height:510px) {
+  .harvest-measure {
+    width: min(86%, 430px);
+    gap: 10px;
+    font-size: 13px;
+  }
+  .harvest-measure b {
+    font-size: 20px;
+  }
+  .harvest-measure svg {
+    max-height: 48cqh;
+  }
+  .harvest-measure > div:first-child {
+    margin-right: 38px;
+  }
+  .harvest-measure {
+    padding-block: 10px 2px;
+  }
+  .harvest-outcome {
+    padding-top: 8px;
+  }
+}
+@container (max-width:350px) or (max-height:305px) {
+  .harvest-measure {
+    width: 89%;
+    gap: 4px;
+    font-size: 12px;
+    padding-block: 16px 0;
+  }
+  .harvest-measure b {
+    font-size: 17px;
+  }
+  .harvest-outcome {
+    padding-top: 4px;
+  }
+  .harvest-measure svg {
+    max-height: calc(100cqh - 111px);
+  }
+}

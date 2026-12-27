@@ -1,0 +1,112 @@
+.twin-cities {
+  display: block;
+  width: 100%;
+  height: auto;
+  font: 600 18px system-ui;
+  fill: #213a32;
+}
+.twin-city-label {
+  font:
+    700 24px Georgia,
+    'Songti SC',
+    'STSong',
+    serif;
+  fill: #172f2c;
+  stroke: #ebe2bf;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.twin-traffic {
+  stroke-dasharray: 5 10;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .twin-traffic {
+    animation: twin-route 2s linear 3;
+  }
+  @keyframes twin-route {
+    to {
+      stroke-dashoffset: -45;
+    }
+  }
+}
+.story-towns {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #173735;
+  padding: 57px 0 0;
+}
+.story-towns .twin-cities {
+  max-height: 100%;
+  min-height: 0;
+  height: 100%;
+  position: absolute;
+  inset: 57px 0 auto;
+  width: 100%;
+  height: calc(100% - 57px);
+}
+@media (max-height: 500px), (max-width: 720px) {
+  .story-towns .twin-cities {
+    inset: 44px 0 auto;
+    height: calc(100% - 44px);
+  }
+}
+.river-battle,
+.pass-comparison {
+  display: block;
+  width: 100%;
+  max-width: 536px;
+  margin-inline: auto;
+  border-radius: 6px;
+  background: #bfcb98;
+  overflow: hidden;
+}
+.twin-inline {
+  font: 15px/1.75 system-ui;
+  color: var(--ink);
+}
+.twin-inline .twin-cities {
+  border-radius: 6px;
+}
+.twin-inline > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-block: 14px;
+}
+.twin-inline button,
+.twin-inline a {
+  min-height: 42px;
+  padding: 4px 8px;
+  font: inherit;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--green);
+  font-size: 14px;
+}
+.twin-inline button {
+  border: 1px solid currentColor;
+  border-radius: 5px;
+}
+.twin-inline button[aria-pressed='true'] {
+  background: var(--green);
+  color: var(--paper, #fff);
+}
+.twin-inline small {
+  display: block;
+  font-size: 13px;
+}
+.twin-inline a {
+  padding-inline: 0;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+
+:root[data-color-mode='dark'] .atlas-app .twin-inline button[aria-pressed='true'] {
+  background: var(--green);
+  color: var(--paper);
+}

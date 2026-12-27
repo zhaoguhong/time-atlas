@@ -1,3 +1,6 @@
+import QuestionTrail from './components/QuestionTrail'
+import { initialDirectoryPreferences, seriesFromPath } from './lib/topic-directory'
+import { seriesPath, topicSeries } from './data/topic-highlights'
 import { rememberTrackStop } from './lib/track-progress'
 import { visibleLocationNote } from './lib/editorial-notes'
 import ReadingBackup from './components/ReadingBackup'
@@ -28,12 +31,14 @@ import {
   recordUrl,
 } from './lib/record-url'
 import {
+  type ArticleTarget,
   articleUrl,
   articleIdFromPath,
   articleIdFromLegacyHash,
   topicDirectoryUrl,
   siteBase,
 } from './lib/article-url'
+import { isStory, storyUrl } from './data/topic-stories'
 import { readingContextHash, saveReadingContext } from './lib/reading-context'
 import { matchesEventCategory, type EventCategoryFilter } from './lib/event-categories'
 import { eventsAtYear } from './lib/current-events'
@@ -302,7 +307,8 @@ function initialState({ personById, eventById, events }: ReadingCatalog) {
   const lifePerson = view.visualization === 'pillar' ? personById.get(view.lifeId ?? '') : undefined
   const era = lifePerson && personEra(lifePerson, journeyByPerson.get(lifePerson.id))
   if (era && !new URLSearchParams(contextHash.slice(1)).has('span')) view.pillarSpan = era.span
-  if (window.location.pathname === topicDirectoryUrl) view.mode = 'tours'
+  if (window.location.pathname === topicDirectoryUrl || seriesFromPath(window.location.pathname))
+    view.mode = 'tours'
   let selection: Selection | null = recordFromPath(window.location.pathname)
   const entry = window.history.state?.timeAtlas
   const saved: NavigationView | undefined = entry?.version === 1 ? entry.view : undefined
@@ -660,6 +666,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
           : null,
   )
   const [camera, setCamera] = useState<Camera | null>(readCamera)
+  const [settledTopicFocus, setSettledTopicFocus] = useState<MapFocus>(null)
   const [initialCamera] = useState(readCamera)
   const previousJourneyNode = useRef<string | null>(
     initialCamera
@@ -673,12 +680,16 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   )
   const comparisonControlsRef = useRef<HTMLDivElement>(null)
   const [tourState, setTourState] = useState<TourState>(initial.tour)
-  const [articleParagraph, setArticleParagraph] = useState<number | undefined>(() => {
+  const [articleTarget, setArticleTarget] = useState<{ target: ArticleTarget } | undefined>(() => {
     const match = /^#topic-paragraph-(\d+)$/.exec(location.hash)
-    return match ? Number(match[1]) : undefined
+    return match ? { target: Number(match[1]) } : undefined
   })
   const [articleId, setArticleId] = useState<string | null>(initial.articleId)
-  const showRoutes = tourState?.id === 'silk-road'
+  const [directoryPreferences, setDirectoryPreferences] = useState(initialDirectoryPreferences)
+  const activeSeries = topicSeries.find((s) => s.name === directoryPreferences.series)
+  const directoryPath = activeSeries ? siteBase + seriesPath(activeSeries) : topicDirectoryUrl
+  const silkRoadGuide = tourState?.id === 'silk-road'
+  const showRoutes = silkRoadGuide && year >= -138 && year <= 1600
   const [toast, setToast] = useState('')
   const [dialog, setDialog] = useState<'sources' | 'share' | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -693,10 +704,23 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const pendingScroll = useRef<number | null>(
     initial.recordView?.scrollTop ?? initial.sidebarView?.scrollTop ?? null,
   )
+  const pendingTopicLink = useRef<string | undefined>(undefined)
   const changeMobileView = useCallback((view: 'map' | 'split' | 'reading') => {
     setMobileView(view)
     if (view === 'reading') setPlaying(false)
   }, [])
+  const tour = allTours.find((item) => item.id === tourState?.id)
+  // An in-flight chapter transition still reports the preceding camera. Back
+  // should fit the new chapter until the map has actually reached its target.
+  const navigationCamera =
+    canvasEnabled &&
+    visualization === 'map' &&
+    tour?.hasChapters &&
+    focus &&
+    'bounds' in focus &&
+    settledTopicFocus !== focus
+      ? null
+      : camera
   const view: Omit<NavigationView, 'query'> = {
     trackPage,
     canvasEnabled,
@@ -714,11 +738,12 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     category,
     exploration,
     explorationOpen,
-    camera,
+    camera: navigationCamera,
     compareYear,
     tourState,
     articleId,
     topicEntrySelected,
+    directory: mode === 'tours' && !articleId && !tourState ? directoryPreferences : undefined,
     trailPerson,
     trailPoint,
     trailOverview,
@@ -751,6 +776,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       }
       setCanvasEnabled(previous.canvasEnabled ?? (!previous.articleId && previous.mode !== 'tours'))
       pendingScroll.current = previous.scrollTop ?? 0
+      pendingTopicLink.current = previous.topicLink
+      if (previous.directory) setDirectoryPreferences(previous.directory)
       setSelection(previous.selection)
       setMode(previous.mode)
       setYear(
@@ -778,6 +805,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
           ? previous.tourState.id
           : null)
       setTourState(restoredArticle ? null : previous.tourState)
+      setArticleTarget(undefined)
       setArticleId(restoredArticle)
       setTopicEntrySelected(
         previous.topicEntrySelected ?? (previous.mode === 'tours' || !!previous.tourState),
@@ -814,6 +842,10 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setReaderCollapsed(false)
       setSearchOpen(false)
       if (previous.camera) setFocus({ camera: previous.camera, token: Date.now() })
+      else if (!restoredArticle && previous.tourState && previous.visualization === 'map') {
+        const guide = allTours.find((item) => item.id === previous.tourState?.id)
+        if (guide?.hasChapters) fitTopicMap(previous.tourState.step, guide)
+      }
     },
     searchQuery.get,
     !tracksActive,
@@ -821,7 +853,6 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   const rememberView = navigation.remember
   const yearRef = useRef(year)
   yearRef.current = year
-  const tour = allTours.find((item) => item.id === tourState?.id)
   const readingArticle = articleId ? articleById.get(articleId) : undefined
   const topicReading =
     topicEntrySelected && (!!readingArticle || (!selection && !tour && mode === 'tours'))
@@ -1096,8 +1127,11 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       openPerson(result.id, undefined, 'focusYear' in result ? result.focusYear : undefined)
     else if (result.type === 'dynasty') openDynasty(result.id)
     else if (result.type === 'place') openPlace(result.id)
-    else if (result.type === 'topic') startTour(result.id)
-    else {
+    else if (result.type === 'topic') {
+      if (result.scene && isStory(result.id))
+        window.location.assign(storyUrl(result.id, result.scene, result.preset))
+      else startTour(result.id, result.paragraph)
+    } else {
       rememberView()
       setArticleId(null)
       setLifeId(null)
@@ -1693,11 +1727,16 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setSelection({ type: 'dynasty', id: archive ?? id })
     } else setMode('overview')
   }
-  function openArticle(id: string, remember = true, paragraph?: number) {
-    setArticleParagraph(paragraph)
+  function openArticle(id: string, remember = true, target?: ArticleTarget, returnLink?: string) {
     const article = articleById.get(canonicalArticleId.get(id) ?? id)
     if (!article) return
-    if (remember) rememberView()
+    // Keep an explicit request distinct even if the same heading was chosen again.
+    setArticleTarget(target === undefined ? undefined : { target })
+    if (remember && articleId !== article.id) rememberView(returnLink)
+    // The in-app reader intercepts chapter links. Keep the same fragment as
+    // opening the link in a new tab, even when the article is already open.
+    if (typeof target === 'number' && Number.isInteger(target) && target >= 0)
+      navigation.setUrl(articleUrl(article.id) + '#topic-paragraph-' + target, true)
     if (camera) setFocus({ camera, token: Date.now() })
     setCanvasEnabled(false)
     setArticleId(article.id)
@@ -1711,8 +1750,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     setSearchOpen(false)
     setMoreOpen(false)
   }
-  function startTour(id: string, paragraph?: number) {
-    if (canonicalArticleId.has(id)) openArticle(id, true, paragraph)
+  function startTour(id: string, target?: ArticleTarget, returnLink?: string) {
+    if (canonicalArticleId.has(id)) openArticle(id, true, target, returnLink)
     else startMapTour(id)
   }
   function startMapTour(id: string, showCanvas = true) {
@@ -1747,9 +1786,6 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     if (id.startsWith('period-')) {
       setScope('period')
       setCategory('全部')
-    }
-    if (id === 'silk-road') {
-      setFocus({ region: 'silk', token: Date.now() })
     }
   }
   function resumeTopic(id: string, requestedStep?: number, showCanvas = true) {
@@ -1833,10 +1869,6 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
   }
   function fitTopicMap(step = tourState?.step ?? 0, item = tour) {
     if (!item) return
-    if (item.id === 'silk-road' && step >= 0) {
-      setFocus({ region: 'silk', token: Date.now() })
-      return
-    }
     const steps = step < 0 ? item.steps : item.steps.slice(Math.max(0, step - 1), step + 2)
     const coordinates = steps.map((id) => eventById.get(id)!.coordinates)
     setFocus({
@@ -1873,7 +1905,6 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     if (step < 0) return
     setTourState({ ...tourState, step })
     openEvent(tour.steps[step], true)
-    if (tour.id === 'silk-road') setFocus({ region: 'silk', token: Date.now() })
   }
   function updateExploration(value: ExplorationFilter) {
     setSidebarFirstEvent(undefined)
@@ -2021,10 +2052,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     }
   }
   function stopTour() {
-    setPlaying(false)
-    setTourState(null)
-    setSelection(null)
-    setMode('tours')
+    navigateMode('tours')
   }
   const togglePlayback = useCallback(() => {
     if (visualization !== 'map') return
@@ -2144,10 +2172,10 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     const previousParams = new URLSearchParams(window.location.hash.slice(1))
     for (const key of ['lng', 'lat', 'zoom']) previousParams.delete(key)
     const immediate = !playing && params.toString() !== previousParams.toString()
-    if (camera) {
-      params.set('lng', String(camera.lng))
-      params.set('lat', String(camera.lat))
-      params.set('zoom', String(camera.zoom))
+    if (navigationCamera) {
+      params.set('lng', String(navigationCamera.lng))
+      params.set('lat', String(navigationCamera.lat))
+      params.set('zoom', String(navigationCamera.zoom))
     }
     const path = trail
       ? siteBase
@@ -2156,13 +2184,19 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         : recordUrl(selection)
           ? recordUrl(selection)!
           : mode === 'tours' && !tourState
-            ? topicDirectoryUrl
+            ? directoryPath
             : siteBase
     if (path !== siteBase) {
       saveReadingContext(path, `#${params}`)
-      navigation.setUrl(path, true)
+      // The chapter may still be mounting when the atlas writes its first URL.
+      const anchor =
+        articleId && location.pathname === path && location.hash.startsWith('#topic-')
+          ? location.hash
+          : ''
+      navigation.setUrl(path + anchor, true)
     } else navigation.setUrl(mapUrl(path, params), immediate || window.location.pathname !== path)
   }, [
+    directoryPath,
     tracksActive,
     year,
     visualization,
@@ -2173,7 +2207,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
     lifeView,
     lifeStop,
     selection,
-    camera,
+    navigationCamera,
     scope,
     compareYear,
     trail,
@@ -2245,20 +2279,23 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
               : undefined
     const recordTitle = record && ('title' in record ? record.title : record.name)
     const directory = !article && !record && mode === 'tours' && !tourState
+    const series = directory && activeSeries
+    const cover = article?.cover ?? (series ? articleById.get(series.topics[0])?.cover : undefined)
     const title = article
       ? `${article.name} · 山河纪`
       : recordTitle
         ? `${recordTitle} · 山河纪`
         : directory
-          ? '历史专题 · 山河纪'
+          ? (series ? series.name : '历史专题') + ' · 山河纪'
           : '山河纪 · Time Atlas'
     const description =
       article?.description ??
       record?.summary ??
+      (series ? series.guide : undefined) ??
       '山河纪（Time Atlas）：在地图上读历史，在时间中看山河。沿时间探索历史疆域、事件、人物与有出处的行迹。'
     const path = article
       ? articleUrl(article.id)
-      : (recordUrl(selection) ?? (directory ? topicDirectoryUrl : siteBase))
+      : (recordUrl(selection) ?? (directory ? directoryPath : siteBase))
     const url = new URL(
       path,
       document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href,
@@ -2269,13 +2306,12 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       [
         'meta[property="og:image"]',
         new URL(
-          siteBase +
-            (article?.cover?.src.startsWith('images/') ? article.cover.src : 'icons/icon-512.png'),
+          siteBase + (cover?.src.startsWith('images/') ? cover.src : 'icons/icon-512.png'),
           url,
         ).href,
       ],
-      ['meta[property="og:image:alt"]', article?.cover?.alt ?? '山河纪'],
-      ['meta[name="twitter:card"]', article?.cover ? 'summary_large_image' : 'summary'],
+      ['meta[property="og:image:alt"]', cover?.alt ?? '山河纪'],
+      ['meta[name="twitter:card"]', cover ? 'summary_large_image' : 'summary'],
       ['meta[property="og:title"]', title],
       ['meta[property="og:description"]', description],
       ['meta[property="og:url"]', url],
@@ -2313,10 +2349,18 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         breadcrumbData(path, title.replace(/ · 山河纪$/, ''), new URL(siteBase, url).href),
       )
     } else breadcrumb?.remove()
-  }, [articleId, mode, tourState, selection, tracksActive])
+  }, [articleId, mode, tourState, selection, tracksActive, activeSeries, directoryPath])
   useEffect(() => {
     function hashChanged() {
       if (navigation.consumeHashChange() || trackPageFromPath() !== null) return
+      // TopicPanel owns in-document anchors. Reinitializing the atlas here
+      // would discard the directory return path and clear the chapter hash.
+      if (
+        articleId &&
+        location.pathname === articleUrl(articleId) &&
+        location.hash.startsWith('#topic-')
+      )
+        return
       navigation.clear()
       setPlaybackReading(false)
       setReaderCollapsed(false)
@@ -2337,6 +2381,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       setCompareDraft(String(next.compare ?? 220))
       setSelection(next.selection)
       setTourState(next.tour)
+      setArticleTarget(undefined)
       setArticleId(next.articleId)
       setCanvasEnabled(!next.articleId && next.view.mode !== 'tours')
       setTopicEntrySelected(!!next.articleId || next.view.mode === 'tours' || !!next.tour)
@@ -2497,6 +2542,17 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
       trail?.activeId,
     ],
   )
+  // Keyboard activation may precede the browser scrolling the link into view.
+  // After restoring the panel, keep that exact link reachable even after a reflow.
+  useLayoutEffect(() => {
+    const key = pendingTopicLink.current
+    pendingTopicLink.current = undefined
+    if (!key || !panelRef.current) return
+    const links = panelRef.current.querySelectorAll<HTMLAnchorElement>('.topic-directory a')
+    const link = Array.from(links).find((entry) => entry.id === key || entry.href === key)
+    link?.focus({ preventScroll: true })
+    link?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [articleId, mode])
   // Only an explicit, unique role search can override ordinary reading progress.
   // Wait for the body above the link, including a retry. Never repeat on Back.
   useLayoutEffect(() => {
@@ -3179,6 +3235,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         onReferenceCoverage={onReferenceCoverage}
         onBounds={setMapBounds}
         onCamera={onCamera}
+        onTopicFocusSettled={setSettledTopicFocus}
         compareYear={compareYear}
         trail={trail}
         topicSteps={tour?.hasChapters ? tour.steps : undefined}
@@ -3543,6 +3600,17 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
             <div className="map-bottom-left">
               <div className="map-tools-row" ref={mapToolsRef}>
                 <div className="layer-button-wrap">
+                  {silkRoadGuide && visualization === 'map' && (
+                    <div className="route-note" data-inactive={!showRoutes || undefined}>
+                      {showRoutes ? (
+                        <>
+                          陆上丝路<span>节点连接</span>示意
+                        </>
+                      ) : (
+                        '本年未显示陆路'
+                      )}
+                    </div>
+                  )}
                   <button
                     className={`layers-button ${layersOpen ? 'active' : ''}`}
                     onClick={() => setLayersOpen((v) => !v)}
@@ -3690,9 +3758,9 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
           !moreOpen && <ReadingHint base={siteBase} />
         ))}
 
-      <aside
+      <div
         className="story-panel"
-        role={!trackPage && (topicReading || !canvasEnabled) ? 'main' : undefined}
+        role={!trackPage && (topicReading || !canvasEnabled) ? 'main' : 'complementary'}
         aria-label="历史内容"
       >
         <MobileSheetHandle
@@ -3770,10 +3838,16 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
         )}
         <div
           id="history-reading-content"
+          data-topic-directory={(!tracksActive && topicReading && !readingArticle) || undefined}
           className="panel-scroll"
           ref={bindReadingPanel}
           onScroll={trackPage ? undefined : navigation.save}
         >
+          {!trackPage &&
+            !articleId &&
+            location.pathname === siteBase &&
+            trail &&
+            visualization !== 'pillar' && <QuestionTrail />}
           {trackPage ? null : liveReading ? (
             <section className="live-reading" aria-label="当前年份的历史事件">
               <span className="eyebrow">
@@ -3838,11 +3912,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
               {readingArticle ? (
                 <WorkspaceTopicPanel
                   key={readingArticle.id}
-                  openingPosition={
-                    articleParagraph === undefined
-                      ? undefined
-                      : { block: 'heading-' + articleParagraph, offset: 2 }
-                  }
+                  request={articleTarget}
                   topic={readingArticle}
                   eventById={eventById}
                   onEvent={openTopicEvent}
@@ -3953,6 +4023,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                     onClick={() => {
                       rememberView()
                       setCanvasEnabled(true)
+                      setTopicEntrySelected(false)
                       const nextMode = visualization === 'pillar' ? 'map' : 'pillar'
                       const at = selectedEventYear
                       if (nextMode === 'map') {
@@ -4002,9 +4073,23 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                       </span>
                       <TopicChapterText guideId={tour.id} step={tourState.step} />
                       <div className="topic-chapter-links">
-                        <button onClick={() => fitTopicMap()}>重新定位专题地点</button>
+                        {!canvasEnabled ? (
+                          <button
+                            onClick={() => {
+                              rememberView()
+                              switchVisualization(visualization)
+                              if (visualization === 'map') fitTopicMap()
+                            }}
+                          >
+                            {visualization === 'map' ? '在地图中查看' : '在时空柱中对照'}
+                          </button>
+                        ) : (
+                          visualization === 'map' && (
+                            <button onClick={() => fitTopicMap()}>重新定位专题地点</button>
+                          )
+                        )}
                         <button onClick={() => openTourChapter(-1)}>专题导读与目录</button>
-                        {visualization === 'pillar' && (
+                        {(!canvasEnabled || visualization === 'pillar') && (
                           <>
                             <button
                               aria-label="专题上一章"
@@ -4013,7 +4098,13 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                             >
                               上一章
                             </button>
-                            <button className="tour-next" onClick={() => tourStep(1)}>
+                            <button
+                              className="tour-next"
+                              aria-label={
+                                tourState.step < tour.steps.length - 1 ? '专题下一章' : undefined
+                              }
+                              onClick={() => tourStep(1)}
+                            >
                               {tourState.step === tour.steps.length - 1 ? '完成旅程' : '下一章'}
                             </button>
                             <button onClick={stopTour}>退出导览</button>
@@ -4505,6 +4596,8 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
                 </article>
               ) : mode === 'tours' ? (
                 <TopicDirectory
+                  preferences={directoryPreferences}
+                  setPreferences={setDirectoryPreferences}
                   topics={readingArticles}
                   progress={progress}
                   onOpen={startTour}
@@ -4975,7 +5068,7 @@ export default function App({ topicAction }: { topicAction?: TopicAction }) {
             </>
           )}
         </div>
-      </aside>
+      </div>
 
       {trackPage ? null : visualization === 'pillar' ? (
         <section className="timeline" aria-hidden="true" inert />

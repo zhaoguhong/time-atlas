@@ -4,6 +4,7 @@ import { Expand, X } from 'lucide-react'
 import type { ArticleMap } from '../types'
 import type { TopicEvent } from '../lib/topic-reading-presentation'
 import { formatYear } from '../lib/history'
+import { inlineMapEvents, InlineMapHeading, InlineMapNotes } from './InlineMapText'
 import CanvasBoundary from './CanvasBoundary'
 import { useFigureVisibility } from '../hooks/use-figure-visibility'
 import '../topic-inline-map.css'
@@ -57,10 +58,19 @@ export default function ArticleMapFigure({
     [mapHost],
   )
   const placeholder = (
-    <div className="topic-map-placeholder" role="status">
-      <strong>{map.title}</strong>
-      <span>{formatYear(map.year)} · 正在载入地图…</span>
-      <p>{map.caption}</p>
+    <div className="topic-map-placeholder">
+      <InlineMapHeading figure={map} />
+      <div className="topic-inline-map-stage">
+        <p className="topic-inline-map-status" role="status">
+          正在载入文中地图…
+        </p>
+      </div>
+      <InlineMapNotes figure={map} events={inlineMapEvents(map.eventIds, eventById)} />
+      {!!(map.sources?.length || map.routeIds?.length) && (
+        <div className="topic-inline-map-evidence" aria-hidden="true">
+          <span>路线说明与地图资料</span>
+        </div>
+      )}
     </div>
   )
   return (
@@ -88,26 +98,28 @@ export default function ArticleMapFigure({
             <span>正在放大查看地图</span>
           </div>
         )}
-        {!collapsed && !near && placeholder}
       </div>
       {!collapsed &&
-        (near || enlarged) &&
         createPortal(
-          <CanvasBoundary
-            onRetry={() => {
-              setNear(false)
-              requestAnimationFrame(() => setNear(true))
-            }}
-          >
-            <Suspense fallback={placeholder}>
-              <TopicInlineMap
-                silkRoad={silkRoad}
-                map={map}
-                eventById={eventById}
-                expanded={enlarged}
-              />
-            </Suspense>
-          </CanvasBoundary>,
+          <Suspense fallback={placeholder}>
+            {near || enlarged ? (
+              <CanvasBoundary
+                onRetry={() => {
+                  setNear(false)
+                  requestAnimationFrame(() => setNear(true))
+                }}
+              >
+                <TopicInlineMap
+                  silkRoad={silkRoad}
+                  map={map}
+                  eventById={eventById}
+                  expanded={enlarged}
+                />
+              </CanvasBoundary>
+            ) : (
+              placeholder
+            )}
+          </Suspense>,
           mapHost,
         )}
       <div className="topic-map-actions">
@@ -131,7 +143,7 @@ export default function ArticleMapFigure({
           ref={toggle}
           className="topic-map-visibility"
           aria-expanded={!collapsed}
-          aria-label={`${collapsed ? '展开' : '收起'}地图：${map.title}`}
+          aria-label={collapsed ? undefined : `收起地图：${map.title}`}
           onClick={() => {
             setCollapsed(!collapsed)
             setNear(true)

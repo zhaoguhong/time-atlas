@@ -1,3 +1,4 @@
+import { relocatedBookmarks } from '../data/relocated-readings'
 import type { Tour } from '../types'
 import type { ReadingProgress } from './reading-progress'
 
@@ -9,7 +10,7 @@ export function consolidateBookmarks(bookmarks: string[], aliases: ReadonlyMap<s
       bookmarks.map((key) => {
         if (!key.startsWith('topic:')) return key
         const id = key.slice(6)
-        return `topic:${aliases.get(id) ?? id}`
+        return relocatedBookmarks.get(id) ?? `topic:${aliases.get(id) ?? id}`
       }),
     ),
   ]
@@ -83,7 +84,13 @@ export function consolidateArticleProgress(
       topics[id] = {
         lastStep: prior?.lastStep ?? Math.max(0, source.steps.indexOf(lastEvent)),
         read: source.steps.flatMap((eventId, index) =>
-          read.has(target.steps.indexOf(eventId)) ? [index] : [],
+          (
+            target.steps.includes(eventId)
+              ? read.has(target.steps.indexOf(eventId))
+              : prior?.read.includes(index)
+          )
+            ? [index]
+            : [],
         ),
       }
     }
@@ -92,9 +99,20 @@ export function consolidateArticleProgress(
   const recent = progress.recent.flatMap((entry) => {
     const oldId = entry.key.startsWith('topic:') ? entry.key.slice(6) : undefined
     const id = oldId ? aliases.get(oldId) : undefined
-    const key = id ? `topic:${id}` : entry.key
+    const moved = oldId ? relocatedBookmarks.get(oldId) : undefined
+    const key = moved ?? (id ? `topic:${id}` : entry.key)
     if (seen.has(key)) return []
     seen.add(key)
+    if (moved)
+      return [
+        {
+          ...entry,
+          key,
+          hash: moved.startsWith('event:')
+            ? '#event=' + moved.slice(6)
+            : '#article=' + moved.slice(6),
+        },
+      ]
     return [{ ...entry, key, title: id ? (guides.get(id)?.name ?? entry.title) : entry.title }]
   })
   return { topics, recent }

@@ -38,14 +38,18 @@ export const inquiryActivities = [
     topicId: 'observing-sky-measuring-position',
     heading: '同一轮太阳，两地的正午',
     title: '船上正午，你离港口多少经度？',
-    prompt: '拨动港口的时间，看看船在港口哪一侧。再让航海钟走快四分钟，比较算出的位置。',
+    prompt: '拨动港口时间，看看船在东边还是西边。再让钟快四分钟，换一条纬线，看看船位会偏多远。',
     sources: [
       {
         label: '格林尼治皇家博物馆 · 航海钟与经度问题',
         href: 'https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem',
       },
+      {
+        label: '美国国家海洋和大气管理局 · 一度经度有多远',
+        href: 'https://oceanservice.noaa.gov/facts/longitude.html',
+      },
     ],
     fallback:
-      '在同一时间尺度上，每四分钟时差对应一度经度。船上正午，港口若是十四点，船在港口以西约三十度；若航海钟快四分钟，会算成向西三十一度。',
+      '船上正午，港口若是十四点，船在港口以西三十度。钟快四分钟，会算成向西三十一度。位置向西偏了一度，赤道上约合111公里，北纬六十度约合56公里。',
   },
 ] as const

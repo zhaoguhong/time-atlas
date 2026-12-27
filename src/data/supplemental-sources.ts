@@ -17,6 +17,38 @@ export const eventReadingSources: Record<string, Source[]> = {
       note: '导言说明摩崖和石柱上的诏令，下附诏令英译选段。',
     },
   ],
+  'exp-em-longitude-act': [
+    {
+      title: '格林尼治皇家博物馆，H1试航、1737年经费和巴巴多斯试验',
+      url: 'https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem',
+    },
+    {
+      title: '英国经度法案原文辑录，1765年法案追述1714年三档奖金和海试要求',
+      url: 'https://www.royalobservatorygreenwich.org/articles.php?article=1311',
+    },
+    {
+      title: '格林尼治天文台史料，海上经度的几种解法与《航海历》',
+      url: 'https://www.royalobservatorygreenwich.org/articles.php?article=1290',
+    },
+  ],
+  'exp-em-harrison-h4': [
+    {
+      title: '格林尼治皇家博物馆，哈里森的四台计时器及两次海试',
+      url: 'https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem',
+    },
+    {
+      title: '格林尼治皇家博物馆，H4 实物与尺寸，ZAA0037',
+      url: 'https://www.rmg.co.uk/collections/objects/rmgc-object-79142',
+    },
+    {
+      title: '经度委员会关于分期支付和公开构造的建议，1765年手稿 BGN/9',
+      url: 'https://www.rmg.co.uk/collections/objects/rmgc-object-478820',
+    },
+    {
+      title: '格林尼治皇家博物馆，肯德尔制作的 K1，ZAA0038',
+      url: 'https://www.rmg.co.uk/sites/default/files/import/media/pdf/K1.pdf',
+    },
+  ],
   'exp-em-royal-society': [
     {
       title: '英国皇家学会 · On this day',

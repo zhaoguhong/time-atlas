@@ -1,17 +1,68 @@
 import { useId, useState } from 'react'
 import { grainLessonSources, grainTransferRoutes } from '../data/grain-map-lesson'
 import GrainLessonMap from './GrainLessonMap'
+import { incomingLedger, type Account } from '../stories/CanalLedger'
+import { extraCapacity, monthlyCargo } from '../stories/grain'
 import '../grain-transfer.css'
+import './grain-handoff.css'
 
 const [bahe, road, canal] = grainTransferRoutes
 
+function Handoff({ account, back }: { account: Account; back: string }) {
+  const { entry, label } = account
+  const [trial, setTrial] = useState(entry.capacity)
+  const landed = entry.delivered + entry.port
+  const sent = Math.min(trial, landed)
+  const remaining = landed - sent
+  return (
+    <section className="transfer-handoff" aria-label="通州当月粮账">
+      <b>{label} · 万石</b>
+      <p>
+        通州月初存粮 {entry.openingPort}，运河送来 {entry.river}，海运送来 {entry.sea}
+        。原方案运进京城 {entry.delivered}，通州留下 {entry.port}。
+      </p>
+      <label>
+        试调当月进京上限 <b>{trial} 万石</b>
+        <input
+          type="range"
+          aria-label="试调当月进京上限"
+          min={0}
+          max={monthlyCargo + extraCapacity}
+          value={trial}
+          onChange={(event) => setTrial(Number(event.currentTarget.value))}
+        />
+      </label>
+      <div className="transfer-bar" aria-hidden="true">
+        <span style={{ flexGrow: sent }} />
+        <span style={{ flexGrow: remaining }} />
+      </div>
+      <p aria-live="polite">
+        <b>
+          进京 {sent} · 留在通州 {remaining}
+        </b>{' '}
+        {remaining
+          ? '还差 ' + remaining + ' 万石运力才能送完。'
+          : trial > landed
+            ? '再加车船，也没有更多粮可送了。'
+            : '恰好送完。'}
+      </p>
+      <a href={back}>← 返回{account.halfYear ? '第' + entry.month + '个月' : '单月'}粮账</a>
+      <small>
+        试算只改这一个月，返回时保留原方案。下面看元代有哪些运法，账上的假设运量不代表当年的实数。
+      </small>
+    </section>
+  )
+}
+
 export default function GrainTransfer() {
+  const [ledger] = useState(incomingLedger)
   const group = useId()
   const [oldRoute, setOldRoute] = useState<typeof bahe | typeof road>(bahe)
   const [originOpen, setOriginOpen] = useState(false)
   const routes = [oldRoute, canal]
   return (
     <section className="grain-transfer" aria-label="通州运粮实验">
+      {ledger && <Handoff {...ledger} />}
       <fieldset className="transfer-choice">
         <legend>与通惠河对照的旧运法</legend>
         {[bahe, road].map((route) => (

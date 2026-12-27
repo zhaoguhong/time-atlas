@@ -13,7 +13,16 @@ export default function TopicExperimentPage({ kind }: { kind: TopicExperimentKin
   const [fullscreenError, setFullscreenError] = useState(false)
   const [share, setShare] = useState<'idle' | 'copied' | 'manual'>('idle')
   const manualLink = useRef<HTMLInputElement>(null)
-  const url = new URL(base + experiment.path, location.origin).href
+  const shareAddress = new URL(base + experiment.path, location.origin)
+  const via = new URLSearchParams(location.search).get('via')
+  if (
+    kind === 'grain' &&
+    via &&
+    via.length <= 2048 &&
+    new URLSearchParams(via).get('scene') === '5'
+  )
+    shareAddress.searchParams.set('via', via)
+  const url = shareAddress.href
 
   useEffect(() => {
     const sync = () => setFullscreen(Boolean(document.fullscreenElement))
@@ -82,12 +91,20 @@ export default function TopicExperimentPage({ kind }: { kind: TopicExperimentKin
 
         <header className="experiment-page__heading">
           <span>
-            山河纪 <span aria-hidden="true">/</span> {kind === 'grain' ? '元代漕运' : '南宋海贸'}
+            山河纪 <span aria-hidden="true">/</span>{' '}
+            {kind === 'clock' ? '航海定位' : kind === 'grain' ? '元代漕运' : '南宋海贸'}
           </span>
           <h1>{experiment.title}</h1>
           <p>{experiment.description}</p>
         </header>
-        <TopicExperimentBody kind={kind} />
+        <div id="topic-activity">
+          <TopicExperimentBody kind={kind} />
+        </div>
+        {kind === 'clock' && (
+          <p>
+            地球一天转一圈，一小时相差十五度。船上正午，港口已是下午两点，船就位于港口以西三十度。十八世纪的航海钟把港口的时间带到了海上，早期绕洋的船队还没有这样的钟。
+          </p>
+        )}
         <footer className="experiment-page__footer">
           {kind === 'grain' && (
             <a href={base + 'events/tonghui/'}>

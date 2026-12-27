@@ -5,6 +5,90 @@ export const articleVisuals: Record<
   string,
   { section: string; paragraph?: number; media: Omit<ArticleMedia, 'afterParagraph'> }[]
 > = {
+  southward: [
+    {
+      section: '从户籍到军粮，还隔着几步',
+      paragraph: 1,
+      media: {
+        id: 'plains-households',
+        src: 'images/topic-films/regions/plains-households.webp',
+        width: 1280,
+        height: 720,
+        alt: '代表户数的圆以河南郡为最大。丹阳郡多于吴郡，吴郡又多于广陵郡。',
+        caption:
+          '《晋书·地理志》所记六郡。圆的面积表示登记户数。河南郡十一万四千四百户，魏郡四万零七百户，襄阳郡二万二千七百户，广陵郡八千八百户，丹阳郡五万一千五百户，吴郡二万五千户。各郡取一点示位。',
+        credit:
+          '山河纪制图 · Mapzen / Tilezen · USGS SRTM、GMTED2010 · NOAA ETOPO1 · Natural Earth',
+        sourceUrl: 'https://registry.opendata.aws/terrain-tiles/',
+      },
+    },
+  ],
+  sichuan: [
+    {
+      section: '邓艾的粮也快用尽了',
+      paragraph: 1,
+      media: {
+        id: 'sichuan-detour',
+        src: 'images/topic-films/regions/sichuan-detour.webp',
+        width: 1280,
+        height: 720,
+        alt: '阴平、江由、涪县在剑阁以西。东面的钟会停在剑阁，邓艾从西面绕向涪县。',
+        caption:
+          '姜维据守剑阁时，邓艾打算从阴平绕到涪县，逼他分兵回救。江由在今平武县。虚线标出用兵方向。',
+        credit: '山河纪制图 · Mapzen / Tilezen · USGS SRTM · Natural Earth',
+        sourceUrl: 'https://registry.opendata.aws/terrain-tiles/',
+      },
+    },
+  ],
+  xiangyang: [
+    {
+      section: '同样是顺流，张贵走了两次',
+      paragraph: 0,
+      media: {
+        id: 'xiangyang-boats',
+        src: 'images/topic-films/regions/xiangyang-boats.webp',
+        width: 1280,
+        height: 720,
+        alt: '橙线从襄阳西北顺着汉水走到两城之间。郢州在襄阳下游。',
+        caption:
+          '张贵两次出发都顺着水走。第一次从上游到襄阳，第二次要去与郢州来援的船会合。橙线借今天的河道示意第一次来援的方向。',
+        credit: '山河纪制图 · Mapzen / Tilezen · USGS SRTM · Natural Earth',
+        sourceUrl: 'https://registry.opendata.aws/terrain-tiles/',
+      },
+    },
+  ],
+  'marching-army': [
+    {
+      section: '把米提前送到山里',
+      paragraph: 1,
+      media: {
+        id: 'expedition-divide',
+        src: 'images/topic-films/expedition/divide.webp',
+        width: 1280,
+        height: 720,
+        alt: '从褒谷口到斜峪关的地形剖面，分水岭在五里坡附近。',
+        caption:
+          '从褒谷口向北，沿今地形示意线取样。上图把地势放大五倍，下图按谷口间约235公里分配横轴，各段距离是估计值。',
+        credit: '山河纪制图 · Mapzen / Tilezen · USGS SRTM · Natural Earth',
+        sourceUrl: 'https://registry.opendata.aws/terrain-tiles/',
+      },
+    },
+    {
+      section: '五丈原上，一百天有多长',
+      paragraph: 0,
+      media: {
+        id: 'expedition-camp',
+        src: 'images/topic-films/expedition/camp.webp',
+        width: 1280,
+        height: 720,
+        alt: '斜水出山后，五丈原与北面的渭水相距很近。',
+        caption:
+          '从秦岭向北望。军队出了斜峪关，前面就是渭河平原。旗标表示五丈原一带，未标定当年的营地范围。',
+        credit: '山河纪制图 · Mapzen / Tilezen · USGS SRTM · Natural Earth',
+        sourceUrl: 'https://registry.opendata.aws/terrain-tiles/',
+      },
+    },
+  ],
   'qin-unification': [
     {
       section: '从新武陵到迁陵：25天公文怎样追责',
@@ -25,18 +109,19 @@ export const articleVisuals: Record<
   ],
   'tang-turning-point': [
     {
-      section: '相州溃败到石壕夜捉：战局怎样压进农家',
-      paragraph: 1,
+      section: '一袋江南米，进长安要换几次船',
+      paragraph: 0,
       media: {
-        id: 'dufu-portrait',
-        src: 'images/topic-films/archive/shihao-poet.webp',
+        id: 'tang-sanmen-relay',
+        src: 'images/topic-films/regions/guanzhong-relay.webp',
         width: 1280,
         height: 720,
-        alt: '清宫旧藏杜甫像局部，诗人头戴深色冠帽，垂目沉思。',
+        alt: '从河阴上溯黄河，经三门、渭口转入渭水，向西到长安。',
         caption:
-          '清宫旧藏杜甫像（后世肖像）。759年春相州兵败后，杜甫自洛阳返华州途中夜宿石壕村，听见门外捉丁哭号，写下《石壕吏》等“三吏”“三别”。',
-        credit: '清宫旧藏 · 公有领域',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dufu.jpg',
+          '三门横在粮船去长安的路上。图中这段绕过险滩的陆路，是战前裴耀卿的转运办法。到了刘晏手里，这段黄河交给了熟悉水势的船工。',
+        credit:
+          '山河纪制图 · Mapzen / Tilezen · USGS SRTM、GMTED2010 · NOAA ETOPO1 · Natural Earth',
+        sourceUrl: 'https://registry.opendata.aws/terrain-tiles/',
       },
     },
   ],
@@ -195,7 +280,7 @@ export const articleVisuals: Record<
         height: 720,
         alt: '近景拍摄的棕褐色干丁香花蕾，形似细长小钉。',
         caption:
-          '晒干的丁香花蕾。1522年仅存的“维多利亚号”从马鲁古香料群岛载回约二十六吨丁香，单船货值便覆盖了整支五船环球舰队的庞大成本。',
+          '晒干的丁香花蕾。“维多利亚号”从马鲁古群岛装上丁香，经印度洋、好望角和大西洋，1522年运回西班牙。',
         credit: 'Wikimedia Commons · 公有领域',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Cloves.JPG',
       },
@@ -234,6 +319,22 @@ export const articleVisuals: Record<
     },
   ],
   'buddhist-texts-and-networks': [
+    {
+      section: '展开868年《金刚经》：一卷木刻书的物理结构',
+      paragraph: 0,
+      media: {
+        id: 'diamond-scroll',
+        src: 'images/articles/diamond-frontispiece.webp',
+        width: 1280,
+        height: 895,
+        alt: '唐咸通九年木刻《金刚经》卷首，右侧为佛陀说法扉画，左缘紧接竖排雕版经文。',
+        caption:
+          '公元868年敦煌雕版《金刚经》卷首。自右向左展开，先见刀法极为纯熟的《祇树给孤独园说法图》，再向左读竖排经文。',
+        credit: '大英图书馆 Or.8210/P.2 · 公有领域',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jingangjing.jpg',
+      },
+    },
+
     {
       section: '逍遥园译场：数百学僧怎样集体定稿',
       paragraph: 1,
@@ -291,8 +392,7 @@ export const articleVisuals: Record<
         width: 538,
         height: 625,
         alt: '明代景德镇青花执壶，壶腹绘有倒置的葡萄牙王室纹章。',
-        caption:
-          '约1520—1540年景德镇青花执壶。壶身绘着葡萄牙王室纹章，但王冠与盾牌被上下画倒了——这处可爱的误差，正是大航海初期跨洋转手传图的生动证物。',
+        caption: '约1520—1540年景德镇青花执壶。留意大盾牌靠近壶足的一侧，王冠就在这里。',
         credit: '大都会艺术博物馆 · 开放获取（CC0）',
         sourceUrl: 'https://www.metmuseum.org/art/collection/search/202581',
       },
@@ -450,7 +550,7 @@ export const articleVisuals: Record<
       },
     },
     {
-      section: '华盛顿赎路：三年拉锯后的现实落袋',
+      section: '华盛顿谈判之后，港口和铁路怎样交接',
       paragraph: 1,
       media: {
         id: 'shandong-engine',
@@ -514,23 +614,6 @@ export const articleVisuals: Record<
       },
     },
   ],
-  'writing-and-knowledge': [
-    {
-      section: '展开868年《金刚经》：一卷木刻书的物理结构',
-      paragraph: 0,
-      media: {
-        id: 'diamond-scroll',
-        src: 'images/articles/diamond-frontispiece.webp',
-        width: 1280,
-        height: 895,
-        alt: '唐咸通九年木刻《金刚经》卷首，右侧为佛陀说法扉画，左缘紧接竖排雕版经文。',
-        caption:
-          '公元868年敦煌雕版《金刚经》卷首。自右向左展开，先见刀法极为纯熟的《祇树给孤独园说法图》，随后接上七张粘接而成的竖排木刻经文。',
-        credit: '大英图书馆 Or.8210/P.2 · 公有领域',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jingangjing.jpg',
-      },
-    },
-  ],
   'chinese-literature-and-performance': [
     {
       section: '青花方瓶与贬谪山河：中国古典文学的地标再造',
@@ -550,7 +633,7 @@ export const articleVisuals: Record<
   ],
   'observing-sky-measuring-position': [
     {
-      section: '日影、滴漏与星盘：古人怎样把天地变成刻度',
+      section: '太阳照不到的时候，怎样知道几点了',
       paragraph: 2,
       media: {
         id: 'met-444408',
@@ -559,13 +642,13 @@ export const articleVisuals: Record<
         height: 624,
         alt: '1291年也门黄铜星盘，圆形盘面密布同心刻度与镂空星图构件。',
         caption:
-          '1291年也门黄铜星盘。测量太阳或北极星高度即可换算出南北纬度；但在茫茫大洋上确定东西经度，还必须有一只走得足够准的随船时钟。',
+          '1291年也门黄铜星盘。悬环下方的圆盘分了几层，镂空的星图可以绕中心转动，下面的刻线从空隙里露出来。',
         credit: '大都会艺术博物馆 · 开放获取（CC0）',
         sourceUrl: 'https://www.metmuseum.org/art/collection/search/444408',
       },
     },
     {
-      section: '木匠造出H4：从孤品奇迹到普及大洋',
+      section: '一只走得准的表，谁能再造一只',
       paragraph: 2,
       media: {
         id: 'marine-chronometer',
@@ -574,7 +657,7 @@ export const articleVisuals: Record<
         height: 720,
         alt: '法国海军博物馆藏甲板观测表，置放在敞开的防震木盒中。',
         caption:
-          '装在防震木盒内的历史航海观测表。哈里森造出 H4 证明机械表能扛住风浪温差，但直到后继表匠简化结构并实现量产，精准经度才真正普及全球航运。',
+          '法国海军博物馆的甲板观测表。出舱前先和舱内的航海钟对时，带上甲板就能记下观测的时刻。哈里森的H4另藏于英国格林尼治皇家博物馆。',
         credit: 'Rama 摄（法国海军博物馆）· CC BY-SA 3.0 FR',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chronometer-MnM_13_NA_2-IMG_6382.JPG',
       },

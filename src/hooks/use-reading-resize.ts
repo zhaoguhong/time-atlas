@@ -10,14 +10,16 @@ export function useReadingResize(
   useLayoutEffect(() => {
     const panel = panelRef.current
     if (!panel) return
-    let width = panel.clientWidth
+    // The scrollbar can appear while WebKit is delivering the first resize.
+    // Measure the same outer box we observe, so this isn't mistaken for a rotation.
+    let width = panel.offsetWidth
     let hidden = !width || !panel.clientHeight
     let anchor: { element: HTMLElement; top: number; height: number } | null = null
 
     const capture = () => {
       // A resize can emit a clamped scroll before ResizeObserver. Keep the
       // previous block until the observer restores it against the new width.
-      if (!panel.clientHeight || !panel.clientWidth || panel.clientWidth !== width) return
+      if (!panel.clientHeight || !panel.offsetWidth || panel.offsetWidth !== width) return
       if (panel.scrollTop <= 1) {
         anchor = null
         return
@@ -50,7 +52,7 @@ export function useReadingResize(
       }
     }
     const observer = new ResizeObserver(() => {
-      const nextWidth = panel.clientWidth
+      const nextWidth = panel.offsetWidth
       if (!nextWidth || !panel.clientHeight) {
         hidden = true
         return
@@ -75,7 +77,7 @@ export function useReadingResize(
     capture()
     // Sample synchronously: rotation can happen before a queued animation frame.
     panel.addEventListener('scroll', capture, { passive: true })
-    observer.observe(panel)
+    observer.observe(panel, { box: 'border-box' })
     return () => {
       observer.disconnect()
       panel.removeEventListener('scroll', capture)

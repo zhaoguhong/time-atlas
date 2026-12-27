@@ -1,6 +1,17 @@
 {
-  "generatedAt": "2026-12-19T18:25:55.862Z",
+  "generatedAt": "2026-12-26T02:19:59.350Z",
   "sources": [
+    {
+      "title": "辛亥革命博物院《辛亥革命年表》",
+      "url": "https://1911museum.cn/list_30.html",
+      "note": "据1911年9月7日至1912年2月12日各条选编。时间采用公历，标点代表相关城市，不表示一省的控制范围。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xinhai-revolution"
+        }
+      ]
+    },
     {
       "title": "美国国务院历史存档 · Background Notes: Korea",
       "url": "https://1997-2001.state.gov/background_notes/southkorea_0006_bgn.html",
@@ -13,6 +24,16 @@
         {
           "kind": "event",
           "id": "modern-dprk-founded-1948"
+        }
+      ]
+    },
+    {
+      "title": "美国海军天文台，视太阳时与平太阳时",
+      "url": "https://aa.usno.navy.mil/faq/eqtime",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
         }
       ]
     },
@@ -240,6 +261,17 @@
         {
           "kind": "event",
           "id": "mexico-plan-of-ayala"
+        }
+      ]
+    },
+    {
+      "title": "西班牙海军历史与文化研究所《专题丛刊》第86辑，第28—29页",
+      "url": "https://armada.defensa.gob.es/archivo/mardigitalrevistas/cuadernosihcn/86cuaderno/Cuaderno86Completo.pdf",
+      "note": "第28—29页分列提前折返、随“维多利亚号”抵达和其他归国的船员。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "age-of-exploration"
         }
       ]
     },
@@ -748,6 +780,17 @@
       ]
     },
     {
+      "title": "大都会艺术博物馆馆藏数据 · 英国市场的纹章盘",
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/206723",
+      "note": "藏品号1978.196，1739至1743年。年代与瓷质见馆藏数据，设计稿的说明见藏品页。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "porcelain-world"
+        }
+      ]
+    },
+    {
       "title": "馆藏元数据 · Cuneiform tablet: administrative account concerning the distribution of barley and emmer",
       "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/327384",
       "note": "博物馆官方对象 API；核对年代、作品身份、图像地址及公版标记。网页请求与 API 请求分别记录。",
@@ -810,6 +853,17 @@
         {
           "kind": "topic",
           "id": "industry-transport-and-life"
+        }
+      ]
+    },
+    {
+      "title": "大都会艺术博物馆馆藏数据 · 荷兰东印度公司字母盘",
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/49294",
+      "note": "藏品号2002.447.40，约1660年。可对照英文器名、产地与有田烧青花的材质记录。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "porcelain-world"
         }
       ]
     },
@@ -928,7 +982,7 @@
       ]
     },
     {
-      "title": "图片来源 · 装在防震木盒内的历史航海观测表。哈里森造出 H4 证明机械表能扛住风浪温差，但直到后继表匠简化结构并实现量产，精准经度才真正普及全球航运。",
+      "title": "图片来源 · 法国海军博物馆的甲板观测表。出舱前先和舱内的航海钟对时，带上甲板就能记下观测的时刻。哈里森的H4另藏于英国格林尼治皇家博物馆。",
       "url": "https://commons.wikimedia.org/wiki/File:Chronometer-MnM_13_NA_2-IMG_6382.JPG",
       "note": "Rama 摄（法国海军博物馆）· CC BY-SA 3.0 FR",
       "references": [
@@ -939,7 +993,7 @@
       ]
     },
     {
-      "title": "图片来源 · 晒干的丁香花蕾。1522年仅存的“维多利亚号”从马鲁古香料群岛载回约二十六吨丁香，单船货值便覆盖了整支五船环球舰队的庞大成本。",
+      "title": "图片来源 · 晒干的丁香花蕾。“维多利亚号”从马鲁古群岛装上丁香，经印度洋、好望角和大西洋，1522年运回西班牙。",
       "url": "https://commons.wikimedia.org/wiki/File:Cloves.JPG",
       "note": "Wikimedia Commons · 公有领域",
       "references": [
@@ -972,7 +1026,7 @@
       ]
     },
     {
-      "title": "图片来源 · 清宫旧藏杜甫像（后世肖像）。759年春相州兵败后，杜甫自洛阳返华州途中夜宿石壕村，听见门外捉丁哭号，写下《石壕吏》等“三吏”“三别”。",
+      "title": "图片来源 · 后人画的杜甫，清宫旧藏。读到“听妇前致词”，诗人只写了一个“听”字，接下来很长一段话，都由老妇自己来说。",
       "url": "https://commons.wikimedia.org/wiki/File:Dufu.jpg",
       "note": "清宫旧藏 · 公有领域",
       "references": [
@@ -1170,8 +1224,12 @@
     {
       "title": "张德芳《汉简中的敦煌郡》",
       "url": "https://cssn.cn/kgxc/kgxc_kgsb/202207/t20220728_5431452.shtml",
-      "note": "见敦煌郡传置和《康居王使者册》。",
+      "note": "敦煌郡的传置与往来使者。推演的补给点是假设，图中各城之间还有更小的聚落。",
       "references": [
+        {
+          "kind": "topic",
+          "id": "silk-road"
+        },
         {
           "kind": "track",
           "id": "silk-north"
@@ -2024,6 +2082,17 @@
       ]
     },
     {
+      "title": "聂清风《建构武曌神都的权力空间》第33页图3，含嘉仓窖19铭砖拓片与释文",
+      "url": "https://ejournal.newera.edu.my/mjhss/article/download/398/366/789",
+      "note": "《马来西亚人文与社会科学学报》2024年第2期，PDF第13页。拓片据河南省博物馆《文物》1972年第1期。租年与收讫日期见铭砖，发船时间未载。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "guanzhong"
+        }
+      ]
+    },
+    {
       "title": "联合国教科文组织丝路项目 · 苏门答腊佛教的考古证据",
       "url": "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/traces_of_buddhism_in_sumatra_an_archaeological_perspective.pdf",
       "note": "旧 PDF 入口留存的是项目主页；碑文和纪年见上列转写。",
@@ -2557,6 +2626,16 @@
         {
           "kind": "topic",
           "id": "constitutions-rights-and-participation"
+        }
+      ]
+    },
+    {
+      "title": "英格兰历史遗产委员会，“联合号”沉船记录，船队损失与1967年发现的器物",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1419276",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
         }
       ]
     },
@@ -3142,6 +3221,50 @@
       ]
     },
     {
+      "title": "中国科学院地理科学与资源研究所《长江中下游平原》",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692359.html",
+      "note": "长江沿岸平原的分布。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "title": "中国科学院地理科学与资源研究所《中国的平原》",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692362.html",
+      "note": "华北平原的位置及其南北范围。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "title": "中国科学院地理科学与资源研究所《四川盆地》",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692363.html",
+      "note": "盆缘山地、盆底丘陵和水系。文中四川指历史地理区域，讨论重心在盆地。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        }
+      ]
+    },
+    {
+      "title": "中国科学院地理科学与资源研究所《中国地貌》",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html",
+      "note": "看东西高差和秦岭、四川盆地。地图显示的是现代地形。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
       "title": "International Committee of the Red Cross · Geneva Convention, 22 August 1864",
       "url": "https://ihl-databases.icrc.org/assets/treaties/120-IHL-GC1864-EN.pdf",
       "note": "红十字国际委员会旧文件入口。本站留存的响应为网页外壳，条文可在耶鲁法学院所录公约全文中核对。",
@@ -3223,9 +3346,20 @@
       ]
     },
     {
+      "title": "刘未《中亚及东欧地区出土宋元陶瓷研究》",
+      "url": "https://img.dpm.org.cn/Uploads/File/2022/06/23/u62b3e8d92348b.pdf#page=5",
+      "note": "《故宫博物院院刊》2022 年第 6 期，第 34 页及注三。刘未比较了青白瓷的纹饰与工艺，也说明自己先前对这船瓷器年代的估计。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
+        }
+      ]
+    },
+    {
       "title": "陈靖云、肖达顺 · 《“南海Ⅰ号”沉船遗址形成过程的考古学观察》",
       "url": "https://img.dpm.org.cn/Uploads/file/2025/06/19/1750318605QEZMgXdaY260.pdf",
-      "note": "《故宫博物院院刊》2025年第3期。第4页讨论淳熙元宝、德化罐墨书与出航年代，第11页讨论网坠等后期遗物。",
+      "note": "《故宫博物院院刊》2025年第3期。第4页讨论淳熙元宝、德化罐墨书与出航年代，第11—12页讨论网坠的来源与不确定性。；《故宫博物院院刊》2025年第3期，第4、10—14页。第14页说明十五个横隔舱与舱内纵隔板的区别。另见图六、装载方式、扰动层与石网坠。",
       "references": [
         {
           "kind": "topic",
@@ -3314,6 +3448,28 @@
         {
           "kind": "topic",
           "id": "chinese-literature-and-performance"
+        }
+      ]
+    },
+    {
+      "title": "《南京大学学报（自然科学版）》2014年第5期 · 江苏沿海研究",
+      "url": "https://jns.nju.edu.cn/CN/Y2014/V50/I5",
+      "note": "本期废黄河口与新洋港近海泥沙研究摘要。沿岸输沙和潮滩沉积观测用于解释过程，不据此反推元代航道坐标。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        }
+      ]
+    },
+    {
+      "title": "徐伟等《苏北废黄河三角洲海岸线历史时空演化研究》",
+      "url": "https://jns.nju.edu.cn/CN/Y2014/V50/I5/576",
+      "note": "《南京大学学报（自然科学版）》2014年第5期，第576至584页。参见摘要对海岸推进、蚀退及不同岸段差异的说明。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
         }
       ]
     },
@@ -3447,6 +3603,17 @@
       ]
     },
     {
+      "title": "Yekun Zhang、Meizi Xie、Yuanlin Wang《Metal Trade and Contraband》",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11457-024-09400-y.pdf#page=5",
+      "note": "《Journal of Maritime Archaeology》2024年第19卷，第269页图2及相邻正文。发掘照片标有C1至C15。第六、第七舱靠近主桅，铁器最密集。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
+        }
+      ]
+    },
+    {
       "title": "陕西师范大学 · 张骞生平",
       "url": "https://lishiwenhua.snnu.edu.cn/info/1901/19231.htm",
       "note": "见元朔三年归汉纪年。",
@@ -3533,6 +3700,17 @@
         {
           "kind": "event",
           "id": "modern-hundred-regiments-offensive-1940"
+        }
+      ]
+    },
+    {
+      "title": "林唐欧《“南海Ⅰ号”船载铁器初探》",
+      "url": "https://m.fx361.com/news/2018/0914/15444542.html",
+      "note": "2018年第8期，第一节。可按《自然与文化遗产研究》或曾用刊名《遗产与保护研究》检索。舱号和铁器、陶罐等相对位置依文中记述。船形、比例和图中件数均为示意。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
         }
       ]
     },
@@ -4120,6 +4298,16 @@
         {
           "kind": "topic",
           "id": "constitutions-rights-and-participation"
+        }
+      ]
+    },
+    {
+      "title": "美国国家海洋和大气管理局，经线在不同纬度的间距",
+      "url": "https://oceanservice.noaa.gov/facts/longitude.html",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
         }
       ]
     },
@@ -7095,6 +7283,33 @@
       ]
     },
     {
+      "title": "图片来源 · 从褒谷口向北，沿今地形示意线取样。上图把地势放大五倍，下图按谷口间约235公里分配横轴，各段距离是估计值。",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "note": "山河纪制图 · Mapzen / Tilezen · USGS SRTM · Natural Earth",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        },
+        {
+          "kind": "topic",
+          "id": "xiangyang"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
+        }
+      ]
+    },
+    {
       "title": "Wahyu R. Andhifani ·《Peradaban Masa Lalu Sumatra Selatan》",
       "url": "https://repositori.kemendikdasmen.go.id/7287/1/Peeradaban%20Masa%20Lalu%20Sumatera%20Selatan.pdf",
       "note": "第139—140页“Prasasti Kedukan Bukit”收录馆藏 D 146 的十行转写，并说明出土地及塞迦历604年（公元682年）。",
@@ -7293,6 +7508,16 @@
         {
           "kind": "event",
           "id": "world-angkor-wat"
+        }
+      ]
+    },
+    {
+      "title": "美国国家航空航天局，从哥白尼到开普勒与牛顿的行星运动研究",
+      "url": "https://science.nasa.gov/earth/earth-observatory/planetary-motion/",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
         }
       ]
     },
@@ -7755,6 +7980,17 @@
       ]
     },
     {
+      "title": "盐城市史志网《盐城地情》",
+      "url": "https://szw.yancheng.gov.cn/art/2021/8/18/art_539_325048.html",
+      "note": "“经济发展”记范公堤沿线卤气渐淡、灶民垦殖，以及1917年张謇在新兴废灶兴垦。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        }
+      ]
+    },
+    {
       "title": "国家图书馆 · 台湾华文电子书库《论道》初版题录",
       "url": "https://taiwanebook.ncl.edu.tw/zh-tw/book/NCL-9910006682",
       "note": "国家图书馆初版题录明确1940年；不是该书2015年重印时间。坐标指西南联大昆明研究语境，出版地题录另见上海或长沙记录，不据此推断1940年行程。",
@@ -7891,6 +8127,17 @@
         {
           "kind": "topic",
           "id": "west-asian-urban-worlds"
+        }
+      ]
+    },
+    {
+      "title": "中国广播网《阴平古道》",
+      "url": "https://travel.cnr.cn/2011lvpd/gny/201208/t20120811_510556438.shtml",
+      "note": "阴平在今甘肃文县一带，文县到平武有不同支路。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -8242,6 +8489,10 @@
         },
         {
           "kind": "topic",
+          "id": "sichuan"
+        },
+        {
+          "kind": "topic",
           "id": "grand-canal"
         }
       ]
@@ -8542,10 +8793,14 @@
       ]
     },
     {
-      "title": "UNESCO · 大运河世界遗产点位与地图",
+      "title": "联合国教科文组织 · 中国大运河",
       "url": "https://whc.unesco.org/en/list/1443/maps/",
-      "note": "坐标取遗产地或同一河段的代表位置。",
+      "note": "水道与南旺、通州等处的地理参照。不同年代的路线分开显示，只连接代表性节点。",
       "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        },
         {
           "kind": "track",
           "id": "canal-sui-tang"
@@ -9278,6 +9533,28 @@
       ]
     },
     {
+      "title": "南京市文化和旅游局《襄阳城墙》",
+      "url": "https://wlj.nanjing.gov.cn/ztzl/mcq/syjj/201710/t20171026_794974.html",
+      "note": "襄阳城在汉水南岸，樊城在北岸。两城图用来讲解浮桥和船道，未按后代城墙复原宋代城防。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xiangyang"
+        }
+      ]
+    },
+    {
+      "title": "湖北省文化和旅游厅 · 沿着长江读懂中国",
+      "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220814_4262576.shtml",
+      "note": "黄健谈南阳盆地南部的襄阳与周围交通。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xiangyang"
+        }
+      ]
+    },
+    {
       "title": "湖北省文化和旅游厅 · 《本草纲目》从写作到出版历经44年",
       "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220824_4277457.shtml",
       "references": [
@@ -9373,7 +9650,7 @@
     {
       "title": "辛亥革命博物院 · 共和之基——辛亥革命历史陈列",
       "url": "https://www.1911museum.cn/view_59.html",
-      "note": "武昌起义、各省响应与南京临时政府的基本进程。",
+      "note": "武昌起义、各省响应与南京临时政府的基本进程。；四川保路、武昌起义及各地响应的背景。",
       "references": [
         {
           "kind": "topic",
@@ -9718,6 +9995,17 @@
         {
           "kind": "event",
           "id": "world-geneva-convention"
+        }
+      ]
+    },
+    {
+      "title": "北京市文物局《近年来北京大运河文化带的重要考古发现》",
+      "url": "https://www.beijing.gov.cn/renwen/zt/2021sdwhd/bjdyh/jcdy/zlzs/202110/t20211009_2508714.html",
+      "note": "“玉河通惠河”一节把 1293 年通航的记载和元代河道、闸址的考古发现放在一起。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
         }
       ]
     },
@@ -16014,6 +16302,17 @@
       ]
     },
     {
+      "title": "简锦松《唐孙樵〈兴元新路记〉青松驿以北驿路之现地研究》",
+      "url": "https://www.ch.ntnu.edu.tw/BOC/downloadfile.php?issue_id=18&paper_id=138&periodicalsPage=2#page=24",
+      "note": "《国文学报》第50期，2011年，第231至234页。参考现代越岭点和高程剖面。文中所考唐代驿程未用于计算蜀军的日程。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        }
+      ]
+    },
+    {
       "title": "朝阳市人民政府 · 牛河梁遗址概述",
       "url": "https://www.chaoyang.gov.cn/html/CYSZF/202105/0162104991559936.html",
       "references": [
@@ -16300,7 +16599,7 @@
       ]
     },
     {
-      "title": "中国国家博物馆 · 铜壶滴漏",
+      "title": "中国国家博物馆，元代铜壶滴漏的铭文与计时方法",
       "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202010/t20201028_247937.shtml",
       "note": "既有专题的来源记录：本轮对照1316年制造纪年、四壶次序、溢水稳流、受水浮箭及铜尺读数说明；正文仅以该藏品解释复式漏壶的一种结构。",
       "references": [
@@ -16553,6 +16852,17 @@
       ]
     },
     {
+      "title": "重庆市人民政府《壮美三峡》",
+      "url": "https://www.cq.gov.cn/zjcq/202409/t20240912_13620984.html",
+      "note": "三峡西段在今重庆奉节一带。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        }
+      ]
+    },
+    {
       "title": "磁山 · 考古与机构资料",
       "url": "https://www.cssn.cn/kgxc/kgxc_kgsb/202207/t20220728_5431321.shtml",
       "note": "本批集中检索所列机构或研究资料；正文不等同已逐句完成专业校勘。",
@@ -16571,6 +16881,17 @@
         {
           "kind": "event",
           "id": "early-plus-arch-sanxingdui-pits"
+        }
+      ]
+    },
+    {
+      "title": "《襄阳日报》探访凤凰咀遗址",
+      "url": "https://www.cssn.cn/kgxc/kgxc_xccz/202207/t20220728_5430240.shtml",
+      "note": "刘东、田辉、张亚婷，2019年11月20日。襄州区位于汉江中游、南阳盆地南缘。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         }
       ]
     },
@@ -17216,6 +17537,17 @@
       ]
     },
     {
+      "title": "陈靖云、肖达顺《“南海Ⅰ号”沉船遗址形成过程的考古学观察》",
+      "url": "https://www.dpm.org.cn/journal/370562.html?_list=1",
+      "note": "《故宫博物院院刊》2025 年第 3 期，正文开篇。作者并读“癸卯”墨书和船中最晚的钱币年号，推定出航的年代下限。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
+        }
+      ]
+    },
+    {
       "title": "故宫博物院 · 利玛窦",
       "url": "https://www.dpm.org.cn/lemmas/240156.html",
       "references": [
@@ -17671,6 +18003,17 @@
       ]
     },
     {
+      "title": "国家林业和草原局《蜀道明珠翠云廊 跨越千年仍青苍》",
+      "url": "https://www.forestry.gov.cn/c/www/szxx/515054.jhtml",
+      "note": "引顾祖禹所记从沔县往剑州大剑山关口的金牛道。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        }
+      ]
+    },
+    {
       "title": "福州市人民政府 · 船政创办的历史背景和发展过程",
       "url": "https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/lswh/201809/t20180928_2624963.htm",
       "note": "核对左宗棠奏设船政、前后学堂分工，以及“万年清”“艺新”“平远”等船的先后与人员来源。",
@@ -17723,6 +18066,16 @@
       ]
     },
     {
+      "title": "广东工程职业技术学院《石壕吏》杜甫唐诗鉴赏，杜甫从洛阳返华州的行程",
+      "url": "https://www.gdep.edu.cn/mksxy/info/1081/2669.htm",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
       "title": "广东省人民政府文史研究馆 · 林则徐在虎门",
       "url": "https://www.gdwsw.gov.cn/rwcq/content/post_25879.html",
       "note": "1839年抵广州、亲赴虎门与销烟；记录1841年离粤，不能把革职后的广东防务自动延伸到其遣戍年代。",
@@ -17745,6 +18098,17 @@
         {
           "kind": "event",
           "id": "early-plus-jingjiang-bridge"
+        }
+      ]
+    },
+    {
+      "title": "文史广东《文物考古百年，映耀岭南文脉》",
+      "url": "https://www.gdwsw.gov.cn/wsgdxxyt/content/post_28342.html",
+      "note": "2022年4月19日，文末2016年隔舱正摄影像上方一段。按文中对左右两个艉尖舱的描述另绘船尾示意图，未给它们分配发掘编号。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
         }
       ]
     },
@@ -17940,7 +18304,7 @@
       ]
     },
     {
-      "title": "皮加费塔《首次环球航行记》· 1519—1521年航段",
+      "title": "皮加费塔《首次环球航行记》，1520年11月28日进入太平洋后饮食与疾病的记述",
       "url": "https://www.gutenberg.org/files/42884/42884-h/42884-h.htm",
       "note": "既有专题的来源记录：The Philippine Islands, vol. XXXIII，意大利文及1906年英译；文中的宗教奇迹、异域传闻与殖民者称谓不作独立事实使用。",
       "references": [
@@ -18148,6 +18512,28 @@
         {
           "kind": "topic",
           "id": "disease-medicine-public-health"
+        }
+      ]
+    },
+    {
+      "title": "汉中市汉台区人民政府《褒斜道》",
+      "url": "https://www.htq.gov.cn/hzshtqzf/zjht/lswh/202011/5a7e37f37abb4a5995c844409ea8d6b9.shtml",
+      "note": "褒谷口至斜峪关约235公里。沿途地名依今地作参照，起讫城地至谷口的距离由推演另设。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        }
+      ]
+    },
+    {
+      "title": "汉中市汉台区人民政府《褒斜栈道》",
+      "url": "https://www.htq.gov.cn/hzshtqzf/zjht/lswh/202104/ad1c853e723f40e68b72aa961214665e.shtml",
+      "note": "两水分水岭、谷口及栈道构造的地理说明。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -18804,6 +19190,17 @@
       ]
     },
     {
+      "title": "大都会艺术博物馆 · 英国市场的纹章彩绘盘（藏品1978.196）",
+      "url": "https://www.metmuseum.org/art/collection/search/206723",
+      "note": "馆方记录这件1739至1743年间彩绘盘的装饰设计稿尚存。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "porcelain-world"
+        }
+      ]
+    },
+    {
       "title": "大都会艺术博物馆 · 约公元前3100—前2900年的谷物账板，1988.433.2（可能出自乌鲁克）",
       "url": "https://www.metmuseum.org/art/collection/search/327384",
       "references": [
@@ -18856,7 +19253,7 @@
     {
       "title": "大都会艺术博物馆 · 徐扬《乾隆南巡图》第六卷（馆藏号 1988.350a）",
       "url": "https://www.metmuseum.org/art/collection/search/41493",
-      "note": "1770年绘成，表现1751年乾隆沿大运河进入苏州的河岸市井景象。",
+      "note": "1770年绘成，表现1751年乾隆沿大运河进入苏州的河岸市井景象。；大都会艺术博物馆藏，1988.350a。画中苏州为清代景象。",
       "references": [
         {
           "kind": "topic",
@@ -18876,7 +19273,7 @@
       ]
     },
     {
-      "title": "大都会艺术博物馆 · 1291年也门星盘",
+      "title": "大都会艺术博物馆，1291年也门星盘及制作者著作",
       "url": "https://www.metmuseum.org/art/collection/search/444408",
       "references": [
         {
@@ -18915,6 +19312,17 @@
         {
           "kind": "event",
           "id": "world-chaldiran"
+        }
+      ]
+    },
+    {
+      "title": "大都会艺术博物馆 · 有田青花盘（藏品2002.447.40）",
+      "url": "https://www.metmuseum.org/art/collection/search/49294",
+      "note": "馆方说明荷兰商人通过长崎出岛采购日本瓷器，并指出 VOC 字母盘的使用者。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "porcelain-world"
         }
       ]
     },
@@ -19404,6 +19812,17 @@
       ]
     },
     {
+      "title": "《从1884年中法战争看对台封锁作战》表二、表三",
+      "url": "https://www.mnd.gov.tw/NewUpload/201512/4-%E5%BE%9E1884%E5%B9%B4%E4%B8%AD%E6%B3%95%E6%88%B0%E7%88%AD%E7%9C%8B%E5%B0%8D%E8%87%BA.pdf",
+      "note": "《海军学术双月刊》第49卷第6期，第48—50页。两表按舰名列出参战船只与舰种，另列法军45号和46号鱼雷艇。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "opium-wars"
+        }
+      ]
+    },
+    {
       "title": "Museum of Modern Art · The Starry Night",
       "url": "https://www.moma.org/collection/works/79802",
       "note": "馆藏472.1941，圣雷米1889年；About the work区分观察与想象。",
@@ -19447,7 +19866,7 @@
     {
       "title": "广东海上丝绸之路博物馆 · 大事记（2018年修复档案）",
       "url": "https://www.msrmuseum.com/News/Special/2",
-      "note": "“2018年”条按窑口列明498件已补配文物，含景德镇、龙泉、德化、磁灶、义窑。",
+      "note": "“2018年”条按窑口列明498件已补配文物，含景德镇、龙泉、德化、磁灶、义窑。；2018年修复档案按窑口列出的船货。",
       "references": [
         {
           "kind": "topic",
@@ -20670,6 +21089,17 @@
       ]
     },
     {
+      "title": "泉州市人民政府 · 德化窑址",
+      "url": "https://www.quanzhou.gov.cn/lyb/lytj/rmjdtj/202202/t20220224_2699968.htm",
+      "note": "窑场位于德化内陆山区。地图以今德化县城附近代表产区。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
+        }
+      ]
+    },
+    {
       "title": "泉州市人民政府 · 伊斯兰教圣墓（郑和行香碑）",
       "url": "https://www.quanzhou.gov.cn/lyb/lytj/rmjdtj/202202/t20220224_2699971.htm",
       "note": "说明永乐十五年郑和第五次下西洋途经泉州、本人到圣墓行香所留石碑。",
@@ -20725,18 +21155,78 @@
       ]
     },
     {
-      "title": "格林尼治皇家博物馆 · 经度委员会讨论支付奖励与公开制造原理的文书 BGN/9",
+      "title": "格林尼治皇家博物馆，马斯基林与月球表的海上试验",
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-379043",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "title": "经度委员会关于分期支付和公开构造的建议，1765年手稿 BGN/9",
       "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-478820",
       "references": [
         {
+          "kind": "event",
+          "id": "exp-em-harrison-h4"
+        },
+        {
           "kind": "topic",
           "id": "observing-sky-measuring-position"
         }
       ]
     },
     {
-      "title": "格林尼治皇家博物馆 · 肯德尔复制的 K1",
+      "title": "格林尼治皇家博物馆，H4 实物与尺寸，ZAA0037",
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-79142",
+      "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-harrison-h4"
+        },
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "title": "格林尼治皇家博物馆，肯德尔制作的 K1，ZAA0038",
       "url": "https://www.rmg.co.uk/sites/default/files/import/media/pdf/K1.pdf",
+      "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-harrison-h4"
+        },
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "title": "格林尼治皇家博物馆，H1试航、1737年经费和巴巴多斯试验",
+      "url": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem",
+      "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-longitude-act"
+        },
+        {
+          "kind": "event",
+          "id": "exp-em-harrison-h4"
+        },
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "title": "格林尼治皇家博物馆，时差与经度",
+      "url": "https://www.rmg.co.uk/stories/time/what-longitude",
       "references": [
         {
           "kind": "topic",
@@ -20745,9 +21235,37 @@
       ]
     },
     {
-      "title": "格林尼治皇家博物馆 · 哈里森计时器与海上经度（含1761年试航）",
-      "url": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem",
+      "title": "1884年国际子午线会议，通过的第一至第四项决议",
+      "url": "https://www.royalobservatorygreenwich.org/articles.php?article=1240",
       "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "title": "格林尼治天文台史料，海上经度的几种解法与《航海历》",
+      "url": "https://www.royalobservatorygreenwich.org/articles.php?article=1290",
+      "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-longitude-act"
+        },
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "title": "英国经度法案原文辑录，1765年法案追述1714年三档奖金和海试要求",
+      "url": "https://www.royalobservatorygreenwich.org/articles.php?article=1311",
+      "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-longitude-act"
+        },
         {
           "kind": "topic",
           "id": "observing-sky-measuring-position"
@@ -21003,6 +21521,17 @@
         {
           "kind": "person",
           "id": "exp-em-boyle"
+        }
+      ]
+    },
+    {
+      "title": "四川统一战线《走进广元昭化古城》",
+      "url": "https://www.sctyzx.gov.cn/gy/202409/54309026.html",
+      "note": "葭萌约指今广元昭化古城一带。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -21986,6 +22515,10 @@
         {
           "kind": "event",
           "id": "juyan-slip-discovery"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -22420,6 +22953,10 @@
         {
           "kind": "person",
           "id": "early-plus-person-ji-bao"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -22498,6 +23035,10 @@
         {
           "kind": "person",
           "id": "cao-hong"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -22614,6 +23155,10 @@
         {
           "kind": "person",
           "id": "ma-su"
+        },
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         }
       ]
     },
@@ -22659,6 +23204,10 @@
         {
           "kind": "person",
           "id": "early-plus-person-chen-tai"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -22685,6 +23234,10 @@
         {
           "kind": "person",
           "id": "dengai"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -22751,6 +23304,14 @@
         {
           "kind": "person",
           "id": "early-plus-person-sun-lady"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -22766,6 +23327,18 @@
         {
           "kind": "person",
           "id": "liushan"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -22853,6 +23426,14 @@
         {
           "kind": "journey",
           "id": "zhugeliang-wuzhang"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -22868,6 +23449,10 @@
         {
           "kind": "event",
           "id": "yanzhou-guan"
+        },
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         }
       ]
     },
@@ -22898,6 +23483,17 @@
         {
           "kind": "person",
           "id": "ma-su"
+        }
+      ]
+    },
+    {
+      "title": "陈寿《三国志》卷四十《李严传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷40",
+      "note": "建兴九年运粮遇霖雨、使者往返和李平被追责的记载。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -22947,6 +23543,21 @@
         {
           "kind": "person",
           "id": "li-hui-shu"
+        }
+      ]
+    },
+    {
+      "title": "陈寿《三国志》卷四十四《蒋琬传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷44",
+      "note": "蒋琬留府供应兵粮，后来筹划从汉水东下，朝中议论退路。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -23076,6 +23687,14 @@
         {
           "kind": "person",
           "id": "zhouyu"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
+        },
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         },
         {
           "kind": "topic",
@@ -23515,6 +24134,10 @@
         },
         {
           "kind": "topic",
+          "id": "xiangyang"
+        },
+        {
+          "kind": "topic",
           "id": "mongol-conquests"
         }
       ]
@@ -23598,6 +24221,21 @@
         {
           "kind": "event",
           "id": "huitong-canal"
+        },
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        }
+      ]
+    },
+    {
+      "title": "《元史》卷六十四《河渠一·坝河》",
+      "url": "https://zh.wikisource.org/wiki/元史/卷064#壩河",
+      "note": "大德六年（1302 年）三月，京畿漕运司报告坝河船夫、坝夫的运粮和修堤差役。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
         }
       ]
     },
@@ -23606,6 +24244,10 @@
       "url": "https://zh.wikisource.org/wiki/元史/卷064#通惠河",
       "note": "记载通州至大都的陆运、至元三十年通惠河建成，以及泉水、闸门和水浅妨漕的情形。",
       "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        },
         {
           "kind": "track",
           "id": "canal-yuan"
@@ -23643,6 +24285,17 @@
       ]
     },
     {
+      "title": "《元史》卷九十三《食货一·海运》",
+      "url": "https://zh.wikisource.org/wiki/元史/卷093#海運",
+      "note": "海运条记下从江南出海、绕过山东半岛、粮船抵达直沽的经过。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        }
+      ]
+    },
+    {
       "title": "《元史》卷一百零一《兵志四·站赤》",
       "url": "https://zh.wikisource.org/wiki/元史/卷101",
       "note": "至元二十四、二十五年关于徐扬水马并站与站户的记载，以及大德八年御史台奏议。",
@@ -23650,6 +24303,17 @@
         {
           "kind": "topic",
           "id": "mongol-conquests"
+        }
+      ]
+    },
+    {
+      "title": "《元史》卷一百二十八《阿术传》《阿里海牙传》",
+      "url": "https://zh.wikisource.org/wiki/元史/卷128",
+      "note": "鹿门、新城筑堡，船载军衣，浮桥及攻樊，郢州与入江之议。《阿术传》记拔樊在至元九年十二月，正文按《阿里海牙传》和本纪纪月。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         }
       ]
     },
@@ -24399,6 +25063,10 @@
         {
           "kind": "person",
           "id": "liubang"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -24490,6 +25158,18 @@
         {
           "kind": "person",
           "id": "depth-zhengguo"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         },
         {
           "kind": "topic",
@@ -24826,6 +25506,10 @@
         {
           "kind": "person",
           "id": "chensheng"
+        },
+        {
+          "kind": "topic",
+          "id": "qin-unification"
         }
       ]
     },
@@ -24837,6 +25521,10 @@
         {
           "kind": "event",
           "id": "xiaohe-recommends-hanxin"
+        },
+        {
+          "kind": "topic",
+          "id": "qin-unification"
         }
       ]
     },
@@ -24863,6 +25551,10 @@
         {
           "kind": "person",
           "id": "q701326"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -25045,6 +25737,10 @@
         {
           "kind": "person",
           "id": "reviewed-秦惠文王"
+        },
+        {
+          "kind": "topic",
+          "id": "qin-unification"
         }
       ]
     },
@@ -25830,6 +26526,10 @@
         {
           "kind": "event",
           "id": "early-plus-tang-urban-market"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         },
         {
           "kind": "place",
@@ -27037,6 +27737,10 @@
         {
           "kind": "person",
           "id": "reviewed-刘鋹"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -27260,7 +27964,7 @@
     {
       "title": "《宋史》卷一百七十六《食货志·常平》",
       "url": "https://zh.wikisource.org/wiki/宋史/卷176",
-      "note": "常平仓本、青苗法条议和韩琦、司马光等官员的争论。",
+      "note": "常平仓本、青苗法条议和韩琦、司马光等官员的争论。；熙宁二年制置三司条例司议常平、广惠仓钱谷，见“如遇灾伤，许展至次料丰熟日纳”。",
       "references": [
         {
           "kind": "topic",
@@ -27333,6 +28037,28 @@
         {
           "kind": "person",
           "id": "reviewed-赵普"
+        }
+      ]
+    },
+    {
+      "title": "《宋史》卷二百五十五《王全斌传》《康延泽传》",
+      "url": "https://zh.wikisource.org/wiki/宋史/卷255",
+      "note": "利州取粮、降卒牟进所说的来苏路、分兵搭桥、两军先后进成都、绵州兵变与杀降。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        }
+      ]
+    },
+    {
+      "title": "《宋史》卷二百五十八《曹彬传》",
+      "url": "https://zh.wikisource.org/wiki/宋史/卷258",
+      "note": "归州一路进取峡中诸郡县，战后军纪。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -27543,6 +28269,10 @@
         {
           "kind": "person",
           "id": "yuefei"
+        },
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         }
       ]
     },
@@ -27650,6 +28380,17 @@
       ]
     },
     {
+      "title": "《宋史》卷四百五十《忠义传》",
+      "url": "https://zh.wikisource.org/wiki/宋史/卷450",
+      "note": "张顺、张贵、牛富三传。轻舟、红灯、传信、龙尾洲接应依宋方叙述。百二十里为原书记程。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xiangyang"
+        }
+      ]
+    },
+    {
       "title": "《宋史》卷472",
       "url": "https://zh.wikisource.org/wiki/宋史/卷472",
       "references": [
@@ -27698,6 +28439,17 @@
         {
           "kind": "event",
           "id": "early-plus-liyu-poetry"
+        }
+      ]
+    },
+    {
+      "title": "《宋史》卷四百七十九《孟昶传》",
+      "url": "https://zh.wikisource.org/wiki/宋史/卷479",
+      "note": "孟昶在剑门、夔、峡屯粮，宋分路伐蜀，孟昶遣使奉表。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -28928,6 +29680,10 @@
         {
           "kind": "event",
           "id": "foundation-former-shu"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -28938,6 +29694,10 @@
         {
           "kind": "event",
           "id": "foundation-later-shu"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -29001,6 +29761,16 @@
       ]
     },
     {
+      "title": "《新唐书》卷五十《兵志》，府兵番上和招募宿卫",
+      "url": "https://zh.wikisource.org/wiki/新唐書/卷050",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
       "title": "《新唐书》卷52 · 食货志（两税法及陆贽论其弊）",
       "url": "https://zh.wikisource.org/wiki/新唐書/卷052",
       "note": "古籍参考；事件简介、背景和影响为现代中文整理。",
@@ -29012,6 +29782,21 @@
         {
           "kind": "topic",
           "id": "tax-money-markets"
+        }
+      ]
+    },
+    {
+      "title": "《新唐书》卷五十三《食货志三》，三门、北运、八递、和籴",
+      "url": "https://zh.wikisource.org/wiki/新唐書/卷053",
+      "note": "开篇记纤夫、候水月份与裴耀卿所省雇钱，后文记北运停办、陆运仍行，卷末载关中买粮及玄宗不再往东都。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "guanzhong"
+        },
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
         }
       ]
     },
@@ -29236,6 +30021,10 @@
         {
           "kind": "person",
           "id": "zhuyuanzhang"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -29296,6 +30085,10 @@
         {
           "kind": "person",
           "id": "q1355886"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -29802,6 +30595,10 @@
         {
           "kind": "person",
           "id": "simayi"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -29812,6 +30609,10 @@
         {
           "kind": "person",
           "id": "simayan"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -29823,6 +30624,28 @@
         {
           "kind": "event",
           "id": "early-plus-yongjia-migration"
+        }
+      ]
+    },
+    {
+      "title": "《晋书》卷十四《地理志》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷014",
+      "note": "司州河南郡、魏郡条的县数和户数。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "title": "《晋书》卷十五《地理志》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷015",
+      "note": "徐州广陵郡、荆州襄阳郡、扬州丹阳郡与吴郡。用各郡条下的数字作局部比较，不能据此推算同期人口密度和产粮量。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -29871,6 +30694,10 @@
         {
           "kind": "person",
           "id": "early-plus-person-yang-hu"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -29932,6 +30759,10 @@
         {
           "kind": "person",
           "id": "early-plus-person-wang-jun"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -31082,6 +31913,16 @@
       ]
     },
     {
+      "title": "《清史稿》卷一百十七《职官志》，回部各官分职",
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷117",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "qin-unification"
+        }
+      ]
+    },
+    {
       "title": "《清史稿》卷121 · 食货志（丁银、定额与摊入地亩）",
       "url": "https://zh.wikisource.org/wiki/清史稿/卷121",
       "note": "古籍参考；事件简介、背景和影响为现代中文整理。",
@@ -31093,6 +31934,28 @@
         {
           "kind": "person",
           "id": "q317839"
+        }
+      ]
+    },
+    {
+      "title": "《清史稿》卷一百二十二《食货三》",
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷122",
+      "note": "漕船附带土产、回空夹盐和剥船。海运部分从嘉庆年间的争论写到道光年间试运、咸丰五年改道及同治十一年招商轮船运漕。；道光六年上海装船、天津接运，道光七年改回河运。咸丰五年黄河改道，同治十一年分拨漕米给轮船承运。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        }
+      ]
+    },
+    {
+      "title": "《清史稿》卷一百二十八《河渠三》",
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷128",
+      "note": "淮河条论黄河借淮入海与咸丰五年铜瓦厢改道。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
         }
       ]
     },
@@ -31400,6 +32263,10 @@
         {
           "kind": "event",
           "id": "gaitu-guiliu"
+        },
+        {
+          "kind": "topic",
+          "id": "qin-unification"
         }
       ]
     },
@@ -31652,6 +32519,16 @@
         {
           "kind": "person",
           "id": "q1195906"
+        }
+      ]
+    },
+    {
+      "title": "《清史稿》卷五百十九，敖汉等部与昭乌达盟",
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷519",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "qin-unification"
         }
       ]
     },
@@ -32733,7 +33610,7 @@
     {
       "title": "《续资治通鉴长编》卷二百一十（熙宁三年青苗法争辩）",
       "url": "https://zh.wikisource.org/wiki/續資治通鑑長編/卷210",
-      "note": "载录韩琦奏疏、王安石答辩及司马光与王安石往复论辩。",
+      "note": "载录韩琦奏疏、王安石答辩及司马光与王安石往复论辩。；熙宁三年韩琦上疏及朝廷答辩。比较的是借款意愿和给散办法。",
       "references": [
         {
           "kind": "topic",
@@ -33092,6 +33969,10 @@
         {
           "kind": "event",
           "id": "foundation-later-liang"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -33331,6 +34212,10 @@
         {
           "kind": "event",
           "id": "early-plus-tang-transport-reform"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -33834,6 +34719,10 @@
         {
           "kind": "person",
           "id": "anlushan"
+        },
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
         }
       ]
     },
@@ -33856,6 +34745,10 @@
         {
           "kind": "event",
           "id": "luoyang-904"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -33893,6 +34786,10 @@
         {
           "kind": "event",
           "id": "early-plus-tang-urban-market"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -33952,6 +34849,10 @@
         {
           "kind": "event",
           "id": "early-plus-tang-feiqian"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -34150,6 +35051,10 @@
         {
           "kind": "person",
           "id": "lilongji"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -34474,6 +35379,39 @@
       ]
     },
     {
+      "title": "顾祖禹《读史方舆纪要》卷二十九",
+      "url": "https://zh.wikisource.org/wiki/讀史方輿紀要/卷二十九",
+      "note": "和州横江条，隔江与采石相对。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "title": "顾祖禹《读史方舆纪要》卷五十三",
+      "url": "https://zh.wikisource.org/wiki/讀史方輿紀要/卷五十三",
+      "note": "蓝田青泥城条，义熙十四年晋军退兵遇袭。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "title": "顾祖禹《读史方舆纪要》卷四十九",
+      "url": "https://zh.wikisource.org/wiki/讀史方輿紀要/卷四十九",
+      "note": "孟县条，河阳约在今孟州一带。图示河阳方位，未标具体牧场。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
       "title": "《貞觀政要》",
       "url": "https://zh.wikisource.org/wiki/貞觀政要",
       "note": "序；据原典相关篇章编写；本批沿用出处，未逐条重新抓取校勘。",
@@ -34485,12 +35423,116 @@
       ]
     },
     {
-      "title": "《资治通鉴》卷二百二十一，唐肃宗乾元二年三月相州战事",
-      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷221",
+      "title": "《资治通鉴》卷一百一十八",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷118",
+      "note": "义熙十三、十四年，王镇恶入渭、刘裕东归、夏军扼守要道、晋将互杀和青泥战败。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "title": "《资治通鉴》卷一百七十七",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷177",
+      "note": "开皇九年正月，韩擒虎、贺若弼渡江的地点和先后。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "title": "《资治通鉴》卷二百一十六，安禄山兼河东节度使",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷216",
       "references": [
         {
           "kind": "topic",
           "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "title": "《资治通鉴》卷二百一十七，天宝十四载范阳起兵",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷217",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "title": "《资治通鉴》卷二百一十八，灵宝、潼关、马嵬与灵武",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷218",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "title": "《资治通鉴》卷二百二十，收复两京、相州战前的部署",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷220",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "title": "《资治通鉴》卷二百二十一，唐肃宗乾元二年三月相州战事",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷221",
+      "note": "乾元二年三月壬申前后，安阳河交战、郭子仪断河阳桥、张用济议守。箭头只标大致方向。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "title": "《资治通鉴》卷二百二十三，河北各镇的军政与贡赋",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷223",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "title": "《资治通鉴》卷二百四十，元和十二年李愬入蔡州",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷240",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "title": "《资治通鉴》卷二百五十四，广明元年潼关守军断粮与黄巢入长安",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷254",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "title": "《资治通鉴》卷二百七十七",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷277",
+      "note": "后唐长兴元年至二年初，剑门设防、后唐前锋绕关，赵廷隐自遂州回援、剑州战斗。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -35023,6 +36065,10 @@
         },
         {
           "kind": "topic",
+          "id": "guanzhong"
+        },
+        {
+          "kind": "topic",
           "id": "grand-canal"
         }
       ]
@@ -35130,6 +36176,10 @@
         {
           "kind": "person",
           "id": "early-plus-person-gao-jiong"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -35141,6 +36191,10 @@
         {
           "kind": "event",
           "id": "early-plus-sui-southern-resistance"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -35156,6 +36210,17 @@
         {
           "kind": "person",
           "id": "early-plus-person-changsun-sheng"
+        }
+      ]
+    },
+    {
+      "title": "《隋书》卷五十二《韩擒虎传》《贺若弼传》",
+      "url": "https://zh.wikisource.org/wiki/隋書/卷52",
+      "note": "韩擒虎夜渡采石及入朱雀门，贺若弼利用换防迷惑陈军。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -35398,6 +36463,10 @@
         {
           "kind": "event",
           "id": "early-plus-three-heads"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -35635,6 +36704,17 @@
         {
           "kind": "dynasty",
           "id": "tang"
+        }
+      ]
+    },
+    {
+      "title": "中国地情网《江油：因水而名，从大山走入平原》",
+      "url": "https://zhongguodiqing.cn/dqwh/dqwh_zszg/202106/t20210628_5342948.shtml",
+      "note": "江由戍在今平武县南坝一带，后称江油关。",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },

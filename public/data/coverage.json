@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T03:11:41.132Z",
+  "generatedAt": "2026-12-26T14:47:56.582Z",
   "mapRange": {
     "from": -10000,
     "to": 1950
@@ -264,21 +264,25 @@
   },
   "topics": {
     "total": 22,
-    "withRelatedEvents": 15,
+    "series": 7,
+    "stories": 10,
+    "storyScenes": 61,
+    "withRelatedEvents": 18,
     "withRouteMaps": 3,
     "routeMaps": 15,
     "routeStops": 114,
     "withCovers": 22,
     "withMedia": 22,
-    "media": 39,
+    "media": 38,
     "aiIllustrations": 0,
-    "withInlineMaps": 17,
-    "inlineMaps": 18,
-    "withMapOverview": 9,
-    "chapters": 267,
-    "withWorldEvents": 13,
-    "uniqueEvents": 269,
-    "uniqueWorldEvents": 130
+    "withInlineMaps": 20,
+    "inlineMaps": 24,
+    "withMapOverview": 13,
+    "chapters": 277,
+    "uniqueRelatedEvents": 244,
+    "withWorldEvents": 9,
+    "uniqueEvents": 250,
+    "uniqueWorldEvents": 109
   },
   "places": {
     "total": 99,
@@ -1312,10 +1316,10 @@
     }
   ],
   "sourceRetention": {
-    "references": 2441,
-    "retained": 1737,
+    "references": 2517,
+    "retained": 1808,
     "unavailable": 0,
-    "failed": 704,
+    "failed": 709,
     "recordsWithSoleSourceFailed": 628,
     "detailedAudit": "data/research/content-audit.json"
   },

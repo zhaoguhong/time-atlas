@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react'
+import { fetchWithDeadline } from '../lib/fetch-json'
 
 export default class CanvasBoundary extends Component<
   {
@@ -21,13 +22,13 @@ export default class CanvasBoundary extends Component<
       ),
     ].filter((link) => new URL(link.href).origin === window.location.origin)
     await Promise.allSettled(
-      resources.map(async (link) => {
-        const response = await fetch(link.href, {
-          cache: 'reload',
-          signal: AbortSignal.timeout(8000),
-        })
-        await response.arrayBuffer()
-      }),
+      resources.map((link) =>
+        fetchWithDeadline(
+          new Request(link.href, { cache: 'reload' }),
+          (response) => response.arrayBuffer(),
+          8000,
+        ),
+      ),
     )
     this.props.onRetry()
   }

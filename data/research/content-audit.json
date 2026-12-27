@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T03:11:41.132Z",
+  "generatedAt": "2026-12-26T14:47:56.582Z",
   "validation": {
     "allIntroductionsAndSources": true,
     "datesAndCoordinates": true,
@@ -42844,9 +42844,9 @@
           "note": "经度奖励要求可检验的定位办法，H4在海上测试精密计时的可靠性；有效结果、复试和实际供应需要分别考察。"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 4,
       "locationNote": "坐标为文中城市或区域的阅读参照；跨地区活动、制度实施与作品传播不限于此，也不据此推定个人到访。",
-      "readingCharacters": 194
+      "readingCharacters": 340
     },
     {
       "id": "kangxi-dictionary",
@@ -43264,9 +43264,9 @@
           "note": "经度奖励要求可检验的定位办法，H4在海上测试精密计时的可靠性；有效结果、复试和实际供应需要分别考察。"
         }
       ],
-      "sourceCount": 1,
+      "sourceCount": 5,
       "locationNote": "坐标为文中城市或区域的阅读参照；跨地区活动、制度实施与作品传播不限于此，也不据此推定个人到访。",
-      "readingCharacters": 234
+      "readingCharacters": 331
     },
     {
       "id": "phil-rousseau-contract-emile",
@@ -54738,9 +54738,188 @@
   ],
   "topics": [
     {
+      "id": "marching-army",
+      "name": "十万大军，能走多远？",
+      "guideId": "marching-army",
+      "series": [
+        "civilization",
+        "routes"
+      ],
+      "storyScenes": 6,
+      "relatedEventIds": [
+        "northern-expedition",
+        "wuzhang"
+      ],
+      "chapters": 2,
+      "paragraphCount": 25,
+      "headingCount": 6,
+      "mediaCount": 2,
+      "aiImageCount": 0,
+      "inlineMapCount": 1,
+      "mapOverview": false,
+      "routeIds": [],
+      "introductionCharacters": 223,
+      "readingCharacters": 3006,
+      "sourceCount": 12,
+      "eventIds": [
+        "northern-expedition",
+        "wuzhang"
+      ],
+      "worldEventIds": []
+    },
+    {
+      "id": "southward",
+      "name": "为什么北方政权常能南下统一？",
+      "guideId": "southward",
+      "series": [
+        "civilization"
+      ],
+      "storyScenes": 6,
+      "relatedEventIds": [
+        "cao-tuntian",
+        "chibi",
+        "shu-falls",
+        "early-plus-yanghu-tuntian",
+        "jin-unifies",
+        "liu-yu-changan",
+        "sui-unifies",
+        "poyang-lake-1363",
+        "ming-founded"
+      ],
+      "chapters": 9,
+      "paragraphCount": 32,
+      "headingCount": 7,
+      "mediaCount": 1,
+      "aiImageCount": 0,
+      "inlineMapCount": 2,
+      "mapOverview": true,
+      "routeIds": [],
+      "introductionCharacters": 320,
+      "readingCharacters": 3559,
+      "sourceCount": 23,
+      "eventIds": [
+        "cao-tuntian",
+        "chibi",
+        "shu-falls",
+        "early-plus-yanghu-tuntian",
+        "jin-unifies",
+        "liu-yu-changan",
+        "sui-unifies",
+        "poyang-lake-1363",
+        "ming-founded"
+      ],
+      "worldEventIds": []
+    },
+    {
+      "id": "sichuan",
+      "name": "为什么四川容易形成割据政权？",
+      "guideId": "sichuan",
+      "series": [
+        "civilization"
+      ],
+      "storyScenes": 6,
+      "relatedEventIds": [
+        "dujiangyan",
+        "yizhou",
+        "shu-falls",
+        "foundation-former-shu",
+        "foundation-later-shu",
+        "song-later-shu"
+      ],
+      "chapters": 6,
+      "paragraphCount": 31,
+      "headingCount": 7,
+      "mediaCount": 1,
+      "aiImageCount": 0,
+      "inlineMapCount": 2,
+      "mapOverview": true,
+      "routeIds": [],
+      "introductionCharacters": 320,
+      "readingCharacters": 3159,
+      "sourceCount": 20,
+      "eventIds": [
+        "dujiangyan",
+        "yizhou",
+        "shu-falls",
+        "foundation-former-shu",
+        "foundation-later-shu",
+        "song-later-shu"
+      ],
+      "worldEventIds": []
+    },
+    {
+      "id": "xiangyang",
+      "name": "为什么襄阳如此重要？",
+      "guideId": "xiangyang",
+      "series": [
+        "civilization"
+      ],
+      "storyScenes": 7,
+      "relatedEventIds": [
+        "yanzhou-guan",
+        "xiangyang-falls"
+      ],
+      "chapters": 2,
+      "paragraphCount": 30,
+      "headingCount": 7,
+      "mediaCount": 1,
+      "aiImageCount": 0,
+      "inlineMapCount": 2,
+      "mapOverview": true,
+      "routeIds": [],
+      "introductionCharacters": 279,
+      "readingCharacters": 3167,
+      "sourceCount": 10,
+      "eventIds": [
+        "yanzhou-guan",
+        "xiangyang-falls"
+      ],
+      "worldEventIds": []
+    },
+    {
+      "id": "guanzhong",
+      "name": "同一批江南粮，运到洛阳和长安差在哪？",
+      "guideId": "guanzhong",
+      "series": [
+        "routes"
+      ],
+      "storyScenes": 0,
+      "relatedEventIds": [
+        "han-founded",
+        "sui-east-capital",
+        "early-plus-tang-transport-reform",
+        "luoyang-904",
+        "foundation-later-liang"
+      ],
+      "chapters": 5,
+      "paragraphCount": 25,
+      "headingCount": 6,
+      "mediaCount": 1,
+      "aiImageCount": 0,
+      "inlineMapCount": 1,
+      "mapOverview": true,
+      "routeIds": [],
+      "introductionCharacters": 278,
+      "readingCharacters": 3046,
+      "sourceCount": 13,
+      "eventIds": [
+        "han-founded",
+        "sui-east-capital",
+        "early-plus-tang-transport-reform",
+        "luoyang-904",
+        "foundation-later-liang"
+      ],
+      "worldEventIds": []
+    },
+    {
       "id": "qin-unification",
       "name": "从里耶秦简到大一统：秦汉如何运转辽阔帝国",
       "guideId": "qin-unification",
+      "series": [
+        "dispatches",
+        "daily-life"
+      ],
+      "storyScenes": 0,
       "relatedEventIds": [
         "shangyang",
         "qin-bashu",
@@ -54783,9 +54962,9 @@
       "inlineMapCount": 1,
       "mapOverview": true,
       "routeIds": [],
-      "introductionCharacters": 295,
-      "readingCharacters": 3451,
-      "sourceCount": 22,
+      "introductionCharacters": 259,
+      "readingCharacters": 2562,
+      "sourceCount": 28,
       "eventIds": [
         "shangyang",
         "qin-bashu",
@@ -54824,8 +55003,10 @@
     },
     {
       "id": "tang-turning-point",
-      "name": "石壕村一夜与安史之乱：大唐帝国如何转折",
+      "name": "安史之乱如何改变了唐朝？",
       "guideId": "tang-turning-point",
+      "series": [],
+      "storyScenes": 8,
       "relatedEventIds": [
         "kaiyuan",
         "an-lushan",
@@ -54838,16 +55019,16 @@
         "luoyang-904"
       ],
       "chapters": 9,
-      "paragraphCount": 15,
+      "paragraphCount": 17,
       "headingCount": 5,
       "mediaCount": 1,
       "aiImageCount": 0,
       "inlineMapCount": 1,
       "mapOverview": true,
       "routeIds": [],
-      "introductionCharacters": 273,
-      "readingCharacters": 3217,
-      "sourceCount": 6,
+      "introductionCharacters": 165,
+      "readingCharacters": 2804,
+      "sourceCount": 17,
       "eventIds": [
         "kaiyuan",
         "an-lushan",
@@ -54865,6 +55046,10 @@
       "id": "opium-wars",
       "name": "从五口通商到甲午海战：晚清如何学着建海军",
       "guideId": "opium-wars",
+      "series": [
+        "technology"
+      ],
+      "storyScenes": 0,
       "relatedEventIds": [
         "humen",
         "opium-war",
@@ -54907,8 +55092,8 @@
       "mapOverview": true,
       "routeIds": [],
       "introductionCharacters": 282,
-      "readingCharacters": 3493,
-      "sourceCount": 12,
+      "readingCharacters": 3454,
+      "sourceCount": 13,
       "eventIds": [
         "humen",
         "opium-war",
@@ -54948,6 +55133,8 @@
       "id": "xinhai-revolution",
       "name": "从四川保路到清帝退位：辛亥125天怎样终结帝制",
       "guideId": "xinhai-revolution",
+      "series": [],
+      "storyScenes": 6,
       "relatedEventIds": [
         "tongmenghui",
         "late-qing-constitution",
@@ -54968,7 +55155,7 @@
       "routeIds": [],
       "introductionCharacters": 316,
       "readingCharacters": 3407,
-      "sourceCount": 5,
+      "sourceCount": 6,
       "eventIds": [
         "tongmenghui",
         "late-qing-constitution",
@@ -54985,6 +55172,12 @@
       "id": "silk-road",
       "name": "丝绸之路：陆海之间的商队、信札与文明网络",
       "guideId": "silk-road",
+      "series": [
+        "civilization",
+        "routes",
+        "objects"
+      ],
+      "storyScenes": 6,
       "relatedEventIds": [
         "zhangqian",
         "hexi",
@@ -55031,7 +55224,7 @@
       ],
       "introductionCharacters": 380,
       "readingCharacters": 4116,
-      "sourceCount": 44,
+      "sourceCount": 45,
       "eventIds": [
         "zhangqian",
         "hexi",
@@ -55080,6 +55273,12 @@
       "id": "mongol-conquests",
       "name": "一面银字牌与四大汗国：蒙古帝国怎样重连欧亚",
       "guideId": "mongol-conquests",
+      "series": [
+        "dispatches",
+        "routes",
+        "objects"
+      ],
+      "storyScenes": 0,
       "relatedEventIds": [
         "mongol",
         "zhongdu-falls",
@@ -55129,6 +55328,11 @@
       "id": "age-of-exploration",
       "name": "大航海时代：风带、白银与跨洋剧变",
       "guideId": "age-of-exploration",
+      "series": [
+        "routes",
+        "technology"
+      ],
+      "storyScenes": 0,
       "relatedEventIds": [
         "world-dias",
         "world-columbus",
@@ -55152,9 +55356,9 @@
         "cabot-atlantic",
         "cartier-lawrence"
       ],
-      "introductionCharacters": 335,
-      "readingCharacters": 3858,
-      "sourceCount": 18,
+      "introductionCharacters": 197,
+      "readingCharacters": 3712,
+      "sourceCount": 19,
       "eventIds": [
         "world-dias",
         "world-columbus",
@@ -55168,52 +55372,17 @@
         "world-tordesillas",
         "world-dagama",
         "world-circumnavigation"
-      ]
-    },
-    {
-      "id": "reformation",
-      "name": "欧洲宗教改革：从赎罪券争论到教派分立",
-      "guideId": "reformation",
-      "relatedEventIds": [
-        "world-reformation",
-        "exp-em-german-peasants",
-        "exp-em-english-supremacy",
-        "category-trent",
-        "depth-augsburg-peace",
-        "world-westphalia"
-      ],
-      "chapters": 6,
-      "paragraphCount": 21,
-      "headingCount": 7,
-      "mediaCount": 2,
-      "aiImageCount": 0,
-      "inlineMapCount": 1,
-      "mapOverview": false,
-      "routeIds": [],
-      "introductionCharacters": 354,
-      "readingCharacters": 3984,
-      "sourceCount": 7,
-      "eventIds": [
-        "world-reformation",
-        "exp-em-german-peasants",
-        "exp-em-english-supremacy",
-        "category-trent",
-        "depth-augsburg-peace",
-        "world-westphalia"
-      ],
-      "worldEventIds": [
-        "world-reformation",
-        "exp-em-german-peasants",
-        "exp-em-english-supremacy",
-        "category-trent",
-        "depth-augsburg-peace",
-        "world-westphalia"
       ]
     },
     {
       "id": "buddhist-texts-and-networks",
-      "name": "长安译场与东渡传戒：佛经怎样走进东亚",
+      "name": "从译场到刻版：一卷《金刚经》怎样传下来？",
       "guideId": "buddhist-texts-and-networks",
+      "series": [
+        "objects",
+        "technology"
+      ],
+      "storyScenes": 0,
       "relatedEventIds": [
         "world-buddhism",
         "world-ashoka",
@@ -55222,12 +55391,13 @@
         "category-nalanda",
         "xuanzang",
         "xuanzang-return",
-        "jianzhen"
+        "jianzhen",
+        "diamond-sutra"
       ],
-      "chapters": 8,
-      "paragraphCount": 17,
-      "headingCount": 6,
-      "mediaCount": 2,
+      "chapters": 9,
+      "paragraphCount": 20,
+      "headingCount": 7,
+      "mediaCount": 3,
       "aiImageCount": 0,
       "inlineMapCount": 1,
       "mapOverview": false,
@@ -55236,9 +55406,9 @@
         "ganjin-sixth",
         "ganjin-fifth"
       ],
-      "introductionCharacters": 270,
-      "readingCharacters": 3514,
-      "sourceCount": 18,
+      "introductionCharacters": 138,
+      "readingCharacters": 3101,
+      "sourceCount": 63,
       "eventIds": [
         "world-buddhism",
         "world-ashoka",
@@ -55247,7 +55417,8 @@
         "category-nalanda",
         "xuanzang",
         "xuanzang-return",
-        "jianzhen"
+        "jianzhen",
+        "diamond-sutra"
       ],
       "worldEventIds": [
         "world-buddhism",
@@ -55259,6 +55430,12 @@
     {
       "id": "porcelain-world",
       "name": "瓷器的世界史：泥土、窑火与跨洋定制",
+      "series": [
+        "porcelain",
+        "daily-life",
+        "objects"
+      ],
+      "storyScenes": 0,
       "relatedEventIds": [],
       "chapters": 0,
       "paragraphCount": 20,
@@ -55268,15 +55445,20 @@
       "inlineMapCount": 1,
       "mapOverview": false,
       "routeIds": [],
-      "introductionCharacters": 306,
-      "readingCharacters": 3790,
-      "sourceCount": 6,
+      "introductionCharacters": 171,
+      "readingCharacters": 3348,
+      "sourceCount": 10,
       "eventIds": [],
       "worldEventIds": []
     },
     {
       "id": "qiaopi-remittances",
       "name": "侨批：跨越重洋的银信怎样送进家门",
+      "series": [
+        "daily-life",
+        "objects"
+      ],
+      "storyScenes": 0,
       "relatedEventIds": [],
       "chapters": 0,
       "paragraphCount": 14,
@@ -55295,6 +55477,11 @@
     {
       "id": "nanhai-shipwreck",
       "name": "南海Ⅰ号：从一船南宋瓷货打捞海上丝路",
+      "series": [
+        "porcelain",
+        "objects"
+      ],
+      "storyScenes": 5,
       "relatedEventIds": [],
       "chapters": 0,
       "paragraphCount": 14,
@@ -55305,8 +55492,8 @@
       "mapOverview": false,
       "routeIds": [],
       "introductionCharacters": 279,
-      "readingCharacters": 3173,
-      "sourceCount": 4,
+      "readingCharacters": 2983,
+      "sourceCount": 10,
       "eventIds": [],
       "worldEventIds": []
     },
@@ -55314,6 +55501,8 @@
       "id": "constitutions-rights-and-participation",
       "name": "大西洋革命与海地独立：自由、奴隶制与宪法边界",
       "guideId": "constitutions-rights-and-participation",
+      "series": [],
+      "storyScenes": 0,
       "relatedEventIds": [
         "region-enheduanna-hymns",
         "early-plus-ban-zhao-women",
@@ -55421,6 +55610,10 @@
       "id": "industry-transport-and-life",
       "name": "工业革命：一匹棉布怎样重构工厂、城市与大西洋",
       "guideId": "industry-transport-and-life",
+      "series": [
+        "technology"
+      ],
+      "storyScenes": 0,
       "relatedEventIds": [
         "early-plus-qin-courier",
         "early-plus-tang-courier-network",
@@ -55447,8 +55640,8 @@
       "inlineMapCount": 1,
       "mapOverview": false,
       "routeIds": [],
-      "introductionCharacters": 263,
-      "readingCharacters": 3389,
+      "introductionCharacters": 178,
+      "readingCharacters": 3259,
       "sourceCount": 22,
       "eventIds": [
         "early-plus-qin-courier",
@@ -55486,6 +55679,8 @@
       "id": "world-wars",
       "name": "一战余波与巴黎和会：山东权益怎样引爆五四",
       "guideId": "world-wars",
+      "series": [],
+      "storyScenes": 0,
       "relatedEventIds": [
         "modern-first-world-war",
         "modern-versailles",
@@ -55508,8 +55703,8 @@
       "inlineMapCount": 1,
       "mapOverview": false,
       "routeIds": [],
-      "introductionCharacters": 241,
-      "readingCharacters": 3321,
+      "introductionCharacters": 173,
+      "readingCharacters": 3109,
       "sourceCount": 5,
       "eventIds": [
         "modern-first-world-war",
@@ -55541,6 +55736,12 @@
       "id": "grand-canal",
       "name": "大运河与北京城：江南漕粮怎样走完进京路",
       "guideId": "grand-canal",
+      "series": [
+        "civilization",
+        "routes",
+        "technology"
+      ],
+      "storyScenes": 6,
       "relatedEventIds": [
         "moenjodaro-city",
         "dujiangyan",
@@ -55561,16 +55762,16 @@
         "completeness-wuhan-bridge"
       ],
       "chapters": 17,
-      "paragraphCount": 14,
-      "headingCount": 5,
+      "paragraphCount": 17,
+      "headingCount": 6,
       "mediaCount": 1,
       "aiImageCount": 0,
       "inlineMapCount": 1,
       "mapOverview": true,
       "routeIds": [],
-      "introductionCharacters": 282,
-      "readingCharacters": 3272,
-      "sourceCount": 42,
+      "introductionCharacters": 183,
+      "readingCharacters": 2300,
+      "sourceCount": 53,
       "eventIds": [
         "moenjodaro-city",
         "dujiangyan",
@@ -55599,6 +55800,11 @@
       "id": "tax-money-markets",
       "name": "青苗钱与王安石变法：北宋国家为什么给农户放贷",
       "guideId": "tax-money-markets",
+      "series": [
+        "civilization",
+        "daily-life"
+      ],
+      "storyScenes": 5,
       "relatedEventIds": [],
       "chapters": 0,
       "paragraphCount": 17,
@@ -55623,148 +55829,13 @@
       "worldEventIds": []
     },
     {
-      "id": "writing-and-knowledge",
-      "name": "从868年《金刚经》到雕版时代：书籍怎样改变知识传播",
-      "guideId": "writing-and-knowledge",
-      "relatedEventIds": [],
-      "chapters": 0,
-      "paragraphCount": 16,
-      "headingCount": 5,
-      "mediaCount": 1,
-      "aiImageCount": 0,
-      "inlineMapCount": 0,
-      "mapOverview": false,
-      "routeIds": [],
-      "introductionCharacters": 255,
-      "readingCharacters": 3486,
-      "sourceCount": 47,
-      "eventIds": [
-        "paper",
-        "diamond-sutra",
-        "nine-classics-printing",
-        "movable-type",
-        "yingzao-fashi",
-        "tiangong-kaiwu",
-        "world-printing",
-        "shiwu-newspaper"
-      ],
-      "worldEventIds": [
-        "world-printing"
-      ]
-    },
-    {
-      "id": "chinese-literature-and-performance",
-      "name": "苏轼与赤壁：一座江崖怎样长成千年文学地标",
-      "guideId": "chinese-literature-and-performance",
-      "relatedEventIds": [],
-      "chapters": 0,
-      "paragraphCount": 15,
-      "headingCount": 5,
-      "mediaCount": 1,
-      "aiImageCount": 0,
-      "inlineMapCount": 0,
-      "mapOverview": false,
-      "routeIds": [],
-      "introductionCharacters": 315,
-      "readingCharacters": 3319,
-      "sourceCount": 31,
-      "eventIds": [
-        "wutai-poetry",
-        "sushi-red-cliff",
-        "chibi",
-        "bai-juyi-jiangzhou",
-        "depth-bai-juyi-pipa"
-      ],
-      "worldEventIds": []
-    },
-    {
-      "id": "observing-sky-measuring-position",
-      "name": "船上正午，港口几点？从日影星盘到航海钟",
-      "guideId": "observing-sky-measuring-position",
-      "relatedEventIds": [],
-      "chapters": 0,
-      "paragraphCount": 16,
-      "headingCount": 5,
-      "mediaCount": 2,
-      "aiImageCount": 0,
-      "inlineMapCount": 0,
-      "mapOverview": false,
-      "routeIds": [],
-      "introductionCharacters": 273,
-      "readingCharacters": 3518,
-      "sourceCount": 18,
-      "eventIds": [
-        "shoushi-calendar",
-        "world-copernicus",
-        "depth-kepler-new-astronomy",
-        "category-galileo",
-        "world-newton",
-        "exp-em-greenwich",
-        "exp-em-longitude-act",
-        "exp-em-harrison-h4"
-      ],
-      "worldEventIds": [
-        "world-copernicus",
-        "depth-kepler-new-astronomy",
-        "category-galileo",
-        "world-newton",
-        "exp-em-greenwich",
-        "exp-em-longitude-act",
-        "exp-em-harrison-h4"
-      ]
-    },
-    {
-      "id": "disease-medicine-public-health",
-      "name": "从牛痘到索马里最后一例：人类怎样终结天花",
-      "guideId": "disease-medicine-public-health",
-      "relatedEventIds": [
-        "world-black-death",
-        "category-jenner",
-        "world-public-health",
-        "category-pasteur",
-        "completeness-eijkman-beriberi",
-        "completeness-manchurian-plague",
-        "modern-penicillin",
-        "modern-polio-vaccine",
-        "modern-smallpox-eradication"
-      ],
-      "chapters": 9,
-      "paragraphCount": 16,
-      "headingCount": 5,
-      "mediaCount": 2,
-      "aiImageCount": 0,
-      "inlineMapCount": 1,
-      "mapOverview": false,
-      "routeIds": [],
-      "introductionCharacters": 296,
-      "readingCharacters": 3471,
-      "sourceCount": 14,
-      "eventIds": [
-        "world-black-death",
-        "category-jenner",
-        "world-public-health",
-        "category-pasteur",
-        "completeness-eijkman-beriberi",
-        "completeness-manchurian-plague",
-        "modern-penicillin",
-        "modern-polio-vaccine",
-        "modern-smallpox-eradication"
-      ],
-      "worldEventIds": [
-        "world-black-death",
-        "category-jenner",
-        "world-public-health",
-        "category-pasteur",
-        "completeness-eijkman-beriberi",
-        "modern-penicillin",
-        "modern-polio-vaccine",
-        "modern-smallpox-eradication"
-      ]
-    },
-    {
       "id": "west-asian-urban-worlds",
       "name": "五千年前的城市密码：乌鲁克、摩亨佐达罗与卡拉尔",
       "guideId": "west-asian-urban-worlds",
+      "series": [
+        "routes"
+      ],
+      "storyScenes": 0,
       "relatedEventIds": [
         "uruk-city",
         "moenjodaro-city",
@@ -55821,8 +55892,8 @@
       "inlineMapCount": 1,
       "mapOverview": true,
       "routeIds": [],
-      "introductionCharacters": 311,
-      "readingCharacters": 3053,
+      "introductionCharacters": 263,
+      "readingCharacters": 2923,
       "sourceCount": 50,
       "eventIds": [
         "uruk-city",
@@ -58047,6 +58118,19 @@
   ],
   "sources": [
     {
+      "url": "https://1911museum.cn/list_30.html",
+      "title": "辛亥革命博物院《辛亥革命年表》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:23.253304+00:00",
+      "sha256": "fa9de0e67b9edc8cf63628a262930f3f9bf0174219aee5b344ad71561c0d8cdd",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xinhai-revolution"
+        }
+      ]
+    },
+    {
       "url": "https://1997-2001.state.gov/background_notes/southkorea_0006_bgn.html",
       "title": "美国国务院历史存档 · Background Notes: Korea",
       "status": "retained-and-hash-verified",
@@ -58060,6 +58144,19 @@
         {
           "kind": "event",
           "id": "modern-dprk-founded-1948"
+        }
+      ]
+    },
+    {
+      "url": "https://aa.usno.navy.mil/faq/eqtime",
+      "title": "美国海军天文台，视太阳时与平太阳时",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:41:56.462088+00:00",
+      "sha256": "ae81510e2c00f993413f0593c4706836c6635b57a4b2eac7e11b7de85deee768",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
         }
       ]
     },
@@ -58326,6 +58423,19 @@
         {
           "kind": "event",
           "id": "mexico-plan-of-ayala"
+        }
+      ]
+    },
+    {
+      "url": "https://armada.defensa.gob.es/archivo/mardigitalrevistas/cuadernosihcn/86cuaderno/Cuaderno86Completo.pdf",
+      "title": "西班牙海军历史与文化研究所《专题丛刊》第86辑，第28—29页",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-26T01:18:16.814954+00:00",
+      "sha256": "6f8cad433446b20310c1a144a38a10c27d63752338d8426f769c3637c7f54011",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "age-of-exploration"
         }
       ]
     },
@@ -58910,6 +59020,19 @@
       ]
     },
     {
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/206723",
+      "title": "大都会艺术博物馆馆藏数据 · 英国市场的纹章盘",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-26T02:16:41.729974+00:00",
+      "sha256": "0c88062d240ac094a1598e2963b3a3f845ad655f9992a4730109472ac68610ee",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "porcelain-world"
+        }
+      ]
+    },
+    {
       "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/327384",
       "title": "馆藏元数据 · Cuneiform tablet: administrative account concerning the distribution of barley and emmer",
       "status": "retained-and-hash-verified",
@@ -58984,6 +59107,19 @@
         {
           "kind": "topic",
           "id": "industry-transport-and-life"
+        }
+      ]
+    },
+    {
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/49294",
+      "title": "大都会艺术博物馆馆藏数据 · 荷兰东印度公司字母盘",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-26T02:15:30.485524+00:00",
+      "sha256": "75723ab6042a6ca8fb29cb301472abff0774d11dfcf672a791d7059e440a0498",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "porcelain-world"
         }
       ]
     },
@@ -59123,7 +59259,7 @@
     },
     {
       "url": "https://commons.wikimedia.org/wiki/File:Chronometer-MnM_13_NA_2-IMG_6382.JPG",
-      "title": "图片来源 · 装在防震木盒内的历史航海观测表。哈里森造出 H4 证明机械表能扛住风浪温差，但直到后继表匠简化结构并实现量产，精准经度才真正普及全球航运。",
+      "title": "图片来源 · 法国海军博物馆的甲板观测表。出舱前先和舱内的航海钟对时，带上甲板就能记下观测的时刻。哈里森的H4另藏于英国格林尼治皇家博物馆。",
       "status": "retained-and-hash-verified",
       "retrievedAt": "2026-12-09T15:52:21.958668+00:00",
       "sha256": "0606f13a6518d64d2a2bb0d6407b007479d95041b4dca0c9942ad9e0c6136eef",
@@ -59136,7 +59272,7 @@
     },
     {
       "url": "https://commons.wikimedia.org/wiki/File:Cloves.JPG",
-      "title": "图片来源 · 晒干的丁香花蕾。1522年仅存的“维多利亚号”从马鲁古香料群岛载回约二十六吨丁香，单船货值便覆盖了整支五船环球舰队的庞大成本。",
+      "title": "图片来源 · 晒干的丁香花蕾。“维多利亚号”从马鲁古群岛装上丁香，经印度洋、好望角和大西洋，1522年运回西班牙。",
       "status": "retained-and-hash-verified",
       "retrievedAt": "2026-12-09T15:52:22.406707+00:00",
       "sha256": "9920d3222ac2b52dbd7f69a7d87d1184c9befb19436296eaff0ec295149d95bb",
@@ -59175,7 +59311,7 @@
     },
     {
       "url": "https://commons.wikimedia.org/wiki/File:Dufu.jpg",
-      "title": "图片来源 · 清宫旧藏杜甫像（后世肖像）。759年春相州兵败后，杜甫自洛阳返华州途中夜宿石壕村，听见门外捉丁哭号，写下《石壕吏》等“三吏”“三别”。",
+      "title": "图片来源 · 后人画的杜甫，清宫旧藏。读到“听妇前致词”，诗人只写了一个“听”字，接下来很长一段话，都由老妇自己来说。",
       "status": "retained-and-hash-verified",
       "retrievedAt": "2026-12-09T15:52:23.530468+00:00",
       "sha256": "b9eef91c80ed338f28a2a95e2bb8ab8ef8d0e6ea51522a626cc9ea73c05dfef2",
@@ -59408,6 +59544,10 @@
       "retrievedAt": "2026-12-10T16:18:08.105496+00:00",
       "sha256": "e5233afedf55f9f77786f5844653b9e126fe6c98e0bc0103b82c3c4a4a3b8789",
       "references": [
+        {
+          "kind": "topic",
+          "id": "silk-road"
+        },
         {
           "kind": "track",
           "id": "silk-north"
@@ -60369,6 +60509,19 @@
       ]
     },
     {
+      "url": "https://ejournal.newera.edu.my/mjhss/article/download/398/366/789",
+      "title": "聂清风《建构武曌神都的权力空间》第33页图3，含嘉仓窖19铭砖拓片与释文",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-26T01:18:07.644623+00:00",
+      "sha256": "5093e167d22f642e6ea1712bab5e383aeb74cee32ef9aed3402689c7bedc7faa",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "guanzhong"
+        }
+      ]
+    },
+    {
       "url": "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/traces_of_buddhism_in_sumatra_an_archaeological_perspective.pdf",
       "title": "联合国教科文组织丝路项目 · 苏门答腊佛教的考古证据",
       "status": "retained-and-hash-verified",
@@ -60960,6 +61113,19 @@
         {
           "kind": "topic",
           "id": "constitutions-rights-and-participation"
+        }
+      ]
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1419276",
+      "title": "英格兰历史遗产委员会，“联合号”沉船记录，船队损失与1967年发现的器物",
+      "status": "request-failed",
+      "attemptedAt": "2026-12-25T14:41:54.507132+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
         }
       ]
     },
@@ -61653,6 +61819,58 @@
       ]
     },
     {
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692359.html",
+      "title": "中国科学院地理科学与资源研究所《长江中下游平原》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:04:11.659309+00:00",
+      "sha256": "e401c0658de647ef4cb29c81abb36e792617e68c8d0e8a3ccb0e6e429517d3ed",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692362.html",
+      "title": "中国科学院地理科学与资源研究所《中国的平原》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:04:11.697448+00:00",
+      "sha256": "f2c2e80ff795506eb83687d06d18a39d0dadd667dfeecb2f490e3f9010979810",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692363.html",
+      "title": "中国科学院地理科学与资源研究所《四川盆地》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:33:41.228615+00:00",
+      "sha256": "e09e989daff506d5ee43446f3f47755d1fd100dcc15cf4c9e8517ad885069bac",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        }
+      ]
+    },
+    {
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html",
+      "title": "中国科学院地理科学与资源研究所《中国地貌》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:04:11.735139+00:00",
+      "sha256": "ac0d12803429a00643c0d806a26ac069b9156b442d7dc8e139cd1da6924e26e4",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
       "url": "https://ihl-databases.icrc.org/assets/treaties/120-IHL-GC1864-EN.pdf",
       "title": "International Committee of the Red Cross · Geneva Convention, 22 August 1864",
       "status": "retained-and-hash-verified",
@@ -61743,6 +61961,19 @@
         {
           "kind": "event",
           "id": "qujialing-water"
+        }
+      ]
+    },
+    {
+      "url": "https://img.dpm.org.cn/Uploads/File/2022/06/23/u62b3e8d92348b.pdf#page=5",
+      "title": "刘未《中亚及东欧地区出土宋元陶瓷研究》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:41.281403+00:00",
+      "sha256": "e8bbab354d4f0011a065ee0cfb184298e815c7de47a572dca6542466cbcde691",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
         }
       ]
     },
@@ -61854,6 +62085,32 @@
         {
           "kind": "topic",
           "id": "chinese-literature-and-performance"
+        }
+      ]
+    },
+    {
+      "url": "https://jns.nju.edu.cn/CN/Y2014/V50/I5",
+      "title": "《南京大学学报（自然科学版）》2014年第5期 · 江苏沿海研究",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-26T02:10:18.001077+00:00",
+      "sha256": "b7beddd7a5283c34de9c32ef697129e3f876c2f8c4e80e102ac7edae00d094c0",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        }
+      ]
+    },
+    {
+      "url": "https://jns.nju.edu.cn/CN/Y2014/V50/I5/576",
+      "title": "徐伟等《苏北废黄河三角洲海岸线历史时空演化研究》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-26T02:09:48.437838+00:00",
+      "sha256": "4dc9aea0ce07bfea3a510bc6fd63b62c7e3d248dd93dfbee9988e7946dd81a11",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
         }
       ]
     },
@@ -62013,6 +62270,19 @@
       ]
     },
     {
+      "url": "https://link.springer.com/content/pdf/10.1007/s11457-024-09400-y.pdf#page=5",
+      "title": "Yekun Zhang、Meizi Xie、Yuanlin Wang《Metal Trade and Contraband》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-24T01:58:18.735271+00:00",
+      "sha256": "e3488baa413beb40b63e4a05469e768db44ade9e6bb708a7e0a428804a8bc1eb",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
+        }
+      ]
+    },
+    {
       "url": "https://lishiwenhua.snnu.edu.cn/info/1901/19231.htm",
       "title": "陕西师范大学 · 张骞生平",
       "status": "retained-and-hash-verified",
@@ -62117,6 +62387,19 @@
         {
           "kind": "event",
           "id": "modern-hundred-regiments-offensive-1940"
+        }
+      ]
+    },
+    {
+      "url": "https://m.fx361.com/news/2018/0914/15444542.html",
+      "title": "林唐欧《“南海Ⅰ号”船载铁器初探》",
+      "status": "request-failed",
+      "attemptedAt": "2026-12-23T18:10:23.435742+00:00",
+      "error": "HTTP Error 403: Forbidden",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
         }
       ]
     },
@@ -62801,6 +63084,19 @@
         {
           "kind": "topic",
           "id": "constitutions-rights-and-participation"
+        }
+      ]
+    },
+    {
+      "url": "https://oceanservice.noaa.gov/facts/longitude.html",
+      "title": "美国国家海洋和大气管理局，经线在不同纬度的间距",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:41:51.621519+00:00",
+      "sha256": "cf9f9da2e8f296b1993bdf51cf0c5caa839fe9291ae17255d306fa7a98ef645e",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
         }
       ]
     },
@@ -66123,6 +66419,35 @@
       ]
     },
     {
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "title": "图片来源 · 从褒谷口向北，沿今地形示意线取样。上图把地势放大五倍，下图按谷口间约235公里分配横轴，各段距离是估计值。",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:25.299254+00:00",
+      "sha256": "3705b787fbfac867f0b2462bb4249c19c7eff32a4cf86482473e5fce3c457a3e",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        },
+        {
+          "kind": "topic",
+          "id": "xiangyang"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
+        }
+      ]
+    },
+    {
       "url": "https://repositori.kemendikdasmen.go.id/7287/1/Peeradaban%20Masa%20Lalu%20Sumatera%20Selatan.pdf",
       "title": "Wahyu R. Andhifani ·《Peradaban Masa Lalu Sumatra Selatan》",
       "status": "request-failed",
@@ -66356,6 +66681,19 @@
         {
           "kind": "event",
           "id": "world-angkor-wat"
+        }
+      ]
+    },
+    {
+      "url": "https://science.nasa.gov/earth/earth-observatory/planetary-motion/",
+      "title": "美国国家航空航天局，从哥白尼到开普勒与牛顿的行星运动研究",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:41:53.365916+00:00",
+      "sha256": "140f39fa933348b3bb4f2d4d09b585e3cb1c1cc3e4068a02471aa21804671aac",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
         }
       ]
     },
@@ -66881,6 +67219,19 @@
       ]
     },
     {
+      "url": "https://szw.yancheng.gov.cn/art/2021/8/18/art_539_325048.html",
+      "title": "盐城市史志网《盐城地情》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-26T02:09:48.079382+00:00",
+      "sha256": "bf011ce12acfebdc79eedba858d5cffd8f196f0ab6b5eeecb391f9317cc15ed0",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        }
+      ]
+    },
+    {
       "url": "https://taiwanebook.ncl.edu.tw/zh-tw/book/NCL-9910006682",
       "title": "国家图书馆 · 台湾华文电子书库《论道》初版题录",
       "status": "retained-and-hash-verified",
@@ -67040,6 +67391,19 @@
         {
           "kind": "topic",
           "id": "west-asian-urban-worlds"
+        }
+      ]
+    },
+    {
+      "url": "https://travel.cnr.cn/2011lvpd/gny/201208/t20120811_510556438.shtml",
+      "title": "中国广播网《阴平古道》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:33:40.862947+00:00",
+      "sha256": "a3cca7adb0604a6f7355dcf20ec5f505c1e6cf912313d8798c691ce3984c646e",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -67446,6 +67810,10 @@
         },
         {
           "kind": "topic",
+          "id": "sichuan"
+        },
+        {
+          "kind": "topic",
           "id": "grand-canal"
         }
       ]
@@ -67795,11 +68163,15 @@
     },
     {
       "url": "https://whc.unesco.org/en/list/1443/maps/",
-      "title": "UNESCO · 大运河世界遗产点位与地图",
+      "title": "联合国教科文组织 · 中国大运河",
       "status": "retained-and-hash-verified",
       "retrievedAt": "2026-12-09T16:57:01.583696+00:00",
       "sha256": "4a9cde15e458fd0121b29c80321391854bb2691ace4700face6ac516e0b5987f",
       "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        },
         {
           "kind": "track",
           "id": "canal-sui-tang"
@@ -68683,6 +69055,32 @@
       ]
     },
     {
+      "url": "https://wlj.nanjing.gov.cn/ztzl/mcq/syjj/201710/t20171026_794974.html",
+      "title": "南京市文化和旅游局《襄阳城墙》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:15:46.022984+00:00",
+      "sha256": "aa3fd72f9e06189aecb083728052f5f000ed3e78dbb2375cf4281ef8d102e140",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xiangyang"
+        }
+      ]
+    },
+    {
+      "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220814_4262576.shtml",
+      "title": "湖北省文化和旅游厅 · 沿着长江读懂中国",
+      "status": "request-failed",
+      "attemptedAt": "2026-12-25T13:15:48.007988+00:00",
+      "error": "HTTP Error 412: Precondition Failed",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xiangyang"
+        }
+      ]
+    },
+    {
       "url": "https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220824_4277457.shtml",
       "title": "湖北省文化和旅游厅 · 《本草纲目》从写作到出版历经44年",
       "status": "request-failed",
@@ -69205,6 +69603,19 @@
         {
           "kind": "event",
           "id": "world-geneva-convention"
+        }
+      ]
+    },
+    {
+      "url": "https://www.beijing.gov.cn/renwen/zt/2021sdwhd/bjdyh/jcdy/zlzs/202110/t20211009_2508714.html",
+      "title": "北京市文物局《近年来北京大运河文化带的重要考古发现》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:24.612364+00:00",
+      "sha256": "55f9503674fc073ee7fcab24202ebfcae5a821579b374a31d6e1ba4d081196e2",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
         }
       ]
     },
@@ -76560,6 +76971,19 @@
       ]
     },
     {
+      "url": "https://www.ch.ntnu.edu.tw/BOC/downloadfile.php?issue_id=18&paper_id=138&periodicalsPage=2#page=24",
+      "title": "简锦松《唐孙樵〈兴元新路记〉青松驿以北驿路之现地研究》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:11:50.404999+00:00",
+      "sha256": "8d6050556d9f5337faa8ac94421eb206d82410e4be216bf71003d2e08cfd3def",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        }
+      ]
+    },
+    {
       "url": "https://www.chaoyang.gov.cn/html/CYSZF/202105/0162104991559936.html",
       "title": "朝阳市人民政府 · 牛河梁遗址概述",
       "status": "retained-and-hash-verified",
@@ -76904,7 +77328,7 @@
     },
     {
       "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202010/t20201028_247937.shtml",
-      "title": "中国国家博物馆 · 铜壶滴漏",
+      "title": "中国国家博物馆，元代铜壶滴漏的铭文与计时方法",
       "status": "retained-and-hash-verified",
       "retrievedAt": "2026-11-13T13:37:59.383468+00:00",
       "sha256": "ada8e98f128d63d083317eaf790a61639393fbf0ebcfd120e5dd8e2952803a7e",
@@ -77191,6 +77615,19 @@
       ]
     },
     {
+      "url": "https://www.cq.gov.cn/zjcq/202409/t20240912_13620984.html",
+      "title": "重庆市人民政府《壮美三峡》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:33:41.105042+00:00",
+      "sha256": "2c46f5b92e549ee35aec5564f5e7c71550a578c0a6df203c9d841ca30c0f53e3",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        }
+      ]
+    },
+    {
       "url": "https://www.cssn.cn/kgxc/kgxc_kgsb/202207/t20220728_5431321.shtml",
       "title": "磁山 · 考古与机构资料",
       "status": "retained-and-hash-verified",
@@ -77213,6 +77650,19 @@
         {
           "kind": "event",
           "id": "early-plus-arch-sanxingdui-pits"
+        }
+      ]
+    },
+    {
+      "url": "https://www.cssn.cn/kgxc/kgxc_xccz/202207/t20220728_5430240.shtml",
+      "title": "《襄阳日报》探访凤凰咀遗址",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:17:37.742907+00:00",
+      "sha256": "5837232472db60188bc937866f390fd4ae97fc94c2b1fba92d14d31a66465a37",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         }
       ]
     },
@@ -77937,6 +78387,19 @@
       ]
     },
     {
+      "url": "https://www.dpm.org.cn/journal/370562.html?_list=1",
+      "title": "陈靖云、肖达顺《“南海Ⅰ号”沉船遗址形成过程的考古学观察》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:26.537428+00:00",
+      "sha256": "8cf1d5d4af8518ad72f614dc760f475f87449531e8f72f863aafaa0041382b69",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
+        }
+      ]
+    },
+    {
       "url": "https://www.dpm.org.cn/lemmas/240156.html",
       "title": "故宫博物院 · 利玛窦",
       "status": "retained-and-hash-verified",
@@ -78462,6 +78925,19 @@
       ]
     },
     {
+      "url": "https://www.forestry.gov.cn/c/www/szxx/515054.jhtml",
+      "title": "国家林业和草原局《蜀道明珠翠云廊 跨越千年仍青苍》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:35:39.221541+00:00",
+      "sha256": "29bd121cd88dc49828dc75198865baa53229aaa3c8b732e1ed0ba9a054e99548",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        }
+      ]
+    },
+    {
       "url": "https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/lswh/201809/t20180928_2624963.htm",
       "title": "福州市人民政府 · 船政创办的历史背景和发展过程",
       "status": "retained-and-hash-verified",
@@ -78522,6 +78998,19 @@
       ]
     },
     {
+      "url": "https://www.gdep.edu.cn/mksxy/info/1081/2669.htm",
+      "title": "广东工程职业技术学院《石壕吏》杜甫唐诗鉴赏，杜甫从洛阳返华州的行程",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:48:43.327930+00:00",
+      "sha256": "493951cad6a6cbe89050a39ac9b3affb564eeb067d35f593f65f213efda3bbde",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
       "url": "https://www.gdwsw.gov.cn/rwcq/content/post_25879.html",
       "title": "广东省人民政府文史研究馆 · 林则徐在虎门",
       "status": "retained-and-hash-verified",
@@ -78548,6 +79037,19 @@
         {
           "kind": "event",
           "id": "early-plus-jingjiang-bridge"
+        }
+      ]
+    },
+    {
+      "url": "https://www.gdwsw.gov.cn/wsgdxxyt/content/post_28342.html",
+      "title": "文史广东《文物考古百年，映耀岭南文脉》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-24T01:36:19.092574+00:00",
+      "sha256": "ea43599891322f846371934ca6687326e196ac717e6d6ad569f4e35ce34d5a81",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
         }
       ]
     },
@@ -78777,7 +79279,7 @@
     },
     {
       "url": "https://www.gutenberg.org/files/42884/42884-h/42884-h.htm",
-      "title": "皮加费塔《首次环球航行记》· 1519—1521年航段",
+      "title": "皮加费塔《首次环球航行记》，1520年11月28日进入太平洋后饮食与疾病的记述",
       "status": "retained-and-hash-verified",
       "retrievedAt": "2026-11-06T03:42:33.855710+00:00",
       "sha256": "f54cd0790a7b245b0aaea1287bef553eb79be0c1ee4f75f703578faf7affc001",
@@ -79020,6 +79522,32 @@
         {
           "kind": "topic",
           "id": "disease-medicine-public-health"
+        }
+      ]
+    },
+    {
+      "url": "https://www.htq.gov.cn/hzshtqzf/zjht/lswh/202011/5a7e37f37abb4a5995c844409ea8d6b9.shtml",
+      "title": "汉中市汉台区人民政府《褒斜道》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:28.561190+00:00",
+      "sha256": "495749dbc40fee4831c91c475b5ec7f9ef3978121f28c12e98e0019abef5dc97",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        }
+      ]
+    },
+    {
+      "url": "https://www.htq.gov.cn/hzshtqzf/zjht/lswh/202104/ad1c853e723f40e68b72aa961214665e.shtml",
+      "title": "汉中市汉台区人民政府《褒斜栈道》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:30.120948+00:00",
+      "sha256": "1f52764bec624380228244e9d2d582a238c4acebba2b0cbb211bcad05f70501f",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -79783,6 +80311,19 @@
       ]
     },
     {
+      "url": "https://www.metmuseum.org/art/collection/search/206723",
+      "title": "大都会艺术博物馆 · 英国市场的纹章彩绘盘（藏品1978.196）",
+      "status": "request-failed",
+      "attemptedAt": "2026-12-26T01:17:53.592850+00:00",
+      "error": "HTTP Error 429: Too Many Requests",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "porcelain-world"
+        }
+      ]
+    },
+    {
       "url": "https://www.metmuseum.org/art/collection/search/327384",
       "title": "大都会艺术博物馆 · 约公元前3100—前2900年的谷物账板，1988.433.2（可能出自乌鲁克）",
       "status": "request-failed",
@@ -79870,7 +80411,7 @@
     },
     {
       "url": "https://www.metmuseum.org/art/collection/search/444408",
-      "title": "大都会艺术博物馆 · 1291年也门星盘",
+      "title": "大都会艺术博物馆，1291年也门星盘及制作者著作",
       "status": "request-failed",
       "attemptedAt": "2026-11-14T03:21:50.671659+00:00",
       "error": "HTTP Error 429: Too Many Requests",
@@ -79917,6 +80458,19 @@
         {
           "kind": "event",
           "id": "world-chaldiran"
+        }
+      ]
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/49294",
+      "title": "大都会艺术博物馆 · 有田青花盘（藏品2002.447.40）",
+      "status": "request-failed",
+      "attemptedAt": "2026-12-26T01:17:53.602454+00:00",
+      "error": "HTTP Error 429: Too Many Requests",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "porcelain-world"
         }
       ]
     },
@@ -80492,6 +81046,19 @@
         {
           "kind": "event",
           "id": "cook-islands-self-government"
+        }
+      ]
+    },
+    {
+      "url": "https://www.mnd.gov.tw/NewUpload/201512/4-%E5%BE%9E1884%E5%B9%B4%E4%B8%AD%E6%B3%95%E6%88%B0%E7%88%AD%E7%9C%8B%E5%B0%8D%E8%87%BA.pdf",
+      "title": "《从1884年中法战争看对台封锁作战》表二、表三",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-26T01:17:57.642225+00:00",
+      "sha256": "10c5bc63f8a954a99f22266402f6e8b2ce7930b96ca9cee55ded96e450117643",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "opium-wars"
         }
       ]
     },
@@ -81977,6 +82544,19 @@
       ]
     },
     {
+      "url": "https://www.quanzhou.gov.cn/lyb/lytj/rmjdtj/202202/t20220224_2699968.htm",
+      "title": "泉州市人民政府 · 德化窑址",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:31.634399+00:00",
+      "sha256": "e2ba2de51ed63d089154c147f81125fe32041dcf7257f1d4b6590c588787c0f0",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "nanhai-shipwreck"
+        }
+      ]
+    },
+    {
       "url": "https://www.quanzhou.gov.cn/lyb/lytj/rmjdtj/202202/t20220224_2699971.htm",
       "title": "泉州市人民政府 · 伊斯兰教圣墓（郑和行香碑）",
       "status": "retained-and-hash-verified",
@@ -82042,12 +82622,46 @@
       ]
     },
     {
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-379043",
+      "title": "格林尼治皇家博物馆，马斯基林与月球表的海上试验",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:41:54.904761+00:00",
+      "sha256": "e364e641542590c75ca1f1cbe8a4cc5fe7c4460523608a82b68a530907aec5f2",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
       "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-478820",
-      "title": "格林尼治皇家博物馆 · 经度委员会讨论支付奖励与公开制造原理的文书 BGN/9",
+      "title": "经度委员会关于分期支付和公开构造的建议，1765年手稿 BGN/9",
       "status": "retained-and-hash-verified",
       "retrievedAt": "2026-11-18T17:30:17.594349+00:00",
       "sha256": "883ea28a13d2dca9959efd5d487d82a8e39729234ab5956533508ebcad9729cc",
       "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-harrison-h4"
+        },
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-79142",
+      "title": "格林尼治皇家博物馆，H4 实物与尺寸，ZAA0037",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:41:55.691806+00:00",
+      "sha256": "df5e2b4334997ae2cc8ed46d681b48159464e0d876ba2191b2eb708e20697a12",
+      "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-harrison-h4"
+        },
         {
           "kind": "topic",
           "id": "observing-sky-measuring-position"
@@ -82056,11 +82670,15 @@
     },
     {
       "url": "https://www.rmg.co.uk/sites/default/files/import/media/pdf/K1.pdf",
-      "title": "格林尼治皇家博物馆 · 肯德尔复制的 K1",
+      "title": "格林尼治皇家博物馆，肯德尔制作的 K1，ZAA0038",
       "status": "retained-and-hash-verified",
       "retrievedAt": "2026-11-18T17:30:18.304100+00:00",
       "sha256": "cb3ab1006c36121c167dec543e357ef4b6e2d81adfd8060b9a40b9354939e671",
       "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-harrison-h4"
+        },
         {
           "kind": "topic",
           "id": "observing-sky-measuring-position"
@@ -82069,11 +82687,79 @@
     },
     {
       "url": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem",
-      "title": "格林尼治皇家博物馆 · 哈里森计时器与海上经度（含1761年试航）",
+      "title": "格林尼治皇家博物馆，H1试航、1737年经费和巴巴多斯试验",
       "status": "retained-and-hash-verified",
       "retrievedAt": "2026-11-18T16:19:44.578425+00:00",
       "sha256": "79b9de5add5ef0246eb72ccf840671ca70bca91ce5a6c94aa4e41f30b34ea231",
       "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-longitude-act"
+        },
+        {
+          "kind": "event",
+          "id": "exp-em-harrison-h4"
+        },
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "url": "https://www.rmg.co.uk/stories/time/what-longitude",
+      "title": "格林尼治皇家博物馆，时差与经度",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:41:56.252471+00:00",
+      "sha256": "c0ea1c83ed985591ae31468b3b82556c4a8f6ae0f30be86af7d6c0eeb4d24eca",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "url": "https://www.royalobservatorygreenwich.org/articles.php?article=1240",
+      "title": "1884年国际子午线会议，通过的第一至第四项决议",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:41:59.150763+00:00",
+      "sha256": "8bf8fdc23dfbc5ccd81a39548359d282b57f3db6ca326986bd737d62d45ad49e",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "url": "https://www.royalobservatorygreenwich.org/articles.php?article=1290",
+      "title": "格林尼治天文台史料，海上经度的几种解法与《航海历》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:41:57.882720+00:00",
+      "sha256": "c2d42ffffd90901584aa4b797e4a28e107eed39d13620c6293d16977738dc0fa",
+      "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-longitude-act"
+        },
+        {
+          "kind": "topic",
+          "id": "observing-sky-measuring-position"
+        }
+      ]
+    },
+    {
+      "url": "https://www.royalobservatorygreenwich.org/articles.php?article=1311",
+      "title": "英国经度法案原文辑录，1765年法案追述1714年三档奖金和海试要求",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:41:59.522216+00:00",
+      "sha256": "1f149e4a4c52625378308c874f214b901da88bcae6efcd4ef9c6487bda21aad1",
+      "references": [
+        {
+          "kind": "event",
+          "id": "exp-em-longitude-act"
+        },
         {
           "kind": "topic",
           "id": "observing-sky-measuring-position"
@@ -82361,6 +83047,19 @@
         {
           "kind": "person",
           "id": "exp-em-boyle"
+        }
+      ]
+    },
+    {
+      "url": "https://www.sctyzx.gov.cn/gy/202409/54309026.html",
+      "title": "四川统一战线《走进广元昭化古城》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:33:41.632936+00:00",
+      "sha256": "a8eeb76fff1e8b559f49b1fc8e712195e7ca0cbd3019e5ec858220c8869fa4ff",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -83507,6 +84206,10 @@
         {
           "kind": "event",
           "id": "juyan-slip-discovery"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -84003,6 +84706,10 @@
         {
           "kind": "person",
           "id": "early-plus-person-ji-bao"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -84092,6 +84799,10 @@
         {
           "kind": "person",
           "id": "cao-hong"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -84216,6 +84927,10 @@
         {
           "kind": "person",
           "id": "ma-su"
+        },
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         }
       ]
     },
@@ -84267,6 +84982,10 @@
         {
           "kind": "person",
           "id": "early-plus-person-chen-tai"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -84297,6 +85016,10 @@
         {
           "kind": "person",
           "id": "dengai"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -84367,6 +85090,14 @@
         {
           "kind": "person",
           "id": "early-plus-person-sun-lady"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -84384,6 +85115,18 @@
         {
           "kind": "person",
           "id": "liushan"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -84473,6 +85216,14 @@
         {
           "kind": "journey",
           "id": "zhugeliang-wuzhang"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -84490,6 +85241,10 @@
         {
           "kind": "event",
           "id": "yanzhou-guan"
+        },
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         }
       ]
     },
@@ -84524,6 +85279,19 @@
         {
           "kind": "person",
           "id": "ma-su"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/三國志/卷40",
+      "title": "陈寿《三国志》卷四十《李严传》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:42.932525+00:00",
+      "sha256": "ffdfe5c808eb3896b0d1205286dc2bcf19c17dcfa35e309812f36af85ee33753",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -84579,6 +85347,23 @@
         {
           "kind": "person",
           "id": "li-hui-shu"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/三國志/卷44",
+      "title": "陈寿《三国志》卷四十四《蒋琬传》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:44.792832+00:00",
+      "sha256": "c714ea9e1a388264fb147c503bffb9bd7cc46bde0c8c77129581c5e8f81661a4",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -84721,6 +85506,14 @@
         {
           "kind": "person",
           "id": "zhouyu"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
+        },
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         },
         {
           "kind": "topic",
@@ -85219,6 +86012,10 @@
         },
         {
           "kind": "topic",
+          "id": "xiangyang"
+        },
+        {
+          "kind": "topic",
           "id": "mongol-conquests"
         }
       ]
@@ -85314,6 +86111,23 @@
         {
           "kind": "event",
           "id": "huitong-canal"
+        },
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/元史/卷064#壩河",
+      "title": "《元史》卷六十四《河渠一·坝河》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:46.677650+00:00",
+      "sha256": "4f67675432c7289e9ff13db09958eb909c318930ed556ddfa92ad1dd021d66bc",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
         }
       ]
     },
@@ -85324,6 +86138,10 @@
       "retrievedAt": "2026-12-09T16:57:04.754287+00:00",
       "sha256": "4ec7cca21db8af01437b760d7f2ce684f95bfc5cffb28077388b810884a4f169",
       "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        },
         {
           "kind": "track",
           "id": "canal-yuan"
@@ -85365,6 +86183,19 @@
       ]
     },
     {
+      "url": "https://zh.wikisource.org/wiki/元史/卷093#海運",
+      "title": "《元史》卷九十三《食货一·海运》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-23T18:10:48.375406+00:00",
+      "sha256": "2755394c915fddf52a83beca35d8ea3a451aaa0c3ac2d91c25ac464aac4a44d8",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        }
+      ]
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/元史/卷101",
       "title": "《元史》卷一百零一《兵志四·站赤》",
       "status": "retained-and-hash-verified",
@@ -85374,6 +86205,19 @@
         {
           "kind": "topic",
           "id": "mongol-conquests"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/元史/卷128",
+      "title": "《元史》卷一百二十八《阿术传》《阿里海牙传》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:15:47.588120+00:00",
+      "sha256": "56968a8aab0848ba54e567e9f05828b33040c0574c5421172e5f9854007e7ab5",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         }
       ]
     },
@@ -86205,6 +87049,10 @@
         {
           "kind": "person",
           "id": "liubang"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -86312,6 +87160,18 @@
         {
           "kind": "person",
           "id": "depth-zhengguo"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         },
         {
           "kind": "topic",
@@ -86681,6 +87541,10 @@
         {
           "kind": "person",
           "id": "chensheng"
+        },
+        {
+          "kind": "topic",
+          "id": "qin-unification"
         }
       ]
     },
@@ -86694,6 +87558,10 @@
         {
           "kind": "event",
           "id": "xiaohe-recommends-hanxin"
+        },
+        {
+          "kind": "topic",
+          "id": "qin-unification"
         }
       ]
     },
@@ -86724,6 +87592,10 @@
         {
           "kind": "person",
           "id": "q701326"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -86925,6 +87797,10 @@
         {
           "kind": "person",
           "id": "reviewed-秦惠文王"
+        },
+        {
+          "kind": "topic",
+          "id": "qin-unification"
         }
       ]
     },
@@ -87802,6 +88678,10 @@
         {
           "kind": "event",
           "id": "early-plus-tang-urban-market"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         },
         {
           "kind": "place",
@@ -89114,6 +89994,10 @@
         {
           "kind": "person",
           "id": "reviewed-刘鋹"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -89451,6 +90335,32 @@
       ]
     },
     {
+      "url": "https://zh.wikisource.org/wiki/宋史/卷255",
+      "title": "《宋史》卷二百五十五《王全斌传》《康延泽传》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:33:42.590020+00:00",
+      "sha256": "adc60796c68c9bc53a102210c08a5f730df5a30f7b5f581113804374efb12c91",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/宋史/卷258",
+      "title": "《宋史》卷二百五十八《曹彬传》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:33:42.936454+00:00",
+      "sha256": "edc8d45753cd89e6d3882654097730fe6fb4c050039afe390a0d0a51926cb151",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        }
+      ]
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/宋史/卷314",
       "title": "《宋史》卷314 · 范仲淹传（延州练兵、筑寨、营田与议和）",
       "status": "retained-and-hash-verified",
@@ -89675,6 +90585,10 @@
         {
           "kind": "person",
           "id": "yuefei"
+        },
+        {
+          "kind": "topic",
+          "id": "xiangyang"
         }
       ]
     },
@@ -89792,6 +90706,19 @@
       ]
     },
     {
+      "url": "https://zh.wikisource.org/wiki/宋史/卷450",
+      "title": "《宋史》卷四百五十《忠义传》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:15:47.701764+00:00",
+      "sha256": "7470c1233ddc1360e0c88e8f33ef5af42de314f2eaf3c6193b35a1aff5dee87b",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "xiangyang"
+        }
+      ]
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/宋史/卷472",
       "title": "《宋史》卷472",
       "status": "retained-and-hash-verified",
@@ -89847,6 +90774,19 @@
         {
           "kind": "event",
           "id": "early-plus-liyu-poetry"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/宋史/卷479",
+      "title": "《宋史》卷四百七十九《孟昶传》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:33:43.891264+00:00",
+      "sha256": "1a474fd299dfbada7af4da43374bd232b2f686a3089b450f99c80f1a0ed41ede",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -91250,6 +92190,10 @@
         {
           "kind": "event",
           "id": "foundation-former-shu"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -91263,6 +92207,10 @@
         {
           "kind": "event",
           "id": "foundation-later-shu"
+        },
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -91340,6 +92288,19 @@
       ]
     },
     {
+      "url": "https://zh.wikisource.org/wiki/新唐書/卷050",
+      "title": "《新唐书》卷五十《兵志》，府兵番上和招募宿卫",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:48:44.218112+00:00",
+      "sha256": "0d977363a23ad57b10f2701e9a34391d8bc631730c84c95cbc1a918e7550aaa6",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/新唐書/卷052",
       "title": "《新唐书》卷52 · 食货志（两税法及陆贽论其弊）",
       "status": "retained-and-hash-verified",
@@ -91353,6 +92314,23 @@
         {
           "kind": "topic",
           "id": "tax-money-markets"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/新唐書/卷053",
+      "title": "《新唐书》卷五十三《食货志三》，三门、北运、八递、和籴",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:48:44.266029+00:00",
+      "sha256": "94c906a3eb214a14239382d51560c7e240ed58834987d0f6235f97bfcda40d19",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "guanzhong"
+        },
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
         }
       ]
     },
@@ -91606,6 +92584,10 @@
         {
           "kind": "person",
           "id": "zhuyuanzhang"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -91674,6 +92656,10 @@
         {
           "kind": "person",
           "id": "q1355886"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -92238,6 +93224,10 @@
         {
           "kind": "person",
           "id": "simayi"
+        },
+        {
+          "kind": "topic",
+          "id": "marching-army"
         }
       ]
     },
@@ -92251,6 +93241,10 @@
         {
           "kind": "person",
           "id": "simayan"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -92264,6 +93258,32 @@
         {
           "kind": "event",
           "id": "early-plus-yongjia-migration"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/晉書/卷014",
+      "title": "《晋书》卷十四《地理志》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:04:13.113396+00:00",
+      "sha256": "4cf75373ed55abbc5de0b7d64249f4b5640aaa47ac1f1e8953d27467380f759e",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/晉書/卷015",
+      "title": "《晋书》卷十五《地理志》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:04:12.926606+00:00",
+      "sha256": "a6f010c9f3f7c064a8a5c2d3ed429695c55fdb0468342131c02bb902d0d867c9",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -92320,6 +93340,10 @@
         {
           "kind": "person",
           "id": "early-plus-person-yang-hu"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -92387,6 +93411,10 @@
         {
           "kind": "person",
           "id": "early-plus-person-wang-jun"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -93693,6 +94721,19 @@
       ]
     },
     {
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷117",
+      "title": "《清史稿》卷一百十七《职官志》，回部各官分职",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:31:50.756627+00:00",
+      "sha256": "723c95ba931f64e0f71304f36fc3c07cb6f0f39e53213d86a9b08e6c874ace8e",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "qin-unification"
+        }
+      ]
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/清史稿/卷121",
       "title": "《清史稿》卷121 · 食货志（丁银、定额与摊入地亩）",
       "status": "retained-and-hash-verified",
@@ -93706,6 +94747,32 @@
         {
           "kind": "person",
           "id": "q317839"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷122",
+      "title": "《清史稿》卷一百二十二《食货三》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-26T02:09:49.288013+00:00",
+      "sha256": "283ce2e4a9e86874e812edfd918ca4379477e0419ef6f2d817aa6b0a4efe97f9",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷128",
+      "title": "《清史稿》卷一百二十八《河渠三》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-26T02:09:49.226770+00:00",
+      "sha256": "3df23ef6e9662ebaf617a169e9b14ccf32fa77d2a0f4f84b4040d187ac932437",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "grand-canal"
         }
       ]
     },
@@ -94049,6 +95116,10 @@
         {
           "kind": "event",
           "id": "gaitu-guiliu"
+        },
+        {
+          "kind": "topic",
+          "id": "qin-unification"
         }
       ]
     },
@@ -94336,6 +95407,19 @@
         {
           "kind": "person",
           "id": "q1195906"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/清史稿/卷519",
+      "title": "《清史稿》卷五百十九，敖汉等部与昭乌达盟",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:31:50.521018+00:00",
+      "sha256": "cf96bdcfc98f51872f5b3aa1a0534114e41930dba4ac1054ba3bdd872d154372",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "qin-unification"
         }
       ]
     },
@@ -95980,6 +97064,10 @@
         {
           "kind": "event",
           "id": "foundation-later-liang"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -96249,6 +97337,10 @@
         {
           "kind": "event",
           "id": "early-plus-tang-transport-reform"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -96800,6 +97892,10 @@
         {
           "kind": "person",
           "id": "anlushan"
+        },
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
         }
       ]
     },
@@ -96826,6 +97922,10 @@
         {
           "kind": "event",
           "id": "luoyang-904"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -96869,6 +97969,10 @@
         {
           "kind": "event",
           "id": "early-plus-tang-urban-market"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -96937,6 +98041,10 @@
         {
           "kind": "event",
           "id": "early-plus-tang-feiqian"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -97155,6 +98263,10 @@
         {
           "kind": "person",
           "id": "lilongji"
+        },
+        {
+          "kind": "topic",
+          "id": "guanzhong"
         }
       ]
     },
@@ -97534,6 +98646,45 @@
       ]
     },
     {
+      "url": "https://zh.wikisource.org/wiki/讀史方輿紀要/卷二十九",
+      "title": "顾祖禹《读史方舆纪要》卷二十九",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:07:58.476715+00:00",
+      "sha256": "b1f6b82fecc0269d743d81cdc1d831ae73848f4b9556e238a186215cc23e1b93",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/讀史方輿紀要/卷五十三",
+      "title": "顾祖禹《读史方舆纪要》卷五十三",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:07:58.531483+00:00",
+      "sha256": "8a3076c57d459d9dc55810ea87b1277d80e5ac56e40b94a92a16480a47e260c7",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/讀史方輿紀要/卷四十九",
+      "title": "顾祖禹《读史方舆纪要》卷四十九",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:07:58.581235+00:00",
+      "sha256": "f421a3ce894638af728532ed71df79d670462ff9e726f95af57892c2afb42b5f",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/貞觀政要",
       "title": "《貞觀政要》",
       "status": "retained-and-hash-verified",
@@ -97547,6 +98698,84 @@
       ]
     },
     {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷118",
+      "title": "《资治通鉴》卷一百一十八",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:04:13.029306+00:00",
+      "sha256": "ec3c8bc495ddd3df21283ba29e46b3fe315b5520e959596ac59d7d05d75708a7",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷177",
+      "title": "《资治通鉴》卷一百七十七",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:04:14.209517+00:00",
+      "sha256": "62b64890e647d5b206f6b5a6e75b130c37df842c31c3f29dcf00d933d303a1da",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷216",
+      "title": "《资治通鉴》卷二百一十六，安禄山兼河东节度使",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:48:44.451535+00:00",
+      "sha256": "26e24e824eb749522d494b240133c47f3087f353432fc13f06dac54e9de37cb7",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷217",
+      "title": "《资治通鉴》卷二百一十七，天宝十四载范阳起兵",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:48:45.304562+00:00",
+      "sha256": "dc05c9e56991d4adeebe57555cff754be7d8ea93d5d423981b7121a20ade838d",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷218",
+      "title": "《资治通鉴》卷二百一十八，灵宝、潼关、马嵬与灵武",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:48:45.403931+00:00",
+      "sha256": "e9a6f7a563b67d7ce30d71943ea26c1b6f20286855c218d31c2ad6072f48b694",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷220",
+      "title": "《资治通鉴》卷二百二十，收复两京、相州战前的部署",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:48:45.683210+00:00",
+      "sha256": "84d87c7e3c05fcc361d38317c16abbd831aa4758dcc463b4a1bf595d886265ea",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
       "url": "https://zh.wikisource.org/wiki/資治通鑑/卷221",
       "title": "《资治通鉴》卷二百二十一，唐肃宗乾元二年三月相州战事",
       "status": "retained-and-hash-verified",
@@ -97556,6 +98785,58 @@
         {
           "kind": "topic",
           "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷223",
+      "title": "《资治通鉴》卷二百二十三，河北各镇的军政与贡赋",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:48:46.464827+00:00",
+      "sha256": "c6ec5ae7ce237c455411779fb58e4e6f06a8afaf14c93b88c4d288d77c0d1ea5",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷240",
+      "title": "《资治通鉴》卷二百四十，元和十二年李愬入蔡州",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:48:46.650070+00:00",
+      "sha256": "2df8ec4377f1d55de53dca2fa47d3c7e0b6fdf818a322d0ca038d1087ec104e8",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷254",
+      "title": "《资治通鉴》卷二百五十四，广明元年潼关守军断粮与黄巢入长安",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:31:50.464835+00:00",
+      "sha256": "17ddf042f8665f6d8ecd203597b2c40234ec1a2095f46da281ec0b4b4835b4ee",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "tang-turning-point"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷277",
+      "title": "《资治通鉴》卷二百七十七",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:33:44.293809+00:00",
+      "sha256": "35531e2cc6b64e7b0b3670d5ffa4ebb451b2d60597d38b2c23ae6411998311b1",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
         }
       ]
     },
@@ -98158,6 +99439,10 @@
         },
         {
           "kind": "topic",
+          "id": "guanzhong"
+        },
+        {
+          "kind": "topic",
           "id": "grand-canal"
         }
       ]
@@ -98277,6 +99562,10 @@
         {
           "kind": "person",
           "id": "early-plus-person-gao-jiong"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -98290,6 +99579,10 @@
         {
           "kind": "event",
           "id": "early-plus-sui-southern-resistance"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -98307,6 +99600,19 @@
         {
           "kind": "person",
           "id": "early-plus-person-changsun-sheng"
+        }
+      ]
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/隋書/卷52",
+      "title": "《隋书》卷五十二《韩擒虎传》《贺若弼传》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T14:04:14.263548+00:00",
+      "sha256": "f0325d7516afdcaad1a06e211c83fbc9e8bac5ed8ea5e365f80dd14d4cef0f7a",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -98577,6 +99883,10 @@
         {
           "kind": "event",
           "id": "early-plus-three-heads"
+        },
+        {
+          "kind": "topic",
+          "id": "southward"
         }
       ]
     },
@@ -98859,6 +100169,19 @@
       ]
     },
     {
+      "url": "https://zhongguodiqing.cn/dqwh/dqwh_zszg/202106/t20210628_5342948.shtml",
+      "title": "中国地情网《江油：因水而名，从大山走入平原》",
+      "status": "retained-and-hash-verified",
+      "retrievedAt": "2026-12-25T13:33:43.516741+00:00",
+      "sha256": "265c73e2ea61560963ed24480a21a9a4a39d6e69aea3a9832f53e49e31abc223",
+      "references": [
+        {
+          "kind": "topic",
+          "id": "sichuan"
+        }
+      ]
+    },
+    {
       "url": "https://zjdy.zjdafw.gov.cn/art/2017/12/27/art_15_45723.html",
       "title": "浙江省档案馆 · 民国人物图库中的何应钦",
       "status": "request-failed",
@@ -98955,6 +100278,14 @@
       "singleSourceRecords": []
     },
     {
+      "url": "https://img.dpm.org.cn/Uploads/File/2022/06/23/u62b3e8d92348b.pdf#page=5",
+      "sha256": "e8bbab354d4f0011a065ee0cfb184298e815c7de47a572dca6542466cbcde691",
+      "warnings": [
+        "pdf-text-unavailable"
+      ],
+      "singleSourceRecords": []
+    },
+    {
       "url": "https://iris.who.int/bitstream/handle/10665/261900/PMC2395794.pdf",
       "sha256": "a859cc83d11508435744f1ce4fb6f39396083c22e60bea3f872887eb2dd1863f",
       "warnings": [
@@ -99013,6 +100344,14 @@
     {
       "url": "https://www.bunka.go.jp/seisaku/bunkazai/rekishibunka/pdf/93522312_01.pdf",
       "sha256": "5801a2bb08f5e3f75b94487007a3105f99bfe21bf8679804e920c45ae4d4fa64",
+      "warnings": [
+        "pdf-text-unavailable"
+      ],
+      "singleSourceRecords": []
+    },
+    {
+      "url": "https://www.ch.ntnu.edu.tw/BOC/downloadfile.php?issue_id=18&paper_id=138&periodicalsPage=2#page=24",
+      "sha256": "8d6050556d9f5337faa8ac94421eb206d82410e4be216bf71003d2e08cfd3def",
       "warnings": [
         "pdf-text-unavailable"
       ],
@@ -99085,7 +100424,7 @@
       },
       {
         "host": "www.metmuseum.org",
-        "failedRequests": 45,
+        "failedRequests": 47,
         "soleSourceRecords": 11
       },
       {
@@ -99105,7 +100444,7 @@
       },
       {
         "host": "wlt.hubei.gov.cn",
-        "failedRequests": 1,
+        "failedRequests": 2,
         "soleSourceRecords": 2
       },
       {
@@ -99374,6 +100713,11 @@
         "soleSourceRecords": 0
       },
       {
+        "host": "historicengland.org.uk",
+        "failedRequests": 1,
+        "soleSourceRecords": 0
+      },
+      {
         "host": "iqh.ruc.edu.cn",
         "failedRequests": 1,
         "soleSourceRecords": 0
@@ -99395,6 +100739,11 @@
       },
       {
         "host": "m.ccdi.gov.cn",
+        "failedRequests": 1,
+        "soleSourceRecords": 0
+      },
+      {
+        "host": "m.fx361.com",
         "failedRequests": 1,
         "soleSourceRecords": 0
       },

@@ -1,3 +1,4 @@
+import PlaceTopics from './PlaceTopics'
 import CityGuide from './CityGuide'
 import ReadingLink from './ReadingLink'
 import { eventUrl, personUrl } from '../lib/record-url'
@@ -88,6 +89,7 @@ export default function PlacePanel({
         在地图上查看此地
         <ArrowRight size={15} />
       </button>
+      <PlaceTopics placeId={place.id} base={import.meta.env.BASE_URL} />
       <CityGuide place={place} events={events} onEvent={onEvent} />
       <details className="place-names">
         <summary>本版地图中的地名标签</summary>

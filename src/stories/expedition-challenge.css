@@ -1,0 +1,220 @@
+.story-module .march-entry,
+.march-trial-actions,
+.march-challenge-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.story-module .march-launch,
+.march-trial-actions button:not(.story-primary),
+.march-challenge-head button {
+  min-height: 40px;
+  padding-inline: 6px;
+  color: var(--accent);
+  font-weight: 550;
+}
+.story-module .march-launch:hover,
+.march-trial-actions button:not(.story-primary):hover,
+.march-challenge-head button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.story-module .march-launch {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+.march-entry button {
+  flex: 1 0 auto;
+}
+.march-challenge {
+  font-variant-numeric: tabular-nums;
+}
+.march-challenge-head {
+  justify-content: space-between;
+  color: var(--mark);
+  font-size: 13px;
+  margin: -10px 0 2px;
+}
+.march-challenge-head span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 600;
+}
+.story-module.march-challenge h3 {
+  font: 600 clamp(18px, 1.5vw, 23px)/1.6 var(--title);
+}
+.story-module.march-challenge p {
+  margin: 6px 0;
+}
+.story-module .march-choices button,
+.story-module .march-share button {
+  flex: 1;
+  min-height: 44px;
+  padding-inline: 3px;
+  white-space: nowrap;
+}
+.story-module .march-share button {
+  font-size: 13px;
+}
+.march-verdict {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--tint);
+}
+.march-verdict ol {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0 0 8px;
+  margin: 0 0 8px;
+  border-bottom: 1px solid var(--border);
+  gap: 2px 5px;
+}
+.march-verdict ol li {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--accent);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.march-verdict ol svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+.march-verdict li span {
+  font-size: 19px;
+  line-height: 1;
+}
+.march-verdict h4 {
+  margin: 0;
+  color: var(--accent);
+  font: 600 19px/1.5 var(--title);
+}
+.march-verdict:not([data-result='success']) h4,
+.march-verdict li[data-progress='missed'] {
+  color: var(--mark);
+}
+.march-verdict li[data-progress='pending'] {
+  color: var(--muted);
+}
+.story-module .march-verdict p {
+  color: var(--ink);
+  margin-bottom: 0;
+}
+.march-trial-table th[scope='row'] {
+  padding: 0;
+}
+.march-trial-actions {
+  margin-top: 16px;
+}
+.march-trial-actions .story-primary {
+  flex: 1 0 auto;
+}
+.story-dialog .march-trial-profile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #153530;
+}
+.march-trial-profile .march-profile {
+  position: relative;
+  padding: 20px 15px;
+  pointer-events: auto;
+}
+@media (max-width: 375px), (max-height: 500px) and (max-width: 730px) {
+  .march-verdict {
+    padding: 10px 8px;
+  }
+  .march-verdict ol {
+    gap: 2px;
+  }
+  .march-entry button.story-primary,
+  .story-module .march-entry .march-launch {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .story-module .march-entry {
+    gap: 6px;
+  }
+  .story-module .march-entry svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+.story-module .march-entry {
+  margin-bottom: 19px;
+}
+.march-challenge > p {
+  text-wrap: pretty;
+}
+.march-map[data-blocked='true'] .march-readout::before,
+.march-map[data-returning='true'] .march-readout::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 18px;
+  margin-right: 6px;
+  border-top: 3px solid #91ffe2;
+}
+.march-map[data-blocked='true'] .march-readout::before {
+  border-top: 3px dashed #ff8d76;
+}
+.march-map .march-place span small {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.march-map[data-shallow='true'] .march-place span small {
+  font-size: 12px;
+}
+/* At a phone's shortest landscape sizes the reading column can be narrower
+   than a portrait phone. Keep every crew and the final result in view. */
+@media (max-width: 310px), (max-width: 740px) and (orientation: landscape) {
+  .march-trial-table .march-table {
+    table-layout: fixed;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .march-trial-table .march-table th:first-child {
+    width: 24%;
+  }
+  .march-trial-table .march-table th button {
+    padding-inline: 0;
+    text-align: left;
+    line-height: 1.5;
+  }
+  .march-challenge-head {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .march-challenge-head button {
+    padding-inline: 0;
+  }
+  .story-module.march-challenge h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .story-module.march-challenge p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .story-module .march-choices {
+    gap: 4px;
+  }
+  .story-module .march-choices button {
+    font-size: 12px;
+    white-space: normal;
+    padding-inline: 1px;
+    min-width: 0;
+  }
+  .march-verdict h4 {
+    font-size: 16px;
+  }
+}

@@ -1,3 +1,4 @@
+@import './place-topics.css';
 @import './track-reading.css';
 /* A small shared stylesheet for generated reading pages; atlas styles load on demand. */
 .seo-content {
@@ -754,4 +755,76 @@ section.person-pair p {
   font-size: 15px;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.question-trail {
+  display: flex;
+  gap: 0 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 10px 0 16px;
+  padding: 10px 14px 2px;
+  background: #346c5a0f;
+  border-left: 3px solid var(--green, #346c5a);
+  font:
+    14px/1.6 system-ui,
+    sans-serif;
+}
+.question-trail strong {
+  width: 100%;
+  color: inherit;
+  font-weight: 600;
+}
+.question-trail a,
+.question-trail button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green, #346c5a);
+  font: inherit;
+  text-underline-offset: 4px;
+}
+.question-trail button {
+  margin-left: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--muted, #586764);
+  font-size: 13px;
+  cursor: pointer;
+}
+.question-trail button:hover {
+  text-decoration: underline;
+}
+:root[data-color-mode='dark'] .question-trail {
+  background: #95c5ad0e;
+  border-color: #98cbb3;
+}
+:root[data-color-mode='dark'] .question-trail a {
+  color: #b2dac4;
+}
+:root[data-color-mode='dark'] .question-trail button {
+  color: #bbcecc;
+}
+
+.time-pillar > .question-trail {
+  flex: none;
+  margin: 0;
+  padding: 0 12px;
+  color: var(--pillar-ink);
+}
+.time-pillar > .question-trail strong {
+  width: auto;
+}
+@media (max-width: 700px), (max-height: 500px) {
+  .time-pillar > .question-trail {
+    gap: 0 9px;
+  }
+  .time-pillar > .question-trail strong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }

@@ -190,3 +190,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+:root[data-color-mode='dark'] .atlas-app .sogdian-letter .letter-map .letter-credit {
+  color: #3b4538;
+}

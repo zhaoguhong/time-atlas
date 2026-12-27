@@ -18,6 +18,9 @@ export type ArticleDirectoryEntry = Pick<
   | 'relatedEventIds'
   | 'mapOverview'
   | 'searchTerms'
+  | 'storyTerms'
+  | 'storyScenes'
+  | 'searchSections'
 > & { hasActivity: boolean; readingStats: { characters: number; minutes: number } }
 export const readingArticles = generated.readingArticles as ArticleDirectoryEntry[]
 export const articleById = new Map(readingArticles.map((article) => [article.id, article]))

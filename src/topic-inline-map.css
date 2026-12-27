@@ -109,13 +109,15 @@
   outline-offset: 3px;
 }
 :is(.topic-reader-layout, .topic-map-dialog)
-  .topic-inline-map
+  :is(.topic-inline-map, .topic-map-placeholder)
   :is(.topic-inline-map-caption, .topic-inline-map-note) {
   margin: 12px 16px;
   font-size: 12px;
   line-height: 1.85;
 }
-:is(.topic-reader-layout, .topic-map-dialog) .topic-inline-map .topic-inline-map-note {
+:is(.topic-reader-layout, .topic-map-dialog)
+  :is(.topic-inline-map, .topic-map-placeholder)
+  .topic-inline-map-note {
   color: var(--muted);
   font-size: 11px;
 }
@@ -189,24 +191,16 @@
   margin-top: 0;
 }
 .topic-map-placeholder {
-  min-height: 450px;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--paper);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--ink);
 }
-.topic-map-placeholder strong {
-  font: 600 18px / 1.7 var(--serif);
-}
-.topic-map-placeholder span,
-.topic-map-placeholder p {
+.topic-map-placeholder .topic-inline-map-evidence span {
+  display: block;
+  min-height: 44px;
+  padding: 12px 0;
   color: var(--muted);
   font-size: 12px;
-  line-height: 1.8;
 }
 .topic-map-visibility {
   min-height: 44px;
@@ -241,6 +235,8 @@
   outline-offset: 3px;
 }
 .topic-map-expanded-placeholder {
+  /* It briefly follows the live map before the map moves into the dialog. */
+  overflow-anchor: none;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -256,7 +252,7 @@
 .topic-map-dialog {
   width: min(1280px, calc(100vw - 48px));
   max-width: none;
-  max-height: calc(100dvh - 48px);
+  max-height: calc(var(--atlas-height) - 48px);
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -302,7 +298,7 @@
   border-radius: 0;
 }
 .topic-map-dialog .topic-inline-map-stage {
-  height: clamp(300px, 62dvh, 760px);
+  height: clamp(300px, var(--atlas-height) * 0.62, 760px);
 }
 .topic-inline-place-label {
   position: absolute;
@@ -385,19 +381,19 @@
 @media (max-width: 700px), (max-height: 540px) {
   .topic-map-dialog {
     width: 100vw;
-    height: 100dvh;
-    max-height: 100dvh;
+    height: var(--atlas-height);
+    max-height: var(--atlas-height);
     margin: 0;
     border: 0;
     border-radius: 0;
   }
   .topic-map-dialog .topic-inline-map-stage {
-    height: max(280px, 55dvh);
+    height: max(280px, var(--atlas-height) * 0.55);
   }
 }
 @media (max-height: 540px) and (min-width: 701px) {
   .topic-map-dialog .topic-inline-map-stage {
-    height: 68dvh;
+    height: calc(var(--atlas-height) * 0.68);
     min-height: 230px;
   }
 }

@@ -31,9 +31,9 @@ export default function ArticleRouteFigure({
   const [opened, setOpened] = useState<{ routeId?: string; selected?: number } | null>(null)
   const routeIds = useMemo(() => routes.map((route) => route.id), [routes])
   function open(routeId?: string, selected = -1, trigger?: HTMLElement) {
-    const active = document.activeElement
-    returnFocus.current =
-      trigger ?? (active instanceof HTMLElement && figure.current?.contains(active) ? active : null)
+    // Overview markers unmount while reading. A pointer click in WebKit can
+    // leave focus on a previously used legend button, unrelated to this route.
+    returnFocus.current = trigger ?? enlarge.current
     setOpened({ routeId, selected })
   }
   function close() {
@@ -82,21 +82,22 @@ export default function ArticleRouteFigure({
         </div>
       )}
       <div ref={stage}>
-        {!collapsed &&
-          (near && !opened ? (
-            <CanvasBoundary onRetry={() => window.location.reload()}>
-              <Suspense fallback={placeholder}>
+        {!collapsed && (
+          <Suspense fallback={placeholder}>
+            {near && !opened ? (
+              <CanvasBoundary onRetry={() => window.location.reload()}>
                 <RouteOverviewMap
                   silkRoad={silkRoad}
                   view={view}
                   routeIds={routeIds}
                   onSelect={(routeId, index) => open(routeId, index)}
                 />
-              </Suspense>
-            </CanvasBoundary>
-          ) : (
-            placeholder
-          ))}
+              </CanvasBoundary>
+            ) : (
+              placeholder
+            )}
+          </Suspense>
+        )}
       </div>
       <div className="topic-route-legend" aria-label="总览中的路线">
         {visibleRoutes.map((route) => (

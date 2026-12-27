@@ -11,7 +11,7 @@ export const archiveFilms: Record<string, TopicFilm> = {
       {
         label: '木牍上的墨字',
         caption:
-          '里耶出土的秦简上还看得见一行行墨字。研究者把三枚相关文书合读，才辨出一次传令的先后。',
+          '里耶出土的秦简上还看得见一行行墨字。郡守为运送甲兵连发三次公文。研究者把三枚木简合读，排出了收发的先后。',
         image: `${directory}/qin-slips.webp`,
         alt: '展柜里有两枚窄长的带字木牍，右侧另有一块较宽的木片。',
         seconds: 7,
@@ -29,7 +29,8 @@ export const archiveFilms: Record<string, TopicFilm> = {
       },
       {
         label: '三个日期依次落笔',
-        caption: '二月十七日郡守下书，三月十二日迁陵收到。又过四天，县丞才把命令转给县里的办事人。',
+        caption:
+          '二月十七日郡守第三次下书，三月十二日迁陵收到。又过四天，县丞才把命令转给县里的办事人。',
         image: `${directory}/qin-register.webp`,
         material: '今字摘记 · 木案为 AI 辅助示意',
         alt: '木色底上按次序浮现二月十七日下书、三月十二日收文和三月十六日转发三笔日期。',
@@ -57,7 +58,8 @@ export const archiveFilms: Record<string, TopicFilm> = {
       },
       {
         label: '诗人把谁的话留下',
-        caption: '老妇说自己还能赶去河阳做早饭。村里能走的人已快抽空，军中连做饭也缺人手。',
+        caption:
+          '“听妇前致词。”官吏的怒喝只写了一句，老妇说起三个儿子、儿媳和孙儿，直到说出自己可以去河阳做饭。',
         image: `${directory}/shihao-poet.webp`,
         alt: '清宫旧藏杜甫像的面部局部，他头戴深色帽子，略微垂眼。',
         seconds: 7,

@@ -1,3 +1,8 @@
+import { guanzhongEssay } from './guanzhong'
+import { xiangyangEssay } from './xiangyang'
+import { sichuanEssay } from './sichuan'
+import { southwardEssay } from './southward'
+import { expeditionEssay } from './expedition'
 import { focusedHistoryEssays } from './focused-histories'
 import { objectHistoryEssays } from './object-histories'
 import { comparativeEssays } from './comparative-essays'
@@ -67,6 +72,31 @@ export const focusedEditionTitles: Record<string, string> = {
   'west-asian-urban-worlds': '古城靠谁供养：乌鲁克、摩亨佐达罗与卡拉尔',
 }
 
+/** Keep the previous directory questions searchable after retitling the cards. */
+export const previousDirectoryQuestions: Record<string, string> = {
+  'qin-unification': '一枚里耶秦简，怎样留下秦朝治理一个县的痕迹？',
+  'tang-turning-point': '安史之乱怎样改变了唐朝征兵和收税的办法？',
+  'opium-wars': '从五口通商到甲午海战，清朝怎样学着建海军？',
+  'xinhai-revolution': '四川的保路风潮怎样牵动武昌，最终走到清帝退位？',
+  'silk-road': '一袋粟特商人的信，为什么会留在敦煌以西？',
+  'mongol-conquests': '蒙古帝国的驿站和牌符怎样让使者穿过欧亚大陆？',
+  'age-of-exploration': '帆船怎样借风横渡大洋，又从哪里找到归路？',
+  reformation: '一场赎罪券争论怎样走出教堂，改变欧洲？',
+  'buddhist-texts-and-networks': '佛经到了长安怎样译成汉文，又怎样传往日本？',
+  'porcelain-world': '欧洲商人订制的图样，怎样烧在中国瓷器上？',
+  'qiaopi-remittances': '华侨寄回的家书和汇款，怎样一起送到家人手里？',
+  'nanhai-shipwreck': '南海Ⅰ号沉船里的一船瓷器，能告诉我们哪些买卖往来？',
+  'constitutions-rights-and-participation': '种植园里的奴隶怎样争得自由，建立海地？',
+  'industry-transport-and-life': '一匹棉布怎样把种植园、纺织厂和工业城市连在一起？',
+  'world-wars': '巴黎和会对山东权益的处置，为什么引发了五四运动？',
+  'grand-canal': '江南的漕粮要过哪些关口，才能送到北京？',
+  'writing-and-knowledge': '一本书刻成印版以后，谁能印、谁能读？',
+  'chinese-literature-and-performance': '苏轼笔下的黄州赤壁，怎样成了后人寻访的地方？',
+  'observing-sky-measuring-position': '怎样用船上的正午和出发港的时刻算出经度？',
+  'disease-medicine-public-health': '最后一例自然感染的天花消失前，人们怎样找到并截断传染？',
+  'west-asian-urban-worlds': '乌鲁克、摩亨佐达罗和卡拉尔怎样养活一座城的人？',
+}
+
 /** Explicit event marks from earlier editions still belong to their saved guides. */
 export const retainedGuideEvents: Record<string, string[]> = {
   'world-wars': worldTurningPointEssays['world-wars'].eventIds ?? [],
@@ -76,7 +106,12 @@ export const retainedGuideEvents: Record<string, string[]> = {
     institutionEssays['observing-sky-measuring-position'].eventIds ?? [],
 }
 
-export const articleEssays = {
+export const articleEssays: Record<string, import('./types').ArticleEssay> = {
+  southward: southwardEssay,
+  sichuan: sichuanEssay,
+  xiangyang: xiangyangEssay,
+  guanzhong: guanzhongEssay,
+  'marching-army': expeditionEssay,
   ...earlierEssays,
   ...institutionEssays,
   ...chinaTurningPointEssays,

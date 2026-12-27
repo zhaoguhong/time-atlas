@@ -36,7 +36,7 @@
 
 搜索支持繁简字和多个关键词，如「蘇軾」「北宋 货币」。查人物可以输入拼音、带声调的拼音或首字母，如「Shěn Kuò」「zhāng hé」。查「曾参」时，档案和时空柱会标明生卒年有哪些不同说法。输入「前221年」「唐贞观元年」或「万历十五年」会列出年份入口。查「西安」也能找到长安档案里的史事。结果多时，可按类型筛选。用方向键选择结果，按回车打开。
 
-档案与专题有独立网址，地图链接可以保留当前视角。收藏和阅读进度保存在当前浏览器。换设备前，可从「我的阅读」导出 JSON 备份，再到新设备导入，合并收藏、已读章节和最近阅读。
+档案与专题有独立网址，地图链接可以保留当前视角。收藏和阅读进度保存在当前浏览器。换设备前，可从「我的阅读」导出 JSON 备份，再到新设备导入，合并收藏、已读章节、最近阅读和各篇互动进度。两台设备都玩过同一篇时，保留导入设备上的方案。
 
 ## 地图与时空柱
 
@@ -54,7 +54,7 @@
 
 ### 沿着人物和路线读
 
-在[轨迹目录](https://history.zhaoguhong.com/tracks/)搜「敦煌」，可以分别打开丝路各段和玄奘的记录。选「行迹对读」可以比较两个人的年谱。人物行迹中的虚线只表示记录先后。选中某一年，可以叠加当时的疆域。
+在[轨迹目录](https://history.zhaoguhong.com/tracks/)搜「敦煌」，可以分别打开丝路各段和玄奘的记录。选「行迹对读」可以比较两个人的年谱。试试[苏轼与李清照的同城异名](https://history.zhaoguhong.com/tracks/?pair=sushi%2Cliqingzhao&match=city)，看看各自在金陵、建康留下了哪些记录。点开一站可查日期和出处，地名相近不代表两人见过面。人物行迹中的虚线只表示记录先后。选中某一年，可以叠加当时的疆域。
 
 点图查看郑和船队第七次远航的路线。图上的数字表示站序，「×2」表示同一地点有两条记录。比如印度西岸的古里，船队去程和回程都曾在这里停靠。
 
@@ -87,11 +87,59 @@
 
 ## 专题阅读与互动
 
-每篇专题的导言后都有一段无声短片，也可以从文章目录跳到播放器。点时间轴可回看，点分镜可停在一件器物、一封信或一道工序。短片下方可以查看画面出处。点开正文中的馆藏照片，还能放大查看器物纹样和文书细节。
+打开[历史专题](https://history.zhaoguhong.com/topics/)，可以按山河与交通、战争与变局、制度与社会、生产与贸易、知识与文化五类浏览。还可以按地图纪录片、互动推演、人文故事、深度阅读筛选。点「换一组」翻看精选，选「独立互动」只看能单独打开的作品。卡片标题通往全文，下方的操作可以直接进入互动。目录可切换为图文卡片、紧凑列表或分类目录。搜索结果被分类、系列或形式筛掉时，点「在全部专题中搜索」就能保留搜索词、放宽范围。
 
-专题目录支持搜索、分类和三种展示方式。读文章时，可从「文章目录」跳到小节，放大插图，或查看文中的交互地图。丝绸之路地图随正文展开，可在河西与西域、印度洋和全程之间切换。点进「延伸阅读」的史事后，可以通过「专题导读与目录」回到原文。文中地图的操作只作用于当前插图，返回主地图时可接着原来的年份和视角浏览。
+在「浏览系列」里选[中国文明的底层逻辑](https://history.zhaoguhong.com/topics/series/civilization/)，从[为什么北方政权常能南下统一？](https://history.zhaoguhong.com/topics/southward/explore/)开始。拖动秦岭剖面，比较西晋六郡的户数和县数，再看看赤壁、晋灭吴和隋灭陈时，谁能在长江上调动船队。最后一幕换到北伐。接下来可以去[襄阳看两城如何相救](https://history.zhaoguhong.com/topics/xiangyang/explore/)，到[四川比较三次剑门战事](https://history.zhaoguhong.com/topics/sichuan/explore/)。在「章节目录」展开系列名能切换这七篇。想把整组推荐给朋友，点系列简介下的「分享系列」。
 
-点标题下的「本文互动」可跳到相应章节。读到航海钟时，可以拨动港口时间，观察四分钟钟差怎样改变推算的经度。收起再展开会保留当次选择。[通州运粮](https://history.zhaoguhong.com/topics/rivers-and-cities/lesson/)和[南海Ⅰ号断代](https://history.zhaoguhong.com/topics/nanhai-shipwreck/dating/)也可以单独打开、分享。
+### 试一次北伐
+
+[五丈原百日挑战](https://history.zhaoguhong.com/topics/marching-army/explore/#challenge=return&scene=5)里，十万士卒要驻营满百日，再全军回到汉中。粮食有定数，你会选哪支运队？选完逐日查账，再试试[江口耽搁三天](https://history.zhaoguhong.com/topics/marching-army/explore/#challenge=rain&scene=5)。点「分享这道题」让朋友自己选，点「分享我的方案」可以一起看同一天的粮账。从目录或朋友的链接进挑战，点「退出挑战」可回到保存在这台设备上的自由推演方案。人数、库存和路程是教学设定。
+
+也可以在[《十万大军，能走多远？》](https://history.zhaoguhong.com/topics/marching-army/explore/)里自己定条件。
+
+1. 沿褒斜道拖动地形剖面，选出发地、季节、人数、运法和补给。点「留作对照」，把人背换成驮畜，再点地图上的「看对照」，比较粮耗、里程和最晚折返日。分享链接会保留两个方案。
+2. 按「逐日行军」，查哪天过了江口、取了多少粮。试着停运几天，看看离下一座有粮的仓或五丈原还差多少粮。到营后，拖动存粮曲线或按「下一批到营」，看每趟能补多少、还能驻扎几天。
+3. 展开「回程粮」，选最晚折返点或最晚离营日，点「在地图上看回程」。沿青线看看哪天能到仓补粮，再试试晚一天出发。里程、运力和粮耗见「查看计算方法与假设」。史书记载见最后一幕和「资料」。
+
+### 换一道题
+
+| 从这里开始                                                                                                                                 | 试一试                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| [同一批江南粮，运到洛阳和长安差在哪？](https://history.zhaoguhong.com/topics/guanzhong/?grain=changan.relay.no-cart-sanmen#topic-activity) | 三门缺车时，切换运法，看粮食会停在哪里。点「分享这条粮路」，对方打开后就能看到你的选择。     |
+| [运河停航三个月](https://history.zhaoguhong.com/topics/rivers-and-cities/explore/#closure=2&transfer=12&months=3&month=3&scene=5)          | 追踪半年的粮账。复航后，多派船和加快通州转运，哪种办法更管用？                               |
+| [青苗钱的三年账本](https://history.zhaoguhong.com/topics/state-and-markets/explore/#harvest=75&market=20&debate=2&defer=1&scene=5)         | 比较灾年按期还款与展期到次秋的差别。再改一改收成、口粮和粮价，看看要卖几斗粮才能还钱。       |
+| [带商队过河西](https://history.zhaoguhong.com/topics/silk-road/explore/)                                                                   | 如果错过一处补给，得少带几捆丝？                                                             |
+| [打开南海Ⅰ号的船舱](https://history.zhaoguhong.com/topics/nanhai-shipwreck/explore/)                                                       | 比较第六舱和第七舱的铁锅与铁条。点「看船尾结构」分辨左右舷，再点「按舱查货」回到原来的舱位。 |
+| [安史之乱，两京如何失守与收复？](https://history.zhaoguhong.com/topics/tang-turning-point/explore/)                                        | 从范阳南下，查看潼关附近的地形剖面，追踪两京的攻守和战后粮路。                               |
+| [从武昌起义到清帝退位](https://history.zhaoguhong.com/topics/xinhai-revolution/explore/)                                                   | 逐日查看消息，比较各地的反应。                                                               |
+
+滚动文字、按左右方向键或选底部章节都能切换画面。点「播放」可自动演示，随时可以暂停、放大或自己操作。选中正文或地图后，也可以用空格键播放和暂停。分享链接保留当前一幕与选择。回到专题目录，可以在每篇卡片上接着上次的方案继续，也能单独清除进度。
+
+看地图时，单指上下滑或滚动鼠标滚轮可接着读。用双指捏合、按住 Ctrl 或 ⌘ 滚动，或点加减按钮缩放。点地名可选中地点。几个圆点挤在一起时，点一下会列出附近的地名。也可以点地图左上角的「城市」或「河段」，从列表里选。放大后可以拖动地图，点「复位地图」回到本幕的视角。用 Tab 选中地图后，方向键可以平移，加减键可以缩放。
+
+### 找章节、查依据
+
+顶栏和专题目录都能搜完整问题。输入「古代十万大军每天需要消耗多少粮食？」可到第三幕看士卒和运夫各吃多少。专题目录还可以搜系列名、章节、出发地和运法，比如「城固 驮畜」。搜「水下七刻」，到[里耶秦简](https://history.zhaoguhong.com/topics/chinese-statecraft/#topic-activity)里对读三封公文的收发日期。搜「航海钟」，在[经度实验](https://history.zhaoguhong.com/topics/age-of-exploration/longitude/)里把钟拨快四分钟，比较赤道和北纬六十度的船位误差。
+
+搜「海岸线的变化如何改变中国历史」，可以直达[盐城的灶户怎么办？](https://history.zhaoguhong.com/topics/rivers-and-cities/#topic-paragraph-14) 这一节，了解旧盐场怎样变成了农田。文中会说明现代岸线能帮我们判断什么。
+
+在[三战同图](https://history.zhaoguhong.com/topics/southward/explore/#overlay=1&scene=5)切换赤壁、晋灭吴和隋灭陈，再看北伐。到[剑门](https://history.zhaoguhong.com/topics/sichuan/explore/#scene=6)猜一猜援兵会从哪条路来。用[两京粮路](https://history.zhaoguhong.com/topics/guanzhong/#topic-activity)跟一批粮走到洛阳，再看送往长安多了哪些转运。到[北京漕粮调度](https://history.zhaoguhong.com/topics/rivers-and-cities/explore/#months=3&month=3&scene=5)打开通州当月粮账，试调进京运力，返回时仍是原方案。
+
+在[长安译场](https://history.zhaoguhong.com/topics/translating-buddhist-texts/#topic-activity)对读两代译文，再[展开《金刚经》](https://history.zhaoguhong.com/topics/translating-buddhist-texts/#diamond-scroll)找出刻本里的译名。到[苏轼的黄州行迹](https://history.zhaoguhong.com/#person=sushi&journey=sushi&point=sushi-red-cliff)对读前后两赋、书信与史传。
+
+试试[襄阳第六幕的「元军断桥」](https://history.zhaoguhong.com/topics/xiangyang/explore/#fall=1&scene=6)。点「资料」看《元史》的记载，点「读这一段」进入正文，从「襄阳、樊城相继陷落」到时空柱看 1273 年。回到正文，点标题下的「返回第6幕」可继续看原来的画面。
+
+[全站目录](https://history.zhaoguhong.com/directory/#questions)有六条三站连读路线。比如从[丝路地图](https://history.zhaoguhong.com/tracks/silk-road/?guide=road.1)沿着「下一站」去敦煌，看过藏经洞再读商人的信。也能直接打开[敦煌](https://history.zhaoguhong.com/places/dunhuang/)，选「跟商队找水」或「展开一卷《金刚经》」。
+
+在[安史之乱第六幕](https://history.zhaoguhong.com/topics/tang-turning-point/explore/#siege=3&scene=6)选陕州，再点「读这一段」，看《石壕吏》里的邺城和河阳怎样连在一起。
+
+专题图集直接显示在正文里。点缩略图或左右箭头可以换图，手机上也可以在图片上左右滑动。点开大图，再点想细看的位置，就能放大查看器物纹样和文书细节。
+
+有些专题附有无声影片或工序动画。点播放后，可以拖动进度条回看，也可以点分镜定格。图集和短片下方都能查看画面出处。
+
+从「文章目录」可跳到小节和播放器，点「本文互动」可直接动手试。收起互动再展开会保留当次选择。[通州运粮](https://history.zhaoguhong.com/topics/rivers-and-cities/lesson/)和[南海Ⅰ号断代](https://history.zhaoguhong.com/topics/nanhai-shipwreck/dating/)也可以单独打开、分享。
+
+文中地图的操作只作用于当前插图。读到相关史事时，可以翻到上一章或下一章，点「在地图中查看」对照地点，用「专题导读与目录」回到原文。返回主地图时可接着原来的年份和视角浏览。
 
 ## 手机阅读与显示
 
@@ -105,16 +153,17 @@
 
 <!-- coverage:start -->
 
-| 内容           | 当前收录                            |
-| -------------- | ----------------------------------- |
-| 历史事件       | 2138 个，其中中国之外的事件 1085 个 |
-| 人物           | 1542 位，均有编辑介绍               |
-| 朝代与政权档案 | 中国 53 个、世界 55 个              |
-| 历史专题       | 22 篇文章，267 则关联史事           |
-| 地点档案       | 99 个，地图地名标签 106 个          |
-| 已核对活动年谱 | 21 位人物，共 272 条活动记录        |
+| 内容           | 当前收录                                           |
+| -------------- | -------------------------------------------------- |
+| 历史事件       | 2138 个，其中中国之外的事件 1085 个                |
+| 人物           | 1542 位，均有编辑介绍                              |
+| 朝代与政权档案 | 中国 53 个、世界 55 个                             |
+| 历史专题       | 22 篇文章，7 个系列，10 部独立互动共 61 幕         |
+| 专题史事       | 导读收录 244 则，连同文中地图共 250 则（均已去重） |
+| 地点档案       | 99 个，地图地名标签 106 个                         |
+| 已核对活动年谱 | 21 位人物，共 272 条活动记录                       |
 
-统计依据为 2026-12-20 生成的[覆盖清单](public/data/coverage.json)。人物介绍详略不一，只有能独立核对的活动记录才收入年谱。各地区和时代的收录深度也有差异。
+统计依据为 2026-12-26 生成的[覆盖清单](public/data/coverage.json)。人物介绍详略不一，只有能独立核对的活动记录才收入年谱。各地区和时代的收录深度也有差异。
 
 <!-- coverage:end -->
 
@@ -148,7 +197,7 @@ npm run preview
 | 现代自然地理参照 | Natural Earth 的公有领域数据，用于展示陆地、海岸、河流和湖泊。                                                                                                                                                                  |
 | 人物基础身份     | Wikidata 的 CC0 结构化数据，用于姓名、别名及有记录的生卒年等基础信息。[实体与版本清单](data/people.sources.json)                                                                                                                |
 | 历史讲解与年谱   | 山河纪编写中文讲解，逐条标明原典、博物馆或研究文献等出处。                                                                                                                                                                      |
-| 专题配图与短片   | 馆藏照片、文书扫描和实景影像按各自许可使用。短片播放器提供逐镜出处，可查原件、署名与改编说明。[大都会馆藏照片清单](data/article-images.json) · [影像来源与许可](THIRD_PARTY_NOTICES.md#topic-films-and-full-size-illustrations) |
+| 专题配图与短片   | 馆藏照片、文书扫描和实景影像按各自许可使用。图集和短片附有来源链接，可查原件、署名与改编说明。[大都会馆藏照片清单](data/article-images.json) · [影像来源与许可](THIRD_PARTY_NOTICES.md#topic-films-and-full-size-illustrations) |
 
 仓库随附运行所需的地图包、人物数据、配图和来源记录。网站提供按需加载的地图切片、原创讲解和公开来源索引。下载的参考文章和原始网页快照留在本地供核对。中国历代人物传记资料库（CBDB）的学术版仅作研究参考，整库由原项目提供。[地图包](data/map-packs/) · [第三方声明](THIRD_PARTY_NOTICES.md) · [文件与公开范围](CONTRIBUTING.md#文件与公开范围)
 

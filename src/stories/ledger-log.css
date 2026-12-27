@@ -1,0 +1,56 @@
+.story-module .ledger-log {
+  margin: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.story-module .ledger-log > * {
+  display: grid;
+  grid-template-columns: 1.12fr repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 3px;
+  padding: 6px;
+  width: 100%;
+  min-height: 42px;
+  border-top: 1px solid var(--border);
+  text-align: right;
+}
+.story-module .ledger-log > div {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 32px;
+}
+.ledger-log span:first-child {
+  text-align: left;
+  color: var(--accent);
+}
+.ledger-log button[data-divider='true'] {
+  border-top: 2px dashed var(--mark);
+}
+.ledger-log button {
+  scroll-margin-block-start: 38px;
+}
+.ledger-log button:is([aria-pressed='true'], :hover) {
+  background: var(--tint);
+}
+.ledger-log button[aria-pressed='true'] {
+  box-shadow: inset 3px 0 var(--accent);
+  font-weight: 600;
+}
+.ledger-log button[data-outstanding='true'] span:last-child {
+  color: var(--mark);
+  font-weight: 600;
+}
+@media (max-width: 375px), (max-height: 500px) {
+  .story-module .ledger-log {
+    font-size: 13px;
+  }
+}
+@media (forced-colors: active) {
+  .ledger-log button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

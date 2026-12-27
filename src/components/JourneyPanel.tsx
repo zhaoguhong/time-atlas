@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react'
+const Inquiry = lazy(() => import('./InquiryActivity'))
 import { ChevronLeft, ChevronRight, MapPin, Play } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { JourneyView, PersonJourney } from '../types'
@@ -63,6 +65,22 @@ export default function JourneyPanel({
             {formatYear(active.year)} · {active.kind} · {active.location}
           </p>
           <p>{active.summary}</p>
+          {active.id === 'sushi-red-cliff' && (
+            <details className="journey-cliff">
+              <summary>苏轼游的赤壁，是周瑜作战的地方吗？</summary>
+              <p>
+                苏轼在黄州游江。说到三国的古战场，他在给范子丰的信里也写下了疑问。把两次泛舟的文字和有关战地的记载分开读。
+              </p>
+              <Suspense fallback={<p>正在展开两赋…</p>}>
+                <Inquiry topicId="chinese-literature-and-performance" />
+              </Suspense>
+            </details>
+          )}
+          {active.id === 'sushi-huangzhou' && (
+            <button type="button" onClick={() => onNode('sushi-red-cliff')}>
+              到东坡赤壁，读两篇《赤壁赋》
+            </button>
+          )}
           {active.year !== year && (
             <p className="journey-gap">
               这条记录距观察年份 {toOrdinal(year) - toOrdinal(active.year)} 年。

@@ -1,5 +1,14 @@
+import { relocatedGroups } from './relocated-readings'
+
+export { relocatedGroups }
+
 /** Stable article IDs and the legacy essays whose material they bring together. */
 export const articleGroups = [
+  ['marching-army'],
+  ['southward'],
+  ['sichuan'],
+  ['xiangyang'],
+  ['guanzhong'],
   [
     'qin-unification',
     'qin-conquest-and-government',
@@ -8,7 +17,7 @@ export const articleGroups = [
     'north-south-unification',
     'qing-state',
   ],
-  ['tang-turning-point'],
+  ['tang-turning-point', 'shihao'],
   ['opium-wars', 'self-strengthening-course', 'first-sino-japanese', 'late-qing-transition'],
   ['xinhai-revolution'],
   [
@@ -22,12 +31,18 @@ export const articleGroups = [
   ],
   ['mongol-conquests'],
   ['age-of-exploration', 'columbus-atlantic', 'gama-indian-ocean', 'magellan-elcano'],
-  ['reformation'],
   [
     'buddhist-texts-and-networks',
     'translation-workshops',
     'xuanzang-pilgrimage',
     'ganjin-crossing',
+    'writing-and-knowledge',
+    'from-scroll-to-book',
+    'craft-knowledge-in-books',
+    'schools-and-examinations',
+    'school-and-access',
+    'how-history-is-written',
+    'history-and-commentary',
   ],
   ['porcelain-world'],
   ['qiaopi-remittances'],
@@ -55,18 +70,6 @@ export const articleGroups = [
     'northern-song-reform-reversals',
   ],
   [
-    'writing-and-knowledge',
-    'from-scroll-to-book',
-    'craft-knowledge-in-books',
-    'schools-and-examinations',
-    'school-and-access',
-    'how-history-is-written',
-    'history-and-commentary',
-  ],
-  ['chinese-literature-and-performance', 'tang-poets-lives', 'poetry-in-exile'],
-  ['observing-sky-measuring-position', 'longitude-and-clock', 'measuring-a-day'],
-  ['disease-medicine-public-health', 'vaccine-to-eradication'],
-  [
     'west-asian-urban-worlds',
     'south-asian-societies',
     'southeast-asian-centres',
@@ -77,6 +80,17 @@ export const articleGroups = [
 
 /** Retired main IDs whose previous edition combined multiple event guides. */
 export const previousMergedArticleGroups = [
+  ...relocatedGroups,
+  [
+    'writing-and-knowledge',
+    'from-scroll-to-book',
+    'craft-knowledge-in-books',
+    'schools-and-examinations',
+    'school-and-access',
+    'how-history-is-written',
+    'history-and-commentary',
+  ],
+
   ['three-kingdoms', 'chibi-and-alliance'],
   ['song-learning', 'northern-song-reform-reversals'],
   ['maritime-connections', 'indian-ocean-ports', 'port-and-hinterland', 'zheng-he-voyages'],

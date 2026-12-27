@@ -67,10 +67,8 @@
   .timeline .year-era-prefix {
     display: none;
   }
-  .timeline .timeline-top {
-    grid-template-columns: 64px minmax(0, 1fr) 136px;
-  }
   .timeline .play-controls {
+    justify-self: end;
     gap: 2px;
   }
   .timeline-compact-actions button {

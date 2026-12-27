@@ -62,3 +62,31 @@ export const grainLessonSources = [
     detail: '分别记下直沽、河西务、通州的运粮损耗，并记有沿通惠河入大都交粮的办法。',
   },
 ] as const
+
+type Coordinates = [number, number]
+export const dadu: Coordinates = [116.4, 39.92] // Atlas event "tonghui"
+export const tongzhou: Coordinates = [116.67, 39.91]
+export const zhigu: Coordinates = [117.24, 39.1] // Approximate Dazhigu area on the Hai River
+export const jiangnan: Coordinates = [121.27, 31.51] // Jiangnan represented at the Liujiagang outlet
+
+// Editorial direction diagram, not one of the three historical sailing tracks.
+// The last few positions take the estuary inland to the Zhigu transfer point.
+export const seaDirection: Coordinates[] = [
+  jiangnan,
+  [121.64, 31.46],
+  [121.91, 31.28],
+  [122.51, 31.31],
+  [122.78, 32.26],
+  [122.68, 34.45],
+  [123.07, 36.5],
+  [123.03, 37.52],
+  [122.66, 37.74],
+  [120.94, 37.95],
+  [119.96, 38.42],
+  [118.77, 38.73],
+  [117.9, 38.98],
+  [117.73, 38.98],
+  [117.62, 39.04],
+  [117.46, 38.98],
+  zhigu,
+]

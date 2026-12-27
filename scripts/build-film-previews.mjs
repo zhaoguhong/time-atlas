@@ -12,9 +12,14 @@ const vite = await createServer({
 })
 try {
   const { filmPreview, topicFilms } = await vite.ssrLoadModule('/src/data/topic-films.ts')
-  const frames = Object.entries(topicFilms).flatMap(([id, film]) =>
-    film.shots.map((shot, index) => ({ ...shot, target: filmPreview(id, index) })),
-  )
+  const selected = process.argv.slice(2)
+  for (const id of selected)
+    if (!Object.hasOwn(topicFilms, id)) throw new Error('Unknown film ' + id)
+  const frames = Object.entries(topicFilms)
+    .filter(([id]) => !selected.length || selected.includes(id))
+    .flatMap(([id, film]) =>
+      film.shots.map((shot, index) => ({ ...shot, target: filmPreview(id, index) })),
+    )
   const result = spawnSync(
     process.env.PYTHON || 'python3',
     [
