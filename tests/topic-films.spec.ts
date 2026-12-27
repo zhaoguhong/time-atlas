@@ -160,6 +160,9 @@ test.describe('mobile gallery gestures', () => {
           type: step ? 'touchMove' : 'touchStart',
           touchPoints: [{ x, y }],
         })
+        // Keep touch samples on distinct frames, including the last move before
+        // release, so the next tap is a separate gesture on the new picture.
+        await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => done())))
       }
       await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
     }
@@ -167,9 +170,14 @@ test.describe('mobile gallery gestures', () => {
     await expect(gallery).toHaveAttribute('data-shot', '1')
     await swipe(130, -8)
     await expect(gallery).toHaveAttribute('data-shot', '0')
-    await image.tap()
     const dialog = page.getByRole('dialog')
+    await expect(dialog).toHaveCount(0)
+    await expect(image).toHaveAttribute('alt', topicFilms['opium-wars'].shots[0].alt)
+    await image.evaluate((picture: HTMLImageElement) => picture.decode())
+    await image.tap()
+    await expect(dialog).toBeVisible()
     const canvas = dialog.locator('.topic-image-canvas')
+    await expect(canvas).toBeVisible()
     await swipe(-130, 4, canvas)
     await expect(gallery).toHaveAttribute('data-shot', '1')
     await expect(canvas).toHaveAttribute('data-zoomed', 'false')
