@@ -65,3 +65,42 @@ test('cancellation before and during a body read releases the deadline', async (
   expect(request.mock.calls[0][1].signal?.aborted).toBe(true)
   expect(vi.getTimerCount()).toBe(0)
 })
+
+test('a signal without abort helpers still distinguishes cancellation from a deadline', async () => {
+  vi.useFakeTimers()
+  class BasicController extends AbortController {
+    constructor() {
+      super()
+      Object.defineProperties(this.signal, {
+        reason: { value: undefined },
+        throwIfAborted: { value: undefined },
+      })
+    }
+  }
+  vi.stubGlobal('AbortController', BasicController)
+  const request = vi.fn(() => new Promise(() => {}))
+  vi.stubGlobal('fetch', request)
+  const before = new AbortController()
+  before.abort()
+  await expect(fetchJson('/map', 500, before.signal)).rejects.toMatchObject({ name: 'AbortError' })
+  expect(request).not.toHaveBeenCalled()
+  const waiting = new AbortController()
+  const pending = fetchJson('/map', 500, waiting.signal)
+  waiting.abort()
+  await expect(pending).rejects.toMatchObject({ name: 'AbortError' })
+  const stalled = expect(fetchJson('/map', 500, new AbortController().signal)).rejects.toThrow(
+    'Request timed out',
+  )
+  await vi.advanceTimersByTimeAsync(500)
+  await stalled
+  expect(vi.getTimerCount()).toBe(0)
+})
+
+test('the caller’s cancellation reason survives an active fetch', async () => {
+  vi.stubGlobal('fetch', () => new Promise(() => {}))
+  const controller = new AbortController()
+  const request = fetchJson('/map', 500, controller.signal)
+  const reason = new Error('Leaving the map')
+  controller.abort(reason)
+  await expect(request).rejects.toBe(reason)
+})

@@ -1,6 +1,6 @@
 import type { PolityFeature } from '../types'
 import { unpackTerritories, type PackedTerritories } from './territory-codec'
-import { fetchJson } from './fetch-json'
+import { fetchJson, throwIfAborted } from './fetch-json'
 
 // Raw source endpoints may contain zero. Only observation years exclude year zero.
 function validPosition(value: number[]) {
@@ -64,7 +64,7 @@ const pending = new Map<string, Request>()
 async function readSlice(url: string, controller: AbortController) {
   try {
     const data = await fetchJson<PackedTerritories>(url, 30_000, controller.signal)
-    controller.signal.throwIfAborted()
+    throwIfAborted(controller.signal)
     const features = unpackTerritories(data)
     if (!features.every(validFeature)) throw new Error('Invalid territory data')
     cache.set(url, features)
@@ -79,7 +79,7 @@ export async function loadTerritories(
   url: string | null,
   signal: AbortSignal,
 ): Promise<PolityFeature[]> {
-  signal.throwIfAborted()
+  throwIfAborted(signal)
   if (!url) return []
   const cached = cache.get(url)
   if (cached) {
@@ -107,7 +107,7 @@ export async function loadTerritories(
   signal.addEventListener('abort', release, { once: true })
   try {
     const data = await request.promise
-    signal.throwIfAborted()
+    throwIfAborted(signal)
     return data
   } finally {
     signal.removeEventListener('abort', release)

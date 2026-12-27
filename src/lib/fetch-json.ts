@@ -1,19 +1,36 @@
+// Some embedded browsers can abort a request but expose neither
+// AbortSignal.throwIfAborted() nor AbortSignal.reason.
+function abortReason(signal?: AbortSignal) {
+  return signal?.reason === undefined
+    ? new DOMException('The operation was aborted.', 'AbortError')
+    : signal.reason
+}
+
+export function throwIfAborted(signal?: AbortSignal) {
+  if (signal?.aborted) throw abortReason(signal)
+}
+
 /** The deadline and caller cancellation cover both headers and the response body. */
 export async function fetchWithDeadline<T>(
-  url: string,
+  url: string | Request,
   read: (response: Response) => Promise<T>,
   timeoutMs = 20_000,
   signal?: AbortSignal,
 ): Promise<T> {
-  signal?.throwIfAborted()
+  throwIfAborted(signal)
   const controller = new AbortController()
-  const cancel = () => controller.abort(signal?.reason)
+  let failure: unknown
+  const abort = (reason: unknown) => {
+    failure = reason
+    controller.abort(reason)
+  }
+  const cancel = () => abort(abortReason(signal))
   signal?.addEventListener('abort', cancel, { once: true })
-  const timer = setTimeout(() => controller.abort(new Error('Request timed out')), timeoutMs)
+  const timer = setTimeout(() => abort(new Error('Request timed out')), timeoutMs)
   try {
     return await Promise.race([
       new Promise<never>((_, reject) => {
-        controller.signal.addEventListener('abort', () => reject(controller.signal.reason), {
+        controller.signal.addEventListener('abort', () => reject(failure), {
           once: true,
         })
       }),
