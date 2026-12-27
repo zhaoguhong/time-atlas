@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { layoutMapLabels, shortMapLabel } from './map-labels'
+import { labelLeader, layoutMapLabels, shortMapLabel } from './map-labels'
 
 describe('map place labels', () => {
   it('keeps short historical names without changing the detailed name', () => {
@@ -42,6 +42,16 @@ describe('map place labels', () => {
     expect(labels[0]).toBeNull()
   })
 
+  it('connects a crowded selected marker to a free label outside the cluster', () => {
+    const point = { x: 135, y: 60, width: 48, height: 22, leader: true, priority: 10 }
+    const [label] = layoutMapLabels([point], { width: 320, height: 120 }, [
+      { x: 0, y: 0, width: 214, height: 120 },
+    ])
+    expect(label?.x).toBeGreaterThanOrEqual(218)
+    expect(labelLeader(point, label)).toMatch(/^M135 60l/)
+    expect(labelLeader(point, { x: 155, y: 55 })).toBeNull()
+    expect(labelLeader(point, null)).toBeNull()
+  })
   it('avoids map controls and hides off-screen names', () => {
     const labels = layoutMapLabels(
       [

@@ -1,0 +1,37 @@
+{
+  "central": {
+    "center": [114, 35.4],
+    "km": 2020,
+    "zoom": 8,
+    "size": 481,
+    "pixels": 2480,
+    "factor": 11,
+    "coastal": true
+  },
+  "plains": {
+    "center": [106, 35.4],
+    "km": 7550,
+    "zoom": 6,
+    "size": 481,
+    "pixels": 2304,
+    "factor": 28,
+    "coastal": true
+  },
+  "sichuan": {
+    "center": [106.35, 31.33],
+    "km": 1440,
+    "zoom": 7,
+    "size": 401,
+    "pixels": 1800,
+    "factor": 11
+  },
+  "hexi": { "center": [98.65, 39.05], "km": 1080, "zoom": 7, "size": 321, "factor": 14 },
+  "xiangyang": {
+    "center": [112.25, 31.7],
+    "km": 1140,
+    "zoom": 8,
+    "size": 401,
+    "pixels": 1800,
+    "factor": 12
+  }
+}

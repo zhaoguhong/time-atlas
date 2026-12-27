@@ -27,13 +27,23 @@ Made with **Natural Earth**. Primary authors **Tom Patterson and Nathaniel Vaugh
 - Terms: <https://www.naturalearthdata.com/about/terms-of-use/>
 - Source: <https://github.com/nvkelso/natural-earth-vector>
 - Source revision: `ca96624a56bd078437bca8184e78163e5039ad19`
-- Layers: `ne_50m_land`, `ne_50m_lakes`, `ne_50m_rivers_lake_centerlines`, `ne_10m_land`
+- Layers: `ne_50m_land`, `ne_50m_lakes`, `ne_50m_rivers_lake_centerlines`, `ne_10m_land`, `ne_10m_rivers_lake_centerlines`
 
 Natural Earth map data is in the public domain. Time Atlas simplifies the global land and water layers and extracts the main islands of Taiwan and Hainan and selected Penghu land polygons from the 1:10m land layer. These layers provide present-day physical geography for reference.
 
 The Yuan grain transport lesson uses a regional SVG of the modern Bohai coastline. Run `python scripts/build-grain-lesson-coast.py` with Shapely 2 and the cached `ne_10m_land.geojson` from the locked revision above to reproduce it.
 
 Silk Road maps also use Natural Earth’s public-domain [Cross-blended Hypsometric Tints with Shaded Relief and Water](https://www.naturalearthdata.com/downloads/10m-cross-blend-hypso/10m-cross-blended-hypso-with-shaded-relief-and-water/). Time Atlas reprojects this raster to Web Mercator, resamples it and encodes local WebP tiles. Selected Chinese landform labels are placed at representative points from `ne_10m_geography_regions_polys` at the vector revision above.
+
+The interactive stories use the same Natural Earth relief tiles and simplified modern river lines derived from the 1:10m river layer. The latter is pinned in [the source lock](data/sources.lock.json).
+
+## Regional terrain and Qinling waypoints
+
+SRTM terrain data courtesy of the U.S. Geological Survey. The terrain source is [Mapzen / Tilezen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) in Terrarium format. See the [source and zoom table](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md), [attribution notes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) and [checksums](data/expedition/terrain.lock.json). Time Atlas resamples the elevations, corrects isolated low outliers, adds hypsometric tints and shaded relief, and renders its own profile and route illustrations.
+
+For the Guanzhong grain routes, the Hexi Corridor, Xiangyang, Sichuan and both scales of the north–south overview, see the [regional data and tile checksums](data/regions/) and [figure credits](public/images/topic-films/regions/sources.html). The regional meshes use Mapzen / Tilezen Terrarium tiles, including USGS SRTM and GMTED2010 and NOAA ETOPO1 data. The overview uses the Natural Earth 1:50m land layer for its coastline. Modern topography provides geographic context for the historical diagrams.
+
+[Modern place coordinates](data/expedition/places.json) include [Wikidata structured data under CC0](https://www.wikidata.org/wiki/Wikidata:Licensing). The [illustration notes](public/images/topic-films/expedition/sources.html) explain the survey reference and the assumptions used for distances, depots and route geometry.
 
 ## Historical reading references
 

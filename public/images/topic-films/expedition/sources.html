@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>褒斜道地形图与推演依据 · 山河纪</title>
+    <style>
+      body {
+        margin: 2em auto;
+        max-width: 44em;
+        padding: 0 1.25rem;
+        line-height: 1.85;
+        font-family: system-ui, sans-serif;
+      }
+      h1,
+      h2 {
+        font-family: serif;
+        line-height: 1.5;
+      }
+      a {
+        color: #285d50;
+        text-underline-offset: 4px;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 6px;
+      }
+      @media (prefers-color-scheme: dark) {
+        a {
+          color: #addec9;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="../../../topics/marching-army/">返回专题</a>
+      <h1>褒斜道地形图与推演依据</h1>
+      <p>
+        《十万大军，能走多远？》中的三张插图、短片画面和互动地形由山河纪绘制。图中地形垂直放大五倍，比例和角度随视角变化。水库、河湾与今天的城镇仅供定位。
+      </p>
+      <section id="marching-army">
+        <h2>《翻过秦岭，粮能跟上吗？》分镜图源</h2>
+        <ol>
+          <li>
+            <a href="passage.webp">从汉中向北</a>。山地阴影依据现代高程绘制，河流取自 Natural
+            Earth。
+          </li>
+          <li>
+            <a href="divide.webp">五里坡的两面</a>。沿图中路线每隔半公里读取一次高程，画出剖面。
+          </li>
+          <li>
+            <a href="camp.webp">出山以后</a
+            >。放大斜峪关与五丈原一带。推演把这段路设为十五公里，以便计算运粮时间。
+          </li>
+        </ol>
+      </section>
+      <img width="1280" height="720" src="passage.webp" alt="从汉中到五丈原的山路示意" />
+      <h2>山和水</h2>
+      <p>
+        高程来自
+        <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen / Tilezen Terrain Tiles</a>
+        的第10级 Terrarium 数据。该区域使用美国地质调查局提供的 SRTM
+        高程，站内重新采样、分层设色并计算地形阴影。参见<a
+          href="https://github.com/tilezen/joerd/blob/master/docs/data-sources.md"
+          >数据源与分辨率</a
+        >和<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">署名说明</a
+        >。SRTM terrain data courtesy of the U.S. Geological Survey.
+      </p>
+      <p>
+        现代河道概化自
+        <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>
+        1:1000万河流数据，属公有领域。
+      </p>
+      <h2>位置和距离</h2>
+      <p>
+        沿途主要地名和谷口间的约235公里依据汉中市汉台区人民政府<a
+          href="https://www.htq.gov.cn/hzshtqzf/zjht/lswh/202011/5a7e37f37abb4a5995c844409ea8d6b9.shtml"
+          >《褒斜道》</a
+        >。五里坡参考简锦松<a
+          href="https://www.ch.ntnu.edu.tw/BOC/downloadfile.php?issue_id=18&amp;paper_id=138&amp;periodicalsPage=2#page=24"
+          >《唐孙樵〈兴元新路记〉青松驿以北驿路之现地研究》</a
+        >第232页的实测点。两处谷口取今石门、石头河水库坝址一带。今地坐标还采用
+        <a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata（CC0）</a>
+        的地理位置记录。
+      </p>
+      <p>
+        示意线在相邻地名之间沿较低、坡度较缓的地形绘出，再按各段线长比例分配谷口间里程。山谷中有些古栈道已经淹没，具体走向历代有变。剖面供观察地势变化，不能据以推算古路逐段的真实坡度。
+      </p>
+      <img width="1280" height="720" src="divide.webp" alt="五里坡和谷口之间的地势变化" />
+      <h2>军粮推演</h2>
+      <img
+        width="1280"
+        height="720"
+        src="camp.webp"
+        loading="lazy"
+        alt="斜峪关至五丈原一段山口和平原的相对位置"
+      />
+      <p>
+        《三国志》卷三十三、三十五、四十记下的储粮、北伐和屯田事迹分见专题的史料说明。两座示意仓的位置、粮食储量、士卒负重、脚程、口粮与停运天数均为演算条件。历史上的流马没有在图中按某一种复原方案折算运力。
+      </p>
+      <a href="../../../topics/marching-army/explore/">进入互动推演</a>
+    </main>
+  </body>
+</html>

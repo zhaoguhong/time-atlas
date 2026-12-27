@@ -9,6 +9,8 @@ export interface MapLabelPoint {
   markerRadius?: number
   /** A network terminus can put its label above or below, inset from the map edge. */
   clampEdges?: boolean
+  /** A line can connect a tightly packed landmark to a more distant label. */
+  leader?: boolean
 }
 
 interface Rect {
@@ -21,6 +23,15 @@ interface Rect {
 /** Keep historical/modern explanations in the details, with a short name on the map. */
 export function shortMapLabel(name: string): string {
   return name.split(/\s*[·・（(]\s*/)[0].trim() || name.trim()
+}
+
+/** Shortest segment between a marker and a detached label. */
+export function labelLeader(point: MapLabelPoint, label: { x: number; y: number } | null) {
+  if (!label) return null
+  const { x, y, width, height } = point
+  const dx = Math.max(label.x, Math.min(x, label.x + width)) - x
+  const dy = Math.max(label.y, Math.min(y, label.y + height)) - y
+  return Math.hypot(dx, dy) > 21 ? 'M' + x + ' ' + y + 'l' + dx + ' ' + dy : null
 }
 
 const overlaps = (a: Rect, b: Rect) =>
@@ -85,6 +96,22 @@ export function layoutMapLabels(
           const inset = Math.max(6, Math.min(viewport.width - width - 6, left))
           for (const top of [y + 7, y - height - 7, y - height / 2])
             candidates.push({ x: inset, y: top })
+        }
+      }
+    }
+    if (point.leader) {
+      for (const gap of [16, 28, 40, 52, 64, 76, 88, 100]) {
+        for (const side of [-1, 1]) {
+          const left = side === -1 ? x - gap - width : x + gap
+          for (const shift of [-12, 12, -24, 24, -36, 36]) {
+            candidates.push({ x: left, y: y - height / 2 + shift })
+          }
+          for (const shift of [0, -12, 12, -24, 24]) {
+            candidates.push({
+              x: x - width / 2 + shift,
+              y: side === -1 ? y - height - gap : y + gap,
+            })
+          }
         }
       }
     }

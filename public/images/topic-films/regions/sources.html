@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>历史地理图的绘制与资料 · 山河纪</title>
+    <style>
+      body {
+        margin: 2em auto;
+        max-width: 44em;
+        padding: 0 1.25rem;
+        line-height: 1.85;
+        font-family: system-ui, sans-serif;
+      }
+      h1,
+      h2 {
+        font-family: serif;
+        line-height: 1.5;
+      }
+      a {
+        color: #285d50;
+        text-underline-offset: 4px;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 6px;
+      }
+      @media (prefers-color-scheme: dark) {
+        a {
+          color: #addec9;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>历史地理图的绘制与资料</h1>
+      <p>
+        山河纪根据现代高程制作地形网格，使用
+        <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen / Tilezen Terrain Tiles</a
+        >（USGS SRTM，美国地质调查局）和
+        <a
+          href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/"
+          >Natural Earth 河流中心线</a
+        >。立体视角放大起伏，俯视图用颜色区分高差。剖面沿图上直线读数，横轴为距起点的距离。历史时期的河道、汛期水面和现代工程兴建前的地形可能有别。
+      </p>
+      <p>
+        专题封面沿用这组地形资料，去掉地名以便排标题。可查看<a href="plains-cover.webp"
+          >南下与北伐</a
+        >、<a href="sichuan-cover.webp">四川</a>和<a href="xiangyang-cover.webp">襄阳</a
+        >的封面底图。
+      </p>
+      <section id="southward">
+        <h2>南下与北伐</h2>
+        <p>
+          <a href="../../../topics/southward/">阅读长文</a>　<a
+            href="../../../topics/southward/explore/"
+            >打开地图纪录片</a
+          >
+        </p>
+        <img
+          src="plains-basins.webp"
+          width="1280"
+          height="720"
+          alt="青藏高原、四川盆地、江汉平原和华北平原"
+        />
+        <p>
+          山河纪制图。广域地形使用 Mapzen / Tilezen（USGS SRTM、GMTED2010 和 NOAA ETOPO1），海岸采用
+          <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"
+            >Natural Earth 陆地轮廓</a
+          >。斜视高差放大二十八倍，秦岭剖面沿东经108.9°穿过关中南部。远景网格间距约十六公里。放大到中东部局部地区时按需载入另一层地形，网格间距约四公里，斜视高差放大十一倍。两层都用来比较山地和平原的大体起伏。只取部分现代河段，省略黄河下游。参见中国科学院地理科学与资源研究所<a
+            href="https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+            >《中国地貌》</a
+          >。
+        </p>
+        <img
+          src="plains-households.webp"
+          width="1280"
+          height="720"
+          alt="以六个圆的面积比较《晋书》所记六郡户数"
+        />
+        <p>
+          据《晋书》<a href="https://zh.wikisource.org/wiki/晉書/卷014">卷十四</a>、<a
+            href="https://zh.wikisource.org/wiki/晉書/卷015"
+            >卷十五</a
+          >各郡条目。圆心为各郡选点示位，不绘辖境。圆面积与登记户数成正比，互动页还可切换为所辖县数。六处记录不能推算同期全部人口或粮产。
+        </p>
+        <img src="plains-east.webp" width="1280" height="720" alt="从三峡向东至建业的示意水路" />
+        <p>
+          示意<a href="https://zh.wikisource.org/wiki/晉書/卷042">王濬楼船顺流东下</a
+          >的方向。正文另绘两岸示意图，分别据<a href="https://zh.wikisource.org/wiki/三國志/卷54"
+            >《三国志·周瑜传》</a
+          >、上述《晋书·王濬传》和<a href="https://zh.wikisource.org/wiki/資治通鑑/卷177"
+            >《资治通鉴》卷一百七十七</a
+          >。赤壁只示意战区，渡口约位见<a
+            href="https://zh.wikisource.org/wiki/讀史方輿紀要/卷二十九"
+            >《读史方舆纪要》卷二十九</a
+          >。
+        </p>
+        <img
+          src="plains-north.webp"
+          width="1280"
+          height="720"
+          alt="徐达先向西进兵，后来又从临清北上"
+        />
+        <p>
+          虚线分两段，标出<a href="https://zh.wikisource.org/wiki/明史/卷125">《明史·徐达传》</a
+          >记载的进军方向。两段之间的行动和沿途的具体道路未画出。
+        </p>
+      </section>
+      <section id="guanzhong">
+        <h2>江南米怎样运到洛阳和长安</h2>
+        <p>
+          <a href="../../../topics/guanzhong/">阅读长文</a>　<a
+            href="../../../topics/guanzhong/#topic-activity"
+            >比较两京粮路</a
+          >
+        </p>
+        <p>
+          三图共用上方列出的地形与河流资料。Mapzen 地形还包括 GMTED2010 与 NOAA ETOPO1
+          数据。图中水陆线路只示意转运次序，现代河道与地势供辨认方位。汴口、三门山路及各仓的位置均为示意。
+        </p>
+        <img src="guanzhong-luoyang.webp" width="1280" height="720" alt="汴口到洛阳的水路示意" />
+        <p>先看粮食从汴口转入黄河，溯洛水到东都。</p>
+        <img
+          src="guanzhong-old-road.webp"
+          width="1280"
+          height="720"
+          alt="从洛阳经陆路去陕州，换船西进"
+        />
+        <p>再看送往长安的米如何在洛阳卸船装车，绕开三门。</p>
+        <img
+          src="guanzhong-relay.webp"
+          width="1280"
+          height="720"
+          alt="沿黄河上行，在三门两侧换用车船"
+        />
+        <p>
+          分仓转运后，粮船可以抵近三门，险滩两头分别收粮、发粮。见<a
+            href="https://zh.wikisource.org/wiki/新唐書/卷053"
+            >《新唐书》卷五十三《食货志》漕运条</a
+          >与<a href="https://zh.wikisource.org/wiki/舊唐書/卷49">《旧唐书》卷四十九《食货志》</a
+          >。河阴仓的位置参见<a href="https://zh.wikisource.org/wiki/舊唐書/卷38"
+            >《旧唐书》卷三十八《地理志一》河阴县条</a
+          >。
+        </p>
+      </section>
+      <section id="sichuan">
+        <h2>四川盆地和剑门</h2>
+        <p>
+          <a href="../../../topics/sichuan/">阅读长文</a>　<a
+            href="../../../topics/sichuan/explore/"
+            >打开地图纪录片</a
+          >
+        </p>
+        <img
+          src="sichuan-basin.webp"
+          width="1280"
+          height="720"
+          alt="成都平原和长江上游在盆地中的位置"
+        />
+        <p>
+          西面有成都平原，盆底多丘陵。剖面沿东经104.07°穿过成都，斜视图高差放大十一倍。参见<a
+            href="https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692363.html"
+            >中国科学院地理科学与资源研究所《四川盆地》</a
+          >。
+        </p>
+        <img
+          src="sichuan-detour.webp"
+          width="1280"
+          height="720"
+          alt="钟会在剑阁受阻，邓艾从西边绕到江由"
+        />
+        <p>
+          虚线连接史书中的地点，表示方向。江由在今平武县，见<a
+            href="https://zh.wikisource.org/wiki/三國志/卷28"
+            >《三国志·邓艾传》</a
+          >和<a href="https://zhongguodiqing.cn/dqwh/dqwh_zszg/202106/t20210628_5342948.shtml"
+            >中国地情网《江油》</a
+          >。
+        </p>
+        <img
+          src="sichuan-reinforce.webp"
+          width="1280"
+          height="720"
+          alt="后唐军夺剑门，赵廷隐带兵回援剑州"
+        />
+        <p>
+          赵廷隐从遂州回援和石敬瑭进兵见<a href="https://zh.wikisource.org/wiki/資治通鑑/卷277"
+            >《资治通鉴》卷二百七十七</a
+          >。965年的来苏渡口位置未定，图中仅标出剑门南北的进兵方向。
+        </p>
+      </section>
+      <section id="xiangyang">
+        <h2>襄阳、樊城与汉水</h2>
+        <p>
+          <a href="../../../topics/xiangyang/">阅读长文</a>　<a
+            href="../../../topics/xiangyang/explore/"
+            >打开地图纪录片</a
+          >
+        </p>
+        <img
+          src="xiangyang-basin.webp"
+          width="1280"
+          height="720"
+          alt="南阳盆地南端的两座城和汉水"
+        />
+        <p>
+          斜视图把高差放大十二倍。虚线只示意陆路来向。地理背景见<a
+            href="https://wlt.hubei.gov.cn/bmdt/mtjj/202208/t20220814_4262576.shtml"
+            >湖北省文化和旅游厅刊载的黄健访谈</a
+          >和<a href="https://wlj.nanjing.gov.cn/ztzl/mcq/syjj/201710/t20171026_794974.html"
+            >《襄阳城墙》</a
+          >。
+        </p>
+        <img src="xiangyang-boats.webp" width="1280" height="720" alt="从上游向襄阳送物资的方向" />
+        <p>
+          橙线沿现代河道示意从上游靠近襄阳。张顺、张贵率船入援和东下求援经过，见<a
+            href="https://zh.wikisource.org/wiki/宋史/卷450"
+            >《宋史》卷四百五十</a
+          >和<a href="https://zh.wikisource.org/wiki/元史/卷128">《元史》卷一百二十八</a>。
+        </p>
+        <img
+          src="xiangyang-bridge.webp"
+          width="1280"
+          height="720"
+          alt="襄阳和樊城以浮桥连通的示意图"
+        />
+        <p>
+          双城图由山河纪依《元史·阿术传》所述木桩、铁索与浮桥的关系绘制，城防和船只为示意。樊城与襄阳失守的月份据<a
+            href="https://zh.wikisource.org/wiki/元史/卷008"
+            >《元史》卷八</a
+          >至元十年正月、二月条。
+        </p>
+      </section>
+      <section id="hexi">
+        <h2>河西走廊</h2>
+        <p>
+          <a href="../../../topics/silk-road/explore/">跟商队走一趟河西</a
+          >。斜视图把高差放大十四倍。张掖剖面沿东经100.45°取样，连接山地与山前平地。城间连线和示意里程用于比较补给方案。
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
