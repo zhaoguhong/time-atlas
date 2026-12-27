@@ -1,0 +1,134 @@
+.pair-select {
+  display: block;
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.pair-row .pair-select select {
+  margin: 0;
+  padding-right: 28px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.pair-select svg {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.pair-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 16px;
+}
+
+.pair-match {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 100%;
+  width: 244px;
+  padding: 3px;
+  background: var(--track-card);
+  border: 1px solid var(--track-rule);
+  border-radius: 8px;
+}
+
+.person-track-comparison .pair-match button {
+  margin: 0;
+  justify-content: center;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pair-match button[aria-pressed='true'],
+:root[data-color-mode='dark'] .person-track-comparison .pair-match button[aria-pressed='true'] {
+  background: var(--track-accent);
+  color: var(--track-card);
+}
+
+.pair-match span {
+  font-size: 12px;
+  border: 1px solid;
+  border-radius: 50%;
+  line-height: 18px;
+  min-width: 20px;
+}
+
+.pair-person {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.pair-row a .pair-year {
+  color: inherit;
+}
+
+.pair-year i,
+.pair-period i {
+  font-style: normal;
+}
+
+.pair-activity {
+  display: flex;
+  align-items: center;
+  text-wrap: balance;
+}
+
+.pair-activity svg {
+  flex: none;
+}
+
+.person-track-comparison .pair-group .pair-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--track-rule);
+}
+
+.pair-group .pair-row a:last-child {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+.pair-group .pair-row a:focus-visible {
+  border-radius: 2px;
+}
+
+@media (max-width: 540px) {
+  .person-track-comparison .pair-row {
+    gap: 12px;
+  }
+
+  .pair-options .pair-match {
+    width: 100%;
+  }
+
+  .person-track-comparison .pair-group {
+    padding: 12px;
+  }
+
+  .pair-year {
+    display: block;
+    font-weight: 600;
+  }
+
+  .pair-year i {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .pair-period span {
+    display: block;
+  }
+
+  .pair-period i {
+    display: none;
+  }
+}

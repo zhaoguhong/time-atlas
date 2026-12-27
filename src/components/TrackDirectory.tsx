@@ -49,6 +49,7 @@ type Filters = {
   region: string
   theme: string
   pair?: string[]
+  matchCity?: boolean
 }
 const themes = [
   { name: '求学', ids: ['person-xuanzang', 'person-simaqian', 'person-wangyangming'] },
@@ -69,6 +70,7 @@ function readFilters(): Filters {
   return {
     category,
     pair: readPair(params.get('pair')),
+    matchCity: params.get('match') === 'city',
     theme: themes.find((t) => t.name === params.get('theme'))?.name ?? '',
     q: params.get('q') ?? '',
     period: periods.find((item) => item.id === params.get('period'))?.id ?? '',
@@ -80,6 +82,7 @@ function filterUrl(filters: Filters) {
   const params = new URLSearchParams()
   if (filters.category !== 'all') params.set('category', filters.category)
   if (filters.pair) params.set('pair', filters.pair.join(','))
+  if (filters.pair && filters.matchCity) params.set('match', 'city')
   if (filters.theme) params.set('theme', filters.theme)
   if (filters.q) params.set('q', filters.q)
   if (filters.period) params.set('period', filters.period)
@@ -369,9 +372,10 @@ export default function TrackDirectory() {
         {filters.pair ? (
           <PersonTrackComparison
             pair={filters.pair}
-            onChange={(pair) => {
-              update({ ...initialFilters, pair }, !!pair)
-              directory.current?.scrollTo({ top: 0 })
+            matchCity={filters.matchCity}
+            onChange={(pair, matchCity) => {
+              update({ ...initialFilters, pair, matchCity }, !!pair)
+              if (pair !== filters.pair) directory.current?.scrollTo({ top: 0 })
             }}
           />
         ) : isHome ? (

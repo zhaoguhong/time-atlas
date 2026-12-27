@@ -174,6 +174,115 @@ test('two documented lives can be read side by side and revisited from a station
   await expect(page.locator('.track-shelves')).toBeVisible()
 })
 
+test('same-city comparisons preserve the original place names, years and cited records', async ({
+  page,
+}, info) => {
+  await page.setViewportSize({ width: 1366, height: 900 })
+  await page.goto('/tracks/?pair=sushi,liqingzhao')
+  const groups = page.locator('.pair-group')
+  const exact = button(page, '同名地点')
+  const city = button(page, '同城异名')
+  await expect(exact).toHaveAttribute('aria-pressed', 'true')
+  await expect(groups).toHaveCount(1)
+  await expect(groups.first()).toContainText('汴京')
+  await city.press('Enter')
+  await expect(page).toHaveURL(/pair=sushi%2Cliqingzhao&match=city$/)
+  await page.reload()
+  await expect(city).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.person-track-comparison')).toContainText('不能据此推断两人相遇')
+  await expect(groups).toHaveCount(3)
+  const nanjing = page.getByRole('group', { name: '南京一带', exact: true })
+  const hangzhou = page.getByRole('group', { name: '杭州一带', exact: true })
+  await expect(nanjing.getByRole('link')).toHaveCount(3)
+  await expect(nanjing.getByRole('link').first()).toContainText(/1084年.*金陵/)
+  await expect(nanjing.getByRole('link').last()).toContainText(/1129年.*建康/)
+  await expect(hangzhou.getByRole('link')).toHaveCount(4)
+  await expect(hangzhou).toContainText('杭州 · 西湖')
+  await expect(hangzhou.getByRole('link').last()).toContainText(/1132年.*临安/)
+  await expect(
+    page.getByRole('group', { name: '汴京', exact: true }).getByRole('link'),
+  ).toHaveCount(9)
+  await page.screenshot({ path: info.outputPath('same-city.png') })
+  const visit = nanjing.getByRole('link', { name: /金陵.*访王安石/ })
+  await visit.press('Enter')
+  await expect(page).toHaveURL(/point=sushi-jinling/)
+  await expect(page.locator('.journey-active-card h4')).toHaveText('过金陵访王安石')
+  await expect(page.locator('.journey-active-card .journey-citation').first()).toHaveAttribute(
+    'href',
+    /fns\.pdsu\.edu\.cn/,
+  )
+  await page.getByRole('link', { name: '返回轨迹目录' }).click()
+  await expect(city).toHaveAttribute('aria-pressed', 'true')
+  await expect(visit).toBeInViewport({ ratio: 1 })
+  await page.getByLabel('人物一', { exact: true }).selectOption('kangxi')
+  await expect(page).toHaveURL(/pair=kangxi%2Cliqingzhao&match=city$/)
+  await expect(page.getByRole('group', { name: '绍兴', exact: true })).toContainText('越州')
+  await exact.press('Enter')
+  await expect(page).not.toHaveURL(/match=/)
+  await expect(groups).toHaveCount(0)
+  await button(page, '结束对读').click()
+  await expect(page).toHaveURL(/\/tracks\/$/)
+})
+
+test.describe('same-city comparisons on short touch screens', () => {
+  test.use({
+    viewport: { width: 320, height: 568 },
+    hasTouch: true,
+    isMobile: true,
+    colorScheme: 'dark',
+    reducedMotion: 'reduce',
+  })
+  test('the example keeps its position after checking a source and returning', async ({
+    page,
+  }, info) => {
+    await page.goto('/tracks/?pair=sushi,libai')
+    const comparison = page.locator('.person-track-comparison')
+    const city = button(page, '同城异名')
+    await expect(city).toBeInViewport({ ratio: 1 })
+    await city.tap()
+    await expect(comparison).toContainText('暂未找到可对照的同城异名')
+    await expect(comparison.locator('.pair-group')).toHaveCount(2)
+    await button(page, '试读苏轼与李清照').tap()
+    await expect(city).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByLabel('人物二', { exact: true })).toHaveValue('liqingzhao')
+    expect(await contrast(page, '.pair-match button[aria-pressed=true]')).toBeGreaterThanOrEqual(
+      4.5,
+    )
+    expect(
+      await comparison
+        .locator('select')
+        .first()
+        .evaluate((el) => el.getBoundingClientRect().height),
+    ).toBeGreaterThanOrEqual(44)
+    const stop = comparison.getByRole('link', { name: /临安.*赴杭州/ })
+    const directory = page.locator('.track-directory')
+    await stop.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    const scroll = await directory.evaluate((el) => el.scrollTop)
+    expect(scroll).toBeGreaterThan(0)
+    await page.screenshot({ path: info.outputPath('same-city-mobile.png') })
+    await stop.tap()
+    await expect(page).toHaveURL(/point=liqingzhao-record-linan/)
+    await expect(page.locator('.journey-active-card .journey-location')).toContainText('临安')
+    await expect(page.locator('.journey-active-card .journey-citation').first()).toHaveAttribute(
+      'href',
+      /zh\.wikisource\.org/,
+    )
+    await page.getByRole('link', { name: '返回轨迹目录' }).tap()
+    await expect(page).toHaveURL(/pair=sushi%2Cliqingzhao&match=city$/)
+    await expect(stop).toBeInViewport({ ratio: 1 })
+    await expect
+      .poll(() => directory.evaluate((el, previous) => Math.abs(el.scrollTop - previous), scroll))
+      .toBeLessThanOrEqual(1)
+    await page.setViewportSize({ width: 844, height: 390 })
+    await button(page, '同名地点').tap()
+    await expect(comparison.locator('.pair-group')).toHaveCount(1)
+    await expect(comparison.locator('.pair-group')).toContainText('汴京')
+    expect(await comparison.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(
+      1,
+    )
+  })
+})
+
 test('narrow touch screens retain navigation, playback and filters in dark mode', async ({
   browser,
   baseURL,
