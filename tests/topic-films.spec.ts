@@ -150,19 +150,22 @@ test.describe('mobile gallery gestures', () => {
     await expect(gallery).toBeFocused()
     const image = gallery.locator('.gallery-image')
     const session = await page.context().newCDPSession(page)
+    const nextFrame = () =>
+      page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => done())))
     const swipe = async (dx: number, dy: number, surface = image) => {
       const box = (await surface.boundingBox())!
-      for (let step = 0; step <= 8; step++) {
-        const progress = step / 8 - 0.5
+      // Decelerate before lifting the finger. A fling can consume the next
+      // tap as a request to stop scrolling instead of activating the image.
+      const steps = 20
+      for (let step = 0; step <= steps; step++) {
+        const progress = 0.5 - (1 - step / steps) ** 3
         const x = box.x + box.width / 2 + dx * progress
         const y = box.y + box.height / 2 + dy * progress
         await session.send('Input.dispatchTouchEvent', {
           type: step ? 'touchMove' : 'touchStart',
           touchPoints: [{ x, y }],
         })
-        // Keep touch samples on distinct frames, including the last move before
-        // release, so the next tap is a separate gesture on the new picture.
-        await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => done())))
+        await nextFrame()
       }
       await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
     }
@@ -174,7 +177,29 @@ test.describe('mobile gallery gestures', () => {
     await expect(dialog).toHaveCount(0)
     await expect(image).toHaveAttribute('alt', topicFilms['opium-wars'].shots[0].alt)
     await image.evaluate((picture: HTMLImageElement) => picture.decode())
-    await image.tap()
+    // Check actionability, then use the same CDP touch stream for the tap.
+    await image.tap({ trial: true })
+    const events = await gallery.locator('.gallery-preview').evaluateHandle((button) => {
+      const seen: string[] = []
+      for (const type of ['pointerdown', 'pointerup', 'click']) {
+        button.addEventListener(
+          type,
+          (event) => {
+            if (event.isTrusted) seen.push(type)
+          },
+          { once: true, capture: true },
+        )
+      }
+      return seen
+    })
+    const box = (await image.boundingBox())!
+    await session.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }],
+    })
+    await nextFrame()
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await expect.poll(() => events.jsonValue()).toEqual(['pointerdown', 'pointerup', 'click'])
     await expect(dialog).toBeVisible()
     const canvas = dialog.locator('.topic-image-canvas')
     await expect(canvas).toBeVisible()

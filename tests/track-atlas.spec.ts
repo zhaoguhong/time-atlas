@@ -559,7 +559,12 @@ for (const viewport of [
     test.use({ viewport, hasTouch: viewport.width === 390 })
     test('opens both trade corridors and follows their alternate routes', async ({ page }) => {
       await page.goto('/tracks/')
-      const teaRoad = page.getByRole('link', { name: '茶马古道', exact: true })
+      // The static directory has a same-named link that is replaced on mount.
+      // Start keyboard and touch navigation from the interactive directory.
+      const teaRoad = page
+        .locator('.track-directory')
+        .getByRole('link', { name: '茶马古道', exact: true })
+      await expect(teaRoad).toHaveAttribute('href', '/tracks/tea-horse-road/')
       if (viewport.width === 390) await teaRoad.tap()
       else await teaRoad.press('Enter')
       await expect(mainMap(page)).toHaveAttribute('data-track-lines-rendered', 'true')
